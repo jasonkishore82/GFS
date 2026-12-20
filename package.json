@@ -1,0 +1,21 @@
+{
+  "name": "gfs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Learn German, French and Spanish one word card at a time.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "node scripts/validate-days.mjs",
+    "build": "node scripts/validate-days.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

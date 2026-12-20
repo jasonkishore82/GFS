@@ -129,8 +129,14 @@ Available `icon` ids:
 `book`, `school`, `work`, `food`, `morning`, `night`, `today`, `tomorrow`, `cat`
 
 A word without an `icon`, or with an id that is not in this list, shows a plain tile with its first letter, so a
-missing drawing never breaks the page. To add a drawing, add it to `src/illustrations/index.jsx` (96 × 96 grid,
-2.5 px line, round ends) and add its id to `src/illustrations/ids.json`.
+missing drawing never breaks the page.
+
+Drawings are doodles on a 96 × 96 grid in `src/illustrations/index.jsx`. Each is drawn twice: a colour pass,
+shifted slightly, that fills shapes marked `f` or `fo` with the drawing's spot colour, and an ink pass on top that
+draws every shape except `fo` as a line. A small displacement filter makes the lines look hand drawn. Moving parts
+use an `a-*` class (for example `a-wave`, `a-steam`, `a-tail`) defined in `src/styles.css`; animations run only
+while a doodle is on screen and are off for people who ask their device for reduced motion. To add a drawing,
+add it to that file and its id to `src/illustrations/ids.json`.
 
 ### Checks
 
@@ -160,7 +166,7 @@ src/
   data/days/         one JSON file per lesson
   data/index.js      loads every lesson file
   illustrations/     the drawings and their ids
-  components/        word card, number card, header, footer
+  components/        doodle, word and number entries, masthead, footer
   pages/             landing page and day page
   lib/               languages, speech, routing
 scripts/

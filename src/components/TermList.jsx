@@ -7,9 +7,9 @@ function TermRow({ lang, text }) {
   const [playing, setPlaying] = useState(false);
   const content = (
     <>
-      <span className={`lang lang--${lang.code}`} title={lang.name}>
+      <abbr className="term__lang" title={lang.name}>
         {lang.short}
-      </span>
+      </abbr>
       <span className="term__word" lang={lang.code}>
         {text}
       </span>
@@ -17,23 +17,23 @@ function TermRow({ lang, text }) {
   );
 
   if (!speechSupported) {
-    return <div className="term term--static">{content}</div>;
+    return <div className="term">{content}</div>;
   }
 
   return (
     <button
       type="button"
-      className={`term${playing ? ' is-playing' : ''}`}
+      className={`term term--button${playing ? ' is-playing' : ''}`}
       onClick={() =>
         speak(text, lang.code, {
           onStart: () => setPlaying(true),
           onEnd: () => setPlaying(false),
         })
       }
-      aria-label={`Hear “${text}” in ${lang.name}`}
+      aria-label={`Play “${text}” in ${lang.name}`}
     >
       {content}
-      <span className="term__audio">
+      <span className="term__play">
         <SpeakerIcon active={playing} />
       </span>
     </button>
@@ -44,7 +44,7 @@ export default function TermList({ entry }) {
   return (
     <ul className="terms">
       {LANGUAGES.map((lang) => (
-        <li key={lang.code} className={lang.code === 'en' ? 'terms__en' : undefined}>
+        <li key={lang.code} className={`terms__${lang.code}`}>
           <TermRow lang={lang} text={entry[lang.code]} />
         </li>
       ))}

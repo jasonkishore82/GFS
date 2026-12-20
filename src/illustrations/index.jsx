@@ -1,286 +1,340 @@
-// Hand-drawn doodle illustrations, one per word.
-// Every drawing uses the same 96 × 96 grid, a 2.5 px ink line with round ends,
-// and two fills: `fill-a` (the tile's tint, a little stronger) and `fill-b` (paper white).
-// To add one, draw it here, add its id to ids.json and use that id as a word's "icon".
+// Doodles, one per word, on a 96 × 96 grid.
+//
+// Each drawing is one SVG tree that <Doodle> draws twice:
+//   1. a colour pass, shifted a little down and right, where only shapes with the
+//      class `f` or `fo` are painted in the drawing's spot colour, like colouring in by hand;
+//   2. an ink pass on top, where every shape except `fo` is drawn as a pencil line.
+// Both passes go through a small "wobble" filter so the lines look hand drawn.
+//
+// Classes inside a drawing:
+//   f      coloured in the colour pass and outlined in the ink pass
+//   fo     coloured in the colour pass only (no outline)
+//   dot    solid ink (eyes, knobs, stars)
+//   thin   lighter, thinner line (steam, motion marks)
+//   bold   heavier line
+//   a-*    animation, defined in styles.css. Moving parts carry the class in both
+//          passes, so colour and line move together.
+//
+// To add a drawing: add it here, add its id to ids.json, use the id as a word's "icon".
 
 import ids from './ids.json';
 
+export const SPOTS = {
+  mustard: '#f2c35b',
+  coral: '#f0a08a',
+  sky: '#a9cde6',
+  sage: '#b5d1a4',
+  lilac: '#cbbfe6',
+};
+
 const drawings = {
   hello: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
-      <g transform="rotate(-12 50 52)">
-        <rect className="fill-a" x="36" y="30" width="9" height="30" rx="4.5" />
-        <rect className="fill-a" x="45.5" y="23" width="9" height="37" rx="4.5" />
-        <rect className="fill-a" x="55" y="25" width="9" height="35" rx="4.5" />
-        <rect className="fill-a" x="64.5" y="33" width="8.5" height="27" rx="4.25" />
-        <path className="fill-a" d="M40 60 L28.5 49.5 a5 5 0 0 0 -7 7 L36 71" />
-        <path className="fill-a" d="M36 52 V63 a17 17 0 0 0 17 17 h3 a17 17 0 0 0 17 -17 V52" />
-        <path className="fill-a no-stroke" d="M37.25 50 H71.75 V58 H37.25 Z" />
-        <path d="M22 30 q-5 -7 0 -15" />
-        <path d="M30 26 q-3 -5 0 -10" />
-      </g>
+      <>
+        <g className="a-wave">
+          <path
+            className="f"
+            d="M40 84 C37 76 36 68 37 61 L27 52 C23.5 48.5 27 43.5 31 46 L41 54 L41 31 C41 26 50 26 50 31 L50 26 C50 21 59 21 59 26 L59 29 C59 24 68 24 68 29 L68 37 C68 32 76 32 76 37 L76 62 C76 75 69 84 58 85 L46 85 C43 85 41 84.5 40 84 Z"
+          />
+          <path d="M50 31 V48 M59 29 V47 M68 37 V49" />
+        </g>
+        <g className="a-twinkle thin">
+          <path d="M23 34 q-5 -7 0 -15" />
+          <path d="M31 30 q-3 -5 0 -10" />
+        </g>
+      </>
     ),
   },
   goodbye: {
-    tint: 'sky',
+    spot: 'sky',
     art: (
       <>
-        <path className="fill-a" d="M34 16 H66 V80 H34 Z" />
-        <path className="fill-b" d="M34 16 L20 22 V86 L34 80 Z" />
-        <circle className="ink" cx="25" cy="52" r="1.8" />
-        <path d="M12 80 H84" />
-        <path d="M46 48 H74" />
-        <path d="M66 40 l8 8 l-8 8" />
+        <rect className="f" x="36" y="16" width="32" height="64" />
+        <path d="M36 16 L22 22 L22 86 L36 80" />
+        <circle className="dot" cx="27" cy="53" r="1.8" />
+        <path d="M12 80 H86" />
+        <g className="a-nudge">
+          <path d="M48 48 H74 M66 40 l8 8 l-8 8" />
+        </g>
       </>
     ),
   },
   'thank-you': {
-    tint: 'rose',
+    spot: 'coral',
     art: (
       <>
-        <path
-          className="fill-a"
-          d="M48 76 C24 60 18 44 28 33 C36 25 45 28 48 35 C51 28 60 25 68 33 C78 44 72 60 48 76 Z"
-        />
-        <path d="M34 40 q2 -5 7 -5" className="soft" />
-        <path d="M17 24 l-5 -4" />
-        <path d="M20 16 l-1 -6" />
-        <path d="M79 24 l5 -4" />
-        <path d="M76 16 l1 -6" />
-        <path d="M84 52 h6" />
-        <path d="M12 52 h-6" />
+        <g className="a-pulse">
+          <path
+            className="f"
+            d="M48 76 C24 60 18 44 28 33 C36 25 45 28 48 35 C51 28 60 25 68 33 C78 44 72 60 48 76 Z"
+          />
+          <path className="thin" d="M34 41 q2 -5 7 -6" />
+        </g>
+        <g className="a-twinkle thin">
+          <path d="M16 25 l-5 -4 M20 16 l-1 -6 M80 25 l5 -4 M76 16 l1 -6 M84 52 h6 M12 52 h-6" />
+        </g>
       </>
     ),
   },
   please: {
-    tint: 'lilac',
+    spot: 'lilac',
     art: (
-      <>
+      <g className="a-bob">
         <path
-          className="fill-b"
-          d="M22 22 H74 a8 8 0 0 1 8 8 V58 a8 8 0 0 1 -8 8 H46 L32 78 V66 H22 a8 8 0 0 1 -8 -8 V30 a8 8 0 0 1 8 -8 Z"
+          className="f"
+          d="M22 22 H74 C79 22 82 25 82 30 V57 C82 62 79 65 74 65 H47 L32 78 L34 65 H22 C17 65 14 62 14 57 V30 C14 25 17 22 22 22 Z"
         />
-        <path
-          className="fill-a"
-          d="M48 56 C36 48 33 41 38 36 C42 32 46 34 48 38 C50 34 54 32 58 36 C63 41 60 48 48 56 Z"
-        />
-      </>
+        <path d="M48 55 C37 48 34 41 38.5 36.5 C42 33 46 34.5 48 38 C50 34.5 54 33 57.5 36.5 C62 41 59 48 48 55 Z" />
+      </g>
     ),
   },
   yes: {
-    tint: 'sage',
+    spot: 'sage',
     art: (
       <>
-        <circle className="fill-a" cx="48" cy="48" r="28" />
-        <path d="M35 49 l9 9 l18 -20" className="bold" />
+        <circle className="f" cx="48" cy="48" r="29" />
+        <path className="a-draw bold" pathLength="100" d="M34 49 l10 10 l19 -21" />
       </>
     ),
   },
   no: {
-    tint: 'rose',
+    spot: 'coral',
     art: (
-      <>
-        <circle className="fill-a" cx="48" cy="48" r="28" />
-        <path d="M38 38 l20 20 M58 38 l-20 20" className="bold" />
-      </>
+      <g className="a-shake">
+        <circle className="f" cx="48" cy="48" r="29" />
+        <path className="bold" d="M37.5 37.5 l21 21 M58.5 37.5 l-21 21" />
+      </g>
     ),
   },
   water: {
-    tint: 'sky',
+    spot: 'sky',
     art: (
       <>
-        <path className="fill-b" d="M30 20 H62 L58 78 a4 4 0 0 1 -4 4 H38 a4 4 0 0 1 -4 -4 Z" />
         <path
-          className="fill-a no-stroke"
-          d="M31.7 45 Q39 41 46 45 T60.3 45 L58 78 a4 4 0 0 1 -4 4 H38 a4 4 0 0 1 -4 -4 Z"
+          className="fo"
+          d="M33.5 46 C40 42 45 49 52 45 C56 43 59 44 60.4 45 L58 78 C57.8 80 56 82 54 82 H38 C36 82 34.2 80 34 78 Z"
         />
-        <path d="M31.7 45 Q39 41 46 45 T60.3 45" />
-        <path d="M30 20 H62 L58 78 a4 4 0 0 1 -4 4 H38 a4 4 0 0 1 -4 -4 Z" />
-        <path d="M40 54 v14" className="soft" />
-        <path className="fill-a" d="M76 22 C76 22 69 31 69 36 a7 7 0 0 0 14 0 C83 31 76 22 76 22 Z" />
+        <path d="M30 20 H62 L58 78 C57.8 80 56 82 54 82 H38 C36 82 34.2 80 34 78 Z" />
+        <path className="a-ripple" d="M33.5 46 C40 42 45 49 52 45 C56 43 59 44 60.4 45" />
+        <path className="thin" d="M40 55 v14" />
+        <g className="a-drip">
+          <path className="f" d="M46 2 C46 2 41 9 41 12.5 a5 5 0 0 0 10 0 C51 9 46 2 46 2 Z" />
+        </g>
       </>
     ),
   },
   bread: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
       <>
         <path
-          className="fill-a"
-          d="M16 62 C16 42 30 32 48 32 C66 32 80 42 80 62 V68 a7 7 0 0 1 -7 7 H23 a7 7 0 0 1 -7 -7 Z"
+          className="f"
+          d="M16 64 C16 46 29 38 48 38 C67 38 80 46 80 64 V69 C80 73 77 76 73 76 H23 C19 76 16 73 16 69 Z"
         />
-        <path d="M33 45 l6 9" />
-        <path d="M45 42 l6 9" />
-        <path d="M57 44 l6 9" />
-        <path d="M10 82 H86" className="soft" />
+        <path d="M33 50 l6 9 M45 47 l6 9 M57 49 l6 9" />
+        <path className="thin" d="M10 83 H86" />
+        <g className="thin">
+          <path className="a-steam" d="M38 30 c-4 -5 4 -8 0 -14" />
+          <path className="a-steam" d="M50 28 c-4 -5 4 -8 0 -14" style={{ animationDelay: '0.5s' }} />
+          <path className="a-steam" d="M62 30 c-4 -5 4 -8 0 -14" style={{ animationDelay: '1s' }} />
+        </g>
       </>
     ),
   },
   house: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
       <>
-        <path className="fill-b" d="M61 34 V20 h7 v20" />
-        <path className="fill-a" d="M28 44 L48 26 L68 44 V80 H28 Z" />
-        <path d="M20 50 L48 24 L76 50" />
-        <path className="fill-b" d="M42 80 V63 a6 6 0 0 1 12 0 V80" />
-        <rect className="fill-b" x="56" y="50" width="8" height="8" rx="1.5" />
-        <path d="M12 80 H84" />
+        <path className="fo" d="M28 45 L48 27 L68 45 V80 H28 Z" />
+        <path d="M18 51 L48 24 L78 51 M28 43 V80 M68 43 V80" />
+        <path d="M61 36 V21 H68 V42" />
+        <path d="M42 80 V64 C42 60 54 60 54 64 V80" />
+        <rect x="56" y="51" width="8" height="8" rx="1" />
+        <path d="M10 80 H86" />
+        <g className="thin">
+          <circle className="a-smoke" cx="64.5" cy="14" r="2.5" />
+          <circle className="a-smoke" cx="68" cy="8" r="3" style={{ animationDelay: '0.9s' }} />
+        </g>
       </>
     ),
   },
   friend: {
-    tint: 'sage',
+    spot: 'sage',
     art: (
       <>
-        <path className="fill-a" d="M44 80 V69 a15 15 0 0 1 30 0 V80" />
-        <circle className="fill-b" cx="59" cy="40" r="9" />
-        <path className="fill-b" d="M22 80 V69 a15 15 0 0 1 30 0 V80" />
-        <circle className="fill-b" cx="37" cy="40" r="9" />
-        <path
-          className="fill-a"
-          d="M48 26 C42 22 40 18 43 15 C45 13 47 14 48 16 C49 14 51 13 53 15 C56 18 54 22 48 26 Z"
-        />
-        <path d="M12 80 H84" />
+        <path className="f" d="M50 80 V70 C50 62 56 56 62 56 C69 56 75 62 75 70 V80" />
+        <circle cx="62" cy="41" r="9" />
+        <path d="M21 80 V70 C21 62 27 56 34 56 C41 56 46 62 46 70 V80" />
+        <circle cx="34" cy="41" r="9" />
+        <path d="M10 80 H86" />
+        <g className="a-float">
+          <path
+            className="f"
+            d="M48 27 C42 23 40 19 43 16 C45 14 47 15 48 17 C49 15 51 14 53 16 C56 19 54 23 48 27 Z"
+          />
+        </g>
       </>
     ),
   },
   family: {
-    tint: 'sky',
+    spot: 'sky',
     art: (
       <>
-        <path className="fill-b" d="M14 80 V67 a14 14 0 0 1 28 0 V80" />
-        <circle className="fill-b" cx="28" cy="38" r="8.5" />
-        <path className="fill-b" d="M54 80 V67 a14 14 0 0 1 28 0 V80" />
-        <circle className="fill-b" cx="68" cy="38" r="8.5" />
-        <path className="fill-a" d="M37 80 V73 a11 11 0 0 1 22 0 V80" />
-        <circle className="fill-a" cx="48" cy="52" r="7" />
-        <path d="M8 80 H88" />
+        <path d="M13 80 V68 C13 60 19 54 27 54 C35 54 41 60 41 68" />
+        <circle cx="27" cy="38" r="8.5" />
+        <path d="M55 68 C55 60 61 54 69 54 C77 54 83 60 83 68 V80" />
+        <circle cx="69" cy="38" r="8.5" />
+        <g className="a-hop">
+          <path className="f" d="M37 80 V74 C37 68 42 63 48 63 C54 63 59 68 59 74 V80" />
+          <circle className="f" cx="48" cy="52" r="7" />
+        </g>
+        <path d="M6 80 H90" />
       </>
     ),
   },
   book: {
-    tint: 'lilac',
+    spot: 'lilac',
     art: (
       <>
-        <path className="fill-b" d="M48 30 C40 24 28 23 16 27 V73 C28 69 40 70 48 76 Z" />
-        <path className="fill-a" d="M48 30 C56 24 68 23 80 27 V73 C68 69 56 70 48 76 Z" />
-        <path d="M24 37 q8 -2 16 1 M24 46 q8 -2 16 1 M24 55 q8 -2 16 1" className="soft" />
-        <path d="M56 38 q8 -3 16 -1 M56 47 q8 -3 16 -1" className="soft" />
+        <path d="M48 30 C40 24 28 23 16 27 V73 C28 69 40 70 48 76" />
+        <path className="f" d="M48 30 C56 24 68 23 80 27 V73 C68 69 56 70 48 76 Z" />
+        <path className="thin" d="M24 37 q8 -2 16 1 M24 46 q8 -2 16 1 M24 55 q8 -2 16 1" />
+        <path className="a-page" d="M48 30 C55 25 64 24 72 25.5 V70 C64 69 55 70 48 76" />
       </>
     ),
   },
   school: {
-    tint: 'rose',
+    spot: 'coral',
     art: (
       <>
-        <path className="fill-a" d="M48 24 V12 l11 4 l-11 4" />
-        <path className="fill-b" d="M24 46 L48 28 L72 46 V80 H24 Z" />
-        <path d="M18 50 L48 26 L78 50" />
-        <circle className="fill-a" cx="48" cy="44" r="5" />
-        <path className="fill-a" d="M42 80 V66 a6 6 0 0 1 12 0 V80" />
-        <rect className="fill-a" x="29" y="56" width="7" height="9" rx="1.5" />
-        <rect className="fill-a" x="60" y="56" width="7" height="9" rx="1.5" />
-        <path d="M10 80 H86" />
+        <path d="M24 46 L48 28 L72 46 V80 H24 Z" />
+        <path d="M17 51 L48 26 L79 51" />
+        <path d="M48 27 V12" />
+        <g className="a-flag">
+          <path className="f" d="M48 12 L61 15.5 L48 20" />
+        </g>
+        <circle className="f" cx="48" cy="44" r="5" />
+        <path className="f" d="M42 80 V67 C42 63 54 63 54 67 V80" />
+        <rect className="f" x="29" y="56" width="7" height="9" />
+        <rect className="f" x="60" y="56" width="7" height="9" />
+        <path d="M8 80 H88" />
       </>
     ),
   },
   work: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
-      <>
-        <path d="M38 34 V29 a5 5 0 0 1 5 -5 h10 a5 5 0 0 1 5 5 V34" />
-        <rect className="fill-a" x="16" y="34" width="64" height="42" rx="7" />
-        <path d="M16 52 H80" />
-        <rect className="fill-b" x="43" y="47" width="10" height="10" rx="2" />
-      </>
+      <g className="a-swing">
+        <path d="M38 35 V30 C38 27 40 25 43 25 H53 C56 25 58 27 58 30 V35" />
+        <rect className="f" x="16" y="35" width="64" height="42" rx="6" />
+        <path d="M16 53 H80" />
+        <rect x="43" y="48" width="10" height="10" rx="1.5" />
+      </g>
     ),
   },
   food: {
-    tint: 'sage',
+    spot: 'sage',
     art: (
       <>
-        <path d="M36 40 c-4 -6 4 -9 0 -16" className="soft" />
-        <path d="M48 38 c-4 -6 4 -9 0 -16" className="soft" />
-        <path d="M60 40 c-4 -6 4 -9 0 -16" className="soft" />
-        <path className="fill-b" d="M40 74 v5 h16 v-5" />
-        <path className="fill-a" d="M16 50 H80 C80 64 66 75 48 75 C30 75 16 64 16 50 Z" />
-        <path d="M24 56 q24 6 48 0" className="soft" />
+        <g className="thin">
+          <path className="a-steam" d="M36 38 c-4 -6 4 -9 0 -16" />
+          <path className="a-steam" d="M48 36 c-4 -6 4 -9 0 -16" style={{ animationDelay: '0.5s' }} />
+          <path className="a-steam" d="M60 38 c-4 -6 4 -9 0 -16" style={{ animationDelay: '1s' }} />
+        </g>
+        <path d="M40 75 v5 h16 v-5" />
+        <path className="f" d="M15 48 H81 C81 63 67 75 48 75 C29 75 15 63 15 48 Z" />
+        <path className="thin" d="M23 55 q25 6 50 0" />
       </>
     ),
   },
   morning: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
       <>
-        <path className="fill-a" d="M28 64 a20 20 0 0 1 40 0 Z" />
-        <path d="M48 32 v-10 M27 41 l-7 -7 M69 41 l7 -7 M18 58 h-8 M78 58 h8" />
-        <path d="M10 64 H86" />
-        <path d="M24 74 H50 M58 74 H72" className="soft" />
+        <path className="f" d="M27 66 C27 54 36 45 48 45 C60 45 69 54 69 66" />
+        <g className="a-rays">
+          <path d="M48 36 v-10 M25 43 l-7 -7 M71 43 l7 -7 M17 57 h-8 M79 57 h8" />
+        </g>
+        <path d="M8 66 H88" />
+        <path className="thin" d="M22 75 H50 M58 75 H74" />
       </>
     ),
   },
   night: {
-    tint: 'lilac',
+    spot: 'lilac',
     art: (
       <>
-        <path className="fill-a" d="M54 18 A30 30 0 1 0 78 62 A24 24 0 0 1 54 18 Z" />
-        <path d="M72 22 v8 M68 26 h8" />
-        <path d="M80 40 v5 M77.5 42.5 h5" />
-        <circle className="ink" cx="22" cy="20" r="1.6" />
-        <circle className="ink" cx="84" cy="78" r="1.6" />
+        <g className="a-rock">
+          <path
+            className="f"
+            d="M55 17 C35 17 20 31 20 50 C20 68 35 81 53 81 C64 81 73 76 79 67 C62 69 48 57 48 41 C48 31 51 23 55 17 Z"
+          />
+        </g>
+        <path className="a-twinkle" d="M72 20 v9 M67.5 24.5 h9" />
+        <path className="a-twinkle" d="M82 40 v6 M79 43 h6" style={{ animationDelay: '1.2s' }} />
+        <circle className="dot a-twinkle" cx="24" cy="18" r="1.6" style={{ animationDelay: '0.6s' }} />
+        <circle className="dot" cx="84" cy="78" r="1.6" />
       </>
     ),
   },
   today: {
-    tint: 'sky',
+    spot: 'sky',
     art: (
       <>
-        <rect className="fill-b" x="18" y="24" width="60" height="56" rx="7" />
-        <path className="fill-a" d="M18 31 a7 7 0 0 1 7 -7 H71 a7 7 0 0 1 7 7 V40 H18 Z" />
+        <rect x="18" y="24" width="60" height="56" rx="6" />
+        <path className="f" d="M18 30 C18 26.5 20.5 24 24 24 H72 C75.5 24 78 26.5 78 30 V40 H18 Z" />
         <path d="M34 16 V30 M62 16 V30" />
-        <circle className="ink" cx="31" cy="52" r="2" />
-        <circle className="ink" cx="48" cy="52" r="2" />
-        <circle className="ink" cx="65" cy="52" r="2" />
-        <circle className="ink" cx="31" cy="67" r="2" />
-        <circle className="fill-a" cx="48" cy="67" r="7" />
-        <circle className="ink" cx="65" cy="67" r="2" />
+        <circle className="dot" cx="31" cy="52" r="2" />
+        <circle className="dot" cx="48" cy="52" r="2" />
+        <circle className="dot" cx="65" cy="52" r="2" />
+        <circle className="dot" cx="31" cy="67" r="2" />
+        <circle className="dot" cx="65" cy="67" r="2" />
+        <g className="a-pulse">
+          <circle className="f" cx="48" cy="67" r="7" />
+        </g>
       </>
     ),
   },
   tomorrow: {
-    tint: 'sage',
+    spot: 'sage',
     art: (
       <>
-        <rect className="fill-b" x="12" y="24" width="56" height="54" rx="7" />
-        <path className="fill-a" d="M12 31 a7 7 0 0 1 7 -7 H61 a7 7 0 0 1 7 7 V39 H12 Z" />
+        <rect x="12" y="24" width="56" height="54" rx="6" />
+        <path className="f" d="M12 30 C12 26.5 14.5 24 18 24 H62 C65.5 24 68 26.5 68 30 V39 H12 Z" />
         <path d="M27 16 V30 M53 16 V30" />
-        <circle className="ink" cx="26" cy="52" r="2" />
-        <circle className="ink" cx="40" cy="52" r="2" />
-        <circle className="ink" cx="54" cy="52" r="2" />
-        <circle className="ink" cx="26" cy="65" r="2" />
-        <circle className="ink" cx="40" cy="65" r="2" />
-        <circle className="fill-a" cx="70" cy="70" r="15" />
-        <path d="M63 70 H77 M71 64 l6 6 l-6 6" />
+        <circle className="dot" cx="26" cy="52" r="2" />
+        <circle className="dot" cx="40" cy="52" r="2" />
+        <circle className="dot" cx="54" cy="52" r="2" />
+        <circle className="dot" cx="26" cy="65" r="2" />
+        <circle className="dot" cx="40" cy="65" r="2" />
+        <circle className="f" cx="70" cy="70" r="15" />
+        <g className="a-nudge">
+          <path d="M63 70 H77 M71 64 l6 6 l-6 6" />
+        </g>
       </>
     ),
   },
   cat: {
-    tint: 'sand',
+    spot: 'mustard',
     art: (
       <>
-        <path d="M67 80 C82 80 84 64 75 60" />
-        <path className="fill-a" d="M29 84 C27 67 34 57 48 57 C62 57 69 67 67 84 Z" />
+        <g className="a-tail">
+          <path d="M66 80 C80 81 84 66 76 61" />
+        </g>
+        <path className="fo" d="M30 84 C28 69 34 58 48 58 C62 58 68 69 66 84 Z" />
+        <path d="M30 84 C28.5 72 33 63 40 59.5 M56 59.5 C63 63 67.5 72 66 84" />
         <path
-          className="fill-a"
-          d="M31 44 L29 21 L42 31 Q48 29 54 31 L67 21 L65 44 C65 54 58 61 48 61 C38 61 31 54 31 44 Z"
+          className="f"
+          d="M31 44 L29 20 L42 31 C46 29.5 50 29.5 54 31 L67 20 L65 44 C65 54 58 61 48 61 C38 61 31 54 31 44 Z"
         />
-        <circle className="ink" cx="41.5" cy="43" r="2" />
-        <circle className="ink" cx="54.5" cy="43" r="2" />
-        <path className="ink" d="M46 48.5 h4 l-2 2.5 Z" />
-        <path d="M48 51 q-2 4 -6 2.5 M48 51 q2 4 6 2.5" className="soft" />
-        <path d="M37 49 h-10 M37 52.5 l-9 3 M59 49 h10 M59 52.5 l9 3" className="soft" />
+        <g className="a-blink">
+          <circle className="dot" cx="41.5" cy="43" r="2" />
+          <circle className="dot" cx="54.5" cy="43" r="2" />
+        </g>
+        <path className="dot" d="M46 48.5 h4 l-2 2.5 Z" />
+        <path className="thin" d="M48 51 q-2 4 -6 2.5 M48 51 q2 4 6 2.5" />
+        <path className="thin" d="M37 49 h-10 M37 52.5 l-9 3 M59 49 h10 M59 52.5 l9 3" />
         <path d="M14 84 H82" />
       </>
     ),
@@ -293,10 +347,6 @@ if (import.meta.env.DEV) {
   if (missing.length || unlisted.length) {
     console.warn('Illustration ids out of sync', { missing, unlisted });
   }
-}
-
-export function hasIllustration(id) {
-  return Boolean(id && drawings[id]);
 }
 
 export function getIllustration(id) {

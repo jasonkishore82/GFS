@@ -1,6 +1,7 @@
 import { useRoute } from './lib/router.js';
-import SiteHeader from './components/SiteHeader.jsx';
-import SiteFooter from './components/SiteFooter.jsx';
+import Masthead from './components/Masthead.jsx';
+import Colophon from './components/Colophon.jsx';
+import { DoodleFilters } from './components/Doodle.jsx';
 import Landing from './pages/Landing.jsx';
 import Day from './pages/Day.jsx';
 
@@ -8,9 +9,10 @@ export default function App() {
   const route = useRoute();
   return (
     <div className="site">
-      <SiteHeader />
+      <DoodleFilters />
+      <Masthead />
       {route.name === 'day' ? <Day number={route.day} /> : <Landing />}
-      <SiteFooter />
+      <Colophon />
     </div>
   );
 }

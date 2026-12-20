@@ -831,6 +831,16 @@ abbr {
   }
 
   .masthead__inner {
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+
+  .colophon__inner {
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .masthead__inner {
     flex-direction: column;
     gap: 4px;
   }

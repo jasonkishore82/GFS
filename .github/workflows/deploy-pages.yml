@@ -26,6 +26,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      # Recordings are kept between runs, so only new words are recorded each day.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            public/audio
+            src/data/audio-manifest.json
+          key: audio-${{ hashFiles('src/data/days/*.json', 'scripts/record_audio.py') }}
+          restore-keys: audio-
+      - name: Show multilingual voices
+        run: edge-tts --list-voices | grep -i multilingual || true
+      - name: Record words with Edge TTS
+        run: python3 scripts/record_audio.py
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -12,7 +12,8 @@ drawing on the left and the word in four languages on the right:
             ES  hola
 ```
 
-Tapping a row reads the word aloud with the browser's built-in voices, so there are no audio files and no server.
+Tapping a row plays a recording of the word made with Edge TTS. If a recording is missing, the browser's own
+voice reads it instead.
 
 ## Run it
 
@@ -48,6 +49,29 @@ After that, re-run the latest "Publish to GitHub Pages" run from the Actions tab
 `npm run build` writes a plain static site to `dist/`. All paths are relative and pages use `#/` links
 (for example `#/day/3`), so the same folder also works on any other static host or sub-folder
 (build command `npm run build`, output folder `dist`).
+
+## Audio
+
+Every word and number is recorded with [Edge TTS](https://pypi.org/project/edge-tts/) by
+`scripts/record_audio.py`, using one multilingual voice (`en-US-AvaMultilingualNeural`) for all four languages.
+Each request is tagged with the word's language (`en-US`, `de-DE`, `fr-FR`, `es-ES`) so it is pronounced natively.
+Notes in brackets, such as `(f)`, are not spoken.
+
+- Files: `public/audio/<lang>/<slug>.mp3`, for example `public/audio/fr/bonjour-b85eb8.mp3`.
+- Index: `src/data/audio-manifest.json`, mapping language and spoken text to its file.
+- Only text without a recording in the current voice is recorded, so running it again is cheap.
+  Changing the voice in the script re-records everything.
+
+The Pages workflow runs this before every build and keeps the recordings between runs, so **adding a day needs
+no audio step**: the new words are recorded when the change reaches `deploy`. Both the files and the manifest
+are build output and are not committed.
+
+To record locally:
+
+```bash
+pip install -r scripts/requirements.txt
+npm run audio
+```
 
 ## Lesson data
 
@@ -126,6 +150,7 @@ has no drawing yet.
 2. Set `day` to `2` and `date` to that day's date.
 3. Replace `words` (and `numbers`, if any) with the new entries.
 4. Run `npm run validate`, then commit on `development_jason`.
+5. Merge into `development`, then `deploy`. The Pages build records the new words and publishes the site.
 
 ## Project layout
 

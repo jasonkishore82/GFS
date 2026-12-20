@@ -2,3 +2,7 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Recordings are made by scripts/record_audio.py during the Pages build.
+public/audio/
+src/data/audio-manifest.json

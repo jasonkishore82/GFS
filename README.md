@@ -39,12 +39,15 @@ Flow: commit on `development_jason` → merge into `development` → merge into 
 
 ## Deploying
 
-`npm run build` writes a plain static site to `dist/`. All paths are relative and pages use `#/` links
-(for example `#/day/3`), so the folder works on any static host and in any sub-folder, with no server rules.
-Point your host (GitHub Pages, Netlify, Vercel, Cloudflare Pages) at the `deploy` branch with:
+Every push to `deploy` runs `.github/workflows/deploy-pages.yml`, which builds the site and publishes it to
+GitHub Pages at **https://jasonkishore82.github.io/GFS/**.
 
-- build command: `npm run build`
-- output folder: `dist`
+One-time setup in the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+After that, re-run the latest "Publish to GitHub Pages" run from the Actions tab, or push to `deploy` again.
+
+`npm run build` writes a plain static site to `dist/`. All paths are relative and pages use `#/` links
+(for example `#/day/3`), so the same folder also works on any other static host or sub-folder
+(build command `npm run build`, output folder `dist`).
 
 ## Lesson data
 

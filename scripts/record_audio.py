@@ -11,7 +11,6 @@ to the browser's own voice. Needs: pip install -r scripts/requirements.txt
 """
 
 import asyncio
-import contextvars
 import hashlib
 import json
 import re
@@ -20,7 +19,6 @@ import unicodedata
 from pathlib import Path
 
 import edge_tts
-import edge_tts.communicate
 
 ROOT = Path(__file__).resolve().parent.parent
 DAYS_DIR = ROOT / "src" / "data" / "days"
@@ -28,34 +26,20 @@ AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST = ROOT / "src" / "data" / "audio-manifest.json"
 
 # One multilingual voice for every language, so all four sound like the same person.
-# Each request is tagged with the word's language so the voice uses native
-# pronunciation instead of guessing the language from a single word.
-VOICE = "en-US-AvaMultilingualNeural"
-LANG_TAGS = {"en": "en-US", "de": "de-DE", "fr": "fr-FR", "es": "es-ES"}
-VOICES = {lang: VOICE for lang in LANG_TAGS}
+# The free Edge service does not accept a language tag for multilingual voices, so the
+# voice detects each word's language itself. To give a language its own native voice
+# instead, change its entry here (for example "de": "de-DE-KatjaNeural"); changing a
+# voice re-records that language on the next run.
+VOICES = {
+    "en": "en-US-AvaMultilingualNeural",
+    "de": "en-US-AvaMultilingualNeural",
+    "fr": "en-US-AvaMultilingualNeural",
+    "es": "en-US-AvaMultilingualNeural",
+}
 RATE = "-10%"
 PARALLEL = 4
 RETRIES = 3
-
-
-_lang_tag: contextvars.ContextVar[str | None] = contextvars.ContextVar("lang_tag", default=None)
-
-
-def _mkssml(tc, escaped_text):
-    """edge-tts's own SSML, with the text wrapped in <lang xml:lang="..."> when a tag is set."""
-    if isinstance(escaped_text, bytes):
-        escaped_text = escaped_text.decode("utf-8")
-    inner = f"<prosody pitch='{tc.pitch}' rate='{tc.rate}' volume='{tc.volume}'>{escaped_text}</prosody>"
-    tag = _lang_tag.get()
-    if tag:
-        inner = f"<lang xml:lang='{tag}'>{inner}</lang>"
-    return (
-        "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
-        f"<voice name='{tc.voice}'>{inner}</voice></speak>"
-    )
-
-
-edge_tts.communicate.mkssml = _mkssml
+TIMEOUT = 30  # seconds per recording
 
 
 def spoken(text: str) -> str:
@@ -87,14 +71,11 @@ async def record(lang: str, text: str, gate: asyncio.Semaphore) -> tuple[str, st
     target = ROOT / "public" / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     async with gate:
-        # First with the language tag; if the service rejects it, once more without.
-        for attempt, tag in enumerate([LANG_TAGS[lang]] * RETRIES + [None], start=1):
-            _lang_tag.set(tag)
+        for attempt in range(1, RETRIES + 1):
             try:
-                await edge_tts.Communicate(text, VOICES[lang], rate=RATE).save(str(target))
+                communicate = edge_tts.Communicate(text, VOICES[lang], rate=RATE)
+                await asyncio.wait_for(communicate.save(str(target)), timeout=TIMEOUT)
                 if target.stat().st_size > 0:
-                    if tag is None:
-                        print(f"  {lang} '{text}' recorded without a language tag", file=sys.stderr)
                     return lang, text, rel
             except Exception as error:  # network hiccups are common; retry
                 print(f"  try {attempt} for {lang} '{text}' failed: {error}", file=sys.stderr)

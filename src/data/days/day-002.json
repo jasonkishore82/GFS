@@ -11,7 +11,12 @@
     { "en": "big", "de": "groß", "fr": "grand", "es": "grande", "icon": "big" },
     { "en": "small", "de": "klein", "fr": "petit", "es": "pequeño", "icon": "small" },
     { "en": "to go", "de": "gehen", "fr": "aller", "es": "ir", "icon": "to-go" },
-    { "en": "car", "de": "das Auto", "fr": "la voiture", "es": "el coche", "icon": "car" }
+    { "en": "car", "de": "das Auto", "fr": "la voiture", "es": "el coche", "icon": "car" },
+    { "en": "blue", "de": "blau", "fr": "bleu", "es": "azul", "icon": "blue" },
+    { "en": "sister", "de": "die Schwester", "fr": "la sœur", "es": "la hermana", "icon": "sister" },
+    { "en": "brother", "de": "der Bruder", "fr": "le frère", "es": "el hermano", "icon": "brother" },
+    { "en": "hand", "de": "die Hand", "fr": "la main", "es": "la mano", "icon": "hand" },
+    { "en": "to sleep", "de": "schlafen", "fr": "dormir", "es": "dormir", "icon": "to-sleep" }
   ],
   "numbers": [
     { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once" },

@@ -560,6 +560,92 @@ const drawings = {
       </>
     ),
   },
+  blue: {
+    spot: 'sky',
+    art: (
+      <>
+        <path
+          className="f"
+          d="M24 52 C18 38 30 26 44 30 C56 24 70 34 64 48 C72 58 62 74 48 70 C36 78 18 68 24 52 Z"
+        />
+        <path className="thin" d="M30 50 L40 38 L36 54 L48 36 L42 60 L56 40 L48 64 L60 50" />
+        <g className="a-scribble">
+          <path d="M62 62 L80 26 L88 30 L70 66 Z" />
+          <path className="f" d="M62 62 L70 66 L63 74 Z" />
+          <path className="thin" d="M77 32 L85 36" />
+        </g>
+      </>
+    ),
+  },
+  sister: {
+    spot: 'lilac',
+    art: (
+      <>
+        <g className="a-swish">
+          <path d="M56 22 C66 20 71 28 68 40" />
+          <circle className="f" cx="57" cy="21" r="2.8" />
+        </g>
+        <circle cx="48" cy="30" r="10" />
+        <path className="dot" d="M38 29 C37.5 21 42 18 48 18 C54 18 58.5 21 58 29 C55 24.5 52 23.5 48 24 C44 23.5 41 24.5 38 29 Z" />
+        <circle className="dot" cx="44.5" cy="31" r="1.5" />
+        <circle className="dot" cx="51.5" cy="31" r="1.5" />
+        <path className="thin" d="M45 35.5 q3 2.5 6 0" />
+        <path className="f" d="M48 41 L34 70 H62 Z" />
+        <path d="M40 48 L30 60 M56 48 L66 60" />
+        <path d="M43 70 V84 M53 70 V84" />
+        <path d="M14 84 H82" />
+      </>
+    ),
+  },
+  brother: {
+    spot: 'mustard',
+    art: (
+      <>
+        <circle cx="38" cy="28" r="10" />
+        <path className="dot" d="M28 27 C27 19 32 16 38 16 C44 16 49 19 48 27 L45 22 L42 25 L39 21 L36 25 L33 21 Z" />
+        <circle className="dot" cx="34.5" cy="29" r="1.5" />
+        <circle className="dot" cx="41.5" cy="29" r="1.5" />
+        <path className="thin" d="M35 33.5 q3 2.5 6 0" />
+        <path className="f" d="M26 42 H50 L54 54 L48 56 V64 H28 V56 L22 54 Z" />
+        <path d="M28 64 H48 V72 H40 V84 M36 72 V84 M28 64 V72 H36" />
+        <path d="M54 54 L64 62" />
+        <g className="a-bounce">
+          <circle className="f" cx="70" cy="74" r="7" />
+          <path className="thin" d="M63.5 72 q6.5 4 13 0" />
+        </g>
+        <path d="M12 84 H86" />
+      </>
+    ),
+  },
+  hand: {
+    spot: 'coral',
+    art: (
+      <g className="a-bob">
+        <path
+          className="f"
+          d="M40 84 C37 76 36 68 37 61 L27 52 C23.5 48.5 27 43.5 31 46 L41 54 L41 31 C41 26 50 26 50 31 L50 26 C50 21 59 21 59 26 L59 29 C59 24 68 24 68 29 L68 37 C68 32 76 32 76 37 L76 62 C76 75 69 84 58 85 L46 85 C43 85 41 84.5 40 84 Z"
+        />
+        <path d="M50 31 V48 M59 29 V47 M68 37 V49" />
+        <path className="thin" d="M48 60 C54 63 62 62 68 57 M47 70 C52 71 58 70 62 66" />
+      </g>
+    ),
+  },
+  'to-sleep': {
+    spot: 'lilac',
+    art: (
+      <>
+        <path d="M22 50 C14 50 10 53 10 57 C10 62 14 64 20 64 H24" />
+        <circle className="f" cx="34" cy="48" r="13" />
+        <path className="thin" d="M27 47 q3 2.5 6 0 M37 47 q3 2.5 6 0" />
+        <path className="thin" d="M32.5 54 q2 1 4 0" />
+        <path className="f" d="M22 60 C40 56 70 56 88 62 V80 H22 Z" />
+        <path className="thin" d="M30 68 H80" />
+        <path className="a-float" d="M60 30 h7 l-7 7 h7" />
+        <path className="a-float" style={{ animationDelay: '0.8s' }} d="M70 20 h8 l-8 8 h8" />
+        <path className="a-float" style={{ animationDelay: '1.6s' }} d="M81 8 h9 l-9 9 h9" />
+      </>
+    ),
+  },
 };
 
 if (import.meta.env.DEV) {

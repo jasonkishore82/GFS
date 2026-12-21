@@ -25,16 +25,15 @@ DAYS_DIR = ROOT / "src" / "data" / "days"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST = ROOT / "src" / "data" / "audio-manifest.json"
 
-# One multilingual voice for every language, so all four sound like the same person.
-# The free Edge service does not accept a language tag for multilingual voices, so the
-# voice detects each word's language itself. To give a language its own native voice
-# instead, change its entry here (for example "de": "de-DE-KatjaNeural"); changing a
-# voice re-records that language on the next run.
+# Each language has a native voice, so short words are not read with English sounds.
+# (One multilingual voice for all four was tried first: the free Edge service does not
+# accept a language tag for it, so it guessed the language and often guessed English.)
+# Changing a voice here re-records that language on the next run.
 VOICES = {
     "en": "en-US-AvaMultilingualNeural",
-    "de": "en-US-AvaMultilingualNeural",
-    "fr": "en-US-AvaMultilingualNeural",
-    "es": "en-US-AvaMultilingualNeural",
+    "de": "de-DE-KatjaNeural",
+    "fr": "fr-FR-DeniseNeural",
+    "es": "es-ES-ElviraNeural",
 }
 RATE = "-10%"
 PARALLEL = 4
@@ -120,6 +119,12 @@ async def main() -> int:
         for lang in VOICES
     }
     MANIFEST.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Remove recordings that are no longer listed, such as ones made with an older voice.
+    keep = {rel for files in cleaned.values() for rel in files.values()}
+    for path in AUDIO_DIR.glob("*/*.mp3"):
+        if path.relative_to(ROOT / "public").as_posix() not in keep:
+            path.unlink()
 
     total = sum(len(v) for v in cleaned.values())
     print(f"Manifest has {total} recordings.")

@@ -53,10 +53,10 @@ After that, re-run the latest "Publish to GitHub Pages" run from the Actions tab
 ## Audio
 
 Every word and number is recorded with [Edge TTS](https://pypi.org/project/edge-tts/) by
-`scripts/record_audio.py`, using one multilingual voice (`en-US-AvaMultilingualNeural`) for all four languages. The free Edge service
-does not accept a language tag for this voice, so it detects each word's language by itself. To give a language
-its own native voice instead (for example `de-DE-KatjaNeural`, `fr-FR-DeniseNeural`, `es-ES-ElviraNeural`),
-change `VOICES` in the script. Notes in brackets, such as `(f)`, are not spoken.
+`scripts/record_audio.py`, with a native voice per language: `en-US-AvaMultilingualNeural` (English),
+`de-DE-KatjaNeural` (German), `fr-FR-DeniseNeural` (French) and `es-ES-ElviraNeural` (Spanish). One multilingual
+voice for everything was tried first, but the free Edge service does not accept a language tag for it, so it
+guessed each word's language and often read short words in English. Notes in brackets, such as `(f)`, are not spoken.
 
 - Files: `public/audio/<lang>/<slug>.mp3`, for example `public/audio/fr/bonjour-b85eb8.mp3`.
 - Index: `src/data/audio-manifest.json`, mapping language and spoken text to its file.

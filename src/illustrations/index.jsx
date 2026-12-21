@@ -25,6 +25,7 @@ export const SPOTS = {
   sky: '#a9cde6',
   sage: '#b5d1a4',
   lilac: '#cbbfe6',
+  rose: '#eab3c0',
 };
 
 const drawings = {
@@ -335,6 +336,112 @@ const drawings = {
         <path className="thin" d="M48 51 q-2 4 -6 2.5 M48 51 q2 4 6 2.5" />
         <path className="thin" d="M37 49 h-10 M37 52.5 l-9 3 M59 49 h10 M59 52.5 l9 3" />
         <path d="M14 84 H82" />
+      </>
+    ),
+  },
+  dog: {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-wag">
+          <path d="M63 79 C73 78 79 71 81 63" />
+        </g>
+        <path className="fo" d="M32 84 C30 70 36 60 48 60 C60 60 66 70 64 84 Z" />
+        <path d="M32 84 C30.5 72 35 64 41 61 M55 61 C61 64 65.5 72 64 84" />
+        <path
+          className="f"
+          d="M30 40 C30 28 38 22 48 22 C58 22 66 28 66 40 C66 52 58 61 48 61 C38 61 30 52 30 40 Z"
+        />
+        <g className="a-ear">
+          <path d="M33 29 C25 29 20 39 23 50 C26 53 30 49 31 44" />
+        </g>
+        <path d="M63 29 C71 29 76 39 73 50 C70 53 66 49 65 44" />
+        <g className="a-blink">
+          <circle className="dot" cx="41.5" cy="39" r="2" />
+          <circle className="dot" cx="54.5" cy="39" r="2" />
+        </g>
+        <ellipse className="dot" cx="48" cy="47" rx="3.4" ry="2.6" />
+        <path className="thin" d="M48 50 q-3 4 -6.5 2 M48 50 q3 4 6.5 2" />
+        <path d="M14 84 H86" />
+      </>
+    ),
+  },
+  mother: {
+    spot: 'rose',
+    art: (
+      <>
+        <circle className="f" cx="38" cy="17.5" r="4.5" />
+        <circle cx="38" cy="31" r="9" />
+        <path d="M29 32 C28 24 32 21.5 38 21.5 C44 21.5 48 24 47 32" />
+        <path className="f" d="M38 41 L26 74 H50 Z" />
+        <path d="M33 74 V84 M43 74 V84" />
+        <path d="M45 51 L57 62" />
+        <g className="a-hop">
+          <circle cx="66" cy="52" r="6.5" />
+          <path d="M66 59 L59 76 H73 Z" />
+          <path d="M62 64 L57 62" />
+          <path d="M63 76 V84 M69 76 V84" />
+        </g>
+        <path d="M14 84 H86" />
+      </>
+    ),
+  },
+  father: {
+    spot: 'sky',
+    art: (
+      <>
+        <path
+          className="f"
+          d="M22 84 V67 C22 57 30 50 42 50 C54 50 62 57 62 67 V84"
+        />
+        <path className="dot" d="M42 55 L39.5 59 L42 72 L44.5 59 Z" />
+        <path d="M36 51 L42 56 L48 51" />
+        <circle cx="42" cy="32" r="10.5" />
+        <path className="dot" d="M31.5 31 C31 22 36 19 42 19 C48 19 53 22 52.5 31 C50 26 46 24.5 42 25 C38 24.5 34 26 31.5 31 Z" />
+        <circle className="dot" cx="38" cy="33" r="1.6" />
+        <circle className="dot" cx="46" cy="33" r="1.6" />
+        <path className="thin" d="M38.5 38 q3.5 2.5 7 0" />
+        <g className="a-arm">
+          <path d="M60 64 L71 47" />
+          <circle className="f" cx="72.5" cy="43.5" r="3.6" />
+        </g>
+        <path className="thin a-twinkle" d="M78 34 q3 3 2.5 7" />
+        <path d="M12 84 H86" />
+      </>
+    ),
+  },
+  'to-eat': {
+    spot: 'mustard',
+    art: (
+      <>
+        <circle className="f" cx="38" cy="48" r="25" />
+        <path d="M27 42 q3.5 -3.5 7 0 M42 42 q3.5 -3.5 7 0" />
+        <path d="M32 57 C32 63 44 63 44 57 Z" />
+        <path className="thin" d="M21 52 q2 1.5 4 0 M51 52 q2 1.5 4 0" />
+        <g className="a-feed">
+          <path d="M88 76 L63 62" />
+          <ellipse cx="55" cy="58.5" rx="8.5" ry="4.5" transform="rotate(28 55 58.5)" />
+          <circle className="f" cx="54" cy="56" r="3" />
+        </g>
+      </>
+    ),
+  },
+  'to-drink': {
+    spot: 'sky',
+    art: (
+      <>
+        <circle className="f" cx="36" cy="46" r="25" />
+        <path d="M25 40 q3.5 -3.5 7 0 M40 40 q3.5 -3.5 7 0" />
+        <path className="thin" d="M19 50 q2 1.5 4 0 M49 50 q2 1.5 4 0" />
+        <g className="a-sip">
+          <g transform="rotate(-28 70 62)">
+            <path className="fo" d="M59.6 52 H78.4 L76.5 76 H61.5 Z" />
+            <path d="M58 40 H80 L76.5 76 H61.5 Z" />
+            <path className="thin" d="M59.6 52 H78.4" />
+          </g>
+        </g>
+        <path d="M44 57 q3 2 6 0" />
+        <circle className="thin a-smoke" cx="83" cy="40" r="2" />
       </>
     ),
   },

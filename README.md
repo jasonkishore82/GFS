@@ -126,7 +126,7 @@ Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `e
 Available `icon` ids:
 
 `hello`, `goodbye`, `thank-you`, `please`, `yes`, `no`, `water`, `bread`, `house`, `friend`, `family`,
-`book`, `school`, `work`, `food`, `morning`, `night`, `today`, `tomorrow`, `cat`
+`book`, `school`, `work`, `food`, `morning`, `night`, `today`, `tomorrow`, `cat`, `dog`, `mother`, `father`, `to-eat`, `to-drink`
 
 A word without an `icon`, or with an id that is not in this list, shows a plain tile with its first letter, so a
 missing drawing never breaks the page.

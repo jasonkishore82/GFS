@@ -2,11 +2,22 @@
   "day": 2,
   "date": "2026-12-21",
   "words": [
-    { "en": "dog", "de": "der Hund", "fr": "le chien", "es": "el perro" },
-    { "en": "mother", "de": "die Mutter", "fr": "la mère", "es": "la madre" },
-    { "en": "father", "de": "der Vater", "fr": "le père", "es": "el padre" },
-    { "en": "to eat", "de": "essen", "fr": "manger", "es": "comer" },
-    { "en": "to drink", "de": "trinken", "fr": "boire", "es": "beber" }
+    { "en": "dog", "de": "der Hund", "fr": "le chien", "es": "el perro", "icon": "dog" },
+    { "en": "mother", "de": "die Mutter", "fr": "la mère", "es": "la madre", "icon": "mother" },
+    { "en": "father", "de": "der Vater", "fr": "le père", "es": "el padre", "icon": "father" },
+    { "en": "to eat", "de": "essen", "fr": "manger", "es": "comer", "icon": "to-eat" },
+    { "en": "to drink", "de": "trinken", "fr": "boire", "es": "beber", "icon": "to-drink" }
   ],
-  "numbers": []
+  "numbers": [
+    { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once" },
+    { "value": 12, "roman": "XII", "en": "twelve", "de": "zwölf", "fr": "douze", "es": "doce" },
+    { "value": 13, "roman": "XIII", "en": "thirteen", "de": "dreizehn", "fr": "treize", "es": "trece" },
+    { "value": 14, "roman": "XIV", "en": "fourteen", "de": "vierzehn", "fr": "quatorze", "es": "catorce" },
+    { "value": 15, "roman": "XV", "en": "fifteen", "de": "fünfzehn", "fr": "quinze", "es": "quince" },
+    { "value": 16, "roman": "XVI", "en": "sixteen", "de": "sechzehn", "fr": "seize", "es": "dieciséis" },
+    { "value": 17, "roman": "XVII", "en": "seventeen", "de": "siebzehn", "fr": "dix-sept", "es": "diecisiete" },
+    { "value": 18, "roman": "XVIII", "en": "eighteen", "de": "achtzehn", "fr": "dix-huit", "es": "dieciocho" },
+    { "value": 19, "roman": "XIX", "en": "nineteen", "de": "neunzehn", "fr": "dix-neuf", "es": "diecinueve" },
+    { "value": 20, "roman": "XX", "en": "twenty", "de": "zwanzig", "fr": "vingt", "es": "veinte" }
+  ]
 }

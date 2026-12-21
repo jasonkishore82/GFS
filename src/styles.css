@@ -557,8 +557,13 @@ abbr {
    doodles stays calm. --i staggers them so they do not move in step. */
 
 .doodle * {
-  transform-box: fill-box;
   animation-play-state: paused;
+}
+
+/* Only animated parts measure transforms from their own box; shapes placed
+   with an SVG transform attribute must keep the default view box. */
+.doodle [class*='a-'] {
+  transform-box: fill-box;
 }
 
 .doodle.is-live * {

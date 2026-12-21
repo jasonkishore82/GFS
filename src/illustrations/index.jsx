@@ -26,6 +26,7 @@ export const SPOTS = {
   sage: '#b5d1a4',
   lilac: '#cbbfe6',
   rose: '#eab3c0',
+  red: '#e8826f',
 };
 
 const drawings = {
@@ -442,6 +443,120 @@ const drawings = {
         </g>
         <path d="M44 57 q3 2 6 0" />
         <circle className="thin a-smoke" cx="83" cy="40" r="2" />
+      </>
+    ),
+  },
+  red: {
+    spot: 'red',
+    art: (
+      <>
+        <path
+          className="f"
+          d="M26 56 C22 44 34 35 45 39 C56 33 70 40 66 52 C73 62 62 75 49 70 C38 77 22 69 26 56 Z"
+        />
+        <path className="thin" d="M36 56 q6 -6 14 -4" />
+        <g className="a-dab">
+          <path d="M84 10 L68 34" />
+          <path d="M66 31 L72 35 L69 40 L63 36 Z" />
+          <path className="f" d="M63 36 L69 40 C67 46 61 49 57 48 C57 44 59 39 63 36 Z" />
+        </g>
+      </>
+    ),
+  },
+  big: {
+    spot: 'mustard',
+    art: (
+      <>
+        <g className="a-grow">
+          <circle className="f" cx="40" cy="52" r="26" />
+        </g>
+        <circle className="thin" cx="80" cy="70" r="7" />
+        <path d="M6 82 H90" />
+        <path className="thin" d="M14 22 l-6 -6 M8 16 h6 M8 16 v6 M66 22 l6 -6 M72 16 h-6 M72 16 v6" />
+      </>
+    ),
+  },
+  small: {
+    spot: 'sky',
+    art: (
+      <>
+        <circle className="thin" cx="40" cy="52" r="26" strokeDasharray="4 5" />
+        <g className="a-shrink">
+          <circle className="f" cx="80" cy="70" r="8" />
+        </g>
+        <path d="M6 82 H90" />
+        <path className="thin" d="M68 50 l5 5 M73 55 h-5 M73 55 v-5 M92 50 l-5 5 M87 55 h5 M87 55 v-5" />
+      </>
+    ),
+  },
+  'to-go': {
+    spot: 'sage',
+    art: (
+      <>
+        <g className="a-step">
+          <g transform="translate(22 74) rotate(20)">
+            <path className="f" d="M0 -9 C5 -9 6.5 -3 5 3 C4 8 2 11 -1 11 C-4.5 11 -5.5 6 -5 0 C-4.5 -6 -3.5 -9 0 -9 Z" />
+            <circle className="dot" cx="-4" cy="-13" r="1.6" />
+            <circle className="dot" cx="-0.8" cy="-14.5" r="1.7" />
+            <circle className="dot" cx="2.6" cy="-13.8" r="1.5" />
+            <circle className="dot" cx="5.2" cy="-11.4" r="1.3" />
+          </g>
+        </g>
+        <g className="a-step" style={{ animationDelay: "'0.5s'" }}>
+          <g transform="translate(42 66) rotate(30)">
+            <path className="f" d="M0 -9 C5 -9 6.5 -3 5 3 C4 8 2 11 -1 11 C-4.5 11 -5.5 6 -5 0 C-4.5 -6 -3.5 -9 0 -9 Z" />
+            <circle className="dot" cx="-4" cy="-13" r="1.6" />
+            <circle className="dot" cx="-0.8" cy="-14.5" r="1.7" />
+            <circle className="dot" cx="2.6" cy="-13.8" r="1.5" />
+            <circle className="dot" cx="5.2" cy="-11.4" r="1.3" />
+          </g>
+        </g>
+        <g className="a-step" style={{ animationDelay: "'1s'" }}>
+          <g transform="translate(48 44) rotate(20)">
+            <path className="f" d="M0 -9 C5 -9 6.5 -3 5 3 C4 8 2 11 -1 11 C-4.5 11 -5.5 6 -5 0 C-4.5 -6 -3.5 -9 0 -9 Z" />
+            <circle className="dot" cx="-4" cy="-13" r="1.6" />
+            <circle className="dot" cx="-0.8" cy="-14.5" r="1.7" />
+            <circle className="dot" cx="2.6" cy="-13.8" r="1.5" />
+            <circle className="dot" cx="5.2" cy="-11.4" r="1.3" />
+          </g>
+        </g>
+        <g className="a-step" style={{ animationDelay: "'1.5s'" }}>
+          <g transform="translate(68 36) rotate(30)">
+            <path className="f" d="M0 -9 C5 -9 6.5 -3 5 3 C4 8 2 11 -1 11 C-4.5 11 -5.5 6 -5 0 C-4.5 -6 -3.5 -9 0 -9 Z" />
+            <circle className="dot" cx="-4" cy="-13" r="1.6" />
+            <circle className="dot" cx="-0.8" cy="-14.5" r="1.7" />
+            <circle className="dot" cx="2.6" cy="-13.8" r="1.5" />
+            <circle className="dot" cx="5.2" cy="-11.4" r="1.3" />
+          </g>
+        </g>
+        <g className="a-nudge">
+          <path d="M78 22 L90 10 M82 10 H90 V18" />
+        </g>
+      </>
+    ),
+  },
+  car: {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-drive">
+          <path
+            className="f"
+            d="M10 64 V54 C10 50 13 48 17 48 H26 L36 35 C38 33 40 32 43 32 H62 C65 32 67 33 69 35 L78 48 H82 C85 48 87 50 87 53 V64 H80 A10 10 0 0 0 60 64 H38 A10 10 0 0 0 18 64 Z"
+          />
+          <path d="M33 48 L41 38 H50 V48 Z M55 38 H63 L70 48 H55 Z" />
+          <path d="M10 56 H15 M82 56 H87" />
+        </g>
+        <g className="a-spin">
+          <circle cx="28" cy="66" r="8" />
+          <path className="thin" d="M28 60 V72 M22 66 H34" />
+        </g>
+        <g className="a-spin">
+          <circle cx="70" cy="66" r="8" />
+          <path className="thin" d="M70 60 V72 M64 66 H76" />
+        </g>
+        <path d="M4 74 H92" />
+        <path className="thin a-twinkle" d="M2 46 H8 M0 54 H5" />
       </>
     ),
   },

@@ -6,7 +6,12 @@
     { "en": "mother", "de": "die Mutter", "fr": "la mère", "es": "la madre", "icon": "mother" },
     { "en": "father", "de": "der Vater", "fr": "le père", "es": "el padre", "icon": "father" },
     { "en": "to eat", "de": "essen", "fr": "manger", "es": "comer", "icon": "to-eat" },
-    { "en": "to drink", "de": "trinken", "fr": "boire", "es": "beber", "icon": "to-drink" }
+    { "en": "to drink", "de": "trinken", "fr": "boire", "es": "beber", "icon": "to-drink" },
+    { "en": "red", "de": "rot", "fr": "rouge", "es": "rojo", "icon": "red" },
+    { "en": "big", "de": "groß", "fr": "grand", "es": "grande", "icon": "big" },
+    { "en": "small", "de": "klein", "fr": "petit", "es": "pequeño", "icon": "small" },
+    { "en": "to go", "de": "gehen", "fr": "aller", "es": "ir", "icon": "to-go" },
+    { "en": "car", "de": "das Auto", "fr": "la voiture", "es": "el coche", "icon": "car" }
   ],
   "numbers": [
     { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once" },

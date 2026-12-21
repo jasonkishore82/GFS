@@ -636,6 +636,64 @@ abbr {
   45%, 65% { transform: rotate(-12deg); }
 }
 
+.a-dab {
+  animation: dab 3.2s ease-in-out infinite;
+}
+
+@keyframes dab {
+  0%, 30%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(-3px, 4px); }
+  55% { transform: translate(1px, -1px); }
+  65% { transform: translate(-3px, 4px); }
+}
+
+.a-grow {
+  transform-origin: 50% 100%;
+  animation: grow 3.6s ease-in-out infinite;
+}
+
+@keyframes grow {
+  0%, 30%, 100% { transform: scale(0.92); }
+  60%, 80% { transform: scale(1.04); }
+}
+
+.a-shrink {
+  transform-origin: 50% 100%;
+  animation: shrink 3.6s ease-in-out infinite;
+}
+
+@keyframes shrink {
+  0%, 30%, 100% { transform: scale(1.15); }
+  60%, 80% { transform: scale(0.85); }
+}
+
+.a-step {
+  animation: step 2.4s ease-in-out infinite;
+}
+
+@keyframes step {
+  0%, 100% { opacity: 0.25; }
+  20%, 50% { opacity: 1; }
+}
+
+.a-drive {
+  animation: drive 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes drive {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.2px); }
+}
+
+.a-spin {
+  transform-origin: 50% 50%;
+  animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 .a-twinkle {
   animation: twinkle 3.2s ease-in-out infinite;
 }

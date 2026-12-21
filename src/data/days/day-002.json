@@ -1,0 +1,12 @@
+{
+  "day": 2,
+  "date": "2026-12-21",
+  "words": [
+    { "en": "dog", "de": "der Hund", "fr": "le chien", "es": "el perro" },
+    { "en": "mother", "de": "die Mutter", "fr": "la mère", "es": "la madre" },
+    { "en": "father", "de": "der Vater", "fr": "le père", "es": "el padre" },
+    { "en": "to eat", "de": "essen", "fr": "manger", "es": "comer" },
+    { "en": "to drink", "de": "trinken", "fr": "boire", "es": "beber" }
+  ],
+  "numbers": []
+}

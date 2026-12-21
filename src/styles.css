@@ -579,6 +579,20 @@ abbr {
   94% { transform: rotate(3deg); }
 }
 
+.a-arm {
+  transform-origin: 0% 100%;
+  animation: arm 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.5s);
+}
+
+@keyframes arm {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  64% { transform: rotate(14deg); }
+  73% { transform: rotate(-6deg); }
+  82% { transform: rotate(12deg); }
+  91% { transform: rotate(-2deg); }
+}
+
 .a-twinkle {
   animation: twinkle 3.2s ease-in-out infinite;
 }

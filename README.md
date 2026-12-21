@@ -138,6 +138,11 @@ use an `a-*` class (for example `a-wave`, `a-steam`, `a-tail`) defined in `src/s
 while a doodle is on screen and are off for people who ask their device for reduced motion. To add a drawing,
 add it to that file and its id to `src/illustrations/ids.json`.
 
+`npm run doodles` renders every drawing as a still PNG to `public/doodles/<id>.png` (240 px wide, transparent
+background) and lists the ids in `public/doodles/index.json`. The site then serves them at
+`https://jasonkishore82.github.io/GFS/doodles/<id>.png`, which is where the daily assessment docs take their
+pictures from. Run it again after adding or changing a drawing, and commit the PNGs.
+
 ### Checks
 
 `npm run validate` (and every `npm run build`) checks all lesson files and stops the build when:
@@ -171,4 +176,6 @@ src/
   lib/               languages, speech, routing
 scripts/
   validate-days.mjs  lesson file checks
+  record_audio.py    Edge TTS recordings
+  render-doodles.mjs doodle PNGs for public/doodles
 ```

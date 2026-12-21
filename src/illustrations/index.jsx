@@ -163,17 +163,16 @@ const drawings = {
     spot: 'sage',
     art: (
       <>
-        <path className="f" d="M50 80 V70 C50 62 56 56 62 56 C69 56 75 62 75 70 V80" />
-        <circle cx="62" cy="41" r="9" />
-        <path d="M21 80 V70 C21 62 27 56 34 56 C41 56 46 62 46 70 V80" />
-        <circle cx="34" cy="41" r="9" />
-        <path d="M10 80 H86" />
-        <g className="a-float">
-          <path
-            className="f"
-            d="M48 27 C42 23 40 19 43 16 C45 14 47 15 48 17 C49 15 51 14 53 16 C56 19 54 23 48 27 Z"
-          />
+        <path d="M17 80 V70 C17 62 23 56 30 56 C37 56 43 62 43 70 V80" />
+        <circle cx="30" cy="41" r="9" />
+        <path className="f" d="M53 80 V70 C53 62 59 56 66 56 C73 56 79 62 79 70 V80" />
+        <circle className="f" cx="66" cy="41" r="9" />
+        <g className="a-arm">
+          <path d="M76 63 L84 47" />
+          <circle className="f" cx="85.5" cy="43.5" r="3.5" />
         </g>
+        <path className="thin a-twinkle" d="M90 33 q3 3 2.5 7" />
+        <path d="M8 80 H88" />
       </>
     ),
   },

@@ -646,6 +646,84 @@ const drawings = {
       </>
     ),
   },
+  green: {
+    spot: 'sage',
+    art: (
+      <>
+        <g className="a-sway">
+          <path
+            className="f"
+            d="M48 80 C30 70 22 50 30 32 C36 20 50 14 66 14 C72 32 70 52 60 66 C56 72 52 76 48 80 Z"
+          />
+          <path d="M48 80 C50 60 56 38 64 18" />
+          <path className="thin" d="M52 56 L40 48 M55 44 L44 36 M58 33 L50 26 M54 60 L64 52 M57 46 L66 40" />
+        </g>
+        <path d="M48 80 V88" />
+        <path className="thin" d="M30 88 H66" />
+      </>
+    ),
+  },
+  apple: {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-bob">
+          <path
+            className="f"
+            d="M48 34 C40 28 24 30 22 48 C20 66 32 82 42 82 C45 82 46 80 48 80 C50 80 51 82 54 82 C64 82 76 66 74 48 C72 30 56 28 48 34 Z"
+          />
+          <path d="M48 34 C48 28 50 22 54 18" />
+          <g className="a-flutter">
+            <path className="f" d="M52 24 C56 16 66 14 70 18 C66 24 58 26 52 24 Z" />
+          </g>
+          <path className="thin" d="M32 48 q2 -8 9 -10" />
+        </g>
+      </>
+    ),
+  },
+  head: {
+    spot: 'mustard',
+    art: (
+      <>
+        <path d="M26 88 V82 C26 72 34 66 44 66 C54 66 62 72 62 82 V88" />
+        <circle className="f" cx="44" cy="44" r="18" />
+        <path className="dot" d="M26 42 C25 30 33 25 44 25 C55 25 63 30 62 42 C58 35 52 33 44 33.5 C36 33 30 35 26 42 Z" />
+        <circle className="dot" cx="38" cy="46" r="1.8" />
+        <circle className="dot" cx="50" cy="46" r="1.8" />
+        <path className="thin" d="M39 53 q5 3.5 10 0" />
+        <g className="a-poke">
+          <path d="M82 10 L68 24 M68 15 V24 H77" />
+        </g>
+      </>
+    ),
+  },
+  'to-come': {
+    spot: 'mustard',
+    art: (
+      <>
+        <rect className="f" x="28" y="16" width="32" height="64" />
+        <path d="M60 16 L74 22 L74 86 L60 80" />
+        <circle className="dot" cx="69" cy="53" r="1.8" />
+        <path d="M10 80 H86" />
+        <g className="a-arrive">
+          <path d="M84 48 H40 M48 40 l-8 8 l8 8" />
+        </g>
+      </>
+    ),
+  },
+  good: {
+    spot: 'sage',
+    art: (
+      <g className="a-pulse">
+        <path
+          className="f"
+          d="M30 48 H40 L48 30 C50 24 54 20 58 22 C62 24 61 30 59 36 L56 46 H72 C77 46 80 50 79 55 L75 76 C74 80 71 82 67 82 H30 Z"
+        />
+        <path d="M30 46 H20 V84 H30" />
+        <path className="thin" d="M56 58 H76 M56 68 H74" />
+      </g>
+    ),
+  },
 };
 
 if (import.meta.env.DEV) {

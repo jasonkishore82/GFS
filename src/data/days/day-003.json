@@ -1,0 +1,23 @@
+{
+  "day": 3,
+  "date": "2026-12-22",
+  "words": [
+    { "en": "green", "de": "grün", "fr": "vert", "es": "verde", "icon": "green" },
+    { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana", "icon": "apple" },
+    { "en": "head", "de": "der Kopf", "fr": "la tête", "es": "la cabeza", "icon": "head" },
+    { "en": "to come", "de": "kommen", "fr": "venir", "es": "venir", "icon": "to-come" },
+    { "en": "good", "de": "gut", "fr": "bon", "es": "bueno", "icon": "good" }
+  ],
+  "numbers": [
+    { "value": 21, "roman": "XXI", "en": "twenty-one", "de": "einundzwanzig", "fr": "vingt et un", "es": "veintiuno" },
+    { "value": 22, "roman": "XXII", "en": "twenty-two", "de": "zweiundzwanzig", "fr": "vingt-deux", "es": "veintidós" },
+    { "value": 23, "roman": "XXIII", "en": "twenty-three", "de": "dreiundzwanzig", "fr": "vingt-trois", "es": "veintitrés" },
+    { "value": 24, "roman": "XXIV", "en": "twenty-four", "de": "vierundzwanzig", "fr": "vingt-quatre", "es": "veinticuatro" },
+    { "value": 25, "roman": "XXV", "en": "twenty-five", "de": "fünfundzwanzig", "fr": "vingt-cinq", "es": "veinticinco" },
+    { "value": 26, "roman": "XXVI", "en": "twenty-six", "de": "sechsundzwanzig", "fr": "vingt-six", "es": "veintiséis" },
+    { "value": 27, "roman": "XXVII", "en": "twenty-seven", "de": "siebenundzwanzig", "fr": "vingt-sept", "es": "veintisiete" },
+    { "value": 28, "roman": "XXVIII", "en": "twenty-eight", "de": "achtundzwanzig", "fr": "vingt-huit", "es": "veintiocho" },
+    { "value": 29, "roman": "XXIX", "en": "twenty-nine", "de": "neunundzwanzig", "fr": "vingt-neuf", "es": "veintinueve" },
+    { "value": 30, "roman": "XXX", "en": "thirty", "de": "dreißig", "fr": "trente", "es": "treinta" }
+  ]
+}

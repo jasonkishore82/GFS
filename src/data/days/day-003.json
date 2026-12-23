@@ -6,7 +6,17 @@
     { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana", "icon": "apple" },
     { "en": "head", "de": "der Kopf", "fr": "la tête", "es": "la cabeza", "icon": "head" },
     { "en": "to come", "de": "kommen", "fr": "venir", "es": "venir", "icon": "to-come" },
-    { "en": "good", "de": "gut", "fr": "bon", "es": "bueno", "icon": "good" }
+    { "en": "good", "de": "gut", "fr": "bon", "es": "bueno", "icon": "good" },
+    { "en": "bad", "de": "schlecht", "fr": "mauvais", "es": "malo", "icon": "bad" },
+    { "en": "yellow", "de": "gelb", "fr": "jaune", "es": "amarillo", "icon": "yellow" },
+    { "en": "milk", "de": "die Milch", "fr": "le lait", "es": "la leche", "icon": "milk" },
+    { "en": "eye", "de": "das Auge", "fr": "l'œil (m)", "es": "el ojo", "icon": "eye" },
+    { "en": "to see", "de": "sehen", "fr": "voir", "es": "ver", "icon": "to-see" },
+    { "en": "white", "de": "weiß", "fr": "blanc", "es": "blanco", "icon": "white" },
+    { "en": "black", "de": "schwarz", "fr": "noir", "es": "negro", "icon": "black" },
+    { "en": "coffee", "de": "der Kaffee", "fr": "le café", "es": "el café", "icon": "coffee" },
+    { "en": "to speak", "de": "sprechen", "fr": "parler", "es": "hablar", "icon": "to-speak" },
+    { "en": "new", "de": "neu", "fr": "nouveau", "es": "nuevo", "icon": "new" }
   ],
   "numbers": [
     { "value": 21, "roman": "XXI", "en": "twenty-one", "de": "einundzwanzig", "fr": "vingt et un", "es": "veintiuno" },

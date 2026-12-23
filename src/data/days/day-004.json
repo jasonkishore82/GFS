@@ -1,0 +1,33 @@
+{
+  "day": 4,
+  "date": "2026-12-23",
+  "words": [
+    { "en": "old", "de": "alt", "fr": "vieux", "es": "viejo", "icon": "old" },
+    { "en": "tea", "de": "der Tee", "fr": "le thé", "es": "el té", "icon": "tea" },
+    { "en": "egg", "de": "das Ei", "fr": "l'œuf (m)", "es": "el huevo", "icon": "egg" },
+    { "en": "mouth", "de": "der Mund", "fr": "la bouche", "es": "la boca", "icon": "mouth" },
+    { "en": "nose", "de": "die Nase", "fr": "le nez", "es": "la nariz", "icon": "nose" },
+    { "en": "to read", "de": "lesen", "fr": "lire", "es": "leer", "icon": "to-read" },
+    { "en": "to write", "de": "schreiben", "fr": "écrire", "es": "escribir", "icon": "to-write" },
+    { "en": "door", "de": "die Tür", "fr": "la porte", "es": "la puerta", "icon": "door" },
+    { "en": "window", "de": "das Fenster", "fr": "la fenêtre", "es": "la ventana", "icon": "window" },
+    { "en": "table", "de": "der Tisch", "fr": "la table", "es": "la mesa", "icon": "table" },
+    { "en": "chair", "de": "der Stuhl", "fr": "la chaise", "es": "la silla", "icon": "chair" },
+    { "en": "bed", "de": "das Bett", "fr": "le lit", "es": "la cama", "icon": "bed" },
+    { "en": "city", "de": "die Stadt", "fr": "la ville", "es": "la ciudad", "icon": "city" },
+    { "en": "street", "de": "die Straße", "fr": "la rue", "es": "la calle", "icon": "street" },
+    { "en": "to buy", "de": "kaufen", "fr": "acheter", "es": "comprar", "icon": "to-buy" }
+  ],
+  "numbers": [
+    { "value": 31, "roman": "XXXI", "en": "thirty-one", "de": "einunddreißig", "fr": "trente et un", "es": "treinta y uno" },
+    { "value": 32, "roman": "XXXII", "en": "thirty-two", "de": "zweiunddreißig", "fr": "trente-deux", "es": "treinta y dos" },
+    { "value": 33, "roman": "XXXIII", "en": "thirty-three", "de": "dreiunddreißig", "fr": "trente-trois", "es": "treinta y tres" },
+    { "value": 34, "roman": "XXXIV", "en": "thirty-four", "de": "vierunddreißig", "fr": "trente-quatre", "es": "treinta y cuatro" },
+    { "value": 35, "roman": "XXXV", "en": "thirty-five", "de": "fünfunddreißig", "fr": "trente-cinq", "es": "treinta y cinco" },
+    { "value": 36, "roman": "XXXVI", "en": "thirty-six", "de": "sechsunddreißig", "fr": "trente-six", "es": "treinta y seis" },
+    { "value": 37, "roman": "XXXVII", "en": "thirty-seven", "de": "siebenunddreißig", "fr": "trente-sept", "es": "treinta y siete" },
+    { "value": 38, "roman": "XXXVIII", "en": "thirty-eight", "de": "achtunddreißig", "fr": "trente-huit", "es": "treinta y ocho" },
+    { "value": 39, "roman": "XXXIX", "en": "thirty-nine", "de": "neununddreißig", "fr": "trente-neuf", "es": "treinta y nueve" },
+    { "value": 40, "roman": "XL", "en": "forty", "de": "vierzig", "fr": "quarante", "es": "cuarenta" }
+  ]
+}

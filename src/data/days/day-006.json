@@ -1,0 +1,33 @@
+{
+  "day": 6,
+  "date": "2026-12-25",
+  "words": [
+    { "en": "to be", "de": "sein", "fr": "être", "es": "ser / estar", "icon": "to-be" },
+    { "en": "to do", "de": "machen", "fr": "faire", "es": "hacer", "icon": "to-do" },
+    { "en": "to know", "de": "wissen", "fr": "savoir", "es": "saber", "icon": "to-know" },
+    { "en": "to give", "de": "geben", "fr": "donner", "es": "dar", "icon": "to-give" },
+    { "en": "to take", "de": "nehmen", "fr": "prendre", "es": "tomar", "icon": "to-take" },
+    { "en": "child", "de": "das Kind", "fr": "l'enfant (m)", "es": "el niño", "icon": "child" },
+    { "en": "man", "de": "der Mann", "fr": "l'homme (m)", "es": "el hombre", "icon": "man" },
+    { "en": "woman", "de": "die Frau", "fr": "la femme", "es": "la mujer", "icon": "woman" },
+    { "en": "teacher", "de": "der Lehrer", "fr": "le professeur", "es": "el profesor", "icon": "teacher" },
+    { "en": "doctor", "de": "der Arzt", "fr": "le médecin", "es": "el médico", "icon": "doctor" },
+    { "en": "sun", "de": "die Sonne", "fr": "le soleil", "es": "el sol", "icon": "sun" },
+    { "en": "rain", "de": "der Regen", "fr": "la pluie", "es": "la lluvia", "icon": "rain" },
+    { "en": "tree", "de": "der Baum", "fr": "l'arbre (m)", "es": "el árbol", "icon": "tree" },
+    { "en": "flower", "de": "die Blume", "fr": "la fleur", "es": "la flor", "icon": "flower" },
+    { "en": "fish", "de": "der Fisch", "fr": "le poisson", "es": "el pez", "icon": "fish" }
+  ],
+  "numbers": [
+    { "value": 51, "roman": "LI", "en": "fifty-one", "de": "einundfünfzig", "fr": "cinquante et un", "es": "cincuenta y uno" },
+    { "value": 52, "roman": "LII", "en": "fifty-two", "de": "zweiundfünfzig", "fr": "cinquante-deux", "es": "cincuenta y dos" },
+    { "value": 53, "roman": "LIII", "en": "fifty-three", "de": "dreiundfünfzig", "fr": "cinquante-trois", "es": "cincuenta y tres" },
+    { "value": 54, "roman": "LIV", "en": "fifty-four", "de": "vierundfünfzig", "fr": "cinquante-quatre", "es": "cincuenta y cuatro" },
+    { "value": 55, "roman": "LV", "en": "fifty-five", "de": "fünfundfünfzig", "fr": "cinquante-cinq", "es": "cincuenta y cinco" },
+    { "value": 56, "roman": "LVI", "en": "fifty-six", "de": "sechsundfünfzig", "fr": "cinquante-six", "es": "cincuenta y seis" },
+    { "value": 57, "roman": "LVII", "en": "fifty-seven", "de": "siebenundfünfzig", "fr": "cinquante-sept", "es": "cincuenta y siete" },
+    { "value": 58, "roman": "LVIII", "en": "fifty-eight", "de": "achtundfünfzig", "fr": "cinquante-huit", "es": "cincuenta y ocho" },
+    { "value": 59, "roman": "LIX", "en": "fifty-nine", "de": "neunundfünfzig", "fr": "cinquante-neuf", "es": "cincuenta y nueve" },
+    { "value": 60, "roman": "LX", "en": "sixty", "de": "sechzig", "fr": "soixante", "es": "sesenta" }
+  ]
+}

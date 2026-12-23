@@ -1,0 +1,33 @@
+{
+  "day": 5,
+  "date": "2026-12-24",
+  "words": [
+    { "en": "train", "de": "der Zug", "fr": "le train", "es": "el tren", "icon": "train" },
+    { "en": "bus", "de": "der Bus", "fr": "le bus", "es": "el autobús", "icon": "bus" },
+    { "en": "airport", "de": "der Flughafen", "fr": "l'aéroport (m)", "es": "el aeropuerto", "icon": "airport" },
+    { "en": "hotel", "de": "das Hotel", "fr": "l'hôtel (m)", "es": "el hotel", "icon": "hotel" },
+    { "en": "money", "de": "das Geld", "fr": "l'argent (m)", "es": "el dinero", "icon": "money" },
+    { "en": "time", "de": "die Zeit", "fr": "le temps", "es": "el tiempo", "icon": "time" },
+    { "en": "day", "de": "der Tag", "fr": "le jour", "es": "el día", "icon": "day" },
+    { "en": "week", "de": "die Woche", "fr": "la semaine", "es": "la semana", "icon": "week" },
+    { "en": "year", "de": "das Jahr", "fr": "l'année (f)", "es": "el año", "icon": "year" },
+    { "en": "hot", "de": "heiß", "fr": "chaud", "es": "caliente", "icon": "hot" },
+    { "en": "cold", "de": "kalt", "fr": "froid", "es": "frío", "icon": "cold" },
+    { "en": "happy", "de": "glücklich", "fr": "heureux", "es": "feliz", "icon": "happy" },
+    { "en": "sad", "de": "traurig", "fr": "triste", "es": "triste", "icon": "sad" },
+    { "en": "to want", "de": "wollen", "fr": "vouloir", "es": "querer", "icon": "to-want" },
+    { "en": "to have", "de": "haben", "fr": "avoir", "es": "tener", "icon": "to-have" }
+  ],
+  "numbers": [
+    { "value": 41, "roman": "XLI", "en": "forty-one", "de": "einundvierzig", "fr": "quarante et un", "es": "cuarenta y uno" },
+    { "value": 42, "roman": "XLII", "en": "forty-two", "de": "zweiundvierzig", "fr": "quarante-deux", "es": "cuarenta y dos" },
+    { "value": 43, "roman": "XLIII", "en": "forty-three", "de": "dreiundvierzig", "fr": "quarante-trois", "es": "cuarenta y tres" },
+    { "value": 44, "roman": "XLIV", "en": "forty-four", "de": "vierundvierzig", "fr": "quarante-quatre", "es": "cuarenta y cuatro" },
+    { "value": 45, "roman": "XLV", "en": "forty-five", "de": "fünfundvierzig", "fr": "quarante-cinq", "es": "cuarenta y cinco" },
+    { "value": 46, "roman": "XLVI", "en": "forty-six", "de": "sechsundvierzig", "fr": "quarante-six", "es": "cuarenta y seis" },
+    { "value": 47, "roman": "XLVII", "en": "forty-seven", "de": "siebenundvierzig", "fr": "quarante-sept", "es": "cuarenta y siete" },
+    { "value": 48, "roman": "XLVIII", "en": "forty-eight", "de": "achtundvierzig", "fr": "quarante-huit", "es": "cuarenta y ocho" },
+    { "value": 49, "roman": "XLIX", "en": "forty-nine", "de": "neunundvierzig", "fr": "quarante-neuf", "es": "cuarenta y nueve" },
+    { "value": 50, "roman": "L", "en": "fifty", "de": "fünfzig", "fr": "cinquante", "es": "cincuenta" }
+  ]
+}

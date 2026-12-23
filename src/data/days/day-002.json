@@ -16,7 +16,12 @@
     { "en": "sister", "de": "die Schwester", "fr": "la sœur", "es": "la hermana", "icon": "sister" },
     { "en": "brother", "de": "der Bruder", "fr": "le frère", "es": "el hermano", "icon": "brother" },
     { "en": "hand", "de": "die Hand", "fr": "la main", "es": "la mano", "icon": "hand" },
-    { "en": "to sleep", "de": "schlafen", "fr": "dormir", "es": "dormir", "icon": "to-sleep" }
+    { "en": "to sleep", "de": "schlafen", "fr": "dormir", "es": "dormir", "icon": "to-sleep" },
+    { "en": "bird", "de": "der Vogel", "fr": "l'oiseau (m)", "es": "el pájaro", "icon": "bird" },
+    { "en": "foot", "de": "der Fuß", "fr": "le pied", "es": "el pie", "icon": "foot" },
+    { "en": "key", "de": "der Schlüssel", "fr": "la clé", "es": "la llave", "icon": "key" },
+    { "en": "to run", "de": "laufen", "fr": "courir", "es": "correr", "icon": "to-run" },
+    { "en": "phone", "de": "das Telefon", "fr": "le téléphone", "es": "el teléfono", "icon": "phone" }
   ],
   "numbers": [
     { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once" },

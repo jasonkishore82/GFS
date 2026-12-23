@@ -16,7 +16,12 @@
     { "en": "happy", "de": "glücklich", "fr": "heureux", "es": "feliz", "icon": "happy" },
     { "en": "sad", "de": "traurig", "fr": "triste", "es": "triste", "icon": "sad" },
     { "en": "to want", "de": "wollen", "fr": "vouloir", "es": "querer", "icon": "to-want" },
-    { "en": "to have", "de": "haben", "fr": "avoir", "es": "tener", "icon": "to-have" }
+    { "en": "to have", "de": "haben", "fr": "avoir", "es": "tener", "icon": "to-have" },
+    { "en": "ticket", "de": "die Fahrkarte", "fr": "le billet", "es": "el billete", "icon": "ticket" },
+    { "en": "bicycle", "de": "das Fahrrad", "fr": "le vélo", "es": "la bicicleta", "icon": "bicycle" },
+    { "en": "boat", "de": "das Boot", "fr": "le bateau", "es": "el barco", "icon": "boat" },
+    { "en": "month", "de": "der Monat", "fr": "le mois", "es": "el mes", "icon": "month" },
+    { "en": "to love", "de": "lieben", "fr": "aimer", "es": "amar", "icon": "to-love" }
   ],
   "numbers": [
     { "value": 41, "roman": "XLI", "en": "forty-one", "de": "einundvierzig", "fr": "quarante et un", "es": "cuarenta y uno" },

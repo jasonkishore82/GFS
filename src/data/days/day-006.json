@@ -16,7 +16,12 @@
     { "en": "rain", "de": "der Regen", "fr": "la pluie", "es": "la lluvia", "icon": "rain" },
     { "en": "tree", "de": "der Baum", "fr": "l'arbre (m)", "es": "el árbol", "icon": "tree" },
     { "en": "flower", "de": "die Blume", "fr": "la fleur", "es": "la flor", "icon": "flower" },
-    { "en": "fish", "de": "der Fisch", "fr": "le poisson", "es": "el pez", "icon": "fish" }
+    { "en": "fish", "de": "der Fisch", "fr": "le poisson", "es": "el pez", "icon": "fish" },
+    { "en": "snow", "de": "der Schnee", "fr": "la neige", "es": "la nieve", "icon": "snow" },
+    { "en": "moon", "de": "der Mond", "fr": "la lune", "es": "la luna", "icon": "moon" },
+    { "en": "star", "de": "der Stern", "fr": "l'étoile (f)", "es": "la estrella", "icon": "star" },
+    { "en": "to help", "de": "helfen", "fr": "aider", "es": "ayudar", "icon": "to-help" },
+    { "en": "baby", "de": "das Baby", "fr": "le bébé", "es": "el bebé", "icon": "baby" }
   ],
   "numbers": [
     { "value": 51, "roman": "LI", "en": "fifty-one", "de": "einundfünfzig", "fr": "cinquante et un", "es": "cincuenta y uno" },

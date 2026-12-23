@@ -16,7 +16,12 @@
     { "en": "bed", "de": "das Bett", "fr": "le lit", "es": "la cama", "icon": "bed" },
     { "en": "city", "de": "die Stadt", "fr": "la ville", "es": "la ciudad", "icon": "city" },
     { "en": "street", "de": "die Straße", "fr": "la rue", "es": "la calle", "icon": "street" },
-    { "en": "to buy", "de": "kaufen", "fr": "acheter", "es": "comprar", "icon": "to-buy" }
+    { "en": "to buy", "de": "kaufen", "fr": "acheter", "es": "comprar", "icon": "to-buy" },
+    { "en": "kitchen", "de": "die Küche", "fr": "la cuisine", "es": "la cocina", "icon": "kitchen" },
+    { "en": "lamp", "de": "die Lampe", "fr": "la lampe", "es": "la lámpara", "icon": "lamp" },
+    { "en": "shop", "de": "das Geschäft", "fr": "le magasin", "es": "la tienda", "icon": "shop" },
+    { "en": "to open", "de": "öffnen", "fr": "ouvrir", "es": "abrir", "icon": "to-open" },
+    { "en": "bag", "de": "die Tasche", "fr": "le sac", "es": "el bolso", "icon": "bag" }
   ],
   "numbers": [
     { "value": 31, "roman": "XXXI", "en": "thirty-one", "de": "einunddreißig", "fr": "trente et un", "es": "treinta y uno" },

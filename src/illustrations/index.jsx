@@ -27,6 +27,7 @@ export const SPOTS = {
   lilac: '#cbbfe6',
   rose: '#eab3c0',
   red: '#e8826f',
+  brown: '#c9a27a',
 };
 
 const drawings = {
@@ -1642,6 +1643,407 @@ const drawings = {
         </g>
         <path className="thin" d="M8 78 q8 -3 16 0 t16 0 t16 0 t16 0 t16 0" />
       </>
+    ),
+  },
+  bird: {
+    spot: 'sky',
+    art: (
+      <>
+        <g className="a-hop">
+          <path
+            className="f"
+            d="M24 56 C24 42 36 34 50 36 C56 28 68 28 72 36 C74 40 72 44 70 46 C72 58 62 70 46 70 C32 70 24 64 24 56 Z"
+          />
+          <path d="M72 38 L82 40 L72 43" />
+          <circle className="dot" cx="64" cy="37" r="1.8" />
+          <path d="M24 56 L12 50 L14 60 L24 62" />
+          <g className="a-flutter">
+            <path d="M36 50 C42 44 54 46 56 56 C48 60 40 58 36 50 Z" />
+          </g>
+          <path d="M44 70 V80 M52 70 V80 M40 80 h8 M48 80 h8" />
+        </g>
+        <path d="M10 82 H86" />
+      </>
+    ),
+  },
+  foot: {
+    spot: 'coral',
+    art: (
+      <>
+        {[
+          ['translate(34 62) rotate(-10)', '0s'],
+          ['translate(62 34) rotate(10) scale(-1 1)', '1.2s'],
+        ].map(([t, delay]) => (
+          <g key={t} transform={t}>
+            <g className="a-step" style={{ animationDelay: delay }}>
+              <path
+                className="f"
+                d="M0 16 C-7 16 -9 8 -8 0 C-7 -8 -3 -12 2 -12 C7 -12 9 -6 8 2 C7 9 6 16 0 16 Z"
+              />
+              <circle className="f" cx="-5" cy="-17" r="2.8" />
+              <circle className="f" cx="0.5" cy="-19.5" r="2.2" />
+              <circle className="f" cx="5" cy="-19" r="1.9" />
+              <circle className="f" cx="8.5" cy="-16" r="1.6" />
+              <circle className="f" cx="10.5" cy="-12" r="1.4" />
+            </g>
+          </g>
+        ))}
+      </>
+    ),
+  },
+  key: {
+    spot: 'mustard',
+    art: (
+      <>
+        <circle className="dot" cx="48" cy="12" r="2.2" />
+        <g className="a-swing">
+          <circle className="f" cx="48" cy="28" r="12" />
+          <circle cx="48" cy="28" r="4.5" />
+          <path d="M48 40 V82" />
+          <path d="M48 66 H57 V71 M48 75 H59 V82 H48" />
+        </g>
+      </>
+    ),
+  },
+  'to-run': {
+    spot: 'sage',
+    art: (
+      <>
+        <g className="a-hop">
+          <circle className="f" cx="57" cy="22" r="8" />
+          <path className="bold" d="M54 31 L45 54" />
+          <path className="bold" d="M51 37 L62 45 L69 39 M51 37 L39 40 L32 48" />
+          <path className="bold" d="M45 54 L57 63 L55 77 M45 54 L35 66 L23 64" />
+        </g>
+        <path className="thin a-nudge" d="M8 30 H22 M4 42 H20 M10 54 H22" />
+        <path d="M12 84 H84" />
+      </>
+    ),
+  },
+  phone: {
+    spot: 'lilac',
+    art: (
+      <>
+        <g className="a-shake">
+          <rect className="f" x="32" y="14" width="32" height="66" rx="6" />
+          <path d="M37 24 H59 V64 H37 Z" />
+          <path d="M44 72 h8" />
+        </g>
+        <path
+          className="thin a-twinkle"
+          d="M72 30 c4 4 4 12 0 16 M78 25 c6 6 6 20 0 26 M24 30 c-4 4 -4 12 0 16 M18 25 c-6 6 -6 20 0 26"
+        />
+      </>
+    ),
+  },
+  cheese: {
+    spot: 'mustard',
+    art: (
+      <g className="a-bob">
+        <path className="f" d="M14 56 L62 28 C72 32 80 42 82 56 Z" />
+        <path className="f" d="M14 56 H82 V80 H14 Z" />
+        <circle cx="30" cy="68" r="4" />
+        <circle cx="56" cy="65" r="3" />
+        <circle cx="70" cy="73" r="2.5" />
+        <ellipse cx="54" cy="46" rx="4" ry="2.4" />
+      </g>
+    ),
+  },
+  ear: {
+    spot: 'coral',
+    art: (
+      <>
+        <path
+          className="f"
+          d="M38 74 C30 70 32 60 38 58 C30 50 26 40 30 30 C34 20 46 14 56 18 C66 22 70 34 66 46 C63 54 56 58 54 66 C52 74 44 78 38 74 Z"
+        />
+        <path className="thin" d="M44 54 C38 46 40 34 48 30 C56 28 60 36 56 42 C52 46 48 44 48 40" />
+        <g className="a-twinkle">
+          <path className="thin" d="M76 34 c4 4 4 12 0 16 M82 28 c7 7 7 21 0 28" />
+        </g>
+      </>
+    ),
+  },
+  'to-listen': {
+    spot: 'sky',
+    art: (
+      <>
+        <path className="bold" d="M22 54 V46 C22 30 34 20 48 20 C62 20 74 30 74 46 V54" />
+        <rect className="f" x="15" y="50" width="14" height="24" rx="5" />
+        <rect className="f" x="67" y="50" width="14" height="24" rx="5" />
+        <g className="a-float">
+          <path d="M44 66 V46 L56 43 V60" />
+          <circle className="dot" cx="41" cy="66" r="3.2" />
+          <circle className="dot" cx="53" cy="60" r="3.2" />
+        </g>
+      </>
+    ),
+  },
+  brown: {
+    spot: 'brown',
+    art: (
+      <g className="a-sway">
+        <path d="M48 33 C48 27 52 23 56 21" />
+        <path className="f" d="M33 44 C33 62 40 74 48 78 C56 74 63 62 63 44 Z" />
+        <path className="f" d="M29 42 C29 30 67 30 67 42 C67 47 29 47 29 42 Z" />
+        <path className="thin" d="M36 37 l4 5 M44 34 l4 6 M52 34 l4 6 M60 37 l3 4" />
+        <path className="thin" d="M54 54 q2 8 -2 14" />
+      </g>
+    ),
+  },
+  cake: {
+    spot: 'rose',
+    art: (
+      <>
+        <path className="f" d="M22 50 H74 V78 H22 Z" />
+        <path d="M22 58 C26 63 30 63 32 58 C34 64 40 64 42 58 C46 63 50 63 52 58 C56 64 62 64 64 58 C68 63 72 63 74 58" />
+        <path d="M14 80 H82" />
+        <path d="M46 50 V36 H50 V50" />
+        <g className="a-twinkle">
+          <path d="M48 33 C44 29 46 25 48 21 C50 25 52 29 48 33 Z" />
+        </g>
+      </>
+    ),
+  },
+  kitchen: {
+    spot: 'sage',
+    art: (
+      <>
+        <path className="f" d="M18 52 H78 V84 H18 Z" />
+        <path d="M26 62 H70 V78 H26 Z" />
+        <circle className="dot" cx="30" cy="57" r="1.6" />
+        <circle className="dot" cx="38" cy="57" r="1.6" />
+        <circle className="dot" cx="66" cy="57" r="1.6" />
+        <path d="M30 32 H58 V46 C58 50 55 52 52 52 H36 C33 52 30 50 30 46 Z" />
+        <path d="M30 36 h-5 M58 36 h5 M28 32 H60 M42 32 C42 28 46 28 46 32" />
+        <g className="a-steam">
+          <path className="thin" d="M38 24 c-3 -4 3 -6 0 -10" />
+        </g>
+        <g className="a-steam" style={{ animationDelay: '-1.6s' }}>
+          <path className="thin" d="M50 24 c-3 -4 3 -6 0 -10" />
+        </g>
+        <path d="M10 84 H86" />
+      </>
+    ),
+  },
+  lamp: {
+    spot: 'mustard',
+    art: (
+      <>
+        <path className="f" d="M34 20 H62 L72 48 H24 Z" />
+        <path d="M48 48 V76" />
+        <path d="M34 82 H62 C62 78 56 76 48 76 C40 76 34 78 34 82 Z" />
+        <path className="thin" d="M58 48 V58" />
+        <circle className="dot" cx="58" cy="59.5" r="1.5" />
+        <path className="thin a-twinkle" d="M24 56 l-6 6 M34 58 l-3 8 M66 58 l3 8 M72 56 l6 6" />
+      </>
+    ),
+  },
+  shop: {
+    spot: 'coral',
+    art: (
+      <>
+        <path d="M14 20 H82 V31 H14 Z" />
+        <path d="M18 84 V44 M78 84 V44" />
+        <path className="f" d="M12 31 H84 L80 44 H16 Z" />
+        <path d="M30 31 L28 44 M45 31 L44 44 M60 31 L60 44 M74 31 L76 44" />
+        <path d="M22 52 H48 V72 H22 Z" />
+        <path className="thin" d="M26 66 h8 M37 62 h8" />
+        <path d="M56 84 V52 H72 V84" />
+        <g className="a-swing">
+          <path className="thin" d="M61 58 L64 54 L67 58" />
+          <rect x="58" y="58" width="12" height="7" />
+        </g>
+        <path d="M10 84 H86" />
+      </>
+    ),
+  },
+  'to-open': {
+    spot: 'sky',
+    art: (
+      <>
+        <path className="f" d="M22 48 H74 V80 H22 Z" />
+        <g className="a-flutter">
+          <path className="f" d="M20 40 H76 V48 H20 Z" />
+        </g>
+        <path className="thin a-twinkle" d="M48 34 v-10 M36 36 l-5 -7 M60 36 l5 -7" />
+      </>
+    ),
+  },
+  bag: {
+    spot: 'lilac',
+    art: (
+      <g className="a-swing">
+        <path d="M36 40 C36 24 60 24 60 40" />
+        <path className="f" d="M24 40 H72 L78 80 H18 Z" />
+        <path className="thin" d="M24 40 L48 56 L72 40" />
+        <path d="M44 52 h8 v6 h-8 Z" />
+      </g>
+    ),
+  },
+  ticket: {
+    spot: 'coral',
+    art: (
+      <g className="a-rock">
+        <path
+          className="f"
+          d="M14 32 H82 V44 C78 44 76 46 76 50 C76 54 78 56 82 56 V68 H14 V56 C18 56 20 54 20 50 C20 46 18 44 14 44 Z"
+        />
+        <path className="thin" d="M62 34 v4 M62 42 v4 M62 50 v4 M62 58 v4 M62 64 v2" />
+        <path className="thin" d="M26 42 H52 M26 50 H48 M26 58 H44" />
+      </g>
+    ),
+  },
+  bicycle: {
+    spot: 'sky',
+    art: (
+      <>
+        <g className="a-spin" style={{ animationDuration: '3s' }}>
+          <circle cx="26" cy="62" r="14" />
+          <path className="thin" d="M26 48 V76 M12 62 H40" />
+        </g>
+        <g className="a-spin" style={{ animationDuration: '3s' }}>
+          <circle cx="70" cy="62" r="14" />
+          <path className="thin" d="M70 48 V76 M56 62 H84" />
+        </g>
+        <path className="f" d="M40 40 H62 L48 62 Z" />
+        <path d="M26 62 L40 40 M62 40 L70 62 M26 62 H48" />
+        <path d="M36 33 H46 M40 33 V40 M62 40 L60 31 H68" />
+        <circle className="dot" cx="48" cy="62" r="2.5" />
+        <path d="M6 78 H90" />
+      </>
+    ),
+  },
+  boat: {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-rock">
+          <path d="M16 62 H80 L72 74 H24 Z" />
+          <path d="M48 62 V16" />
+          <path className="f" d="M50 18 L72 56 H50 Z" />
+          <path className="f" d="M46 26 L30 56 H46 Z" />
+        </g>
+        <path className="thin a-ripple" d="M8 80 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" />
+      </>
+    ),
+  },
+  month: {
+    spot: 'lilac',
+    art: (
+      <>
+        <rect x="14" y="22" width="68" height="62" rx="4" />
+        <path className="f" d="M14 26 C14 24 16 22 18 22 H78 C80 22 82 24 82 26 V36 H14 Z" />
+        <path d="M30 16 V28 M66 16 V28" />
+        {[46, 56, 66, 76].flatMap((cy) =>
+          [22, 30.7, 39.3, 48, 56.7, 65.3, 74].map((cx) => (
+            <circle key={`${cx}-${cy}`} className="dot" cx={cx} cy={cy} r="1.5" />
+          )),
+        )}
+        <g className="a-pulse">
+          <circle cx="56.7" cy="66" r="5" />
+        </g>
+      </>
+    ),
+  },
+  'to-love': {
+    spot: 'red',
+    art: (
+      <g className="a-pulse">
+        <path
+          className="f"
+          d="M48 78 C30 64 14 52 14 36 C14 26 22 18 32 18 C40 18 45 23 48 28 C51 23 56 18 64 18 C74 18 82 26 82 36 C82 52 66 64 48 78 Z"
+        />
+        <path className="thin" d="M24 36 C25 30 28 27 33 26" />
+      </g>
+    ),
+  },
+  snow: {
+    spot: 'sky',
+    art: (
+      <>
+        {[
+          [22, 22, 0],
+          [44, 14, 1.1],
+          [68, 24, 2.2],
+          [32, 42, 0.6],
+          [56, 38, 1.7],
+          [78, 46, 2.7],
+        ].map(([x, y, d]) => (
+          <path
+            key={`${x}-${y}`}
+            className="thin a-fall"
+            d={`M${x} ${y - 4} v8 M${x - 4} ${y} h8 M${x - 3} ${y - 3} l6 6 M${x + 3} ${y - 3} l-6 6`}
+            style={{ animationDuration: '3.3s', animationDelay: `${d}s` }}
+          />
+        ))}
+        <path className="f" d="M8 84 C14 70 30 68 40 75 C50 64 70 64 88 78 V84 Z" />
+      </>
+    ),
+  },
+  moon: {
+    spot: 'lilac',
+    art: (
+      <>
+        <g className="a-rock">
+          <circle className="f" cx="46" cy="50" r="26" />
+          <circle cx="38" cy="42" r="5" />
+          <circle cx="56" cy="58" r="7" />
+          <circle cx="53" cy="37" r="3" />
+          <circle cx="34" cy="60" r="3" />
+        </g>
+        <path className="thin a-twinkle" d="M80 16 v8 M76 20 h8" />
+        <circle className="dot a-twinkle" cx="16" cy="20" r="1.6" style={{ animationDelay: '1.1s' }} />
+        <circle className="dot a-twinkle" cx="84" cy="74" r="1.4" style={{ animationDelay: '2s' }} />
+      </>
+    ),
+  },
+  star: {
+    spot: 'mustard',
+    art: (
+      <>
+        <g className="a-pulse">
+          <path className="f" d="M48 12 L57 34 L81 36 L63 52 L69 76 L48 63 L27 76 L33 52 L15 36 L39 34 Z" />
+        </g>
+        <path className="thin a-twinkle" d="M82 68 v8 M78 72 h8" />
+        <path className="thin a-twinkle" d="M14 66 v6 M11 69 h6" style={{ animationDelay: '1.4s' }} />
+      </>
+    ),
+  },
+  'to-help': {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-rock">
+          <path
+            className="f"
+            fillRule="evenodd"
+            d="M24 44 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 Z M37 44 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z"
+          />
+          <path className="bold" d="M31 27 L40 36 M65 27 L56 36 M31 61 L40 52 M65 61 L56 52" />
+          <path className="thin" d="M70 34 C78 30 84 34 86 42" />
+        </g>
+        <path className="thin a-ripple" d="M8 80 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" />
+      </>
+    ),
+  },
+  baby: {
+    spot: 'rose',
+    art: (
+      <g className="a-rock">
+        <path
+          className="f"
+          d="M20 56 C18 32 32 16 48 16 C64 16 78 32 76 56 C72 54 68 54 66 56 C66 40 58 30 48 30 C38 30 30 40 30 56 C28 54 24 54 20 56 Z"
+        />
+        <circle cx="48" cy="52" r="18" />
+        <g className="a-blink">
+          <circle className="dot" cx="42" cy="50" r="1.6" />
+          <circle className="dot" cx="54" cy="50" r="1.6" />
+        </g>
+        <ellipse cx="48" cy="60" rx="6" ry="2.6" />
+        <circle cx="48" cy="64" r="2.2" />
+        <path className="thin" d="M30 62 C30 70 34 74 40 76 M66 62 C66 70 62 74 56 76" />
+      </g>
     ),
   },
 };

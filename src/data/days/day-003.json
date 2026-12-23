@@ -16,7 +16,12 @@
     { "en": "black", "de": "schwarz", "fr": "noir", "es": "negro", "icon": "black" },
     { "en": "coffee", "de": "der Kaffee", "fr": "le café", "es": "el café", "icon": "coffee" },
     { "en": "to speak", "de": "sprechen", "fr": "parler", "es": "hablar", "icon": "to-speak" },
-    { "en": "new", "de": "neu", "fr": "nouveau", "es": "nuevo", "icon": "new" }
+    { "en": "new", "de": "neu", "fr": "nouveau", "es": "nuevo", "icon": "new" },
+    { "en": "cheese", "de": "der Käse", "fr": "le fromage", "es": "el queso", "icon": "cheese" },
+    { "en": "ear", "de": "das Ohr", "fr": "l'oreille (f)", "es": "la oreja", "icon": "ear" },
+    { "en": "to listen", "de": "hören", "fr": "écouter", "es": "escuchar", "icon": "to-listen" },
+    { "en": "brown", "de": "braun", "fr": "marron", "es": "marrón", "icon": "brown" },
+    { "en": "cake", "de": "der Kuchen", "fr": "le gâteau", "es": "el pastel", "icon": "cake" }
   ],
   "numbers": [
     { "value": 21, "roman": "XXI", "en": "twenty-one", "de": "einundzwanzig", "fr": "vingt et un", "es": "veintiuno" },

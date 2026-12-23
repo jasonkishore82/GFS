@@ -1,10 +1,10 @@
 // Doodles, one per word, on a 96 × 96 grid.
 //
-// Each drawing is one SVG tree that <Doodle> draws twice:
-//   1. a colour pass, shifted a little down and right, where only shapes with the
-//      class `f` or `fo` are painted in the drawing's spot colour, like colouring in by hand;
-//   2. an ink pass on top, where every shape except `fo` is drawn as a pencil line.
-// Both passes go through a small "wobble" filter so the lines look hand drawn.
+// The style is flat 2D vector, the same as Finneas: flat colour shapes from a small
+// palette, with crisp navy lines. Each drawing is one SVG tree that <Doodle> draws twice:
+//   1. a colour pass, where only shapes with the class `f`, `fo`, `f2`, `f3` or `fp`
+//      are filled (spot, spot2, spot3 or paper white);
+//   2. a line pass on top, where every shape except `fo` is drawn as a navy line.
 //
 // Classes inside a drawing:
 //   f      coloured in the colour pass and outlined in the ink pass
@@ -20,14 +20,17 @@
 import ids from './ids.json';
 
 export const SPOTS = {
-  mustard: '#f2c35b',
-  coral: '#f0a08a',
-  sky: '#a9cde6',
-  sage: '#b5d1a4',
-  lilac: '#cbbfe6',
-  rose: '#eab3c0',
-  red: '#e8826f',
-  brown: '#c9a27a',
+  // Flat 2D palette, shared with Finneas.
+  mustard: '#f8c249',
+  coral: '#f2736d',
+  sky: '#7db7e8',
+  sage: '#7fc6a4',
+  lilac: '#b6a6ea',
+  rose: '#f5a7b8',
+  red: '#e8584d',
+  brown: '#a0694f',
+  grey: '#c5c9d4',
+  cream: '#f6efe2',
 };
 
 const drawings = {
@@ -2044,6 +2047,664 @@ const drawings = {
         <circle cx="48" cy="64" r="2.2" />
         <path className="thin" d="M30 62 C30 70 34 74 40 76 M66 62 C66 70 62 74 56 76" />
       </g>
+    ),
+  },
+  'animal-cat': {
+    spot: 'mustard',
+    spot2: 'rose',
+    spot3: 'cream',
+    art: (
+      <>
+        <g className="a-tail">
+          <path className="f" d="M63 81 C77 83 84 71 80 61 C78 56 73 58 75 62 C78 70 73 76 63 76 Z" />
+        </g>
+        <path className="f" d="M30 86 C26 70 32 56 48 56 C64 56 70 70 66 86 Z" />
+        <path className="f3" d="M40 86 C38 74 42 64 48 64 C54 64 58 74 56 86 Z" />
+        <path className="thin" d="M33 68 q4 2 6 0 M63 68 q-4 2 -6 0 M38 86 V80 M58 86 V80" />
+        <path className="f" d="M28 42 L26 18 L40 28 C45 26 51 26 56 28 L70 18 L68 42 C68 53 59 60 48 60 C37 60 28 53 28 42 Z" />
+        <path className="f2" d="M30 23 L31 33 L37 29 Z M66 23 L65 33 L59 29 Z" />
+        <path className="thin" d="M44 30 l1 5 M48 29 v6 M52 30 l-1 5" />
+        <path className="f3" d="M40 50 C40 45 56 45 56 50 C56 55 40 55 40 50 Z" />
+        <g className="a-blink">
+          <ellipse className="dot" cx="40" cy="41" rx="2.2" ry="3" />
+          <ellipse className="dot" cx="56" cy="41" rx="2.2" ry="3" />
+        </g>
+        <path className="f2" d="M46 47 h4 l-2 2.5 Z" />
+        <path className="thin" d="M48 49.5 q-2 3 -5 1.5 M48 49.5 q2 3 5 1.5" />
+        <path className="thin" d="M38 50 h-10 M38 53 l-9 3 M58 50 h10 M58 53 l9 3" />
+        <path className="thin" d="M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-dog': {
+    spot: 'brown',
+    spot2: 'rose',
+    spot3: 'cream',
+    art: (
+      <>
+        <g className="a-wag">
+          <path className="bold" d="M64 80 C74 78 80 70 82 62" />
+        </g>
+        <path className="f" d="M30 86 C28 72 34 60 48 60 C62 60 68 72 66 86 Z" />
+        <path className="f3" d="M41 86 C40 76 44 68 48 68 C52 68 56 76 55 86 Z" />
+        <path className="f" d="M30 40 C30 28 38 22 48 22 C58 22 66 28 66 40 C66 52 58 60 48 60 C38 60 30 52 30 40 Z" />
+        <g className="a-ear">
+          <path className="f" d="M33 28 C24 28 19 40 22 52 C26 55 31 50 32 44 Z" />
+        </g>
+        <path className="f" d="M63 28 C72 28 77 40 74 52 C70 55 65 50 64 44 Z" />
+        <path className="f3" d="M38 50 C38 44 58 44 58 50 C58 57 52 60 48 60 C44 60 38 57 38 50 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="41" cy="38" r="2.3" />
+          <circle className="dot" cx="55" cy="38" r="2.3" />
+        </g>
+        <path className="dot" d="M44 46 C44 43 52 43 52 46 C52 49 48 50 48 50 C48 50 44 49 44 46 Z" />
+        <path className="thin" d="M48 50 v3 M48 53 q-3 3 -6 1 M48 53 q3 3 6 1" />
+        <path className="f2" d="M45 55 C45 61 51 61 51 55 Z" />
+        <path className="bold" d="M36 60 C42 64 54 64 60 60" />
+        <circle className="f2" cx="48" cy="65.5" r="2.5" />
+        <path className="thin" d="M38 86 V80 M58 86 V80 M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-rabbit': {
+    spot: 'grey',
+    spot2: 'rose',
+    spot3: 'cream',
+    art: (
+      <>
+        <g className="a-flutter">
+          <path className="f" d="M36 34 C30 20 30 8 36 6 C42 6 44 20 42 34 Z" />
+          <path className="f2" d="M37 30 C34 20 34 12 36 10 C39 11 40 20 40 30 Z" />
+        </g>
+        <path className="f" d="M54 34 C54 20 58 8 64 8 C70 10 66 24 60 36 Z" />
+        <path className="f2" d="M56 32 C57 22 60 13 63 12 C65 15 62 24 59 33 Z" />
+        <path className="f" d="M28 86 C24 70 32 58 48 58 C64 58 72 70 68 86 Z" />
+        <path className="f3" d="M40 86 C38 76 42 68 48 68 C54 68 58 76 56 86 Z" />
+        <circle className="fp" cx="70" cy="80" r="5" />
+        <circle className="f" cx="48" cy="46" r="15" />
+        <ellipse className="f3" cx="48" cy="53" rx="8" ry="5" />
+        <g className="a-blink">
+          <circle className="dot" cx="42" cy="44" r="2.2" />
+          <circle className="dot" cx="54" cy="44" r="2.2" />
+        </g>
+        <path className="f2" d="M46 50 h4 l-2 2.5 Z" />
+        <path className="thin" d="M48 52.5 v2 M48 54.5 q-2 2 -4 1 M48 54.5 q2 2 4 1 M40 52 h-9 M40 55 l-8 2 M56 52 h9 M56 55 l8 2" />
+        <path className="f" d="M34 86 C34 82 42 82 42 86 Z M54 86 C54 82 62 82 62 86 Z" />
+        <path className="thin" d="M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-hamster': {
+    spot: 'mustard',
+    spot2: 'rose',
+    spot3: 'cream',
+    art: (
+      <>
+        <circle className="f" cx="30" cy="36" r="6" />
+        <circle className="f2" cx="30" cy="36" r="3" />
+        <circle className="f" cx="66" cy="36" r="6" />
+        <circle className="f2" cx="66" cy="36" r="3" />
+        <path className="f" d="M20 66 C20 44 32 32 48 32 C64 32 76 44 76 66 C76 80 64 86 48 86 C32 86 20 80 20 66 Z" />
+        <path className="f3" d="M32 72 C32 60 40 54 48 54 C56 54 64 60 64 72 C64 82 56 86 48 86 C40 86 32 82 32 72 Z" />
+        <ellipse className="f2" cx="31" cy="56" rx="5" ry="3.5" />
+        <ellipse className="f2" cx="65" cy="56" rx="5" ry="3.5" />
+        <g className="a-blink">
+          <circle className="dot" cx="38" cy="47" r="2.6" />
+          <circle className="dot" cx="58" cy="47" r="2.6" />
+          <circle className="hl" cx="39" cy="46" r="0.9" />
+          <circle className="hl" cx="59" cy="46" r="0.9" />
+        </g>
+        <path className="f2" d="M46 51 h4 l-2 2.5 Z" />
+        <path className="thin" d="M48 53.5 q-2 2.5 -4 1 M48 53.5 q2 2.5 4 1" />
+        <g className="a-bob">
+          <path d="M44 66 C44 60 52 60 52 66 C52 72 48 74 48 74 C48 74 44 72 44 66 Z" />
+          <path className="thin" d="M48 62 V72" />
+          <path d="M40 69 C39 64 45 63 45 67 M51 67 C51 63 57 64 56 69" />
+        </g>
+        <path className="thin" d="M14 86 H82" />
+      </>
+    ),
+  },
+  'animal-hedgehog': {
+    spot: 'brown',
+    spot2: 'cream',
+    art: (
+      <>
+        <g className="a-bob">
+          <path
+            className="f"
+            d="M30 70 L26 60 L32 58 L28 48 L36 48 L34 38 L42 40 L44 30 L50 36 L56 28 L60 36 L68 32 L68 42 L76 40 L74 50 L82 52 L76 60 L84 66 L76 70 L80 78 L70 78 Z"
+          />
+          <path className="thin" d="M46 46 l4 -5 M56 50 l4 -6 M64 56 l5 -4 M52 62 l5 -3 M44 56 l3 -5 M62 44 l3 -5" />
+          <path
+            className="f2"
+            d="M36 52 C28 50 18 54 12 60 C10 62 10 64 12 65 C20 70 30 72 38 70 C42 64 42 56 36 52 Z"
+          />
+          <circle className="dot" cx="11.5" cy="62.5" r="2.4" />
+          <g className="a-blink">
+            <circle className="dot" cx="28" cy="58" r="2" />
+          </g>
+          <path d="M32 52 C32 47.5 37 47.5 37 52" />
+          <path className="thin" d="M20 66 q4 2 8 1" />
+        </g>
+        <path d="M26 72 v6 M38 73 v6 M60 77 v5 M70 77 v5" />
+        <path className="thin" d="M8 84 H88" />
+      </>
+    ),
+  },
+  'animal-panda': {
+    spot: 'sage',
+    art: (
+      <>
+        <circle className="dot" cx="34" cy="26" r="6" />
+        <circle className="dot" cx="62" cy="26" r="6" />
+        <path d="M26 86 C22 70 30 54 48 54 C66 54 74 70 70 86 Z" />
+        <path className="dot" d="M28 86 C26 80 32 76 38 80 L38 86 Z M68 86 C70 80 64 76 58 80 L58 86 Z" />
+        <g className="a-sway">
+          <path className="f" d="M68 84 L80 30 L84 31 L72 85 Z" />
+          <path className="f" d="M80 34 C84 26 92 24 94 26 C90 32 86 34 80 34 Z" />
+          <path className="thin" d="M74 66 l4 1 M77 50 l4 1" />
+        </g>
+        <path className="dot" d="M30 64 C24 66 24 78 32 80 C36 76 38 68 36 62 Z" />
+        <path className="dot" d="M66 62 C72 66 72 76 64 78 C60 74 58 68 60 62 Z" />
+        <circle className="fp" cx="48" cy="40" r="17" />
+        <path className="dot" d="M36 42 C35 36 40 33 44 36 C46 40 42 46 38 46 C36 46 36 44 36 42 Z" />
+        <path className="dot" d="M60 42 C61 36 56 33 52 36 C50 40 54 46 58 46 C60 46 60 44 60 42 Z" />
+        <g className="a-blink">
+          <circle className="hl" cx="40.5" cy="40" r="1.7" />
+          <circle className="hl" cx="55.5" cy="40" r="1.7" />
+        </g>
+        <path className="dot" d="M45 47 h6 l-3 3 Z" />
+        <path className="thin" d="M48 50 v2 M48 52 q-3 2.5 -5 0.5 M48 52 q3 2.5 5 0.5" />
+        <path className="thin" d="M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-penguin': {
+    spot: 'mustard',
+    art: (
+      <>
+        <path className="dot" d="M48 16 C64 16 72 32 72 52 C72 72 64 86 48 86 C32 86 24 72 24 52 C24 32 32 16 48 16 Z" />
+        <path className="dot" d="M26 48 C18 56 16 66 20 70 C24 66 28 58 28 50 Z" />
+        <g className="a-wave">
+          <path className="dot" d="M70 48 C78 54 82 62 80 66 C76 64 70 58 68 52 Z" />
+        </g>
+        <path className="hl" d="M48 26 C58 26 64 40 64 56 C64 72 58 82 48 82 C38 82 32 72 32 56 C32 40 38 26 48 26 Z" />
+        <path d="M48 26 C58 26 64 40 64 56 C64 72 58 82 48 82 C38 82 32 72 32 56 C32 40 38 26 48 26 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="42" cy="36" r="2.3" />
+          <circle className="dot" cx="54" cy="36" r="2.3" />
+        </g>
+        <path className="f" d="M43.5 42 L52.5 42 L48 48.5 Z" />
+        <path className="f" d="M35 86 C35 81 46 81 46 86 Z M50 86 C50 81 61 81 61 86 Z" />
+        <path className="thin" d="M12 87 H84" />
+      </>
+    ),
+  },
+  'animal-owl': {
+    spot: 'cream',
+    spot2: 'brown',
+    art: (
+      <>
+        <path className="f2" d="M28 46 C20 56 20 74 30 84 C34 72 34 58 32 48 Z" />
+        <path className="f2" d="M68 46 C76 56 76 74 66 84 C62 72 62 58 64 48 Z" />
+        <path className="f" d="M28 50 C28 32 37 22 48 22 C59 22 68 32 68 50 C68 70 60 84 48 84 C36 84 28 70 28 50 Z" />
+        <path className="f2" d="M30 50 C24 58 24 72 32 80 C35 70 35 58 33 51 Z M66 50 C72 58 72 72 64 80 C61 70 61 58 63 51 Z" />
+        <path className="fp" d="M48 34 C42 26 30 28 30 40 C30 52 40 58 48 62 C56 58 66 52 66 40 C66 28 54 26 48 34 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="41" cy="42" r="2.7" />
+          <circle className="dot" cx="55" cy="42" r="2.7" />
+        </g>
+        <path d="M46.5 46 L49.5 46 L48 52 Z" />
+        <path className="thin" d="M44 68 h1 M52 68 h1 M48 73 h1 M42 76 h1 M54 76 h1 M28 62 l3 1 M28 70 l3 1 M68 62 l-3 1 M68 70 l-3 1" />
+        <path d="M42 84 l-2 4 M44.5 84 v4 M51.5 84 v4 M54 84 l2 4" />
+        <path className="thin" d="M10 88 H86" />
+      </>
+    ),
+  },
+  'animal-squirrel': {
+    spot: 'coral',
+    spot2: 'brown',
+    spot3: 'cream',
+    art: (
+      <>
+        <g className="a-sway">
+          <path
+            className="f"
+            d="M62 84 C80 82 88 66 84 50 C82 38 74 28 64 30 C58 32 58 40 64 42 C72 44 74 56 70 64 C66 72 60 76 58 80 Z"
+          />
+          <path className="thin" d="M74 40 q4 4 5 10 M78 56 q0 6 -3 10" />
+        </g>
+        <path className="f" d="M32 86 C28 72 34 58 48 58 C60 58 64 72 62 86 Z" />
+        <path className="f3" d="M40 86 C39 76 42 68 48 68 C53 68 56 76 55 86 Z" />
+        <path className="f" d="M34 32 L33 17 L42 28 Z M51 28 L58 16 L59 32 Z" />
+        <path className="f" d="M30 44 C30 33 38 26 46 26 C54 26 60 33 60 44 C60 53 54 58 46 58 C38 58 30 53 30 44 Z" />
+        <ellipse className="f3" cx="44" cy="50" rx="7" ry="5" />
+        <g className="a-blink">
+          <circle className="dot" cx="39" cy="41" r="2.2" />
+          <circle className="dot" cx="52" cy="41" r="2.2" />
+        </g>
+        <circle className="dot" cx="45" cy="48.5" r="1.6" />
+        <g className="a-bob">
+          <path className="f2" d="M43 64 C43 58 53 58 53 64 Z" />
+          <path d="M44 64 C44 70 47 73 48 73 C49 73 52 70 52 64" />
+          <path d="M40 67 C39 63 45 62 45 66 M51 66 C51 62 57 63 56 67" />
+        </g>
+        <path className="thin" d="M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-deer': {
+    spot: 'brown',
+    spot3: 'cream',
+    art: (
+      <>
+        <path className="bold" d="M38 28 C34 20 30 14 26 8 M32 18 L23 18 M30 13 L34 5 M58 28 C62 20 66 14 70 8 M64 18 L73 18 M66 13 L62 5" />
+        <path className="f" d="M36 60 C34 72 30 80 28 90 H68 C66 80 62 72 60 60 Z" />
+        <path className="f3" d="M42 70 C42 78 44 84 48 90 C52 84 54 78 54 70 Z" />
+        <g className="a-ear">
+          <path className="f" d="M36 34 C26 30 18 32 16 36 C22 42 30 42 36 40 Z" />
+          <path className="thin" d="M32 36 C27 35 23 36 21 37" />
+        </g>
+        <path className="f" d="M60 34 C70 30 78 32 80 36 C74 42 66 42 60 40 Z" />
+        <path className="thin" d="M64 36 C69 35 73 36 75 37" />
+        <path className="f" d="M34 36 C34 28 40 24 48 24 C56 24 62 28 62 36 C62 46 56 54 54 62 C52 66 44 66 42 62 C40 54 34 46 34 36 Z" />
+        <path className="f3" d="M42 56 C42 52 54 52 54 56 C54 62 51 65 48 65 C45 65 42 62 42 56 Z" />
+        <path className="dot" d="M45 57 C45 55 51 55 51 57 C51 59 48 60 48 60 C48 60 45 59 45 57 Z" />
+        <g className="a-blink">
+          <ellipse className="dot" cx="41" cy="40" rx="2.3" ry="2.8" />
+          <ellipse className="dot" cx="55" cy="40" rx="2.3" ry="2.8" />
+        </g>
+        <path className="thin" d="M48 30 v4 M46 74 h1 M50 80 h1" />
+      </>
+    ),
+  },
+  'animal-fox': {
+    spot: 'coral',
+    art: (
+      <>
+        <g className="a-tail">
+          <path className="f" d="M62 84 C76 86 86 78 84 66 C82 58 76 56 72 60 C76 66 74 74 64 76 Z" />
+          <path className="fp" d="M80 60 C84 62 86 66 84 70 C82 66 79 63 76 61 C77 60 79 60 80 60 Z" />
+        </g>
+        <path className="f" d="M32 86 C28 72 34 60 48 60 C62 60 68 72 64 86 Z" />
+        <path className="fp" d="M42 86 C40 76 44 66 48 64 C52 66 56 76 54 86 Z" />
+        <path className="f" d="M28 30 L26 8 L42 22 Z" />
+        <g className="a-ear">
+          <path className="f" d="M68 30 L70 8 L54 22 Z" />
+        </g>
+        <path className="thin" d="M30 24 L29 14 M66 24 L67 14" />
+        <path className="f" d="M26 34 L48 60 L70 34 C70 26 62 20 48 20 C34 20 26 26 26 34 Z" />
+        <path className="fp" d="M30 38 C38 38 44 44 48 48 C52 44 58 38 66 38 L48 60 Z" />
+        <g className="a-blink">
+          <ellipse className="dot" cx="39" cy="33" rx="2.2" ry="2.8" />
+          <ellipse className="dot" cx="57" cy="33" rx="2.2" ry="2.8" />
+        </g>
+        <circle className="dot" cx="48" cy="57.5" r="2.6" />
+        <path className="thin" d="M38 86 V80 M58 86 V80 M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-raccoon': {
+    spot: 'grey',
+    art: (
+      <>
+        <g className="a-tail">
+          <path className="f" d="M62 82 C76 84 86 76 84 64 C83 58 78 56 75 60 C78 66 74 74 64 76 Z" />
+          <path className="bold" d="M69 77 l2 -6 M76 75 l3 -6 M81 69 l3 -4" />
+        </g>
+        <path className="f" d="M30 86 C27 72 34 60 48 60 C62 60 69 72 66 86 Z" />
+        <path className="fp" d="M41 86 C40 76 44 68 48 68 C52 68 56 76 55 86 Z" />
+        <path className="f" d="M32 32 L30 18 L42 26 Z M64 32 L66 18 L54 26 Z" />
+        <path className="f" d="M28 42 C28 30 38 24 48 24 C58 24 68 30 68 42 C68 52 58 60 48 60 C38 60 28 52 28 42 Z" />
+        <path className="fp" d="M34 48 C38 44 44 46 48 50 C52 46 58 44 62 48 C60 56 54 60 48 60 C42 60 36 56 34 48 Z" />
+        <path className="thin" d="M37 35 C41 32 46 33 48 35.5 C50 33 55 32 59 35" />
+        <path className="dot" d="M31 43 C33 37 42 37 46 43 C44 48 35 49 31 43 Z M65 43 C63 37 54 37 50 43 C52 48 61 49 65 43 Z" />
+        <g className="a-blink">
+          <circle className="hl" cx="39" cy="42.5" r="1.7" />
+          <circle className="hl" cx="57" cy="42.5" r="1.7" />
+        </g>
+        <path className="dot" d="M45 51 h6 l-3 3 Z" />
+        <path className="thin" d="M48 54 v2 M48 56 q-2.5 2 -4.5 0.5 M48 56 q2.5 2 4.5 0.5" />
+        <path className="dot" d="M36 86 C36 82 42 82 42 86 Z M54 86 C54 82 60 82 60 86 Z" />
+        <path className="thin" d="M12 86 H84" />
+      </>
+    ),
+  },
+  'animal-bear': {
+    spot: 'brown',
+    spot3: 'cream',
+    art: (
+      <>
+        <circle className="f" cx="32" cy="24" r="7" />
+        <circle className="f3" cx="32" cy="24" r="3.5" />
+        <circle className="f" cx="64" cy="24" r="7" />
+        <circle className="f3" cx="64" cy="24" r="3.5" />
+        <path className="f" d="M26 86 C22 68 32 54 48 54 C64 54 74 68 70 86 Z" />
+        <path className="f3" d="M38 86 C36 74 42 64 48 64 C54 64 60 74 58 86 Z" />
+        <path className="f" d="M30 62 C22 66 22 78 30 80 C34 76 36 68 34 62 Z" />
+        <g className="a-wave">
+          <path className="f" d="M64 60 C70 52 76 44 74 38 C70 36 64 44 60 54 Z" />
+        </g>
+        <circle className="f" cx="48" cy="38" r="17" />
+        <ellipse className="f3" cx="48" cy="46" rx="9" ry="7" />
+        <path className="dot" d="M44 42 C44 40 52 40 52 42 C52 45 48 46 48 46 C48 46 44 45 44 42 Z" />
+        <path className="thin" d="M48 46 v3 M48 49 q-3 2.5 -5 0.5 M48 49 q3 2.5 5 0.5" />
+        <g className="a-blink">
+          <circle className="dot" cx="41" cy="34" r="2.2" />
+          <circle className="dot" cx="55" cy="34" r="2.2" />
+        </g>
+        <ellipse className="f3" cx="35" cy="84" rx="6" ry="3" />
+        <ellipse className="f3" cx="61" cy="84" rx="6" ry="3" />
+        <path className="thin" d="M12 87 H84" />
+      </>
+    ),
+  },
+  'animal-koala': {
+    spot: 'grey',
+    spot2: 'sage',
+    art: (
+      <>
+        <path className="bold" d="M66 96 C64 70 68 40 66 4" />
+        <path className="f2" d="M66 20 C74 14 82 14 86 16 C82 22 74 24 66 20 Z M66 34 C74 30 80 30 84 32 C80 38 72 38 66 34 Z" />
+        <circle className="f" cx="27" cy="31" r="12" />
+        <circle className="fp" cx="27" cy="31" r="6" />
+        <circle className="f" cx="67" cy="31" r="12" />
+        <circle className="fp" cx="67" cy="31" r="6" />
+        <path className="f" d="M28 88 C24 72 32 58 46 58 C60 58 68 72 64 88 Z" />
+        <path className="fp" d="M38 88 C36 78 40 70 46 70 C52 70 56 78 54 88 Z" />
+        <path className="f" d="M56 62 C64 60 72 62 72 68 C68 72 60 70 54 68 Z" />
+        <path className="f" d="M56 76 C64 74 72 76 72 82 C68 86 60 84 54 82 Z" />
+        <circle className="f" cx="47" cy="40" r="18" />
+        <path className="dot" d="M43 38 C43 33 51 33 51 38 V45 C51 49 43 49 43 45 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="37" cy="38" r="2" />
+          <circle className="dot" cx="57" cy="38" r="2" />
+        </g>
+        <path className="thin" d="M44 51 q3 2 6 0" />
+      </>
+    ),
+  },
+  'animal-cow': {
+    spot: 'rose',
+    spot2: 'rose',
+    spot3: 'mustard',
+    art: (
+      <>
+        <path className="f3" d="M31 28 C27 24 25 18 27 13 C31 17 35 22 37 26 Z M65 28 C69 24 71 18 69 13 C65 17 61 22 59 26 Z" />
+        <path className="fp" d="M34 68 C30 76 26 82 24 92 H72 C70 82 66 76 62 68 Z" />
+        <path className="dot" d="M26 90 C28 82 36 80 40 86 L40 92 H26 Z M62 76 C66 74 69 78 68 84 C64 84 61 80 62 76 Z" />
+        <g className="a-ear">
+          <path className="fp" d="M33 34 C25 30 17 32 15 36 C21 42 29 42 35 40 Z" />
+          <path className="f2" d="M30 36 C25 34.5 21 35.5 19.5 37 C23 39.5 27 39.5 31 38.5 Z" />
+        </g>
+        <path className="fp" d="M63 34 C71 30 79 32 81 36 C75 42 67 42 61 40 Z" />
+        <path className="f2" d="M66 36 C71 34.5 75 35.5 76.5 37 C73 39.5 69 39.5 65 38.5 Z" />
+        <path className="fp" d="M32 32 C32 24 40 20 48 20 C56 20 64 24 64 32 V54 H32 Z" />
+        <path className="dot" d="M52 21 C58 21 64 25 64 31 C60 35 54 33 52 27 Z" />
+        <path className="f2" d="M30 54 C30 46 66 46 66 54 C66 64 58 70 48 70 C38 70 30 64 30 54 Z" />
+        <ellipse className="dot" cx="41" cy="57" rx="2" ry="3" />
+        <ellipse className="dot" cx="55" cy="57" rx="2" ry="3" />
+        <path className="thin" d="M43 64 q5 3 10 0" />
+        <g className="a-blink">
+          <circle className="dot" cx="40" cy="38" r="2.3" />
+          <circle className="dot" cx="56" cy="38" r="2.3" />
+        </g>
+        <g className="a-swing">
+          <path d="M38 71 C44 75 52 75 58 71" />
+          <path className="f3" d="M44 75 C44 71 52 71 52 75 L54 81 H42 Z" />
+          <circle className="dot" cx="48" cy="82" r="1.4" />
+        </g>
+      </>
+    ),
+  },
+  'animal-pig': {
+    spot: 'rose',
+    spot2: 'coral',
+    art: (
+      <>
+        <g className="a-wag">
+          <path d="M74 62 c6 -2 9 4 4 6 c-4 2 -6 -4 0 -6" />
+        </g>
+        <path className="f" d="M30 30 L22 14 L40 24 Z M66 30 L74 14 L56 24 Z" />
+        <path className="f" d="M22 66 C22 50 34 42 48 42 C62 42 74 50 74 66 C74 80 64 86 48 86 C32 86 22 80 22 66 Z" />
+        <path className="f" d="M32 84 V90 H38 V85 M58 85 V90 H64 V84" />
+        <circle className="f" cx="48" cy="40" r="17" />
+        <ellipse className="f2" cx="48" cy="46" rx="9" ry="6" />
+        <ellipse className="dot" cx="45" cy="46" rx="1.4" ry="2.2" />
+        <ellipse className="dot" cx="51" cy="46" rx="1.4" ry="2.2" />
+        <g className="a-blink">
+          <circle className="dot" cx="41" cy="34" r="2.2" />
+          <circle className="dot" cx="55" cy="34" r="2.2" />
+        </g>
+        <path className="thin" d="M44 54 q4 2 8 0 M30 44 q2 2 4 1 M66 44 q-2 2 -4 1" />
+        <path className="thin" d="M12 90 H84" />
+      </>
+    ),
+  },
+  'animal-sheep': {
+    spot: 'grey',
+    art: (
+      <g className="a-bob">
+        <path className="bold" d="M34 74 v12 M44 76 v10 M56 76 v10 M66 74 v12" />
+        <path
+          className="fp"
+          d="M24 66 C16 64 16 52 24 50 C22 42 32 36 38 40 C42 32 54 32 58 38 C64 34 74 40 72 48 C80 50 80 62 72 64 C74 72 64 78 58 74 C52 80 42 80 38 74 C30 78 22 74 24 66 Z"
+        />
+        <path className="thin" d="M36 52 q4 -3 8 0 M50 48 q4 -3 8 0 M44 62 q4 -3 8 0 M60 60 q3 -3 6 0" />
+        <g className="a-ear">
+          <path className="f" d="M22 40 C16 34 10 36 8 40 C12 44 18 44 22 42 Z" />
+        </g>
+        <path className="f" d="M14 48 C14 40 20 36 26 38 C32 40 34 48 32 56 C30 62 22 64 18 60 C14 58 14 52 14 48 Z" />
+        <path className="fp" d="M18 41 C18 35 25 33 30 37 C31 40 26 42 22 42 C20 42 18 42 18 41 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="21" cy="48" r="1.9" />
+        </g>
+        <path className="thin" d="M17 57 q2 2 5 1" />
+        <path className="thin" d="M8 87 H88" />
+      </g>
+    ),
+  },
+  'animal-tiger': {
+    spot: 'coral',
+    spot2: 'rose',
+    art: (
+      <>
+        <circle className="f" cx="30" cy="26" r="7" />
+        <circle className="fp" cx="30" cy="26" r="3.5" />
+        <circle className="f" cx="66" cy="26" r="7" />
+        <circle className="fp" cx="66" cy="26" r="3.5" />
+        <path className="f" d="M28 70 C24 78 22 84 22 92 H74 C74 84 72 78 68 70 Z" />
+        <path className="bold" d="M28 80 l6 2 M24 88 l7 1 M68 80 l-6 2 M72 88 l-7 1" />
+        <path className="f" d="M24 46 C24 30 34 20 48 20 C62 20 72 30 72 46 C72 60 62 70 48 70 C34 70 24 60 24 46 Z" />
+        <path className="fp" d="M36 54 C36 46 46 46 48 50 C50 46 60 46 60 54 C60 62 54 66 48 66 C42 66 36 62 36 54 Z" />
+        <path className="bold" d="M48 21 v8 M41 23 l2 6 M55 23 l-2 6 M25 42 h7 M26 51 h6 M71 42 h-7 M70 51 h-6" />
+        <g className="a-blink">
+          <ellipse className="dot" cx="40" cy="40" rx="2.4" ry="3" />
+          <ellipse className="dot" cx="56" cy="40" rx="2.4" ry="3" />
+          <circle className="hl" cx="40.8" cy="39" r="0.8" />
+          <circle className="hl" cx="56.8" cy="39" r="0.8" />
+        </g>
+        <path className="f2" d="M45 51 h6 l-3 3.5 Z" />
+        <path className="thin" d="M48 54.5 v3 M48 57.5 q-3 3 -6 1 M48 57.5 q3 3 6 1 M40 56 h-8 M40 59 l-7 2 M56 56 h8 M56 59 l7 2" />
+      </>
+    ),
+  },
+  'animal-elephant': {
+    spot: 'grey',
+    spot2: 'rose',
+    art: (
+      <>
+        <path className="f" d="M28 60 C22 70 22 82 26 90 H70 C74 82 74 70 68 60 Z" />
+        <path className="thin" d="M34 90 V82 M62 90 V82" />
+        <g className="a-ear">
+          <path className="f" d="M32 30 C18 24 6 34 8 48 C10 60 20 64 32 58 Z" />
+          <path className="f2" d="M30 36 C20 32 13 40 15 48 C17 55 23 57 30 53 Z" />
+        </g>
+        <path className="f" d="M64 30 C78 24 90 34 88 48 C86 60 76 64 64 58 Z" />
+        <path className="f2" d="M66 36 C76 32 83 40 81 48 C79 55 73 57 66 53 Z" />
+        <path className="f" d="M30 36 C30 24 38 18 48 18 C58 18 66 24 66 36 C66 46 60 52 48 52 C36 52 30 46 30 36 Z" />
+        <path className="fp" d="M38 49 C36 55 38 60 42 60 C42 56 41 53 40 49 Z M58 49 C60 55 58 60 54 60 C54 56 55 53 56 49 Z" />
+        <g className="a-swing">
+          <path className="f" d="M43 46 C43 58 41 68 45 76 C47 80 53 80 55 76 L51 74 C49 68 51 58 53 46 Z" />
+          <path className="thin" d="M44 56 h7 M44 62 h6 M45 68 h5" />
+        </g>
+        <g className="a-blink">
+          <circle className="dot" cx="40" cy="35" r="2.2" />
+          <circle className="dot" cx="56" cy="35" r="2.2" />
+        </g>
+        <path className="thin" d="M10 90 H86" />
+      </>
+    ),
+  },
+  'animal-giraffe': {
+    spot: 'mustard',
+    spot2: 'brown',
+    art: (
+      <>
+        <path className="bold" d="M40 70 V90 M47 70 V90 M62 70 V90 M69 70 V90" />
+        <path className="dot" d="M38 89 h4 v3 h-4 Z M45 89 h4 v3 h-4 Z M60 89 h4 v3 h-4 Z M67 89 h4 v3 h-4 Z" />
+        <g className="a-wag">
+          <path d="M76 58 C82 62 84 68 84 74" />
+          <path className="dot" d="M82 73 L86 73 L84 80 Z" />
+        </g>
+        <path className="f" d="M32 58 C32 52 38 50 46 50 H66 C72 50 76 54 76 60 V66 C76 70 72 72 66 72 H40 C34 72 32 68 32 62 Z" />
+        <path className="f2" d="M44 56 C44 54 50 53 51 56 C52 60 46 61 44 58 Z M56 54 C58 52 63 53 63 57 C62 60 57 60 56 57 Z M66 60 C68 58 72 59 72 63 C70 66 66 65 66 62 Z M50 64 C52 62 57 63 56 67 C54 69 50 68 50 66 Z" />
+        <g className="a-sway">
+          <path className="f" d="M38 54 L28 18 L38 16 L48 52 Z" />
+          <path className="f2" d="M34 38 C35 36 38 37 38 40 C37 42 34 41 34 39 Z M31 28 C32 26 35 27 35 30 C34 32 31 31 31 29 Z M38 46 C39 44 42 45 42 48 C41 50 38 49 38 47 Z" />
+          <path className="thin" d="M40 50 L31 16" />
+          <path d="M32 10 V4 M37 10 V5" />
+          <circle className="dot" cx="32" cy="3.5" r="1.8" />
+          <circle className="dot" cx="37" cy="4.5" r="1.8" />
+          <path className="f" d="M40 12 L47 8 L45 15 Z" />
+          <path className="f" d="M18 18 C18 12 26 8 34 10 C40 12 42 16 40 20 C36 24 26 24 20 22 C18 21 18 20 18 18 Z" />
+          <g className="a-blink">
+            <circle className="dot" cx="30" cy="15" r="1.8" />
+          </g>
+          <circle className="dot" cx="20.5" cy="17" r="0.9" />
+          <path className="thin" d="M20 21 q4 1.5 7 0" />
+        </g>
+        <path className="thin" d="M10 92 H88" />
+      </>
+    ),
+  },
+  'animal-frog': {
+    spot: 'sage',
+    spot2: 'rose',
+    spot3: 'cream',
+    art: (
+      <>
+        <circle className="f" cx="34" cy="32" r="9" />
+        <circle className="f" cx="62" cy="32" r="9" />
+        <path className="f" d="M18 74 C18 56 32 44 48 44 C64 44 78 56 78 74 C78 82 66 86 48 86 C30 86 18 82 18 74 Z" />
+        <circle className="fp" cx="34" cy="32" r="5" />
+        <circle className="fp" cx="62" cy="32" r="5" />
+        <g className="a-blink">
+          <circle className="dot" cx="34.5" cy="32.5" r="2.6" />
+          <circle className="dot" cx="61.5" cy="32.5" r="2.6" />
+        </g>
+        <g className="a-pulse">
+          <path className="f3" d="M32 76 C32 66 40 60 48 60 C56 60 64 66 64 76 C64 82 56 86 48 86 C40 86 32 82 32 76 Z" />
+        </g>
+        <path d="M30 52 C38 58 58 58 66 52" />
+        <ellipse className="f2" cx="27" cy="52" rx="4" ry="2.5" />
+        <ellipse className="f2" cx="69" cy="52" rx="4" ry="2.5" />
+        <path className="f" d="M12 86 C14 80 22 80 26 86 Z M70 86 C74 80 82 80 84 86 Z" />
+        <path className="thin a-ripple" d="M6 90 C20 85 76 85 90 90" />
+      </>
+    ),
+  },
+  'animal-turtle': {
+    spot: 'sage',
+    spot2: 'mustard',
+    art: (
+      <>
+        <g className="a-nudge">
+          <path className="f2" d="M70 62 C74 54 86 54 88 62 C88 68 80 70 72 68 Z" />
+          <circle className="dot" cx="81" cy="60" r="1.8" />
+          <path className="thin" d="M84 65 q2 1 3 0" />
+        </g>
+        <path className="f2" d="M28 66 C26 74 30 80 36 80 C38 76 38 70 38 66 Z M58 66 C58 72 60 78 66 78 C68 74 68 70 66 66 Z" />
+        <path className="f2" d="M18 66 L9 70 L18 72 Z" />
+        <path className="f" d="M16 68 C16 46 30 34 46 34 C62 34 76 46 76 68 Z" />
+        <path d="M14 68 H78" />
+        <path className="thin" d="M38 48 L46 42 L54 48 L52 58 H40 Z M38 48 L25 45 M54 48 L67 45 M40 58 L34 68 M52 58 L58 68 M46 42 V35" />
+        <path className="thin" d="M6 84 H90" />
+      </>
+    ),
+  },
+  'animal-whale': {
+    spot: 'sky',
+    art: (
+      <>
+        <g className="a-bob">
+          <path
+            className="f"
+            d="M14 56 C14 40 30 30 50 32 C66 34 76 42 80 50 L90 40 C92 48 90 56 84 60 L90 68 C84 70 78 66 74 62 C66 72 52 76 38 74 C24 72 14 66 14 56 Z"
+          />
+          <path className="fp" d="M18 62 C26 70 44 72 58 68 C52 74 40 76 30 72 C24 70 20 66 18 62 Z" />
+          <path className="thin" d="M24 66 q12 5 26 3" />
+          <path className="f" d="M40 62 C44 70 50 74 54 72 C52 66 48 62 44 60 Z" />
+          <g className="a-blink">
+            <circle className="dot" cx="28" cy="51" r="2.2" />
+          </g>
+          <path className="thin" d="M17 57 q6 4 12 2" />
+        </g>
+        <g className="a-steam">
+          <path className="thin" d="M36 28 C34 21 30 17 26 17 M36 28 C38 21 42 17 46 17 M36 28 V18" />
+        </g>
+        <path className="thin a-ripple" d="M6 82 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" />
+      </>
+    ),
+  },
+  'animal-dolphin': {
+    spot: 'grey',
+    art: (
+      <>
+        <g className="a-hop">
+          <path className="f" d="M50 31 C50 24 54 18 60 16 C58 22 58 26 61 31 Z" />
+          <path className="f" d="M18 66 L6 62 L12 72 L10 82 L22 74 Z" />
+          <path
+            className="f"
+            d="M18 66 C22 44 40 30 60 30 C70 30 78 34 84 40 L91 42 C87 45 83 45 80 45 C78 53 70 58 60 58 C48 58 36 62 26 72 Z"
+          />
+          <path className="fp" d="M80 45 C76 51 68 55 60 55 C50 55 40 58 30 66 C38 62 48 60 58 60 C68 60 76 55 80 45 Z" />
+          <path className="f" d="M56 56 C56 62 52 66 48 68 C48 62 50 58 52 56 Z" />
+          <g className="a-blink">
+            <circle className="dot" cx="73" cy="39" r="2" />
+          </g>
+          <path className="thin" d="M84 43 q-5 3 -9 1" />
+        </g>
+        <path className="thin a-ripple" d="M6 88 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" />
+        <g className="a-float">
+          <circle className="thin" cx="40" cy="82" r="2" />
+          <circle className="thin" cx="50" cy="78" r="1.5" />
+        </g>
+      </>
+    ),
+  },
+  'animal-crocodile': {
+    spot: 'sage',
+    spot3: 'cream',
+    art: (
+      <>
+        <path className="f" d="M28 68 L24 80 H32 L34 70 Z M50 70 L48 80 H56 L56 70 Z" />
+        <path
+          className="f"
+          d="M6 64 C16 62 26 56 40 54 C50 52 60 52 66 54 L88 56 C92 57 92 62 88 63 L66 64 C62 68 56 70 48 70 H36 C24 70 14 68 6 64 Z"
+        />
+        <path className="f3" d="M30 68 C40 66 54 66 62 64 C56 69 46 70 36 70 C33 70 31 69 30 68 Z" />
+        <path className="f" d="M59 55 C59 48 68 48 68 55 Z" />
+        <g className="a-blink">
+          <circle className="dot" cx="63.5" cy="52.5" r="1.9" />
+        </g>
+        <path className="thin" d="M16 61 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" />
+        <path d="M66 60 H88" />
+        <path className="fp" d="M70 60 l2 2.5 l2 -2.5 l2 2.5 l2 -2.5 l2 2.5 l2 -2.5 l2 2.5 l2 -2.5 Z" />
+        <circle className="dot" cx="87" cy="57.5" r="1" />
+        <path className="thin a-ripple" d="M4 86 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" />
+      </>
     ),
   },
 };

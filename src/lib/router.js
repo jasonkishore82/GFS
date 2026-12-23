@@ -6,6 +6,8 @@ function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   const match = path.match(/^\/day\/(\d+)\/?$/);
   if (match) return { name: 'day', day: Number(match[1]) };
+  const section = path.match(/^\/(animals)\/?$/);
+  if (section) return { name: 'section', section: section[1] };
   return { name: 'home' };
 }
 
@@ -24,3 +26,4 @@ export function useRoute() {
 
 export const dayHref = (n) => `#/day/${n}`;
 export const homeHref = '#/';
+export const sectionHref = (id) => `#/${id}`;

@@ -22,6 +22,7 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
 DAYS_DIR = ROOT / "src" / "data" / "days"
+SECTIONS_DIR = DAYS_DIR.parent / "sections"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST = ROOT / "src" / "data" / "audio-manifest.json"
 
@@ -55,7 +56,8 @@ def slug(lang: str, text: str) -> str:
 
 def collect() -> set[tuple[str, str]]:
     items = set()
-    for path in sorted(DAYS_DIR.glob("day-*.json")):
+    paths = sorted(DAYS_DIR.glob("day-*.json")) + sorted(SECTIONS_DIR.glob("*.json"))
+    for path in paths:
         day = json.loads(path.read_text(encoding="utf-8"))
         for entry in day.get("words", []) + day.get("numbers", []):
             for lang in VOICES:

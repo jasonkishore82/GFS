@@ -1,5 +1,5 @@
-import { days, formatDate } from '../data/index.js';
-import { dayHref } from '../lib/router.js';
+import { days, formatDate, sections } from '../data/index.js';
+import { dayHref, sectionHref } from '../lib/router.js';
 import Owl from '../components/Owl.jsx';
 
 function preview(day) {
@@ -21,6 +21,24 @@ export default function Landing() {
           <Owl size={168} />
           <figcaption>Finneas</figcaption>
         </figure>
+      </section>
+
+      <section className="contents" aria-labelledby="sections-heading">
+        <h2 id="sections-heading" className="label">
+          Sections
+        </h2>
+        <ol className="contents__list">
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a className="contents__row" href={sectionHref(section.id)}>
+                <span className="contents__day">{section.title}</span>
+                <span className="contents__words">{preview(section)}</span>
+                <span className="contents__leader" aria-hidden="true" />
+                <span className="contents__meta">{section.words.length} words</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="contents" aria-labelledby="days-heading">

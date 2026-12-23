@@ -17,3 +17,13 @@ export function formatDate(isoDate, style = 'long') {
       : { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
   return new Intl.DateTimeFormat('en-GB', options).format(date);
 }
+
+// Word sections, such as Animals: one file each in src/data/sections.
+const sectionModules = import.meta.glob('./sections/*.json', { eager: true, import: 'default' });
+export const sections = Object.entries(sectionModules)
+  .map(([path, data]) => ({ id: path.match(/([a-z-]+)\.json$/)[1], ...data }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+export function getSection(id) {
+  return sections.find((s) => s.id === id) || null;
+}

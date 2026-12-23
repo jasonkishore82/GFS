@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { getIllustration, SPOTS } from '../illustrations/index.jsx';
 
-// Draws a word's doodle: a colour pass shifted slightly, then the ink lines on top.
+// Draws a word's picture in the flat 2D style: flat colour shapes, then crisp navy lines on top.
 // Animations only run while the doodle is on screen.
 export default function Doodle({ id, label, index = 0, size = 96 }) {
+  // A drawing has one spot colour; the animals also use spot2 and spot3 (classes f2 and f3).
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   const drawing = getIllustration(id);
@@ -32,14 +33,15 @@ export default function Doodle({ id, label, index = 0, size = 96 }) {
       height={size}
       role="img"
       aria-label={label}
-      style={{ '--spot': SPOTS[drawing.spot], '--i': index }}
+      style={{
+        '--spot': SPOTS[drawing.spot],
+        '--spot-2': SPOTS[drawing.spot2 || drawing.spot],
+        '--spot-3': SPOTS[drawing.spot3 || 'cream'],
+        '--i': index,
+      }}
     >
-      <g className="pass-colour" filter="url(#doodle-wobble-soft)">
-        <g transform="translate(3.2 3.4)">{drawing.art}</g>
-      </g>
-      <g className="pass-ink" filter="url(#doodle-wobble)">
-        {drawing.art}
-      </g>
+      <g className="pass-colour">{drawing.art}</g>
+      <g className="pass-ink">{drawing.art}</g>
     </svg>
   );
 }

@@ -4,6 +4,7 @@ import Colophon from './components/Colophon.jsx';
 import { DoodleFilters } from './components/Doodle.jsx';
 import Landing from './pages/Landing.jsx';
 import Day from './pages/Day.jsx';
+import Section from './pages/Section.jsx';
 
 export default function App() {
   const route = useRoute();
@@ -11,7 +12,13 @@ export default function App() {
     <div className="site">
       <DoodleFilters />
       <Masthead />
-      {route.name === 'day' ? <Day number={route.day} /> : <Landing />}
+      {route.name === 'day' ? (
+        <Day number={route.day} />
+      ) : route.name === 'section' ? (
+        <Section id={route.section} />
+      ) : (
+        <Landing />
+      )}
       <Colophon />
     </div>
   );

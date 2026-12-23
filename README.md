@@ -132,9 +132,11 @@ Available `icon` ids:
 A word without an `icon`, or with an id that is not in this list, shows a plain tile with its first letter, so a
 missing drawing never breaks the page.
 
-Drawings are doodles on a 96 × 96 grid in `src/illustrations/index.jsx`. Each is drawn twice: a colour pass,
-shifted slightly, that fills shapes marked `f` or `fo` with the drawing's spot colour, and an ink pass on top that
-draws every shape except `fo` as a line. A small displacement filter makes the lines look hand drawn. Moving parts
+Drawings use a **flat 2D vector style**, the same as Finneas the owl: flat colour shapes from a small palette
+(the `SPOTS` list) with crisp navy lines, on a 96 × 96 grid in `src/illustrations/index.jsx`. New drawings,
+including those for future words, should keep to this style. Each drawing is drawn twice: a colour pass that fills
+shapes marked `f`, `fo`, `f2`, `f3` or `fp` (spot colour, no outline, second colour, third colour, white), and a
+line pass on top that draws every shape except `fo` as a navy line. Moving parts
 use an `a-*` class (for example `a-wave`, `a-steam`, `a-tail`) defined in `src/styles.css`; animations run only
 while a doodle is on screen and are off for people who ask their device for reduced motion. To add a drawing,
 add it to that file and its id to `src/illustrations/ids.json`.

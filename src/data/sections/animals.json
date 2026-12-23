@@ -1,0 +1,30 @@
+{
+  "title": "Animals",
+  "words": [
+    { "en": "cat", "de": "die Katze", "fr": "le chat", "es": "el gato", "icon": "animal-cat" },
+    { "en": "dog", "de": "der Hund", "fr": "le chien", "es": "el perro", "icon": "animal-dog" },
+    { "en": "rabbit", "de": "das Kaninchen", "fr": "le lapin", "es": "el conejo", "icon": "animal-rabbit" },
+    { "en": "hamster", "de": "der Hamster", "fr": "le hamster", "es": "el hámster", "icon": "animal-hamster" },
+    { "en": "hedgehog", "de": "der Igel", "fr": "le hérisson", "es": "el erizo", "icon": "animal-hedgehog" },
+    { "en": "panda", "de": "der Panda", "fr": "le panda", "es": "el panda", "icon": "animal-panda" },
+    { "en": "penguin", "de": "der Pinguin", "fr": "le pingouin", "es": "el pingüino", "icon": "animal-penguin" },
+    { "en": "owl", "de": "die Eule", "fr": "le hibou", "es": "el búho", "icon": "animal-owl" },
+    { "en": "squirrel", "de": "das Eichhörnchen", "fr": "l'écureuil (m)", "es": "la ardilla", "icon": "animal-squirrel" },
+    { "en": "deer", "de": "der Hirsch", "fr": "le cerf", "es": "el ciervo", "icon": "animal-deer" },
+    { "en": "fox", "de": "der Fuchs", "fr": "le renard", "es": "el zorro", "icon": "animal-fox" },
+    { "en": "raccoon", "de": "der Waschbär", "fr": "le raton laveur", "es": "el mapache", "icon": "animal-raccoon" },
+    { "en": "bear", "de": "der Bär", "fr": "l'ours (m)", "es": "el oso", "icon": "animal-bear" },
+    { "en": "koala", "de": "der Koala", "fr": "le koala", "es": "el koala", "icon": "animal-koala" },
+    { "en": "cow", "de": "die Kuh", "fr": "la vache", "es": "la vaca", "icon": "animal-cow" },
+    { "en": "pig", "de": "das Schwein", "fr": "le cochon", "es": "el cerdo", "icon": "animal-pig" },
+    { "en": "sheep", "de": "das Schaf", "fr": "le mouton", "es": "la oveja", "icon": "animal-sheep" },
+    { "en": "tiger", "de": "der Tiger", "fr": "le tigre", "es": "el tigre", "icon": "animal-tiger" },
+    { "en": "elephant", "de": "der Elefant", "fr": "l'éléphant (m)", "es": "el elefante", "icon": "animal-elephant" },
+    { "en": "giraffe", "de": "die Giraffe", "fr": "la girafe", "es": "la jirafa", "icon": "animal-giraffe" },
+    { "en": "frog", "de": "der Frosch", "fr": "la grenouille", "es": "la rana", "icon": "animal-frog" },
+    { "en": "turtle", "de": "die Schildkröte", "fr": "la tortue", "es": "la tortuga", "icon": "animal-turtle" },
+    { "en": "whale", "de": "der Wal", "fr": "la baleine", "es": "la ballena", "icon": "animal-whale" },
+    { "en": "dolphin", "de": "der Delfin", "fr": "le dauphin", "es": "el delfín", "icon": "animal-dolphin" },
+    { "en": "crocodile", "de": "das Krokodil", "fr": "le crocodile", "es": "el cocodrilo", "icon": "animal-crocodile" }
+  ]
+}

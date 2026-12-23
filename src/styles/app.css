@@ -1681,3 +1681,23 @@ ol {
 [data-theme='dark'] .body__label {
   color: var(--text);
 }
+
+/* Pictures fill more of the answer tiles and the lesson picture box. */
+.option--pic .doodle,
+.teach__pic .doodle {
+  width: 64%;
+  height: auto;
+}
+
+.ask .doodle {
+  width: 70%;
+  height: auto;
+}
+
+@media (min-width: 700px) {
+  .options--grid {
+    max-width: 520px;
+    justify-self: center;
+    width: 100%;
+  }
+}

@@ -33,6 +33,6 @@ writeFileSync(
   join(out, 'finneas.png'),
   new Resvg(owlSvg(), { fitTo: { mode: 'width', value: 480 } }).render().asPng(),
 );
-writeFileSync(join(root, 'public', 'favicon.svg'), owlSvg({ viewBox: '22 14 76 76', background: '#f4efe4' }) + '\n');
+writeFileSync(join(root, 'public', 'favicon.svg'), owlSvg({ viewBox: '25 14 70 70', background: '#f4efe4' }) + '\n');
 rmSync(tmp, { recursive: true, force: true });
 console.log(`Rendered ${list.length} doodles to public/doodles/.`);

@@ -167,8 +167,8 @@ has no drawing yet.
 
 ## Finneas
 
-Finneas is the GFS owl. He is drawn in `src/components/Owl.jsx` in the same two-pass pencil style as the word
-doodles, with a slow blink and head tilt, and appears on the home page and in the header. `npm run doodles` also
+Finneas is the GFS owl. He is a flat 2D vector drawn in `src/components/Owl.jsx`, made of simple shapes in a small
+palette, with a slow blink and head tilt, and appears on the home page and in the header. `npm run doodles` also
 writes `public/doodles/finneas.png` and the site icon, `public/favicon.svg`, from the same drawing.
 
 ## Project layout

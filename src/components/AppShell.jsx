@@ -1,10 +1,11 @@
 import Owl from './Owl.jsx';
 import { BodyIcon, CardsIcon, ChartIcon, PathIcon, PlayIcon } from './Icons.jsx';
-import { bodyHref, cardsHref, homeHref, playHref, progressHref } from '../lib/router.js';
+import { ThemeToggle } from '../lib/theme.jsx';
+import { bodyHref, homeHref, playHref, progressHref, wordsHref } from '../lib/router.js';
 
 const NAV = [
-  { id: 'home', label: 'Timeline', href: homeHref, Icon: PathIcon, match: ['home', 'day'] },
-  { id: 'cards', label: 'Word cards', href: cardsHref, Icon: CardsIcon, match: ['cards', 'section'] },
+  { id: 'learn', label: 'Learn', href: homeHref, Icon: PathIcon, match: ['learn'] },
+  { id: 'words', label: 'Words', href: wordsHref, Icon: CardsIcon, match: ['words', 'section', 'day'] },
   { id: 'body', label: 'Body', href: bodyHref, Icon: BodyIcon, match: ['body'] },
   { id: 'play', label: 'Play', href: playHref, Icon: PlayIcon, match: ['play'] },
   { id: 'progress', label: 'Progress', href: progressHref, Icon: ChartIcon, match: ['progress'] },
@@ -15,16 +16,18 @@ export function Header({ route }) {
     <header className="topbar">
       <div className="wrap topbar__inner">
         <a className="brand" href={homeHref}>
-          <Owl size={38} label="" />
+          <Owl size={36} label="" />
           <span>GFS</span>
         </a>
         <nav className="topnav" aria-label="Main">
-          {NAV.map(({ id, label, href, match }) => (
+          {NAV.map(({ id, label, href, Icon, match }) => (
             <a key={id} href={href} className={match.includes(route.name) ? 'is-active' : undefined}>
+              <Icon />
               {label}
             </a>
           ))}
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );
@@ -47,8 +50,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
-        <p>Recordings: Microsoft Edge text-to-speech (Ava, Katja, Denise, Elvira).</p>
-        <p>New words are added every day.</p>
+        <p>Recordings: Microsoft Edge text-to-speech.</p>
       </div>
     </footer>
   );

@@ -1,65 +1,65 @@
 import { useEffect } from 'react';
-import { days, totalWords } from '../data/index.js';
-import { dayHref } from '../lib/router.js';
+import { units, allLessons } from '../data/lessons.js';
 import { useProgress } from '../lib/progress.js';
-import Owl from '../components/Owl.jsx';
-import { CheckIcon } from '../components/Icons.jsx';
+import { FlameIcon } from '../components/Icons.jsx';
 
 export default function Progress() {
-  const { isLearned, streak } = useProgress();
+  const { done, isDone, streak } = useProgress();
   useEffect(() => {
     document.title = 'Progress · GFS';
   }, []);
 
-  const learnedDays = days.filter((d) => isLearned(d.day));
-  const words = learnedDays.reduce((n, d) => n + d.words.length, 0);
-  const numbers = learnedDays.reduce((n, d) => n + (d.numbers?.length || 0), 0);
-  const share = totalWords ? Math.round((words / totalWords) * 100) : 0;
+  const finished = allLessons.filter((l) => isDone(l.id));
+  const words = finished.reduce((n, l) => n + l.items.length, 0);
+  const scores = finished.map((l) => done[l.id].score).filter((s) => typeof s === 'number');
+  const average = scores.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100) : null;
 
   return (
     <main className="wrap page">
       <header className="page-head">
-        <p className="eyebrow">Progress</p>
-        <h1>What you've learned so far.</h1>
-        <p className="muted">Saved on this device only. Mark a day as learned on its page.</p>
+        <h1>Progress</h1>
+        <p className="muted">Saved in this browser only.</p>
       </header>
 
       <section className="stats">
-        <div className="stat card">
-          <span className="stat__value">{learnedDays.length}</span>
-          <span className="muted">of {days.length} days learned</span>
+        <div className="stat stat--flame">
+          <FlameIcon />
+          <span className="stat__value">{streak}</span>
+          <span className="muted">{streak === 1 ? 'day' : 'days'} in a row</span>
         </div>
-        <div className="stat card">
+        <div className="stat">
+          <span className="stat__value">{finished.length}</span>
+          <span className="muted">of {allLessons.length} lessons</span>
+        </div>
+        <div className="stat">
           <span className="stat__value">{words}</span>
-          <span className="muted">of {totalWords} words</span>
-          <span className="meter" aria-hidden="true">
-            <span style={{ width: `${share}%` }} />
-          </span>
+          <span className="muted">words and numbers practised</span>
         </div>
-        <div className="stat card">
-          <span className="stat__value">{numbers}</span>
-          <span className="muted">numbers</span>
-        </div>
-        <div className="stat card stat--owl">
-          <Owl size={64} label="" />
-          <span>
-            <span className="stat__value">{streak}</span>
-            <span className="muted"> {streak === 1 ? 'day' : 'days'} in a row</span>
-          </span>
+        <div className="stat">
+          <span className="stat__value">{average === null ? '–' : `${average}%`}</span>
+          <span className="muted">right first time</span>
         </div>
       </section>
 
-      <h2 className="section-title">Days</h2>
-      <ul className="daygrid">
-        {days.map((d) => (
-          <li key={d.day}>
-            <a className={`daychip${isLearned(d.day) ? ' is-done' : ''}`} href={dayHref(d.day)}>
-              {isLearned(d.day) ? <CheckIcon /> : null}
-              Day {d.day}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <section>
+        <h2 className="section-title">Units</h2>
+        <ul className="unitbars">
+          {units.map((u) => {
+            const n = u.lessons.filter((l) => isDone(l.id)).length;
+            return (
+              <li key={u.id} className="unitbar">
+                <span className="unitbar__name">{u.title}</span>
+                <span className="meter" aria-hidden="true">
+                  <span style={{ width: `${(n / u.lessons.length) * 100}%` }} />
+                </span>
+                <span className="muted unitbar__count">
+                  {n}/{u.lessons.length}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </main>
   );
 }

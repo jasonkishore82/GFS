@@ -1,9 +1,10 @@
 import { useRoute } from './lib/router.js';
 import { LanguageProvider } from './lib/language.jsx';
 import { Footer, Header, TabBar } from './components/AppShell.jsx';
-import Timeline from './pages/Timeline.jsx';
+import Learn from './pages/Learn.jsx';
+import Lesson from './pages/Lesson.jsx';
 import Day from './pages/Day.jsx';
-import Cards from './pages/Cards.jsx';
+import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
 import Body from './pages/Body.jsx';
 import Progress from './pages/Progress.jsx';
@@ -13,8 +14,8 @@ function Page({ route }) {
   switch (route.name) {
     case 'day':
       return <Day number={route.day} />;
-    case 'cards':
-      return <Cards />;
+    case 'words':
+      return <Words />;
     case 'section':
       return <Section id={route.section} />;
     case 'body':
@@ -24,7 +25,7 @@ function Page({ route }) {
     case 'play':
       return <Play />;
     default:
-      return <Timeline />;
+      return <Learn />;
   }
 }
 
@@ -32,12 +33,16 @@ export default function App() {
   const route = useRoute();
   return (
     <LanguageProvider>
-      <div className="app">
-        <Header route={route} />
-        <Page route={route} />
-        <Footer />
-        <TabBar route={route} />
-      </div>
+      {route.name === 'lesson' ? (
+        <Lesson key={route.lesson} id={route.lesson} />
+      ) : (
+        <div className="app">
+          <Header route={route} />
+          <Page route={route} />
+          <Footer />
+          <TabBar route={route} />
+        </div>
+      )}
     </LanguageProvider>
   );
 }

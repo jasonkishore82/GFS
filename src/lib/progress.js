@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-// Which days are marked as learned, kept on this device only.
-// Stored as { "3": "2026-12-22", ... }: day number to the local date it was marked.
-const KEY = 'gfs-learned';
+// Finished lessons, kept on this device only: { "d3-2": { date: "2026-12-22", score: 0.9 } }.
+const KEY = 'gfs-lessons';
 const EVENT = 'gfs-progress';
 
 function read() {
@@ -13,16 +12,24 @@ function read() {
   }
 }
 
-function today() {
-  const d = new Date();
+export function localDate(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-export function useProgress() {
-  const [learned, setLearned] = useState(read);
+export function saveLesson(id, score) {
+  const next = { ...read(), [id]: { date: localDate(), score } };
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // Storage blocked: the result lasts for this visit only.
+  }
+  window.dispatchEvent(new Event(EVENT));
+}
 
+export function useProgress() {
+  const [done, setDone] = useState(read);
   useEffect(() => {
-    const sync = () => setLearned(read());
+    const sync = () => setDone(read());
     window.addEventListener(EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {
@@ -30,32 +37,18 @@ export function useProgress() {
       window.removeEventListener('storage', sync);
     };
   }, []);
-
-  const toggle = useCallback((day) => {
-    const next = { ...read() };
-    if (next[day]) delete next[day];
-    else next[day] = today();
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {
-      // Storage blocked: the change lasts for this visit only.
-    }
-    setLearned(next);
-    window.dispatchEvent(new Event(EVENT));
-  }, []);
-
-  return { learned, toggle, isLearned: (day) => Boolean(learned[day]), streak: streakOf(learned) };
+  const isDone = useCallback((id) => Boolean(done[id]), [done]);
+  return { done, isDone, streak: streakOf(done) };
 }
 
-// Days in a row, ending today or yesterday, on which at least one day was marked learned.
-export function streakOf(learned) {
-  const dates = new Set(Object.values(learned));
+// Days in a row, ending today or yesterday, with at least one finished lesson.
+export function streakOf(done) {
+  const dates = new Set(Object.values(done).map((d) => d.date));
   if (!dates.size) return 0;
   const cursor = new Date();
-  const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  if (!dates.has(fmt(cursor))) cursor.setDate(cursor.getDate() - 1);
+  if (!dates.has(localDate(cursor))) cursor.setDate(cursor.getDate() - 1);
   let count = 0;
-  while (dates.has(fmt(cursor))) {
+  while (dates.has(localDate(cursor))) {
     count += 1;
     cursor.setDate(cursor.getDate() - 1);
   }

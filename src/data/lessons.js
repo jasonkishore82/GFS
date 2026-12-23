@@ -1,0 +1,67 @@
+import { days, formatDate, sections } from './index.js';
+
+// Everything on the Learn path is a lesson of up to five words (or ten numbers).
+// Units come from the day files first, then from the topic sections, so new days and new
+// section words turn into new lessons without any code change.
+const SIZE = 5;
+
+function chunk(list, size) {
+  const out = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+const dayUnits = days.map((day) => {
+  const wordLessons = chunk(day.words, SIZE).map((items, i) => ({
+    id: `d${day.day}-${i + 1}`,
+    title: `Words ${i * SIZE + 1}–${i * SIZE + items.length}`,
+    kind: 'words',
+    items,
+  }));
+  const numberLessons = day.numbers?.length
+    ? [
+        {
+          id: `d${day.day}-n`,
+          title: `Numbers ${day.numbers[0].value}–${day.numbers[day.numbers.length - 1].value}`,
+          kind: 'numbers',
+          items: day.numbers,
+        },
+      ]
+    : [];
+  return {
+    id: `day-${day.day}`,
+    title: `Day ${day.day}`,
+    subtitle: formatDate(day.date, 'short'),
+    day: day.day,
+    lessons: [...wordLessons, ...numberLessons],
+  };
+});
+
+const topicUnits = sections
+  .filter((s) => s.kind !== 'numbers')
+  .map((s) => ({
+    id: `topic-${s.id}`,
+    title: s.title,
+    subtitle: `${s.count} words`,
+    section: s.id,
+    lessons: chunk(s.words, SIZE).map((items, i) => ({
+      id: `t-${s.id}-${i + 1}`,
+      title: `Part ${i + 1}`,
+      kind: 'words',
+      items,
+    })),
+  }));
+
+export const units = [...dayUnits, ...topicUnits];
+export const dayUnitCount = dayUnits.length;
+
+const byId = new Map();
+units.forEach((unit, u) =>
+  unit.lessons.forEach((lesson, l) => byId.set(lesson.id, { ...lesson, unit, unitIndex: u, lessonIndex: l })),
+);
+
+export function getLesson(id) {
+  return byId.get(id) || null;
+}
+
+export const allLessons = [...byId.values()];

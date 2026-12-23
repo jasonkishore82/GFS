@@ -23,16 +23,15 @@ export default function Play() {
   }, []);
   return (
     <main className="wrap page">
-      <section className="hello card">
+      <section className="hello">
         <div className="hello__text">
-          <p className="eyebrow">Play</p>
-          <h1>A day with Finneas.</h1>
+          <h1>Play</h1>
           <p className="muted">
             Each room of the day will be a level: explore it, find each object by ear, then name it. This section isn't
             playable yet.
           </p>
-          <a className="button button--quiet" href={homeHref}>
-            Back to the timeline
+          <a className="btn btn--ghost" href={homeHref}>
+            Back to lessons
           </a>
         </div>
         <figure className="hello__owl">
@@ -42,7 +41,7 @@ export default function Play() {
       <h2 className="section-title">Planned levels</h2>
       <ol className="levels">
         {LEVELS.map((name, i) => (
-          <li key={name} className="card">
+          <li key={name}>
             <span className="path__badge">{i + 1}</span>
             {name}
           </li>

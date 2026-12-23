@@ -174,6 +174,15 @@ Finneas is the GFS owl. He is a flat 2D vector drawn in `src/components/Owl.jsx`
 palette, with a slow blink and head tilt, and appears on the home page and in the header. `npm run doodles` also
 writes `public/doodles/finneas.png` and the site icon, `public/favicon.svg`, from the same drawing.
 
+## Lessons
+
+The Learn page (`#/`) turns everything into lessons on one path. Each day is a unit with lessons of five words
+plus one numbers lesson, and each topic section is a unit after the days (`src/data/lessons.js`). A lesson
+(`#/lesson/<id>`) first shows each new word with its drawing and recording, then asks one question per word: pick
+the picture, pick the word for a picture, or pick what you hear. A wrong answer comes back at the end. Finished
+lessons and the streak are kept in the browser only. New day words and section words become new lessons with no
+code change. The site is white by default, with a dark mode switch in the header.
+
 ## Sections
 
 Besides the daily timeline, the site has word cards by topic, a Parts of the body page and a Progress page. Each
@@ -197,6 +206,9 @@ section is one file in `src/data/sections/`:
 - `body.json` also has `points`: where each part sits on the figure, as `[x, y, side]` on a 400 × 400 grid.
 
 To put a new day word into a topic section, add its English word to that section's `fromDays`.
+
+Each topic also has its own tab in the Daily Vocabulary sheet (Animals, Birds, Family members, Verbs, Colours,
+Adjectives, Parts of the body), with English, German, French, Spanish and the day the word came from.
 
 The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.

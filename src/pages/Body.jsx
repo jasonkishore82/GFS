@@ -57,8 +57,7 @@ export default function Body() {
     <main className="wrap page">
       <header className="page-head page-head--bar">
         <div>
-          <p className="eyebrow">Parts of the body</p>
-          <h1>Point, read, listen.</h1>
+          <h1>Parts of the body</h1>
           <p className="muted">
             {parts.length} parts in {target.english}. Tap a label to hear it.
           </p>

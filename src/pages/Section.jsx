@@ -16,7 +16,7 @@ export default function Section({ id }) {
       <main className="wrap page">
         <h1>There's no section called “{id}”.</h1>
         <a className="link" href={cardsHref}>
-          See all word cards
+          See all topics
         </a>
       </main>
     );
@@ -26,13 +26,13 @@ export default function Section({ id }) {
   return (
     <main className="wrap page">
       <a className="back" href={cardsHref}>
-        <ArrowLeft /> Word cards
+        <ArrowLeft /> Words
       </a>
       <header className="page-head page-head--bar">
         <div>
           <h1>{section.title}</h1>
           <p className="muted">
-            {section.blurb} {items.length} {section.kind === 'numbers' ? 'numbers' : 'words'}. Tap a card to hear it.
+            {items.length} {section.kind === 'numbers' ? 'numbers' : 'words'}. Tap a card to hear it.
           </p>
         </div>
         <LanguagePill />

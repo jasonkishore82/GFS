@@ -34,8 +34,8 @@ export const K = {
   shadow: 'rgba(38,43,99,0.10)',
 };
 
-export const P = ({ d, f, o, className, style }) => (
-  <path d={d} fill={f} opacity={o} className={className} style={style} />
+export const P = ({ d, f, o, className, style, fillRule }) => (
+  <path d={d} fill={f} fillRule={fillRule} opacity={o} className={className} style={style} />
 );
 
 export const C = ({ x, y, r, f, o, className, style }) => (

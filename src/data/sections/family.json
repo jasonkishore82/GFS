@@ -43,6 +43,160 @@
       "fr": "la fille",
       "es": "la hija",
       "icon": "daughter"
+    },
+    {
+      "en": "uncle",
+      "de": "der Onkel",
+      "fr": "l'oncle (m)",
+      "es": "el tío",
+      "icon": "uncle"
+    },
+    {
+      "en": "aunt",
+      "de": "die Tante",
+      "fr": "la tante",
+      "es": "la tía",
+      "icon": "aunt"
+    },
+    {
+      "en": "cousin",
+      "de": "der Cousin / die Cousine",
+      "fr": "le cousin / la cousine",
+      "es": "el primo / la prima",
+      "icon": "cousin"
+    },
+    {
+      "en": "nephew",
+      "de": "der Neffe",
+      "fr": "le neveu",
+      "es": "el sobrino",
+      "icon": "nephew"
+    },
+    {
+      "en": "niece",
+      "de": "die Nichte",
+      "fr": "la nièce",
+      "es": "la sobrina",
+      "icon": "niece"
+    },
+    {
+      "en": "grandson",
+      "de": "der Enkel",
+      "fr": "le petit-fils",
+      "es": "el nieto",
+      "icon": "grandson"
+    },
+    {
+      "en": "granddaughter",
+      "de": "die Enkelin",
+      "fr": "la petite-fille",
+      "es": "la nieta",
+      "icon": "granddaughter"
+    },
+    {
+      "en": "husband",
+      "de": "der Ehemann",
+      "fr": "le mari",
+      "es": "el esposo",
+      "icon": "husband"
+    },
+    {
+      "en": "wife",
+      "de": "die Ehefrau",
+      "fr": "la femme",
+      "es": "la esposa",
+      "icon": "wife"
+    },
+    {
+      "en": "father-in-law",
+      "de": "der Schwiegervater",
+      "fr": "le beau-père",
+      "es": "el suegro",
+      "icon": "father-in-law"
+    },
+    {
+      "en": "mother-in-law",
+      "de": "die Schwiegermutter",
+      "fr": "la belle-mère",
+      "es": "la suegra",
+      "icon": "mother-in-law"
+    },
+    {
+      "en": "brother-in-law",
+      "de": "der Schwager",
+      "fr": "le beau-frère",
+      "es": "el cuñado",
+      "icon": "brother-in-law"
+    },
+    {
+      "en": "sister-in-law",
+      "de": "die Schwägerin",
+      "fr": "la belle-sœur",
+      "es": "la cuñada",
+      "icon": "sister-in-law"
+    },
+    {
+      "en": "son-in-law",
+      "de": "der Schwiegersohn",
+      "fr": "le gendre",
+      "es": "el yerno",
+      "icon": "son-in-law"
+    },
+    {
+      "en": "daughter-in-law",
+      "de": "die Schwiegertochter",
+      "fr": "la belle-fille",
+      "es": "la nuera",
+      "icon": "daughter-in-law"
+    },
+    {
+      "en": "stepfather",
+      "de": "der Stiefvater",
+      "fr": "le beau-père",
+      "es": "el padrastro",
+      "icon": "stepfather"
+    },
+    {
+      "en": "stepmother",
+      "de": "die Stiefmutter",
+      "fr": "la belle-mère",
+      "es": "la madrastra",
+      "icon": "stepmother"
+    },
+    {
+      "en": "twin",
+      "de": "der Zwilling",
+      "fr": "le jumeau / la jumelle",
+      "es": "el gemelo / la gemela",
+      "icon": "twin"
+    },
+    {
+      "en": "great-grandfather",
+      "de": "der Urgroßvater",
+      "fr": "l'arrière-grand-père (m)",
+      "es": "el bisabuelo",
+      "icon": "great-grandfather"
+    },
+    {
+      "en": "great-grandmother",
+      "de": "die Urgroßmutter",
+      "fr": "l'arrière-grand-mère (f)",
+      "es": "la bisabuela",
+      "icon": "great-grandmother"
+    },
+    {
+      "en": "godfather",
+      "de": "der Pate",
+      "fr": "le parrain",
+      "es": "el padrino",
+      "icon": "godfather"
+    },
+    {
+      "en": "godmother",
+      "de": "die Patin",
+      "fr": "la marraine",
+      "es": "la madrina",
+      "icon": "godmother"
     }
   ]
 }

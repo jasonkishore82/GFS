@@ -12,8 +12,9 @@ import day4 from './flat/day4.jsx';
 import day5 from './flat/day5.jsx';
 import day6 from './flat/day6.jsx';
 import extra from './flat/extra.jsx';
+import family2 from './flat/family2.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2 };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

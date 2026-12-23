@@ -325,7 +325,7 @@ ol {
   gap: var(--s4);
 }
 
-.page-head--bar > div {
+.page-head--bar > div:not(.pill) {
   display: grid;
   gap: var(--s2);
   max-width: 600px;
@@ -395,6 +395,10 @@ ol {
   justify-content: flex-start;
   width: 50%;
   padding-right: var(--s5);
+}
+
+.path__step + .path__step {
+  margin-top: -40px;
 }
 
 .path__step.is-right {
@@ -473,7 +477,8 @@ ol {
   }
 
   .path__step,
-  .path__step.is-right {
+  .path__step.is-right,
+  .path__step + .path__step {
     width: 100%;
     margin: 0;
     padding: 0;

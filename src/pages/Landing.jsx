@@ -1,5 +1,6 @@
 import { days, formatDate } from '../data/index.js';
 import { dayHref } from '../lib/router.js';
+import Owl from '../components/Owl.jsx';
 
 function preview(day) {
   const words = day.words.slice(0, 6).map((w) => w.en);
@@ -10,10 +11,16 @@ export default function Landing() {
   return (
     <main className="page landing">
       <section className="intro">
-        <h1>Twenty words a day in German, French and Spanish.</h1>
-        <p>
-          Each word comes with its English meaning, a drawing and a recording. Tap a word on a day's page to hear it.
-        </p>
+        <div className="intro__text">
+          <h1>Twenty words a day in German, French and Spanish.</h1>
+          <p>
+            Each word comes with its English meaning, a drawing and a recording. Tap a word on a day's page to hear it.
+          </p>
+        </div>
+        <figure className="mascot">
+          <Owl size={168} />
+          <figcaption>Finneas</figcaption>
+        </figure>
       </section>
 
       <section className="contents" aria-labelledby="days-heading">

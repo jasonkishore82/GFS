@@ -1,0 +1,74 @@
+{
+  "title": "Birds",
+  "order": 2,
+  "blurb": "Birds from the garden, the farm and the water.",
+  "cover": "bird-parrot",
+  "fromDays": [
+    "bird"
+  ],
+  "words": [
+    {
+      "en": "owl",
+      "de": "die Eule",
+      "fr": "le hibou",
+      "es": "el búho",
+      "icon": "animal-owl"
+    },
+    {
+      "en": "penguin",
+      "de": "der Pinguin",
+      "fr": "le pingouin",
+      "es": "el pingüino",
+      "icon": "animal-penguin"
+    },
+    {
+      "en": "duck",
+      "de": "die Ente",
+      "fr": "le canard",
+      "es": "el pato",
+      "icon": "bird-duck"
+    },
+    {
+      "en": "chicken",
+      "de": "das Huhn",
+      "fr": "la poule",
+      "es": "la gallina",
+      "icon": "bird-chicken"
+    },
+    {
+      "en": "parrot",
+      "de": "der Papagei",
+      "fr": "le perroquet",
+      "es": "el loro",
+      "icon": "bird-parrot"
+    },
+    {
+      "en": "eagle",
+      "de": "der Adler",
+      "fr": "l'aigle (m)",
+      "es": "el águila",
+      "icon": "bird-eagle"
+    },
+    {
+      "en": "swan",
+      "de": "der Schwan",
+      "fr": "le cygne",
+      "es": "el cisne",
+      "icon": "bird-swan"
+    },
+    {
+      "en": "flamingo",
+      "de": "der Flamingo",
+      "fr": "le flamant",
+      "es": "el flamenco",
+      "icon": "bird-flamingo"
+    },
+    {
+      "en": "peacock",
+      "de": "der Pfau",
+      "fr": "le paon",
+      "es": "el pavo real",
+      "icon": "bird-peacock"
+    }
+  ]
+}

@@ -143,5 +143,20 @@
   "animal-turtle",
   "animal-whale",
   "animal-dolphin",
-  "animal-crocodile"
+  "animal-crocodile",
+  "bird-duck",
+  "bird-chicken",
+  "bird-parrot",
+  "bird-eagle",
+  "bird-swan",
+  "bird-flamingo",
+  "bird-peacock",
+  "orange",
+  "pink",
+  "purple",
+  "grey",
+  "grandmother",
+  "grandfather",
+  "son",
+  "daughter"
 ]

@@ -1,0 +1,19 @@
+{
+  "title": "Adjectives",
+  "order": 6,
+  "blurb": "Words that describe: big, small, hot, cold.",
+  "cover": "happy",
+  "fromDays": [
+    "big",
+    "small",
+    "good",
+    "bad",
+    "new",
+    "old",
+    "hot",
+    "cold",
+    "happy",
+    "sad"
+  ],
+  "words": []
+}

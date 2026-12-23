@@ -96,8 +96,8 @@ with the same voices (Katja, Denise, Elvira, Ava) on the next publish.
 
 ## 3. Design system
 
-**Style.** Flat 2D vector, like Finneas: flat shapes, a small palette, crisp navy lines, no gradients and
-no pencil wobble. Every drawing, including drawings for future words, follows this style.
+**Style.** Flat 2D vector, like Finneas: solid flat shapes (circles, rounded rectangles, arcs, polygons) in a
+small palette, shading only as hard-edged colour blocks, no outlines, no gradients and no pencil wobble. Every drawing, including drawings for future words, follows this style.
 
 **Colours.**
 

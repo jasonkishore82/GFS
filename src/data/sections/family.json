@@ -1,0 +1,48 @@
+{
+  "title": "Family members",
+  "order": 3,
+  "blurb": "The people closest to you.",
+  "cover": "family",
+  "fromDays": [
+    "family",
+    "mother",
+    "father",
+    "sister",
+    "brother",
+    "child",
+    "baby",
+    "man",
+    "woman",
+    "friend"
+  ],
+  "words": [
+    {
+      "en": "grandmother",
+      "de": "die Großmutter",
+      "fr": "la grand-mère",
+      "es": "la abuela",
+      "icon": "grandmother"
+    },
+    {
+      "en": "grandfather",
+      "de": "der Großvater",
+      "fr": "le grand-père",
+      "es": "el abuelo",
+      "icon": "grandfather"
+    },
+    {
+      "en": "son",
+      "de": "der Sohn",
+      "fr": "le fils",
+      "es": "el hijo",
+      "icon": "son"
+    },
+    {
+      "en": "daughter",
+      "de": "die Tochter",
+      "fr": "la fille",
+      "es": "la hija",
+      "icon": "daughter"
+    }
+  ]
+}

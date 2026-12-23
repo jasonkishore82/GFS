@@ -125,21 +125,22 @@ Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `e
 
 Available `icon` ids:
 
-`hello`, `goodbye`, `thank-you`, `please`, `yes`, `no`, `water`, `bread`, `house`, `friend`, `family`,
-`book`, `school`, `work`, `food`, `morning`, `night`, `today`, `tomorrow`, `cat`, `dog`, `mother`, `father`, `to-eat`, `to-drink`, `red`, `big`,
-`small`, `to-go`, `car`, `blue`, `sister`, `brother`, `hand`, `to-sleep`, `green`, `apple`, `head`, `to-come`, `good`, `bad`, `yellow`, `milk`, `eye`, `to-see`, `white`, `black`, `coffee`, `to-speak`, `new`, `old`, `tea`, `egg`, `mouth`, `nose`, `to-read`, `to-write`, `door`, `window`, `table`, `chair`, `bed`, `city`, `street`, `to-buy`, `train`, `bus`, `airport`, `hotel`, `money`, `time`, `day`, `week`, `year`, `hot`, `cold`, `happy`, `sad`, `to-want`, `to-have`, `to-be`, `to-do`, `to-know`, `to-give`, `to-take`, `child`, `man`, `woman`, `teacher`, `doctor`, `sun`, `rain`, `tree`, `flower`, `fish`, `bird`, `foot`, `key`, `to-run`, `phone`, `cheese`, `ear`, `to-listen`, `brown`, `cake`, `kitchen`, `lamp`, `shop`, `to-open`, `bag`, `ticket`, `bicycle`, `boat`, `month`, `to-love`, `snow`, `moon`, `star`, `to-help`, `baby`
+`hello`, `goodbye`, `thank-you`, `please`, `yes`, `no`, `water`, `bread`, `house`, `friend`, `family`, `book`, `school`, `work`, `food`, `morning`, `night`, `today`, `tomorrow`, `cat`, `dog`, `mother`, `father`, `to-eat`, `to-drink`, `red`, `big`, `small`, `to-go`, `car`, `blue`, `sister`, `brother`, `hand`, `to-sleep`, `green`, `apple`, `head`, `to-come`, `good`, `bad`, `yellow`, `milk`, `eye`, `to-see`, `white`, `black`, `coffee`, `to-speak`, `new`, `old`, `tea`, `egg`, `mouth`, `nose`, `to-read`, `to-write`, `door`, `window`, `table`, `chair`, `bed`, `city`, `street`, `to-buy`, `train`, `bus`, `airport`, `hotel`, `money`, `time`, `day`, `week`, `year`, `hot`, `cold`, `happy`, `sad`, `to-want`, `to-have`, `to-be`, `to-do`, `to-know`, `to-give`, `to-take`, `child`, `man`, `woman`, `teacher`, `doctor`, `sun`, `rain`, `tree`, `flower`, `fish`, `bird`, `foot`, `key`, `to-run`, `phone`, `cheese`, `ear`, `to-listen`, `brown`, `cake`, `kitchen`, `lamp`, `shop`, `to-open`, `bag`, `ticket`, `bicycle`, `boat`, `month`, `to-love`, `snow`, `moon`, `star`, `to-help`, `baby`, `animal-cat`, `animal-dog`, `animal-rabbit`, `animal-hamster`, `animal-hedgehog`, `animal-panda`, `animal-penguin`, `animal-owl`, `animal-squirrel`, `animal-deer`, `animal-fox`, `animal-raccoon`, `animal-bear`, `animal-koala`, `animal-cow`, `animal-pig`, `animal-sheep`, `animal-tiger`, `animal-elephant`, `animal-giraffe`, `animal-frog`, `animal-turtle`, `animal-whale`, `animal-dolphin`, `animal-crocodile`, `bird-duck`, `bird-chicken`, `bird-parrot`, `bird-eagle`, `bird-swan`, `bird-flamingo`, `bird-peacock`, `orange`, `pink`, `purple`, `grey`, `grandmother`, `grandfather`, `son`, `daughter`
 
 A word without an `icon`, or with an id that is not in this list, shows a plain tile with its first letter, so a
 missing drawing never breaks the page.
 
-Drawings use a **flat 2D vector style**, the same as Finneas the owl: flat colour shapes from a small palette
-(the `SPOTS` list) with crisp navy lines, on a 96 × 96 grid in `src/illustrations/index.jsx`. New drawings,
-including those for future words, should keep to this style. Each drawing is drawn twice: a colour pass that fills
-shapes marked `f`, `fo`, `f2`, `f3` or `fp` (spot colour, no outline, second colour, third colour, white), and a
-line pass on top that draws every shape except `fo` as a navy line. Moving parts
-use an `a-*` class (for example `a-wave`, `a-steam`, `a-tail`) defined in `src/styles.css`; animations run only
-while a doodle is on screen and are off for people who ask their device for reduced motion. To add a drawing,
-add it to that file and its id to `src/illustrations/ids.json`.
+Drawings use a **flat 2D vector style**, the same as Finneas the owl: solid shapes only (circles, rounded
+rectangles, arcs and simple polygons) in the palette `K` from `src/illustrations/flat/kit.jsx`, on a 96 × 96 grid.
+There are **no outlines**, no sketchy or wobbly lines and no gradients. Shading is a hard-edged block of a darker
+colour or a see-through navy, and only a few small details (a whisker, a stitch) use a thin line. Every new drawing,
+including those for future words, keeps to this style. The drawings live in `src/illustrations/flat/`: `day1.jsx`
+to `day6.jsx` for the day words, `animals.jsx` for the Animals section and `extra.jsx` for other section words. Each
+file exports an object of `id: <svg elements>`; `kit.jsx` has helpers (`C` circle, `R` rounded rectangle, `P` path,
+`E` ellipse, `Bust` for a person). Moving parts sit in a `<g>` with an `a-*` class (for example `a-wave`, `a-steam`,
+`a-tail`) defined in `src/styles/doodles.css`; animations run only while a drawing is on screen and are off for
+people who ask their device for reduced motion. To add a drawing, add it to one of those files (or a new one
+imported in `src/illustrations/index.jsx`) and its id to `src/illustrations/ids.json`.
 
 `npm run doodles` renders every drawing as a still PNG to `public/doodles/<id>.png` (240 px wide, transparent
 background) and lists the ids in `public/doodles/index.json`. The site then serves them at
@@ -173,18 +174,49 @@ Finneas is the GFS owl. He is a flat 2D vector drawn in `src/components/Owl.jsx`
 palette, with a slow blink and head tilt, and appears on the home page and in the header. `npm run doodles` also
 writes `public/doodles/finneas.png` and the site icon, `public/favicon.svg`, from the same drawing.
 
+## Sections
+
+Besides the daily timeline, the site has word cards by topic, a Parts of the body page and a Progress page. Each
+section is one file in `src/data/sections/`:
+
+```json
+{
+  "title": "Colours",
+  "order": 5,
+  "blurb": "Every colour, from red to grey.",
+  "cover": "red",
+  "fromDays": ["red", "blue"],
+  "words": [{ "en": "pink", "de": "rosa", "fr": "rose", "es": "rosa", "icon": "pink" }]
+}
+```
+
+- `fromDays` lists English words taken from the day files, with their translations and drawings.
+- `words` holds words that are only in this section. They are recorded like day words.
+- `"auto": "verbs"` collects every day word that starts with "to ", and `"auto": "numbers"` every day number, so
+  new days fill those two sections by themselves.
+- `body.json` also has `points`: where each part sits on the figure, as `[x, y, side]` on a 400 × 400 grid.
+
+To put a new day word into a topic section, add its English word to that section's `fromDays`.
+
+The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
+("Mark as learned" on a day) is also kept on the device only.
+
+Play (`#/play`) is a placeholder for the game described in `GAME.md`; it isn't built yet.
+
 ## Project layout
 
 ```
 src/
   data/days/         one JSON file per lesson
-  data/index.js      loads every lesson file
-  illustrations/     the drawings and their ids
-  components/        doodle, word and number entries, masthead, footer
-  pages/             landing page and day page
-  lib/               languages, speech, routing
+  data/sections/     one JSON file per topic section
+  data/index.js      loads lessons and builds the sections
+  illustrations/     the flat drawings (flat/*.jsx) and their ids
+  components/        app shell, language pill, word card, body figure, Finneas
+  pages/             timeline, day, word cards, section, body, progress, play
+  lib/               languages, speech, routing, progress
+  styles/            app.css (layout and tokens), doodles.css (drawing animations)
 scripts/
   validate-days.mjs  lesson file checks
-  record_audio.py    Edge TTS recordings
-  render-doodles.mjs doodle PNGs for public/doodles
+  record_audio.py    Edge TTS recordings (days and sections)
+  render-doodles.mjs drawing PNGs for public/doodles
 ```

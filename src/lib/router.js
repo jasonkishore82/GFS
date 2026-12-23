@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react';
 
-// Hash-based routes (#/ and #/day/3) need no server configuration,
-// so the site works on any static host.
+// Hash-based routes need no server configuration, so the site works on any static host.
+//   #/              Learning Timeline
+//   #/day/3         a day
+//   #/cards         Word cards (all sections)
+//   #/cards/birds   one section
+//   #/body          Parts of the body
+//   #/progress      Progress
+//   #/play          Play (planned, see GAME.md)
 function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
-  const match = path.match(/^\/day\/(\d+)\/?$/);
-  if (match) return { name: 'day', day: Number(match[1]) };
-  const section = path.match(/^\/(animals)\/?$/);
-  if (section) return { name: 'section', section: section[1] };
+  let m = path.match(/^\/day\/(\d+)\/?$/);
+  if (m) return { name: 'day', day: Number(m[1]) };
+  m = path.match(/^\/cards\/([a-z-]+)\/?$/);
+  if (m) return m[1] === 'body' ? { name: 'body' } : { name: 'section', section: m[1] };
+  if (/^\/animals\/?$/.test(path)) return { name: 'section', section: 'animals' };
+  if (/^\/cards\/?$/.test(path)) return { name: 'cards' };
+  if (/^\/body\/?$/.test(path)) return { name: 'body' };
+  if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
+  if (/^\/play\/?$/.test(path)) return { name: 'play' };
   return { name: 'home' };
 }
 
@@ -24,6 +35,10 @@ export function useRoute() {
   return route;
 }
 
-export const dayHref = (n) => `#/day/${n}`;
 export const homeHref = '#/';
-export const sectionHref = (id) => `#/${id}`;
+export const dayHref = (n) => `#/day/${n}`;
+export const cardsHref = '#/cards';
+export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/cards/${id}`);
+export const bodyHref = '#/body';
+export const progressHref = '#/progress';
+export const playHref = '#/play';

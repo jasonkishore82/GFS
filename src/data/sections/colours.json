@@ -1,0 +1,45 @@
+{
+  "title": "Colours",
+  "order": 5,
+  "blurb": "Every colour, from red to grey.",
+  "cover": "red",
+  "fromDays": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "white",
+    "black",
+    "brown"
+  ],
+  "words": [
+    {
+      "en": "orange",
+      "de": "orange",
+      "fr": "orange",
+      "es": "naranja",
+      "icon": "orange"
+    },
+    {
+      "en": "pink",
+      "de": "rosa",
+      "fr": "rose",
+      "es": "rosa",
+      "icon": "pink"
+    },
+    {
+      "en": "purple",
+      "de": "lila",
+      "fr": "violet",
+      "es": "morado",
+      "icon": "purple"
+    },
+    {
+      "en": "grey",
+      "de": "grau",
+      "fr": "gris",
+      "es": "gris",
+      "icon": "grey"
+    }
+  ]
+}

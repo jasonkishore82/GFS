@@ -13,7 +13,7 @@
     "doodles": "node scripts/render-doodles.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

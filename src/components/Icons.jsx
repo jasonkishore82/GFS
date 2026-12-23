@@ -1,10 +1,10 @@
 const base = {
-  width: 18,
-  height: 18,
+  width: 22,
+  height: 22,
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.8,
+  strokeWidth: 2,
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
   'aria-hidden': true,
@@ -13,7 +13,7 @@ const base = {
 
 export function SpeakerIcon({ active = false }) {
   return (
-    <svg {...base}>
+    <svg {...base} width={18} height={18} strokeWidth={1.8}>
       <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none" />
       <path d="M15.5 9a4 4 0 0 1 0 6" />
       <path d="M18 6.5a7.5 7.5 0 0 1 0 11" opacity={active ? 1 : 0.45} />
@@ -21,18 +21,76 @@ export function SpeakerIcon({ active = false }) {
   );
 }
 
-export function ArrowLeft() {
+export function PathIcon() {
   return (
     <svg {...base}>
-      <path d="M19 12H5M11 6l-6 6 6 6" />
+      <circle cx="6" cy="5" r="2.5" />
+      <circle cx="18" cy="12" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <path d="M8.5 5.5 15.5 11M15.5 13 8.5 18.5" />
+    </svg>
+  );
+}
+
+export function CardsIcon() {
+  return (
+    <svg {...base}>
+      <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" />
+      <rect x="13" y="3.5" width="7.5" height="7.5" rx="2" />
+      <rect x="3.5" y="13" width="7.5" height="7.5" rx="2" />
+      <rect x="13" y="13" width="7.5" height="7.5" rx="2" />
+    </svg>
+  );
+}
+
+export function BodyIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="12" cy="4.5" r="2.5" />
+      <path d="M5 9h14M12 9v6M12 15l-3.5 6M12 15l3.5 6" />
+    </svg>
+  );
+}
+
+export function ChartIcon() {
+  return (
+    <svg {...base}>
+      <path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" />
+    </svg>
+  );
+}
+
+export function PlayIcon() {
+  return (
+    <svg {...base}>
+      <rect x="3" y="7" width="18" height="12" rx="4" />
+      <path d="M8 11v4M6 13h4" />
+      <circle cx="15.5" cy="12" r="1" fill="currentColor" />
+      <circle cx="17.5" cy="14.5" r="1" fill="currentColor" />
     </svg>
   );
 }
 
 export function ArrowRight() {
   return (
-    <svg {...base}>
+    <svg {...base} width={18} height={18}>
       <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function ArrowLeft() {
+  return (
+    <svg {...base} width={18} height={18}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function CheckIcon() {
+  return (
+    <svg {...base} width={18} height={18} strokeWidth={2.6}>
+      <path d="M5 12.5 10 17 19 7" />
     </svg>
   );
 }

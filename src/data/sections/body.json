@@ -1,0 +1,143 @@
+{
+  "title": "Parts of the body",
+  "order": 8,
+  "blurb": "Point to a part of the body to hear its name.",
+  "cover": "hand",
+  "page": "body",
+  "fromDays": [
+    "head",
+    "eye",
+    "ear",
+    "nose",
+    "mouth",
+    "hand",
+    "foot"
+  ],
+  "words": [
+    {
+      "en": "hair",
+      "de": "die Haare",
+      "fr": "les cheveux",
+      "es": "el pelo"
+    },
+    {
+      "en": "neck",
+      "de": "der Hals",
+      "fr": "le cou",
+      "es": "el cuello"
+    },
+    {
+      "en": "shoulder",
+      "de": "die Schulter",
+      "fr": "l'épaule (f)",
+      "es": "el hombro"
+    },
+    {
+      "en": "arm",
+      "de": "der Arm",
+      "fr": "le bras",
+      "es": "el brazo"
+    },
+    {
+      "en": "finger",
+      "de": "der Finger",
+      "fr": "le doigt",
+      "es": "el dedo"
+    },
+    {
+      "en": "stomach",
+      "de": "der Bauch",
+      "fr": "le ventre",
+      "es": "la barriga"
+    },
+    {
+      "en": "leg",
+      "de": "das Bein",
+      "fr": "la jambe",
+      "es": "la pierna"
+    },
+    {
+      "en": "knee",
+      "de": "das Knie",
+      "fr": "le genou",
+      "es": "la rodilla"
+    }
+  ],
+  "points": {
+    "hair": [
+      186,
+      30,
+      "l"
+    ],
+    "eye": [
+      188,
+      66,
+      "l"
+    ],
+    "nose": [
+      200,
+      77,
+      "l"
+    ],
+    "neck": [
+      200,
+      106,
+      "l"
+    ],
+    "stomach": [
+      200,
+      190,
+      "l"
+    ],
+    "hand": [
+      124,
+      246,
+      "l"
+    ],
+    "knee": [
+      183,
+      300,
+      "l"
+    ],
+    "head": [
+      224,
+      44,
+      "r"
+    ],
+    "ear": [
+      235,
+      68,
+      "r"
+    ],
+    "mouth": [
+      204,
+      88,
+      "r"
+    ],
+    "shoulder": [
+      254,
+      120,
+      "r"
+    ],
+    "arm": [
+      276,
+      176,
+      "r"
+    ],
+    "finger": [
+      278,
+      268,
+      "r"
+    ],
+    "leg": [
+      217,
+      330,
+      "r"
+    ],
+    "foot": [
+      222,
+      370,
+      "r"
+    ]
+  }
+}

@@ -14,6 +14,7 @@
       "fr": "l'infirmier / l'infirmière",
       "es": "el enfermero / la enfermera",
       "hi": "नर्स",
+      "ko": "간호사",
       "icon": "nurse"
     },
     {
@@ -22,6 +23,7 @@
       "fr": "le policier / la policière",
       "es": "el policía / la policía",
       "hi": "पुलिसवाला",
+      "ko": "경찰관",
       "icon": "police-officer"
     },
     {
@@ -30,6 +32,7 @@
       "fr": "le cuisinier / la cuisinière",
       "es": "el cocinero / la cocinera",
       "hi": "रसोइया",
+      "ko": "요리사",
       "icon": "cook"
     },
     {
@@ -38,6 +41,7 @@
       "fr": "l'agriculteur / l'agricultrice",
       "es": "el agricultor / la agricultora",
       "hi": "किसान",
+      "ko": "농부",
       "icon": "farmer"
     },
     {
@@ -46,6 +50,7 @@
       "fr": "le chauffeur / la chauffeuse",
       "es": "el conductor / la conductora",
       "hi": "चालक",
+      "ko": "운전기사",
       "icon": "driver"
     },
     {
@@ -54,6 +59,7 @@
       "fr": "le serveur / la serveuse",
       "es": "el camarero / la camarera",
       "hi": "वेटर",
+      "ko": "웨이터",
       "icon": "waiter"
     },
     {
@@ -62,6 +68,7 @@
       "fr": "l'ingénieur / l'ingénieure",
       "es": "el ingeniero / la ingeniera",
       "hi": "इंजीनियर",
+      "ko": "엔지니어",
       "icon": "engineer"
     },
     {
@@ -70,6 +77,7 @@
       "fr": "le pompier / la pompière",
       "es": "el bombero / la bombera",
       "hi": "दमकलकर्मी",
+      "ko": "소방관",
       "icon": "firefighter"
     },
     {
@@ -78,6 +86,7 @@
       "fr": "l'étudiant / l'étudiante",
       "es": "el estudiante / la estudiante",
       "hi": "छात्र",
+      "ko": "학생",
       "icon": "student"
     },
     {
@@ -86,6 +95,7 @@
       "fr": "l'artiste (m/f)",
       "es": "el artista / la artista",
       "hi": "कलाकार",
+      "ko": "예술가",
       "icon": "artist"
     },
     {
@@ -94,6 +104,7 @@
       "fr": "le pilote / la pilote",
       "es": "el piloto / la piloto",
       "hi": "पायलट",
+      "ko": "조종사",
       "icon": "pilot"
     },
     {
@@ -102,6 +113,7 @@
       "fr": "le dentiste / la dentiste",
       "es": "el dentista / la dentista",
       "hi": "दंत चिकित्सक",
+      "ko": "치과 의사",
       "icon": "dentist"
     },
     {
@@ -110,6 +122,7 @@
       "fr": "le mécanicien / la mécanicienne",
       "es": "el mecánico / la mecánica",
       "hi": "मिस्त्री",
+      "ko": "정비사",
       "icon": "mechanic"
     },
     {
@@ -118,6 +131,7 @@
       "fr": "le boulanger / la boulangère",
       "es": "el panadero / la panadera",
       "hi": "नानबाई",
+      "ko": "제빵사",
       "icon": "baker"
     },
     {
@@ -126,6 +140,7 @@
       "fr": "le coiffeur / la coiffeuse",
       "es": "el peluquero / la peluquera",
       "hi": "नाई",
+      "ko": "미용사",
       "icon": "hairdresser"
     },
     {
@@ -134,6 +149,7 @@
       "fr": "l'avocat / l'avocate",
       "es": "el abogado / la abogada",
       "hi": "वकील",
+      "ko": "변호사",
       "icon": "lawyer"
     },
     {
@@ -142,6 +158,7 @@
       "fr": "le scientifique / la scientifique",
       "es": "el científico / la científica",
       "hi": "वैज्ञानिक",
+      "ko": "과학자",
       "icon": "scientist"
     },
     {
@@ -150,6 +167,7 @@
       "fr": "le journaliste / la journaliste",
       "es": "el periodista / la periodista",
       "hi": "पत्रकार",
+      "ko": "기자",
       "icon": "journalist"
     },
     {
@@ -158,6 +176,7 @@
       "fr": "l'architecte (m/f)",
       "es": "el arquitecto / la arquitecta",
       "hi": "वास्तुकार",
+      "ko": "건축가",
       "icon": "architect"
     },
     {
@@ -166,6 +185,7 @@
       "fr": "le jardinier / la jardinière",
       "es": "el jardinero / la jardinera",
       "hi": "माली",
+      "ko": "정원사",
       "icon": "gardener"
     }
   ]

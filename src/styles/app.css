@@ -1116,6 +1116,9 @@ ol {
 .pill {
   position: relative;
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 4px;
   border-radius: 999px;
   background: var(--card);
@@ -1153,10 +1156,26 @@ ol {
   color: #fff;
 }
 
-@media (max-width: 420px) {
+.pill::-webkit-scrollbar {
+  display: none;
+}
+
+.pill__option {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
   .pill__option {
-    padding: 7px 11px;
-    font-size: 0.9rem;
+    padding: 7px 9px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .pill__option {
+    padding: 7px 7px;
+    font-size: 0.8rem;
   }
 }
 

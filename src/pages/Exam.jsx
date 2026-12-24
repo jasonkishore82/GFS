@@ -205,10 +205,10 @@ export default function Exam({ id }) {
 
       <footer className={`lesson__foot is-${tone}`}>
         <div className="lesson__footin">
-          {result === 'right' && language !== 'hi' && <p className="verdict">Correct</p>}
-          {result === 'right' && language === 'hi' && (
+          {result === 'right' && language !== 'hi' && language !== 'ko' && <p className="verdict">Correct</p>}
+          {result === 'right' && (language === 'hi' || language === 'ko') && (
             <p className="verdict">
-              <span>Correct:</span> <strong lang="hi">{answer}</strong>
+              <span>Correct:</span> <strong lang={language}>{answer}</strong>
             </p>
           )}
           {(result === 'article' || result === 'accents') && (

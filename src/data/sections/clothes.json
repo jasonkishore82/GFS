@@ -11,6 +11,7 @@
       "fr": "la chemise",
       "es": "la camisa",
       "hi": "कमीज़",
+      "ko": "셔츠",
       "icon": "shirt"
     },
     {
@@ -19,6 +20,7 @@
       "fr": "le t-shirt",
       "es": "la camiseta",
       "hi": "टी-शर्ट",
+      "ko": "티셔츠",
       "icon": "t-shirt"
     },
     {
@@ -27,6 +29,7 @@
       "fr": "le pantalon",
       "es": "los pantalones",
       "hi": "पतलून",
+      "ko": "바지",
       "icon": "trousers"
     },
     {
@@ -35,6 +38,7 @@
       "fr": "la robe",
       "es": "el vestido",
       "hi": "पोशाक",
+      "ko": "원피스",
       "icon": "dress"
     },
     {
@@ -43,6 +47,7 @@
       "fr": "la jupe",
       "es": "la falda",
       "hi": "स्कर्ट",
+      "ko": "치마",
       "icon": "skirt"
     },
     {
@@ -51,6 +56,7 @@
       "fr": "la veste",
       "es": "la chaqueta",
       "hi": "जैकेट",
+      "ko": "재킷",
       "icon": "jacket"
     },
     {
@@ -59,6 +65,7 @@
       "fr": "le manteau",
       "es": "el abrigo",
       "hi": "कोट",
+      "ko": "코트",
       "icon": "coat"
     },
     {
@@ -67,6 +74,7 @@
       "fr": "les chaussures",
       "es": "los zapatos",
       "hi": "जूते",
+      "ko": "신발",
       "icon": "shoes"
     },
     {
@@ -75,6 +83,7 @@
       "fr": "les chaussettes",
       "es": "los calcetines",
       "hi": "मोज़े",
+      "ko": "양말",
       "icon": "socks"
     },
     {
@@ -83,6 +92,7 @@
       "fr": "le chapeau",
       "es": "el sombrero",
       "hi": "टोपी",
+      "ko": "모자",
       "icon": "hat"
     },
     {
@@ -91,6 +101,7 @@
       "fr": "l'écharpe (f)",
       "es": "la bufanda",
       "hi": "दुपट्टा",
+      "ko": "목도리",
       "icon": "scarf"
     },
     {
@@ -99,6 +110,7 @@
       "fr": "les gants",
       "es": "los guantes",
       "hi": "दस्ताने",
+      "ko": "장갑",
       "icon": "gloves"
     },
     {
@@ -107,6 +119,7 @@
       "fr": "le pull",
       "es": "el jersey",
       "hi": "स्वेटर",
+      "ko": "스웨터",
       "icon": "sweater"
     },
     {
@@ -115,6 +128,7 @@
       "fr": "le short",
       "es": "los pantalones cortos",
       "hi": "निकर",
+      "ko": "반바지",
       "icon": "shorts"
     },
     {
@@ -123,6 +137,7 @@
       "fr": "les bottes",
       "es": "las botas",
       "hi": "बूट",
+      "ko": "부츠",
       "icon": "boots"
     },
     {
@@ -131,6 +146,7 @@
       "fr": "la ceinture",
       "es": "el cinturón",
       "hi": "बेल्ट",
+      "ko": "벨트",
       "icon": "belt"
     },
     {
@@ -139,6 +155,7 @@
       "fr": "la casquette",
       "es": "la gorra",
       "hi": "कैप",
+      "ko": "야구 모자",
       "icon": "cap"
     },
     {
@@ -147,6 +164,7 @@
       "fr": "le pyjama",
       "es": "el pijama",
       "hi": "पाजामा",
+      "ko": "잠옷",
       "icon": "pyjamas"
     }
   ]

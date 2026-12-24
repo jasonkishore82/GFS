@@ -2,7 +2,7 @@ import Doodle from './Doodle.jsx';
 import TermList from './TermList.jsx';
 import { getIllustration } from '../illustrations/index.jsx';
 
-// One word: its number, its doodle, and the word in five languages.
+// One word: its number, its doodle, and the word in six languages.
 export function WordEntry({ word, index }) {
   const hasDrawing = Boolean(getIllustration(word.icon));
   return (

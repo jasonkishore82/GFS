@@ -1,9 +1,9 @@
 # GFS
 
-Learn **G**erman, **F**rench and **S**panish, and Hindi, one word at a time.
+Learn **G**erman, **F**rench and **S**panish, and Hindi and Korean, one word at a time.
 
 GFS is a static React site for complete beginners. Each day is a lesson of word cards. Every card shows a small
-drawing on the left and the word in five languages on the right:
+drawing on the left and the word in six languages on the right:
 
 ```
 [drawing]   EN  hello
@@ -11,6 +11,7 @@ drawing on the left and the word in five languages on the right:
             FR  bonjour
             ES  hola
             HI  नमस्ते
+            KO  안녕하세요
 ```
 
 Tapping a row plays a recording of the word made with Edge TTS. If a recording is missing, the browser's own
@@ -55,8 +56,8 @@ After that, re-run the latest "Publish to GitHub Pages" run from the Actions tab
 
 Every word and number is recorded with [Edge TTS](https://pypi.org/project/edge-tts/) by
 `scripts/record_audio.py`, with a native voice per language: `en-US-AvaMultilingualNeural` (English),
-`de-DE-KatjaNeural` (German), `fr-FR-DeniseNeural` (French), `es-ES-ElviraNeural` (Spanish) and
-`hi-IN-SwaraNeural` (Hindi). One multilingual
+`de-DE-KatjaNeural` (German), `fr-FR-DeniseNeural` (French), `es-ES-ElviraNeural` (Spanish),
+`hi-IN-SwaraNeural` (Hindi) and `ko-KR-SunHiNeural` (Korean). One multilingual
 voice for everything was tried first, but the free Edge service does not accept a language tag for it, so it
 guessed each word's language and often read short words in English. Notes in brackets, such as `(f)`, are not spoken.
 
@@ -93,11 +94,11 @@ Each day is one JSON file in `src/data/days/`. The site picks up every file in t
   "day": 2,
   "date": "2026-12-21",
   "words": [
-    { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana", "hi": "सेब" },
-    { "en": "cat", "de": "die Katze", "fr": "le chat", "es": "el gato", "hi": "बिल्ली", "icon": "cat" }
+    { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana", "hi": "सेब", "ko": "사과" },
+    { "en": "cat", "de": "die Katze", "fr": "le chat", "es": "el gato", "hi": "बिल्ली", "ko": "고양이", "icon": "cat" }
   ],
   "numbers": [
-    { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once", "hi": "ग्यारह" }
+    { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once", "hi": "ग्यारह", "ko": "십일" }
   ]
 }
 ```
@@ -118,11 +119,13 @@ Each **word**:
 | `fr`   | yes      | French. Nouns include the article; add `(m)` or `(f)` after `l'`: `l'eau (f)`.     |
 | `es`   | yes      | Spanish. Nouns include the article: `el agua`, `la casa`.                          |
 | `hi`   | yes      | Hindi, in Hindi script: `पानी`, `घर`. No article. Two forms can be joined with ` / `. |
+| `ko`   | yes      | Korean (South Korea), in Hangul: `물`, `집`. Verbs and adjectives in the -다 form.   |
 | `icon` | no       | Id of a drawing from the list below. Leave it out when there is no drawing yet.    |
 
 Anything in brackets, such as `(f)`, is shown on the card but skipped when the word is read aloud.
 
-Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `en`, `de`, `fr`, `es`, `hi`, all required.
+Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `en`, `de`, `fr`, `es`, `hi`, `ko`, all required. Korean numbers are the
+Sino-Korean ones (일, 이, 삼).
 
 ### Drawings
 
@@ -206,7 +209,7 @@ section is one file in `src/data/sections/`:
   "blurb": "Every colour, from red to grey.",
   "cover": "red",
   "fromDays": ["red", "blue"],
-  "words": [{ "en": "pink", "de": "rosa", "fr": "rose", "es": "rosa", "hi": "गुलाबी", "icon": "pink" }]
+  "words": [{ "en": "pink", "de": "rosa", "fr": "rose", "es": "rosa", "hi": "गुलाबी", "ko": "분홍색", "icon": "pink" }]
 }
 ```
 
@@ -222,14 +225,14 @@ There are 21 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives,
 Professions, Food and drinks, Fruits and vegetables, Clothes, Weather and seasons, Days, months and time, Places in
 town, Transport and travel, Feelings and emotions, Sports and hobbies, School and office things, Home, kitchen and
 furniture, and Nature. Each one (apart from Numbers) also has its own tab in the Daily Vocabulary sheet, with
-English, German, French, Spanish, the day the word came from and Hindi (the last column, F), and a green line
-under its last word. The Words tab has Hindi in column F and the Numbers tab in column G.
+English, German, French, Spanish, the day the word came from, Hindi (column F) and Korean (column G), and a
+green line under its last word. The Words tab has Hindi and Korean in columns F and G, the Numbers tab in G and H.
 
 Professions are ink portraits with a small badge for the job (`badge` in `src/ink/people.js`, drawn in
 `src/illustrations/flat/badges.jsx`). Feelings are ink portraits with their own `mood`; the extra moods (angry,
 scared, worried, calm, bored, excited) are at the top of `src/ink/InkPortrait.jsx`.
 
-The language pill (German, French, Spanish, Hindi) is shared by every section and remembered on the device. Progress
+The language pill (German, French, Spanish, Hindi, Korean) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day), lesson results and assessment scores are kept on the device only, separately for
 each language (`gfs-lessons-de`, `gfs-lessons-hi` and so on), so a quiz taken in German doesn't count for Hindi.
 
@@ -245,7 +248,8 @@ first, in two forms:
   counts. A right word with a missing or wrong article, or with wrong accents, shows as "Almost" and isn't
   counted in the score.
   Hindi can be typed in Hindi script or in Roman letters (`billi` for बिल्ली); `src/lib/hindi.js` turns both
-  into a loose key, so `billee`, `ghar` and `ghara` all count. Hindi has no letter buttons and no article check.
+  into a loose key, so `billee`, `ghar` and `ghara` all count. Korean works the same way in Hangul or Roman letters
+  (`goyangi` for 고양이; `src/lib/korean.js`). Hindi and Korean have no letter buttons and no article check.
 
 The latest score of each is kept in the browser. The game described in `GAME.md` isn't built yet.
 

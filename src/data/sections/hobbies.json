@@ -11,6 +11,7 @@
       "fr": "le football",
       "es": "el fútbol",
       "hi": "फ़ुटबॉल",
+      "ko": "축구",
       "icon": "football"
     },
     {
@@ -19,6 +20,7 @@
       "fr": "le tennis",
       "es": "el tenis",
       "hi": "टेनिस",
+      "ko": "테니스",
       "icon": "tennis"
     },
     {
@@ -27,6 +29,7 @@
       "fr": "le basket",
       "es": "el baloncesto",
       "hi": "बास्केटबॉल",
+      "ko": "농구",
       "icon": "basketball"
     },
     {
@@ -35,6 +38,7 @@
       "fr": "la natation",
       "es": "la natación",
       "hi": "तैराकी",
+      "ko": "수영",
       "icon": "swimming"
     },
     {
@@ -43,6 +47,7 @@
       "fr": "le cyclisme",
       "es": "el ciclismo",
       "hi": "साइकिल चलाना",
+      "ko": "자전거 타기",
       "icon": "cycling"
     },
     {
@@ -51,6 +56,7 @@
       "fr": "le ski",
       "es": "el esquí",
       "hi": "स्कीइंग",
+      "ko": "스키",
       "icon": "skiing"
     },
     {
@@ -59,6 +65,7 @@
       "fr": "la musique",
       "es": "la música",
       "hi": "संगीत",
+      "ko": "음악",
       "icon": "music"
     },
     {
@@ -67,6 +74,7 @@
       "fr": "la guitare",
       "es": "la guitarra",
       "hi": "गिटार",
+      "ko": "기타",
       "icon": "guitar"
     },
     {
@@ -75,6 +83,7 @@
       "fr": "la peinture",
       "es": "la pintura",
       "hi": "चित्रकारी",
+      "ko": "그림 그리기",
       "icon": "painting"
     },
     {
@@ -83,6 +92,7 @@
       "fr": "la danse",
       "es": "el baile",
       "hi": "नाचना",
+      "ko": "춤",
       "icon": "dancing"
     },
     {
@@ -91,6 +101,7 @@
       "fr": "la photographie",
       "es": "la fotografía",
       "hi": "फ़ोटोग्राफ़ी",
+      "ko": "사진",
       "icon": "photography"
     },
     {
@@ -99,6 +110,7 @@
       "fr": "les échecs",
       "es": "el ajedrez",
       "hi": "शतरंज",
+      "ko": "체스",
       "icon": "chess"
     },
     {
@@ -107,6 +119,7 @@
       "fr": "la lecture",
       "es": "la lectura",
       "hi": "पढ़ाई",
+      "ko": "독서",
       "icon": "reading"
     },
     {
@@ -115,6 +128,7 @@
       "fr": "la cuisine",
       "es": "la cocina",
       "hi": "खाना बनाना",
+      "ko": "요리",
       "icon": "cooking"
     },
     {
@@ -123,6 +137,7 @@
       "fr": "le jardinage",
       "es": "la jardinería",
       "hi": "बागवानी",
+      "ko": "정원 가꾸기",
       "icon": "gardening"
     },
     {
@@ -131,6 +146,7 @@
       "fr": "le chant",
       "es": "el canto",
       "hi": "गाना",
+      "ko": "노래",
       "icon": "singing"
     },
     {
@@ -139,6 +155,7 @@
       "fr": "les jeux vidéo",
       "es": "los videojuegos",
       "hi": "वीडियो गेम",
+      "ko": "비디오 게임",
       "icon": "video-games"
     },
     {
@@ -147,6 +164,7 @@
       "fr": "la pêche",
       "es": "la pesca",
       "hi": "मछली पकड़ना",
+      "ko": "낚시",
       "icon": "fishing"
     }
   ]

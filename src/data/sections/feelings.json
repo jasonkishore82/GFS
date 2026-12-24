@@ -11,6 +11,7 @@
       "fr": "heureux",
       "es": "feliz",
       "hi": "ख़ुश",
+      "ko": "행복하다",
       "icon": "feel-happy"
     },
     {
@@ -19,6 +20,7 @@
       "fr": "triste",
       "es": "triste",
       "hi": "उदास",
+      "ko": "슬프다",
       "icon": "feel-sad"
     },
     {
@@ -27,6 +29,7 @@
       "fr": "en colère",
       "es": "enfadado",
       "hi": "गुस्सा",
+      "ko": "화나다",
       "icon": "feel-angry"
     },
     {
@@ -35,6 +38,7 @@
       "fr": "fatigué",
       "es": "cansado",
       "hi": "थका हुआ",
+      "ko": "피곤하다",
       "icon": "feel-tired"
     },
     {
@@ -43,6 +47,7 @@
       "fr": "effrayé",
       "es": "asustado",
       "hi": "डरा हुआ",
+      "ko": "무섭다",
       "icon": "feel-scared"
     },
     {
@@ -51,6 +56,7 @@
       "fr": "surpris",
       "es": "sorprendido",
       "hi": "हैरान",
+      "ko": "놀라다",
       "icon": "feel-surprised"
     },
     {
@@ -59,6 +65,7 @@
       "fr": "calme",
       "es": "tranquilo",
       "hi": "शांत",
+      "ko": "차분하다",
       "icon": "feel-calm"
     },
     {
@@ -67,6 +74,7 @@
       "fr": "ennuyé",
       "es": "aburrido",
       "hi": "ऊबा हुआ",
+      "ko": "지루하다",
       "icon": "feel-bored"
     },
     {
@@ -75,6 +83,7 @@
       "fr": "enthousiaste",
       "es": "emocionado",
       "hi": "उत्साहित",
+      "ko": "신나다",
       "icon": "feel-excited"
     },
     {
@@ -83,6 +92,7 @@
       "fr": "inquiet",
       "es": "preocupado",
       "hi": "चिंतित",
+      "ko": "걱정되다",
       "icon": "feel-worried"
     },
     {
@@ -91,6 +101,7 @@
       "fr": "affamé",
       "es": "hambriento",
       "hi": "भूखा",
+      "ko": "배고프다",
       "icon": "hungry"
     },
     {
@@ -99,6 +110,7 @@
       "fr": "assoiffé",
       "es": "sediento",
       "hi": "प्यासा",
+      "ko": "목마르다",
       "icon": "thirsty"
     },
     {
@@ -107,6 +119,7 @@
       "fr": "fier",
       "es": "orgulloso",
       "hi": "गर्वित",
+      "ko": "자랑스럽다",
       "icon": "feel-proud"
     },
     {
@@ -115,6 +128,7 @@
       "fr": "timide",
       "es": "tímido",
       "hi": "शर्मीला",
+      "ko": "수줍다",
       "icon": "feel-shy"
     },
     {
@@ -123,6 +137,7 @@
       "fr": "nerveux",
       "es": "nervioso",
       "hi": "घबराया हुआ",
+      "ko": "긴장되다",
       "icon": "feel-nervous"
     },
     {
@@ -131,6 +146,7 @@
       "fr": "confus",
       "es": "confundido",
       "hi": "उलझन में",
+      "ko": "혼란스럽다",
       "icon": "feel-confused"
     },
     {
@@ -139,6 +155,7 @@
       "fr": "seul",
       "es": "solo",
       "hi": "अकेला",
+      "ko": "외롭다",
       "icon": "feel-lonely"
     },
     {
@@ -147,6 +164,7 @@
       "fr": "malade",
       "es": "enfermo",
       "hi": "बीमार",
+      "ko": "아프다",
       "icon": "feel-sick"
     }
   ]

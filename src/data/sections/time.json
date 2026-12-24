@@ -21,6 +21,7 @@
       "fr": "hier",
       "es": "ayer",
       "hi": "बीता हुआ कल",
+      "ko": "어제",
       "icon": "yesterday"
     },
     {
@@ -29,6 +30,7 @@
       "fr": "le soir",
       "es": "la tarde",
       "hi": "शाम",
+      "ko": "저녁",
       "icon": "evening"
     },
     {
@@ -37,6 +39,7 @@
       "fr": "l'heure (f)",
       "es": "la hora",
       "hi": "घंटा",
+      "ko": "한 시간",
       "icon": "hour"
     },
     {
@@ -45,6 +48,7 @@
       "fr": "la minute",
       "es": "el minuto",
       "hi": "मिनट",
+      "ko": "분",
       "icon": "minute"
     },
     {
@@ -53,6 +57,7 @@
       "fr": "le lundi",
       "es": "el lunes",
       "hi": "सोमवार",
+      "ko": "월요일",
       "icon": "monday"
     },
     {
@@ -61,6 +66,7 @@
       "fr": "le mardi",
       "es": "el martes",
       "hi": "मंगलवार",
+      "ko": "화요일",
       "icon": "tuesday"
     },
     {
@@ -69,6 +75,7 @@
       "fr": "le mercredi",
       "es": "el miércoles",
       "hi": "बुधवार",
+      "ko": "수요일",
       "icon": "wednesday"
     },
     {
@@ -77,6 +84,7 @@
       "fr": "le jeudi",
       "es": "el jueves",
       "hi": "गुरुवार",
+      "ko": "목요일",
       "icon": "thursday"
     },
     {
@@ -85,6 +93,7 @@
       "fr": "le vendredi",
       "es": "el viernes",
       "hi": "शुक्रवार",
+      "ko": "금요일",
       "icon": "friday"
     },
     {
@@ -93,6 +102,7 @@
       "fr": "le samedi",
       "es": "el sábado",
       "hi": "शनिवार",
+      "ko": "토요일",
       "icon": "saturday"
     },
     {
@@ -101,6 +111,7 @@
       "fr": "le dimanche",
       "es": "el domingo",
       "hi": "रविवार",
+      "ko": "일요일",
       "icon": "sunday"
     },
     {
@@ -109,6 +120,7 @@
       "fr": "janvier",
       "es": "enero",
       "hi": "जनवरी",
+      "ko": "1월",
       "icon": "january"
     },
     {
@@ -117,6 +129,7 @@
       "fr": "février",
       "es": "febrero",
       "hi": "फ़रवरी",
+      "ko": "2월",
       "icon": "february"
     },
     {
@@ -125,6 +138,7 @@
       "fr": "mars",
       "es": "marzo",
       "hi": "मार्च",
+      "ko": "3월",
       "icon": "march"
     },
     {
@@ -133,6 +147,7 @@
       "fr": "avril",
       "es": "abril",
       "hi": "अप्रैल",
+      "ko": "4월",
       "icon": "april"
     },
     {
@@ -141,6 +156,7 @@
       "fr": "mai",
       "es": "mayo",
       "hi": "मई",
+      "ko": "5월",
       "icon": "may"
     },
     {
@@ -149,6 +165,7 @@
       "fr": "juin",
       "es": "junio",
       "hi": "जून",
+      "ko": "6월",
       "icon": "june"
     },
     {
@@ -157,6 +174,7 @@
       "fr": "juillet",
       "es": "julio",
       "hi": "जुलाई",
+      "ko": "7월",
       "icon": "july"
     },
     {
@@ -165,6 +183,7 @@
       "fr": "août",
       "es": "agosto",
       "hi": "अगस्त",
+      "ko": "8월",
       "icon": "august"
     },
     {
@@ -173,6 +192,7 @@
       "fr": "septembre",
       "es": "septiembre",
       "hi": "सितंबर",
+      "ko": "9월",
       "icon": "september"
     },
     {
@@ -181,6 +201,7 @@
       "fr": "octobre",
       "es": "octubre",
       "hi": "अक्टूबर",
+      "ko": "10월",
       "icon": "october"
     },
     {
@@ -189,6 +210,7 @@
       "fr": "novembre",
       "es": "noviembre",
       "hi": "नवंबर",
+      "ko": "11월",
       "icon": "november"
     },
     {
@@ -197,6 +219,7 @@
       "fr": "décembre",
       "es": "diciembre",
       "hi": "दिसंबर",
+      "ko": "12월",
       "icon": "december"
     },
     {
@@ -205,6 +228,7 @@
       "fr": "l'après-midi (m)",
       "es": "la tarde",
       "hi": "दोपहर",
+      "ko": "오후",
       "icon": "afternoon"
     },
     {
@@ -213,6 +237,7 @@
       "fr": "midi",
       "es": "el mediodía",
       "hi": "दोपहर बारह बजे",
+      "ko": "정오",
       "icon": "noon"
     },
     {
@@ -221,6 +246,7 @@
       "fr": "minuit",
       "es": "la medianoche",
       "hi": "आधी रात",
+      "ko": "자정",
       "icon": "midnight"
     },
     {
@@ -229,6 +255,7 @@
       "fr": "le calendrier",
       "es": "el calendario",
       "hi": "कैलेंडर",
+      "ko": "달력",
       "icon": "calendar"
     },
     {
@@ -237,6 +264,7 @@
       "fr": "l'horloge (f)",
       "es": "el reloj",
       "hi": "घड़ी",
+      "ko": "시계",
       "icon": "clock"
     }
   ]

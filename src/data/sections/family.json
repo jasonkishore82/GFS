@@ -22,6 +22,7 @@
       "fr": "la grand-mère",
       "es": "la abuela",
       "hi": "दादी",
+      "ko": "할머니",
       "icon": "grandmother"
     },
     {
@@ -30,6 +31,7 @@
       "fr": "le grand-père",
       "es": "el abuelo",
       "hi": "दादा",
+      "ko": "할아버지",
       "icon": "grandfather"
     },
     {
@@ -38,6 +40,7 @@
       "fr": "le fils",
       "es": "el hijo",
       "hi": "बेटा",
+      "ko": "아들",
       "icon": "son"
     },
     {
@@ -46,6 +49,7 @@
       "fr": "la fille",
       "es": "la hija",
       "hi": "बेटी",
+      "ko": "딸",
       "icon": "daughter"
     },
     {
@@ -54,6 +58,7 @@
       "fr": "l'oncle (m)",
       "es": "el tío",
       "hi": "चाचा",
+      "ko": "삼촌",
       "icon": "uncle"
     },
     {
@@ -62,6 +67,7 @@
       "fr": "la tante",
       "es": "la tía",
       "hi": "चाची",
+      "ko": "이모 / 고모",
       "icon": "aunt"
     },
     {
@@ -70,6 +76,7 @@
       "fr": "le cousin / la cousine",
       "es": "el primo / la prima",
       "hi": "चचेरा भाई / चचेरी बहन",
+      "ko": "사촌",
       "icon": "cousin"
     },
     {
@@ -78,6 +85,7 @@
       "fr": "le neveu",
       "es": "el sobrino",
       "hi": "भतीजा",
+      "ko": "남자 조카",
       "icon": "nephew"
     },
     {
@@ -86,6 +94,7 @@
       "fr": "la nièce",
       "es": "la sobrina",
       "hi": "भतीजी",
+      "ko": "여자 조카",
       "icon": "niece"
     },
     {
@@ -94,6 +103,7 @@
       "fr": "le petit-fils",
       "es": "el nieto",
       "hi": "पोता",
+      "ko": "손자",
       "icon": "grandson"
     },
     {
@@ -102,6 +112,7 @@
       "fr": "la petite-fille",
       "es": "la nieta",
       "hi": "पोती",
+      "ko": "손녀",
       "icon": "granddaughter"
     },
     {
@@ -110,6 +121,7 @@
       "fr": "le mari",
       "es": "el esposo",
       "hi": "पति",
+      "ko": "남편",
       "icon": "husband"
     },
     {
@@ -118,6 +130,7 @@
       "fr": "la femme",
       "es": "la esposa",
       "hi": "पत्नी",
+      "ko": "아내",
       "icon": "wife"
     },
     {
@@ -126,6 +139,7 @@
       "fr": "le beau-père",
       "es": "el suegro",
       "hi": "ससुर",
+      "ko": "시아버지 / 장인",
       "icon": "father-in-law"
     },
     {
@@ -134,6 +148,7 @@
       "fr": "la belle-mère",
       "es": "la suegra",
       "hi": "सास",
+      "ko": "시어머니 / 장모",
       "icon": "mother-in-law"
     },
     {
@@ -142,6 +157,7 @@
       "fr": "le beau-frère",
       "es": "el cuñado",
       "hi": "साला / देवर",
+      "ko": "매형 / 처남",
       "icon": "brother-in-law"
     },
     {
@@ -150,6 +166,7 @@
       "fr": "la belle-sœur",
       "es": "la cuñada",
       "hi": "साली / ननद",
+      "ko": "형수 / 처제",
       "icon": "sister-in-law"
     },
     {
@@ -158,6 +175,7 @@
       "fr": "le gendre",
       "es": "el yerno",
       "hi": "दामाद",
+      "ko": "사위",
       "icon": "son-in-law"
     },
     {
@@ -166,6 +184,7 @@
       "fr": "la belle-fille",
       "es": "la nuera",
       "hi": "बहू",
+      "ko": "며느리",
       "icon": "daughter-in-law"
     },
     {
@@ -174,6 +193,7 @@
       "fr": "le beau-père",
       "es": "el padrastro",
       "hi": "सौतेला पिता",
+      "ko": "새아버지",
       "icon": "stepfather"
     },
     {
@@ -182,6 +202,7 @@
       "fr": "la belle-mère",
       "es": "la madrastra",
       "hi": "सौतेली माँ",
+      "ko": "새어머니",
       "icon": "stepmother"
     },
     {
@@ -190,6 +211,7 @@
       "fr": "le jumeau / la jumelle",
       "es": "el gemelo / la gemela",
       "hi": "जुड़वाँ",
+      "ko": "쌍둥이",
       "icon": "twin"
     },
     {
@@ -198,6 +220,7 @@
       "fr": "l'arrière-grand-père (m)",
       "es": "el bisabuelo",
       "hi": "परदादा",
+      "ko": "증조할아버지",
       "icon": "great-grandfather"
     },
     {
@@ -206,6 +229,7 @@
       "fr": "l'arrière-grand-mère (f)",
       "es": "la bisabuela",
       "hi": "परदादी",
+      "ko": "증조할머니",
       "icon": "great-grandmother"
     },
     {
@@ -214,6 +238,7 @@
       "fr": "le parrain",
       "es": "el padrino",
       "hi": "धर्मपिता",
+      "ko": "대부",
       "icon": "godfather"
     },
     {
@@ -222,6 +247,7 @@
       "fr": "la marraine",
       "es": "la madrina",
       "hi": "धर्ममाता",
+      "ko": "대모",
       "icon": "godmother"
     }
   ]

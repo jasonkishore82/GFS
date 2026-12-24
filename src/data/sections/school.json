@@ -15,6 +15,7 @@
       "fr": "le stylo",
       "es": "el bolígrafo",
       "hi": "कलम",
+      "ko": "펜",
       "icon": "pen"
     },
     {
@@ -23,6 +24,7 @@
       "fr": "le crayon",
       "es": "el lápiz",
       "hi": "पेंसिल",
+      "ko": "연필",
       "icon": "pencil"
     },
     {
@@ -31,6 +33,7 @@
       "fr": "le papier",
       "es": "el papel",
       "hi": "काग़ज़",
+      "ko": "종이",
       "icon": "paper"
     },
     {
@@ -39,6 +42,7 @@
       "fr": "le cahier",
       "es": "el cuaderno",
       "hi": "कॉपी",
+      "ko": "공책",
       "icon": "notebook"
     },
     {
@@ -47,6 +51,7 @@
       "fr": "l'ordinateur (m)",
       "es": "el ordenador",
       "hi": "कंप्यूटर",
+      "ko": "컴퓨터",
       "icon": "computer"
     },
     {
@@ -55,6 +60,7 @@
       "fr": "les ciseaux",
       "es": "las tijeras",
       "hi": "कैंची",
+      "ko": "가위",
       "icon": "scissors"
     },
     {
@@ -63,6 +69,7 @@
       "fr": "la règle",
       "es": "la regla",
       "hi": "पटरी",
+      "ko": "자",
       "icon": "ruler"
     },
     {
@@ -71,6 +78,7 @@
       "fr": "la gomme",
       "es": "la goma",
       "hi": "रबड़",
+      "ko": "지우개",
       "icon": "eraser"
     },
     {
@@ -79,6 +87,7 @@
       "fr": "la calculatrice",
       "es": "la calculadora",
       "hi": "कैलकुलेटर",
+      "ko": "계산기",
       "icon": "calculator"
     },
     {
@@ -87,6 +96,7 @@
       "fr": "le bureau",
       "es": "el escritorio",
       "hi": "डेस्क",
+      "ko": "책상",
       "icon": "desk"
     },
     {
@@ -95,6 +105,7 @@
       "fr": "la colle",
       "es": "el pegamento",
       "hi": "गोंद",
+      "ko": "접착제",
       "icon": "glue"
     },
     {
@@ -103,6 +114,7 @@
       "fr": "le classeur",
       "es": "la carpeta",
       "hi": "फ़ोल्डर",
+      "ko": "폴더",
       "icon": "folder"
     },
     {
@@ -111,6 +123,7 @@
       "fr": "l'agrafeuse (f)",
       "es": "la grapadora",
       "hi": "स्टेपलर",
+      "ko": "스테이플러",
       "icon": "stapler"
     },
     {
@@ -119,6 +132,7 @@
       "fr": "le dictionnaire",
       "es": "el diccionario",
       "hi": "शब्दकोश",
+      "ko": "사전",
       "icon": "dictionary"
     },
     {
@@ -127,6 +141,7 @@
       "fr": "l'enveloppe (f)",
       "es": "el sobre",
       "hi": "लिफ़ाफ़ा",
+      "ko": "봉투",
       "icon": "envelope"
     }
   ]

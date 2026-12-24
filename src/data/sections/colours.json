@@ -19,6 +19,7 @@
       "fr": "orange",
       "es": "naranja",
       "hi": "नारंगी",
+      "ko": "주황색",
       "icon": "orange"
     },
     {
@@ -27,6 +28,7 @@
       "fr": "rose",
       "es": "rosa",
       "hi": "गुलाबी",
+      "ko": "분홍색",
       "icon": "pink"
     },
     {
@@ -35,6 +37,7 @@
       "fr": "violet",
       "es": "morado",
       "hi": "बैंगनी",
+      "ko": "보라색",
       "icon": "purple"
     },
     {
@@ -43,6 +46,7 @@
       "fr": "gris",
       "es": "gris",
       "hi": "स्लेटी",
+      "ko": "회색",
       "icon": "grey"
     },
     {
@@ -51,6 +55,7 @@
       "fr": "doré",
       "es": "dorado",
       "hi": "सुनहरा",
+      "ko": "금색",
       "icon": "gold"
     },
     {
@@ -59,6 +64,7 @@
       "fr": "argenté",
       "es": "plateado",
       "hi": "चाँदी जैसा",
+      "ko": "은색",
       "icon": "silver"
     },
     {
@@ -67,6 +73,7 @@
       "fr": "beige",
       "es": "beige",
       "hi": "हल्का भूरा",
+      "ko": "베이지색",
       "icon": "beige"
     },
     {
@@ -75,6 +82,7 @@
       "fr": "turquoise",
       "es": "turquesa",
       "hi": "फ़िरोज़ी",
+      "ko": "청록색",
       "icon": "turquoise"
     },
     {
@@ -83,6 +91,7 @@
       "fr": "bleu clair",
       "es": "azul claro",
       "hi": "आसमानी",
+      "ko": "하늘색",
       "icon": "light-blue"
     },
     {
@@ -91,6 +100,7 @@
       "fr": "bleu foncé",
       "es": "azul oscuro",
       "hi": "गहरा नीला",
+      "ko": "남색",
       "icon": "dark-blue"
     },
     {
@@ -99,6 +109,7 @@
       "fr": "vert clair",
       "es": "verde claro",
       "hi": "हल्का हरा",
+      "ko": "연두색",
       "icon": "light-green"
     },
     {
@@ -107,6 +118,7 @@
       "fr": "vert foncé",
       "es": "verde oscuro",
       "hi": "गहरा हरा",
+      "ko": "진녹색",
       "icon": "dark-green"
     },
     {
@@ -115,6 +127,7 @@
       "fr": "bordeaux",
       "es": "granate",
       "hi": "मैरून",
+      "ko": "자주색",
       "icon": "burgundy"
     },
     {
@@ -123,6 +136,7 @@
       "fr": "crème",
       "es": "crema",
       "hi": "क्रीम",
+      "ko": "크림색",
       "icon": "cream"
     }
   ]

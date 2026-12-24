@@ -7,6 +7,7 @@ export const TARGETS = [
   { code: 'fr', name: 'Français', english: 'French' },
   { code: 'es', name: 'Español', english: 'Spanish' },
   { code: 'hi', name: 'हिन्दी', english: 'Hindi' },
+  { code: 'ko', name: '한국어', english: 'Korean' },
 ];
 
 const KEY = 'gfs-language';

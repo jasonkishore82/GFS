@@ -19,56 +19,64 @@
       "de": "die Haare",
       "fr": "les cheveux",
       "es": "el pelo",
-      "hi": "बाल"
+      "hi": "बाल",
+      "ko": "머리카락"
     },
     {
       "en": "neck",
       "de": "der Hals",
       "fr": "le cou",
       "es": "el cuello",
-      "hi": "गर्दन"
+      "hi": "गर्दन",
+      "ko": "목"
     },
     {
       "en": "shoulder",
       "de": "die Schulter",
       "fr": "l'épaule (f)",
       "es": "el hombro",
-      "hi": "कंधा"
+      "hi": "कंधा",
+      "ko": "어깨"
     },
     {
       "en": "arm",
       "de": "der Arm",
       "fr": "le bras",
       "es": "el brazo",
-      "hi": "बाँह"
+      "hi": "बाँह",
+      "ko": "팔"
     },
     {
       "en": "finger",
       "de": "der Finger",
       "fr": "le doigt",
       "es": "el dedo",
-      "hi": "उँगली"
+      "hi": "उँगली",
+      "ko": "손가락"
     },
     {
       "en": "stomach",
       "de": "der Bauch",
       "fr": "le ventre",
       "es": "la barriga",
-      "hi": "पेट"
+      "hi": "पेट",
+      "ko": "배"
     },
     {
       "en": "leg",
       "de": "das Bein",
       "fr": "la jambe",
       "es": "la pierna",
-      "hi": "टाँग"
+      "hi": "टाँग",
+      "ko": "다리"
     },
     {
       "en": "knee",
       "de": "das Knie",
       "fr": "le genou",
       "es": "la rodilla",
-      "hi": "घुटना"
+      "hi": "घुटना",
+      "ko": "무릎"
     }
   ],
   "points": {

@@ -13,6 +13,7 @@
       "fr": "la banane",
       "es": "el plátano",
       "hi": "केला",
+      "ko": "바나나",
       "icon": "banana"
     },
     {
@@ -21,6 +22,7 @@
       "fr": "l'orange (f)",
       "es": "la naranja",
       "hi": "संतरा",
+      "ko": "오렌지",
       "icon": "fruit-orange"
     },
     {
@@ -29,6 +31,7 @@
       "fr": "le citron",
       "es": "el limón",
       "hi": "नींबू",
+      "ko": "레몬",
       "icon": "lemon"
     },
     {
@@ -37,6 +40,7 @@
       "fr": "la fraise",
       "es": "la fresa",
       "hi": "स्ट्रॉबेरी",
+      "ko": "딸기",
       "icon": "strawberry"
     },
     {
@@ -45,6 +49,7 @@
       "fr": "le raisin",
       "es": "las uvas",
       "hi": "अंगूर",
+      "ko": "포도",
       "icon": "grapes"
     },
     {
@@ -53,6 +58,7 @@
       "fr": "la poire",
       "es": "la pera",
       "hi": "नाशपाती",
+      "ko": "배 (과일)",
       "icon": "pear"
     },
     {
@@ -61,6 +67,7 @@
       "fr": "la tomate",
       "es": "el tomate",
       "hi": "टमाटर",
+      "ko": "토마토",
       "icon": "tomato"
     },
     {
@@ -69,6 +76,7 @@
       "fr": "la pomme de terre",
       "es": "la patata",
       "hi": "आलू",
+      "ko": "감자",
       "icon": "potato"
     },
     {
@@ -77,6 +85,7 @@
       "fr": "la carotte",
       "es": "la zanahoria",
       "hi": "गाजर",
+      "ko": "당근",
       "icon": "carrot"
     },
     {
@@ -85,6 +94,7 @@
       "fr": "l'oignon (m)",
       "es": "la cebolla",
       "hi": "प्याज़",
+      "ko": "양파",
       "icon": "onion"
     },
     {
@@ -93,6 +103,7 @@
       "fr": "la laitue",
       "es": "la lechuga",
       "hi": "सलाद पत्ता",
+      "ko": "상추",
       "icon": "lettuce"
     },
     {
@@ -101,6 +112,7 @@
       "fr": "la cerise",
       "es": "la cereza",
       "hi": "चेरी",
+      "ko": "체리",
       "icon": "cherry"
     },
     {
@@ -109,6 +121,7 @@
       "fr": "la pêche",
       "es": "el melocotón",
       "hi": "आड़ू",
+      "ko": "복숭아",
       "icon": "peach"
     },
     {
@@ -117,6 +130,7 @@
       "fr": "l'ananas (m)",
       "es": "la piña",
       "hi": "अनानास",
+      "ko": "파인애플",
       "icon": "pineapple"
     },
     {
@@ -125,6 +139,7 @@
       "fr": "la pastèque",
       "es": "la sandía",
       "hi": "तरबूज़",
+      "ko": "수박",
       "icon": "watermelon"
     },
     {
@@ -133,6 +148,7 @@
       "fr": "le concombre",
       "es": "el pepino",
       "hi": "खीरा",
+      "ko": "오이",
       "icon": "cucumber"
     },
     {
@@ -141,6 +157,7 @@
       "fr": "le poivron",
       "es": "el pimiento",
       "hi": "शिमला मिर्च",
+      "ko": "피망",
       "icon": "pepper"
     },
     {
@@ -149,6 +166,7 @@
       "fr": "le champignon",
       "es": "el champiñón",
       "hi": "मशरूम",
+      "ko": "버섯",
       "icon": "mushroom"
     }
   ]

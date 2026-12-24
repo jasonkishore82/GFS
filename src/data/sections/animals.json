@@ -13,6 +13,7 @@
       "fr": "le chat",
       "es": "el gato",
       "hi": "बिल्ली",
+      "ko": "고양이",
       "icon": "animal-cat"
     },
     {
@@ -21,6 +22,7 @@
       "fr": "le chien",
       "es": "el perro",
       "hi": "कुत्ता",
+      "ko": "개",
       "icon": "animal-dog"
     },
     {
@@ -29,6 +31,7 @@
       "fr": "le lapin",
       "es": "el conejo",
       "hi": "ख़रगोश",
+      "ko": "토끼",
       "icon": "animal-rabbit"
     },
     {
@@ -37,6 +40,7 @@
       "fr": "le hamster",
       "es": "el hámster",
       "hi": "हैम्स्टर",
+      "ko": "햄스터",
       "icon": "animal-hamster"
     },
     {
@@ -45,6 +49,7 @@
       "fr": "le hérisson",
       "es": "el erizo",
       "hi": "साही",
+      "ko": "고슴도치",
       "icon": "animal-hedgehog"
     },
     {
@@ -53,6 +58,7 @@
       "fr": "le panda",
       "es": "el panda",
       "hi": "पांडा",
+      "ko": "판다",
       "icon": "animal-panda"
     },
     {
@@ -61,6 +67,7 @@
       "fr": "le pingouin",
       "es": "el pingüino",
       "hi": "पेंगुइन",
+      "ko": "펭귄",
       "icon": "animal-penguin"
     },
     {
@@ -69,6 +76,7 @@
       "fr": "le hibou",
       "es": "el búho",
       "hi": "उल्लू",
+      "ko": "부엉이",
       "icon": "animal-owl"
     },
     {
@@ -77,6 +85,7 @@
       "fr": "l'écureuil (m)",
       "es": "la ardilla",
       "hi": "गिलहरी",
+      "ko": "다람쥐",
       "icon": "animal-squirrel"
     },
     {
@@ -85,6 +94,7 @@
       "fr": "le cerf",
       "es": "el ciervo",
       "hi": "हिरण",
+      "ko": "사슴",
       "icon": "animal-deer"
     },
     {
@@ -93,6 +103,7 @@
       "fr": "le renard",
       "es": "el zorro",
       "hi": "लोमड़ी",
+      "ko": "여우",
       "icon": "animal-fox"
     },
     {
@@ -101,6 +112,7 @@
       "fr": "le raton laveur",
       "es": "el mapache",
       "hi": "रैकून",
+      "ko": "너구리",
       "icon": "animal-raccoon"
     },
     {
@@ -109,6 +121,7 @@
       "fr": "l'ours (m)",
       "es": "el oso",
       "hi": "भालू",
+      "ko": "곰",
       "icon": "animal-bear"
     },
     {
@@ -117,6 +130,7 @@
       "fr": "le koala",
       "es": "el koala",
       "hi": "कोआला",
+      "ko": "코알라",
       "icon": "animal-koala"
     },
     {
@@ -125,6 +139,7 @@
       "fr": "la vache",
       "es": "la vaca",
       "hi": "गाय",
+      "ko": "소",
       "icon": "animal-cow"
     },
     {
@@ -133,6 +148,7 @@
       "fr": "le cochon",
       "es": "el cerdo",
       "hi": "सूअर",
+      "ko": "돼지",
       "icon": "animal-pig"
     },
     {
@@ -141,6 +157,7 @@
       "fr": "le mouton",
       "es": "la oveja",
       "hi": "भेड़",
+      "ko": "양",
       "icon": "animal-sheep"
     },
     {
@@ -149,6 +166,7 @@
       "fr": "le tigre",
       "es": "el tigre",
       "hi": "बाघ",
+      "ko": "호랑이",
       "icon": "animal-tiger"
     },
     {
@@ -157,6 +175,7 @@
       "fr": "l'éléphant (m)",
       "es": "el elefante",
       "hi": "हाथी",
+      "ko": "코끼리",
       "icon": "animal-elephant"
     },
     {
@@ -165,6 +184,7 @@
       "fr": "la girafe",
       "es": "la jirafa",
       "hi": "जिराफ़",
+      "ko": "기린",
       "icon": "animal-giraffe"
     },
     {
@@ -173,6 +193,7 @@
       "fr": "la grenouille",
       "es": "la rana",
       "hi": "मेंढक",
+      "ko": "개구리",
       "icon": "animal-frog"
     },
     {
@@ -181,6 +202,7 @@
       "fr": "la tortue",
       "es": "la tortuga",
       "hi": "कछुआ",
+      "ko": "거북이",
       "icon": "animal-turtle"
     },
     {
@@ -189,6 +211,7 @@
       "fr": "la baleine",
       "es": "la ballena",
       "hi": "व्हेल",
+      "ko": "고래",
       "icon": "animal-whale"
     },
     {
@@ -197,6 +220,7 @@
       "fr": "le dauphin",
       "es": "el delfín",
       "hi": "डॉल्फ़िन",
+      "ko": "돌고래",
       "icon": "animal-dolphin"
     },
     {
@@ -205,6 +229,7 @@
       "fr": "le crocodile",
       "es": "el cocodrilo",
       "hi": "मगरमच्छ",
+      "ko": "악어",
       "icon": "animal-crocodile"
     }
   ]

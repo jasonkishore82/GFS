@@ -19,6 +19,7 @@
       "fr": "l'avion (m)",
       "es": "el avión",
       "hi": "हवाई जहाज़",
+      "ko": "비행기",
       "icon": "plane"
     },
     {
@@ -27,6 +28,7 @@
       "fr": "le taxi",
       "es": "el taxi",
       "hi": "टैक्सी",
+      "ko": "택시",
       "icon": "taxi"
     },
     {
@@ -35,6 +37,7 @@
       "fr": "la moto",
       "es": "la moto",
       "hi": "मोटरसाइकिल",
+      "ko": "오토바이",
       "icon": "motorbike"
     },
     {
@@ -43,6 +46,7 @@
       "fr": "la valise",
       "es": "la maleta",
       "hi": "सूटकेस",
+      "ko": "여행 가방",
       "icon": "suitcase"
     },
     {
@@ -51,6 +55,7 @@
       "fr": "le passeport",
       "es": "el pasaporte",
       "hi": "पासपोर्ट",
+      "ko": "여권",
       "icon": "passport"
     },
     {
@@ -59,6 +64,7 @@
       "fr": "la carte",
       "es": "el mapa",
       "hi": "नक्शा",
+      "ko": "지도",
       "icon": "map"
     },
     {
@@ -67,6 +73,7 @@
       "fr": "le camion",
       "es": "el camión",
       "hi": "ट्रक",
+      "ko": "트럭",
       "icon": "truck"
     },
     {
@@ -75,6 +82,7 @@
       "fr": "le tramway",
       "es": "el tranvía",
       "hi": "ट्राम",
+      "ko": "전차",
       "icon": "tram"
     },
     {
@@ -83,6 +91,7 @@
       "fr": "le métro",
       "es": "el metro",
       "hi": "मेट्रो",
+      "ko": "지하철",
       "icon": "underground"
     },
     {
@@ -91,6 +100,7 @@
       "fr": "le navire",
       "es": "el buque",
       "hi": "जहाज़",
+      "ko": "선박",
       "icon": "ship"
     },
     {
@@ -99,6 +109,7 @@
       "fr": "l'hélicoptère (m)",
       "es": "el helicóptero",
       "hi": "हेलीकॉप्टर",
+      "ko": "헬리콥터",
       "icon": "helicopter"
     },
     {
@@ -107,6 +118,7 @@
       "fr": "le feu",
       "es": "el semáforo",
       "hi": "ट्रैफ़िक लाइट",
+      "ko": "신호등",
       "icon": "traffic-light"
     }
   ]

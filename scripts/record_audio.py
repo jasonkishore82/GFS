@@ -36,6 +36,7 @@ VOICES = {
     "fr": "fr-FR-DeniseNeural",
     "es": "es-ES-ElviraNeural",
     "hi": "hi-IN-SwaraNeural",
+    "ko": "ko-KR-SunHiNeural",
 }
 RATE = "-10%"
 PARALLEL = 4

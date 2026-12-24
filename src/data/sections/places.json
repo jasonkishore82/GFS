@@ -18,6 +18,7 @@
       "fr": "l'hôpital (m)",
       "es": "el hospital",
       "hi": "अस्पताल",
+      "ko": "병원",
       "icon": "hospital"
     },
     {
@@ -26,6 +27,7 @@
       "fr": "la banque",
       "es": "el banco",
       "hi": "बैंक",
+      "ko": "은행",
       "icon": "bank"
     },
     {
@@ -34,6 +36,7 @@
       "fr": "le restaurant",
       "es": "el restaurante",
       "hi": "रेस्टोरेंट",
+      "ko": "식당",
       "icon": "restaurant"
     },
     {
@@ -42,6 +45,7 @@
       "fr": "le parc",
       "es": "el parque",
       "hi": "पार्क",
+      "ko": "공원",
       "icon": "park"
     },
     {
@@ -50,6 +54,7 @@
       "fr": "la gare",
       "es": "la estación",
       "hi": "स्टेशन",
+      "ko": "역",
       "icon": "station"
     },
     {
@@ -58,6 +63,7 @@
       "fr": "la bibliothèque",
       "es": "la biblioteca",
       "hi": "पुस्तकालय",
+      "ko": "도서관",
       "icon": "library"
     },
     {
@@ -66,6 +72,7 @@
       "fr": "le supermarché",
       "es": "el supermercado",
       "hi": "सुपरमार्केट",
+      "ko": "슈퍼마켓",
       "icon": "supermarket"
     },
     {
@@ -74,6 +81,7 @@
       "fr": "l'église (f)",
       "es": "la iglesia",
       "hi": "गिरजाघर",
+      "ko": "교회",
       "icon": "church"
     },
     {
@@ -82,6 +90,7 @@
       "fr": "le musée",
       "es": "el museo",
       "hi": "संग्रहालय",
+      "ko": "박물관",
       "icon": "museum"
     },
     {
@@ -90,6 +99,7 @@
       "fr": "la poste",
       "es": "la oficina de correos",
       "hi": "डाकघर",
+      "ko": "우체국",
       "icon": "post-office"
     },
     {
@@ -98,6 +108,7 @@
       "fr": "le cinéma",
       "es": "el cine",
       "hi": "सिनेमाघर",
+      "ko": "영화관",
       "icon": "cinema"
     },
     {
@@ -106,6 +117,7 @@
       "fr": "la pharmacie",
       "es": "la farmacia",
       "hi": "दवाख़ाना",
+      "ko": "약국",
       "icon": "pharmacy"
     },
     {
@@ -114,6 +126,7 @@
       "fr": "la boulangerie",
       "es": "la panadería",
       "hi": "बेकरी",
+      "ko": "빵집",
       "icon": "bakery"
     },
     {
@@ -122,6 +135,7 @@
       "fr": "le commissariat",
       "es": "la comisaría",
       "hi": "थाना",
+      "ko": "경찰서",
       "icon": "police-station"
     }
   ]

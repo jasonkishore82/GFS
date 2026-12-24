@@ -20,6 +20,7 @@
       "fr": "le canapé",
       "es": "el sofá",
       "hi": "सोफ़ा",
+      "ko": "소파",
       "icon": "sofa"
     },
     {
@@ -28,6 +29,7 @@
       "fr": "l'armoire (f)",
       "es": "el armario",
       "hi": "अलमारी",
+      "ko": "찬장",
       "icon": "cupboard"
     },
     {
@@ -36,6 +38,7 @@
       "fr": "le réfrigérateur",
       "es": "la nevera",
       "hi": "फ़्रिज",
+      "ko": "냉장고",
       "icon": "fridge"
     },
     {
@@ -44,6 +47,7 @@
       "fr": "l'assiette (f)",
       "es": "el plato",
       "hi": "थाली",
+      "ko": "접시",
       "icon": "plate"
     },
     {
@@ -52,6 +56,7 @@
       "fr": "la tasse",
       "es": "la taza",
       "hi": "कप",
+      "ko": "컵",
       "icon": "cup"
     },
     {
@@ -60,6 +65,7 @@
       "fr": "la cuillère",
       "es": "la cuchara",
       "hi": "चम्मच",
+      "ko": "숟가락",
       "icon": "spoon"
     },
     {
@@ -68,6 +74,7 @@
       "fr": "la fourchette",
       "es": "el tenedor",
       "hi": "काँटा",
+      "ko": "포크",
       "icon": "fork"
     },
     {
@@ -76,6 +83,7 @@
       "fr": "le couteau",
       "es": "el cuchillo",
       "hi": "चाकू",
+      "ko": "칼",
       "icon": "knife"
     },
     {
@@ -84,6 +92,7 @@
       "fr": "la douche",
       "es": "la ducha",
       "hi": "शावर",
+      "ko": "샤워기",
       "icon": "shower"
     },
     {
@@ -92,6 +101,7 @@
       "fr": "le miroir",
       "es": "el espejo",
       "hi": "शीशा",
+      "ko": "거울",
       "icon": "mirror"
     },
     {
@@ -100,6 +110,7 @@
       "fr": "la serviette",
       "es": "la toalla",
       "hi": "तौलिया",
+      "ko": "수건",
       "icon": "towel"
     },
     {
@@ -108,6 +119,7 @@
       "fr": "l'oreiller (m)",
       "es": "la almohada",
       "hi": "तकिया",
+      "ko": "베개",
       "icon": "pillow"
     },
     {
@@ -116,6 +128,7 @@
       "fr": "le four",
       "es": "el horno",
       "hi": "ओवन",
+      "ko": "오븐",
       "icon": "oven"
     },
     {
@@ -124,6 +137,7 @@
       "fr": "le verre",
       "es": "el vaso",
       "hi": "गिलास",
+      "ko": "유리잔",
       "icon": "glass"
     }
   ]

@@ -13,6 +13,7 @@
       "fr": "le hibou",
       "es": "el búho",
       "hi": "उल्लू",
+      "ko": "부엉이",
       "icon": "animal-owl"
     },
     {
@@ -21,6 +22,7 @@
       "fr": "le pingouin",
       "es": "el pingüino",
       "hi": "पेंगुइन",
+      "ko": "펭귄",
       "icon": "animal-penguin"
     },
     {
@@ -29,6 +31,7 @@
       "fr": "le canard",
       "es": "el pato",
       "hi": "बत्तख़",
+      "ko": "오리",
       "icon": "bird-duck"
     },
     {
@@ -37,6 +40,7 @@
       "fr": "la poule",
       "es": "la gallina",
       "hi": "मुर्गी",
+      "ko": "닭",
       "icon": "bird-chicken"
     },
     {
@@ -45,6 +49,7 @@
       "fr": "le perroquet",
       "es": "el loro",
       "hi": "तोता",
+      "ko": "앵무새",
       "icon": "bird-parrot"
     },
     {
@@ -53,6 +58,7 @@
       "fr": "l'aigle (m)",
       "es": "el águila",
       "hi": "चील",
+      "ko": "독수리",
       "icon": "bird-eagle"
     },
     {
@@ -61,6 +67,7 @@
       "fr": "le cygne",
       "es": "el cisne",
       "hi": "हंस",
+      "ko": "백조",
       "icon": "bird-swan"
     },
     {
@@ -69,6 +76,7 @@
       "fr": "le flamant",
       "es": "el flamenco",
       "hi": "राजहंस",
+      "ko": "플라밍고",
       "icon": "bird-flamingo"
     },
     {
@@ -77,6 +85,7 @@
       "fr": "le paon",
       "es": "el pavo real",
       "hi": "मोर",
+      "ko": "공작",
       "icon": "bird-peacock"
     }
   ]

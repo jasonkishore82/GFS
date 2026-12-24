@@ -17,6 +17,7 @@
       "fr": "le vent",
       "es": "el viento",
       "hi": "हवा",
+      "ko": "바람",
       "icon": "wind"
     },
     {
@@ -25,6 +26,7 @@
       "fr": "le nuage",
       "es": "la nube",
       "hi": "बादल",
+      "ko": "구름",
       "icon": "cloud"
     },
     {
@@ -33,6 +35,7 @@
       "fr": "la tempête",
       "es": "la tormenta",
       "hi": "तूफ़ान",
+      "ko": "폭풍",
       "icon": "storm"
     },
     {
@@ -41,6 +44,7 @@
       "fr": "le printemps",
       "es": "la primavera",
       "hi": "वसंत",
+      "ko": "봄",
       "icon": "spring"
     },
     {
@@ -49,6 +53,7 @@
       "fr": "l'été (m)",
       "es": "el verano",
       "hi": "गर्मी",
+      "ko": "여름",
       "icon": "summer"
     },
     {
@@ -57,6 +62,7 @@
       "fr": "l'automne (m)",
       "es": "el otoño",
       "hi": "पतझड़",
+      "ko": "가을",
       "icon": "autumn"
     },
     {
@@ -65,6 +71,7 @@
       "fr": "l'hiver (m)",
       "es": "el invierno",
       "hi": "सर्दी",
+      "ko": "겨울",
       "icon": "winter"
     },
     {
@@ -73,6 +80,7 @@
       "fr": "le brouillard",
       "es": "la niebla",
       "hi": "कोहरा",
+      "ko": "안개",
       "icon": "fog"
     },
     {
@@ -81,6 +89,7 @@
       "fr": "l'arc-en-ciel (m)",
       "es": "el arcoíris",
       "hi": "इंद्रधनुष",
+      "ko": "무지개",
       "icon": "rainbow"
     },
     {
@@ -89,6 +98,7 @@
       "fr": "la glace",
       "es": "el hielo",
       "hi": "बर्फ़",
+      "ko": "얼음",
       "icon": "ice"
     },
     {
@@ -97,6 +107,7 @@
       "fr": "l'éclair (m)",
       "es": "el relámpago",
       "hi": "बिजली",
+      "ko": "번개",
       "icon": "lightning"
     },
     {
@@ -105,6 +116,7 @@
       "fr": "le parapluie",
       "es": "el paraguas",
       "hi": "छाता",
+      "ko": "우산",
       "icon": "umbrella"
     },
     {
@@ -113,6 +125,7 @@
       "fr": "la saison",
       "es": "la estación",
       "hi": "मौसम",
+      "ko": "계절",
       "icon": "season"
     }
   ]

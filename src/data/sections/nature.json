@@ -17,6 +17,7 @@
       "fr": "la montagne",
       "es": "la montaña",
       "hi": "पहाड़",
+      "ko": "산",
       "icon": "mountain"
     },
     {
@@ -25,6 +26,7 @@
       "fr": "la rivière",
       "es": "el río",
       "hi": "नदी",
+      "ko": "강",
       "icon": "river"
     },
     {
@@ -33,6 +35,7 @@
       "fr": "la mer",
       "es": "el mar",
       "hi": "समुद्र",
+      "ko": "바다",
       "icon": "sea"
     },
     {
@@ -41,6 +44,7 @@
       "fr": "la forêt",
       "es": "el bosque",
       "hi": "जंगल",
+      "ko": "숲",
       "icon": "forest"
     },
     {
@@ -49,6 +53,7 @@
       "fr": "la plage",
       "es": "la playa",
       "hi": "समुद्र तट",
+      "ko": "해변",
       "icon": "beach"
     },
     {
@@ -57,6 +62,7 @@
       "fr": "le ciel",
       "es": "el cielo",
       "hi": "आसमान",
+      "ko": "하늘",
       "icon": "sky"
     },
     {
@@ -65,6 +71,7 @@
       "fr": "le lac",
       "es": "el lago",
       "hi": "झील",
+      "ko": "호수",
       "icon": "lake"
     },
     {
@@ -73,6 +80,7 @@
       "fr": "l'herbe (f)",
       "es": "la hierba",
       "hi": "घास",
+      "ko": "풀",
       "icon": "grass"
     },
     {
@@ -81,6 +89,7 @@
       "fr": "l'île (f)",
       "es": "la isla",
       "hi": "द्वीप",
+      "ko": "섬",
       "icon": "island"
     },
     {
@@ -89,6 +98,7 @@
       "fr": "le désert",
       "es": "el desierto",
       "hi": "रेगिस्तान",
+      "ko": "사막",
       "icon": "desert"
     },
     {
@@ -97,6 +107,7 @@
       "fr": "la pierre",
       "es": "la piedra",
       "hi": "पत्थर",
+      "ko": "돌",
       "icon": "stone"
     },
     {
@@ -105,6 +116,7 @@
       "fr": "la feuille",
       "es": "la hoja",
       "hi": "पत्ता",
+      "ko": "나뭇잎",
       "icon": "leaf"
     },
     {
@@ -113,6 +125,7 @@
       "fr": "le volcan",
       "es": "el volcán",
       "hi": "ज्वालामुखी",
+      "ko": "화산",
       "icon": "volcano"
     },
     {
@@ -121,6 +134,7 @@
       "fr": "la cascade",
       "es": "la cascada",
       "hi": "झरना",
+      "ko": "폭포",
       "icon": "waterfall"
     }
   ]

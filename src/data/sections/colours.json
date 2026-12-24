@@ -1,7 +1,7 @@
 {
   "title": "Colours",
   "order": 5,
-  "blurb": "Every colour, from red to grey.",
+  "blurb": "Every colour, from red to cream.",
   "cover": "red",
   "fromDays": [
     "red",
@@ -40,6 +40,76 @@
       "fr": "gris",
       "es": "gris",
       "icon": "grey"
+    },
+    {
+      "en": "gold",
+      "de": "golden",
+      "fr": "doré",
+      "es": "dorado",
+      "icon": "gold"
+    },
+    {
+      "en": "silver",
+      "de": "silbern",
+      "fr": "argenté",
+      "es": "plateado",
+      "icon": "silver"
+    },
+    {
+      "en": "beige",
+      "de": "beige",
+      "fr": "beige",
+      "es": "beige",
+      "icon": "beige"
+    },
+    {
+      "en": "turquoise",
+      "de": "türkis",
+      "fr": "turquoise",
+      "es": "turquesa",
+      "icon": "turquoise"
+    },
+    {
+      "en": "light blue",
+      "de": "hellblau",
+      "fr": "bleu clair",
+      "es": "azul claro",
+      "icon": "light-blue"
+    },
+    {
+      "en": "dark blue",
+      "de": "dunkelblau",
+      "fr": "bleu foncé",
+      "es": "azul oscuro",
+      "icon": "dark-blue"
+    },
+    {
+      "en": "light green",
+      "de": "hellgrün",
+      "fr": "vert clair",
+      "es": "verde claro",
+      "icon": "light-green"
+    },
+    {
+      "en": "dark green",
+      "de": "dunkelgrün",
+      "fr": "vert foncé",
+      "es": "verde oscuro",
+      "icon": "dark-green"
+    },
+    {
+      "en": "burgundy",
+      "de": "weinrot",
+      "fr": "bordeaux",
+      "es": "granate",
+      "icon": "burgundy"
+    },
+    {
+      "en": "cream",
+      "de": "cremefarben",
+      "fr": "crème",
+      "es": "crema",
+      "icon": "cream"
     }
   ]
 }

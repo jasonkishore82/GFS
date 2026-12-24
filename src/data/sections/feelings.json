@@ -3,11 +3,22 @@
   "order": 17,
   "blurb": "How you feel, and how to say it.",
   "cover": "feel-angry",
-  "fromDays": [
-    "happy",
-    "sad"
-  ],
+  "fromDays": [],
   "words": [
+    {
+      "en": "happy",
+      "de": "glücklich",
+      "fr": "heureux",
+      "es": "feliz",
+      "icon": "feel-happy"
+    },
+    {
+      "en": "sad",
+      "de": "traurig",
+      "fr": "triste",
+      "es": "triste",
+      "icon": "feel-sad"
+    },
     {
       "en": "angry",
       "de": "wütend",
@@ -77,6 +88,48 @@
       "fr": "assoiffé",
       "es": "sediento",
       "icon": "thirsty"
+    },
+    {
+      "en": "proud",
+      "de": "stolz",
+      "fr": "fier",
+      "es": "orgulloso",
+      "icon": "feel-proud"
+    },
+    {
+      "en": "shy",
+      "de": "schüchtern",
+      "fr": "timide",
+      "es": "tímido",
+      "icon": "feel-shy"
+    },
+    {
+      "en": "nervous",
+      "de": "nervös",
+      "fr": "nerveux",
+      "es": "nervioso",
+      "icon": "feel-nervous"
+    },
+    {
+      "en": "confused",
+      "de": "verwirrt",
+      "fr": "confus",
+      "es": "confundido",
+      "icon": "feel-confused"
+    },
+    {
+      "en": "lonely",
+      "de": "einsam",
+      "fr": "seul",
+      "es": "solo",
+      "icon": "feel-lonely"
+    },
+    {
+      "en": "sick",
+      "de": "krank",
+      "fr": "malade",
+      "es": "enfermo",
+      "icon": "feel-sick"
     }
   ]
 }

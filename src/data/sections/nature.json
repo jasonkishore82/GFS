@@ -66,6 +66,48 @@
       "fr": "l'herbe (f)",
       "es": "la hierba",
       "icon": "grass"
+    },
+    {
+      "en": "island",
+      "de": "die Insel",
+      "fr": "l'île (f)",
+      "es": "la isla",
+      "icon": "island"
+    },
+    {
+      "en": "desert",
+      "de": "die Wüste",
+      "fr": "le désert",
+      "es": "el desierto",
+      "icon": "desert"
+    },
+    {
+      "en": "stone",
+      "de": "der Stein",
+      "fr": "la pierre",
+      "es": "la piedra",
+      "icon": "stone"
+    },
+    {
+      "en": "leaf",
+      "de": "das Blatt",
+      "fr": "la feuille",
+      "es": "la hoja",
+      "icon": "leaf"
+    },
+    {
+      "en": "volcano",
+      "de": "der Vulkan",
+      "fr": "le volcan",
+      "es": "el volcán",
+      "icon": "volcano"
+    },
+    {
+      "en": "waterfall",
+      "de": "der Wasserfall",
+      "fr": "la cascade",
+      "es": "la cascada",
+      "icon": "waterfall"
     }
   ]
 }

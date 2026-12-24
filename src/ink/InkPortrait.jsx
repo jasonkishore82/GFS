@@ -40,6 +40,11 @@ const MOODS = {
   calm: { smile: 4, w: 12, lidL: 0, lidR: 0, arc: 1, brow: 1, tilt: 3, blush: 0.4 },
   bored: { smile: -1, w: 10, lidL: 0.5, lidR: 0.5, brow: -1, tilt: 10, pitch: 4 },
   excited: { smile: 7, open: 14, w: 16, lidL: 1.25, lidR: 1.25, brow: 7, pitch: -3, blush: 1.1 },
+  proud: { smile: 7, w: 15, lidL: 0.65, lidR: 0.65, brow: 2, pitch: -7, tilt: 3, blush: 0.6 },
+  shy: { smile: 3, w: 9, lidL: 0.6, lidR: 0.6, brow: 1, worry: 2, pitch: 7, yaw: 8, tilt: 8, blush: 1.6 },
+  nervous: { smile: -2, w: 14, brow: 3, worry: 5, lidL: 1.15, lidR: 1.15, tilt: 4, blush: 0.3 },
+  lonely: { smile: -4, w: 10, lidL: 0.7, lidR: 0.7, worry: 4, pitch: 8, tilt: -9, blush: 0.1 },
+  sick: { smile: -3, open: 3, w: 9, lidL: 0.55, lidR: 0.55, worry: 4, pitch: 5, tilt: 6, blush: 0 },
 }
 for (const k in MOODS) MOODS[k] = { ...REST, ...MOODS[k] }
 

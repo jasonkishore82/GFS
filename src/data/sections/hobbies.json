@@ -88,6 +88,48 @@
       "fr": "les échecs",
       "es": "el ajedrez",
       "icon": "chess"
+    },
+    {
+      "en": "reading",
+      "de": "das Lesen",
+      "fr": "la lecture",
+      "es": "la lectura",
+      "icon": "reading"
+    },
+    {
+      "en": "cooking",
+      "de": "das Kochen",
+      "fr": "la cuisine",
+      "es": "la cocina",
+      "icon": "cooking"
+    },
+    {
+      "en": "gardening",
+      "de": "die Gartenarbeit",
+      "fr": "le jardinage",
+      "es": "la jardinería",
+      "icon": "gardening"
+    },
+    {
+      "en": "singing",
+      "de": "das Singen",
+      "fr": "le chant",
+      "es": "el canto",
+      "icon": "singing"
+    },
+    {
+      "en": "video games",
+      "de": "die Videospiele",
+      "fr": "les jeux vidéo",
+      "es": "los videojuegos",
+      "icon": "video-games"
+    },
+    {
+      "en": "fishing",
+      "de": "das Angeln",
+      "fr": "la pêche",
+      "es": "la pesca",
+      "icon": "fishing"
     }
   ]
 }

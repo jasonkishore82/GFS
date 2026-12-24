@@ -77,6 +77,76 @@
       "fr": "l'artiste (m/f)",
       "es": "el artista / la artista",
       "icon": "artist"
+    },
+    {
+      "en": "pilot",
+      "de": "der Pilot / die Pilotin",
+      "fr": "le pilote / la pilote",
+      "es": "el piloto / la piloto",
+      "icon": "pilot"
+    },
+    {
+      "en": "dentist",
+      "de": "der Zahnarzt / die Zahnärztin",
+      "fr": "le dentiste / la dentiste",
+      "es": "el dentista / la dentista",
+      "icon": "dentist"
+    },
+    {
+      "en": "mechanic",
+      "de": "der Mechaniker / die Mechanikerin",
+      "fr": "le mécanicien / la mécanicienne",
+      "es": "el mecánico / la mecánica",
+      "icon": "mechanic"
+    },
+    {
+      "en": "baker",
+      "de": "der Bäcker / die Bäckerin",
+      "fr": "le boulanger / la boulangère",
+      "es": "el panadero / la panadera",
+      "icon": "baker"
+    },
+    {
+      "en": "hairdresser",
+      "de": "der Friseur / die Friseurin",
+      "fr": "le coiffeur / la coiffeuse",
+      "es": "el peluquero / la peluquera",
+      "icon": "hairdresser"
+    },
+    {
+      "en": "lawyer",
+      "de": "der Anwalt / die Anwältin",
+      "fr": "l'avocat / l'avocate",
+      "es": "el abogado / la abogada",
+      "icon": "lawyer"
+    },
+    {
+      "en": "scientist",
+      "de": "der Wissenschaftler / die Wissenschaftlerin",
+      "fr": "le scientifique / la scientifique",
+      "es": "el científico / la científica",
+      "icon": "scientist"
+    },
+    {
+      "en": "journalist",
+      "de": "der Journalist / die Journalistin",
+      "fr": "le journaliste / la journaliste",
+      "es": "el periodista / la periodista",
+      "icon": "journalist"
+    },
+    {
+      "en": "architect",
+      "de": "der Architekt / die Architektin",
+      "fr": "l'architecte (m/f)",
+      "es": "el arquitecto / la arquitecta",
+      "icon": "architect"
+    },
+    {
+      "en": "gardener",
+      "de": "der Gärtner / die Gärtnerin",
+      "fr": "le jardinier / la jardinière",
+      "es": "el jardinero / la jardinera",
+      "icon": "gardener"
     }
   ]
 }

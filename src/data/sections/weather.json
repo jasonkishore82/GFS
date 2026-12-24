@@ -59,6 +59,48 @@
       "fr": "l'hiver (m)",
       "es": "el invierno",
       "icon": "winter"
+    },
+    {
+      "en": "fog",
+      "de": "der Nebel",
+      "fr": "le brouillard",
+      "es": "la niebla",
+      "icon": "fog"
+    },
+    {
+      "en": "rainbow",
+      "de": "der Regenbogen",
+      "fr": "l'arc-en-ciel (m)",
+      "es": "el arcoíris",
+      "icon": "rainbow"
+    },
+    {
+      "en": "ice",
+      "de": "das Eis",
+      "fr": "la glace",
+      "es": "el hielo",
+      "icon": "ice"
+    },
+    {
+      "en": "lightning",
+      "de": "der Blitz",
+      "fr": "l'éclair (m)",
+      "es": "el relámpago",
+      "icon": "lightning"
+    },
+    {
+      "en": "umbrella",
+      "de": "der Regenschirm",
+      "fr": "le parapluie",
+      "es": "el paraguas",
+      "icon": "umbrella"
+    },
+    {
+      "en": "season",
+      "de": "die Jahreszeit",
+      "fr": "la saison",
+      "es": "la estación",
+      "icon": "season"
     }
   ]
 }

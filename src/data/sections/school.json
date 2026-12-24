@@ -71,6 +71,48 @@
       "fr": "la calculatrice",
       "es": "la calculadora",
       "icon": "calculator"
+    },
+    {
+      "en": "desk",
+      "de": "der Schreibtisch",
+      "fr": "le bureau",
+      "es": "el escritorio",
+      "icon": "desk"
+    },
+    {
+      "en": "glue",
+      "de": "der Kleber",
+      "fr": "la colle",
+      "es": "el pegamento",
+      "icon": "glue"
+    },
+    {
+      "en": "folder",
+      "de": "der Ordner",
+      "fr": "le classeur",
+      "es": "la carpeta",
+      "icon": "folder"
+    },
+    {
+      "en": "stapler",
+      "de": "der Hefter",
+      "fr": "l'agrafeuse (f)",
+      "es": "la grapadora",
+      "icon": "stapler"
+    },
+    {
+      "en": "dictionary",
+      "de": "das Wörterbuch",
+      "fr": "le dictionnaire",
+      "es": "el diccionario",
+      "icon": "dictionary"
+    },
+    {
+      "en": "envelope",
+      "de": "der Umschlag",
+      "fr": "l'enveloppe (f)",
+      "es": "el sobre",
+      "icon": "envelope"
     }
   ]
 }

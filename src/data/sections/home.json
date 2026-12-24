@@ -69,6 +69,48 @@
       "fr": "le couteau",
       "es": "el cuchillo",
       "icon": "knife"
+    },
+    {
+      "en": "shower",
+      "de": "die Dusche",
+      "fr": "la douche",
+      "es": "la ducha",
+      "icon": "shower"
+    },
+    {
+      "en": "mirror",
+      "de": "der Spiegel",
+      "fr": "le miroir",
+      "es": "el espejo",
+      "icon": "mirror"
+    },
+    {
+      "en": "towel",
+      "de": "das Handtuch",
+      "fr": "la serviette",
+      "es": "la toalla",
+      "icon": "towel"
+    },
+    {
+      "en": "pillow",
+      "de": "das Kissen",
+      "fr": "l'oreiller (m)",
+      "es": "la almohada",
+      "icon": "pillow"
+    },
+    {
+      "en": "oven",
+      "de": "der Ofen",
+      "fr": "le four",
+      "es": "el horno",
+      "icon": "oven"
+    },
+    {
+      "en": "glass",
+      "de": "das Glas",
+      "fr": "le verre",
+      "es": "el vaso",
+      "icon": "glass"
     }
   ]
 }

@@ -112,4 +112,89 @@ export default {
       <C f={K.green} x={30} y={60} r={6} />
     </>
   ),
+  pilot: (
+    <>
+      <P f={K.mustard} d="M48 40 C40 40 26 36 10 30 C14 40 26 46 40 48 Z" />
+      <P f={K.mustard} d="M48 40 C56 40 70 36 86 30 C82 40 70 46 56 48 Z" />
+      <C f={K.navy} x={48} y={46} r={10} />
+      <C f={K.mustard} x={48} y={46} r={5} />
+      <R f={K.navy} x="40" y="58" w="16" h="6" r="2" />
+    </>
+  ),
+  dentist: (
+    <>
+      <C f={K.sky} x={48} y={48} r={40} />
+      <P f={K.white} d="M26 30 C26 18 40 16 48 22 C56 16 70 18 70 30 C70 44 64 50 62 62 C60 76 54 80 52 70 C50 62 46 62 44 70 C42 80 36 76 34 62 C32 50 26 44 26 30 Z" />
+      <E f={K.skyL} x={60} y={34} rx={4} ry={6} />
+    </>
+  ),
+  mechanic: (
+    <>
+      <R f={K.greyD} x="42" y="26" w="12" h="54" r="4" transform="rotate(40 48 53)" />
+      <P f={K.greyD} d="M48 14 C38 14 32 22 34 30 L44 30 L48 22 L52 30 L62 30 C64 22 58 14 48 14 Z" transform="rotate(40 48 40)" />
+      <C f={K.red} x={30} y={72} r={6} />
+    </>
+  ),
+  baker: (
+    <>
+      <E f={K.tan} x={48} y={54} rx={34} ry={18} />
+      <E f={K.orange} x={48} y={50} rx={32} ry={14} />
+      <L d="M30 44 L36 56 M44 40 L50 54 M58 40 L64 54" c={K.tan} w={3} />
+    </>
+  ),
+  hairdresser: (
+    <>
+      <B d="M30 68 L66 22" c={K.greyD} w={5} />
+      <B d="M66 68 L30 22" c={K.grey} w={5} />
+      <C f={K.purple} x={30} y={72} r={9} />
+      <C f={K.white} x={30} y={72} r={4} />
+      <C f={K.purple} x={66} y={72} r={9} />
+      <C f={K.white} x={66} y={72} r={4} />
+    </>
+  ),
+  lawyer: (
+    <>
+      <R f={K.brown} x="45" y="16" w="6" h="60" r="2" />
+      <R f={K.brown} x="30" y="74" w="36" h="6" r="2" />
+      <R f={K.brown} x="18" y="24" w="60" h="4" r="2" />
+      <B d="M22 28 L14 52 M22 28 L30 52 M74 28 L66 52 M74 28 L82 52" c={K.greyD} w={1.5} />
+      <P f={K.mustard} d="M10 52 H34 C34 60 10 60 10 52 Z" />
+      <P f={K.mustard} d="M62 52 H86 C86 60 62 60 62 52 Z" />
+    </>
+  ),
+  scientist: (
+    <>
+      <P f={K.skyL} d="M40 16 H56 V40 L74 74 C76 80 72 84 66 84 H30 C24 84 20 80 22 74 L40 40 Z" />
+      <P f={K.green} d="M30 60 H66 L74 74 C76 80 72 84 66 84 H30 C24 84 20 80 22 74 Z" />
+      <R f={K.greyD} x="36" y="12" w="24" h="6" r="2" />
+      <C f={K.white} x={40} y={70} r={3} />
+      <C f={K.white} x={52} y={76} r={2} />
+    </>
+  ),
+  journalist: (
+    <>
+      <R f={K.navy} x="36" y="14" w="24" h="40" r="12" />
+      <L d="M40 26 H56 M40 34 H56 M40 42 H56" c={K.greyD} w={1.6} />
+      <B d="M28 42 C28 60 68 60 68 42" c={K.greyD} w={4} />
+      <R f={K.greyD} x="45" y="58" w="6" h="16" />
+      <R f={K.greyD} x="34" y="74" w="28" h="6" r="3" />
+    </>
+  ),
+  architect: (
+    <>
+      <P f={K.sky} d="M14 80 V16 L80 80 Z" />
+      <P f={K.white} d="M26 68 V44 L50 68 Z" />
+      <L d="M18 30 H24 M18 42 H22 M18 54 H24 M18 66 H22" c={K.navy} w={1.6} />
+      <B d="M58 14 L82 38" c={K.mustard} w={5} />
+    </>
+  ),
+  gardener: (
+    <>
+      <P f={K.green} d="M20 40 H58 L56 76 H22 Z" />
+      <R f={K.green} x="56" y="46" w="26" h="6" r="3" transform="rotate(-25 56 49)" />
+      <B d="M26 40 C26 24 52 24 52 40" c={K.greenD} w={4} />
+      <C f={K.sky} x={84} y={34} r={3} />
+      <C f={K.sky} x={86} y={44} r={2.5} />
+    </>
+  ),
 };

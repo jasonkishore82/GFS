@@ -16,8 +16,10 @@ import family2 from './flat/family2.jsx';
 import topics1 from './flat/topics1.jsx';
 import topics2 from './flat/topics2.jsx';
 import topics3 from './flat/topics3.jsx';
+import topics4 from './flat/topics4.jsx';
+import topics5 from './flat/topics5.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3 };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5 };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

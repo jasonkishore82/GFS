@@ -73,6 +73,17 @@ export const PEOPLE = {
   student: { young: true, hair: 'afro', top: 'stripes', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#3fa66a', patternColor: '#e3f5e9', badge: 'student' },
   artist: { hair: 'waves', top: 'speckle', neck: 'scoop', earrings: true, earringColor: '#f2736d', hairColor: '#a8432a', shineColor: '#e08a62', skinColor: SKIN.fair, topColor: '#7d62c9', patternColor: '#f8c249', badge: 'artist' },
 
+  pilot: { hair: 'parted', top: 'pocket', neck: 'collar', nose: 'straight', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.warm, topColor: '#f6f3ee', patternColor: '#262b63', badge: 'pilot' },
+  dentist: { hair: 'bob', glasses: true, glassesShape: 'large', top: 'plain', neck: 'scoop', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.amber, topColor: '#9cc8f5', badge: 'dentist' },
+  mechanic: { hair: 'buzz', beard: 'full', boldBrows: true, top: 'pocket', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#1f5c99', patternColor: '#7db7e8', badge: 'mechanic' },
+  baker: { hair: 'curls', top: 'plain', neck: 'wrap', freckles: true, hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#f6efe2', badge: 'baker' },
+  hairdresser: { hair: 'quiff', top: 'stripes', neck: 'scoop', earrings: true, hairColor: '#7d62c9', shineColor: '#b6a6ea', skinColor: SKIN.tan, topColor: '#262b63', patternColor: '#f5a7b8', badge: 'hairdresser' },
+  lawyer: { hair: 'straight', glasses: true, glassesShape: 'square', top: 'plain', neck: 'collar', hairColor: '#5a2a27', shineColor: '#8c524a', skinColor: SKIN.light, topColor: '#3a3a46', innerColor: '#ffffff', badge: 'lawyer' },
+  scientist: { hair: 'thinning', glasses: true, wrinkles: 'some', top: 'plain', neck: 'collar', hairColor: '#8f898d', shineColor: '#c9c4c7', skinColor: SKIN.brown, topColor: '#ffffff', innerColor: '#7fc6a4', badge: 'scientist' },
+  journalist: { hair: 'layered', top: 'bands', neck: 'crew', lashes: true, hairColor: '#2b2233', shineColor: '#6d5a80', skinColor: SKIN.warm, topColor: '#f39a3c', patternColor: '#fff0d0', badge: 'journalist' },
+  architect: { hair: 'swept', beard: 'moustache', glasses: true, top: 'plain', neck: 'ribbed', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#4a4955', badge: 'architect' },
+  gardener: { hair: 'brushed', top: 'checks', neck: 'collar', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.light, topColor: '#3fa66a', patternColor: '#e3f5e9', badge: 'gardener' },
+
   // Feelings and emotions: one look per word with its own mood. Happy and sad are day words
   // with flat drawings, so they stay as they are.
   'feel-angry': { hair: 'brushed', beard: 'full', top: 'plain', neck: 'crew', boldBrows: true, hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.tan, topColor: '#e8584d', mood: 'angry' },
@@ -83,6 +94,14 @@ export const PEOPLE = {
   'feel-bored': { young: true, hair: 'sideswept', top: 'plain', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.amber, topColor: '#8a8fa3', mood: 'bored' },
   'feel-excited': { young: true, hair: 'waves', top: 'hearts', neck: 'crew', freckles: true, hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#f2736d', patternColor: '#ffffff', mood: 'excited' },
   'feel-worried': { hair: 'parted', glasses: true, top: 'knit', neck: 'cardigan', hairColor: '#8f898d', shineColor: '#c9c4c7', skinColor: SKIN.brown, topColor: '#2f7f86', patternColor: '#a9dfe4', mood: 'worried' },
+  'feel-happy': { hair: 'sideswept', top: 'stripes', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.warm, topColor: '#f8c249', patternColor: '#ffffff', mood: 'happy' },
+  'feel-sad': { hair: 'long', top: 'plain', neck: 'scoop', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#7db7e8', mood: 'sad' },
+  'feel-proud': { hair: 'quiff', top: 'plain', neck: 'collar', nose: 'straight', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#7d62c9', mood: 'proud' },
+  'feel-shy': { young: true, hair: 'bob', top: 'dots', neck: 'crew', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.amber, topColor: '#f5a7b8', patternColor: '#ffffff', mood: 'shy' },
+  'feel-nervous': { hair: 'crop', top: 'knit', neck: 'ribbed', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.fair, topColor: '#f39a3c', patternColor: '#ffd6a8', mood: 'nervous' },
+  'feel-confused': { hair: 'afro', top: 'plain', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#3fa66a', mood: 'confused' },
+  'feel-lonely': { hair: 'waves', top: 'plain', neck: 'cardigan', hairColor: '#8f5a3a', shineColor: '#c9905f', skinColor: SKIN.warm, topColor: '#8a8fa3', mood: 'lonely' },
+  'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
 };
 
 // The man on the Parts of the body page.

@@ -19,7 +19,7 @@ export default function InkPerson({ id, size = 96, animate = false, mood = 'idle
           <InkPortrait key={i} body="bust" mood={l.mood || mood} label={false} follow={animate} size={each} {...l} />
         ))}
         {badge && (
-          <svg className="ink-person__badge" viewBox="0 0 96 96" width={size * 0.38} height={size * 0.38}>
+          <svg className="ink-person__badge" viewBox="0 0 96 96" width={size * 0.44} height={size * 0.44}>
             <circle cx="48" cy="48" r="46" fill="#ffffff" />
             <circle cx="48" cy="48" r="46" fill="none" stroke="rgba(38,43,99,0.14)" strokeWidth="3" />
             <g transform="translate(9.6 9.6) scale(0.8)">{badge}</g>

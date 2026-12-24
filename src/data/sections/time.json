@@ -175,6 +175,41 @@
       "fr": "décembre",
       "es": "diciembre",
       "icon": "december"
+    },
+    {
+      "en": "afternoon",
+      "de": "der Nachmittag",
+      "fr": "l'après-midi (m)",
+      "es": "la tarde",
+      "icon": "afternoon"
+    },
+    {
+      "en": "noon",
+      "de": "der Mittag",
+      "fr": "midi",
+      "es": "el mediodía",
+      "icon": "noon"
+    },
+    {
+      "en": "midnight",
+      "de": "die Mitternacht",
+      "fr": "minuit",
+      "es": "la medianoche",
+      "icon": "midnight"
+    },
+    {
+      "en": "calendar",
+      "de": "der Kalender",
+      "fr": "le calendrier",
+      "es": "el calendario",
+      "icon": "calendar"
+    },
+    {
+      "en": "clock",
+      "de": "die Uhr",
+      "fr": "l'horloge (f)",
+      "es": "el reloj",
+      "icon": "clock"
     }
   ]
 }

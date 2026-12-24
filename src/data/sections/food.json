@@ -48,6 +48,55 @@
       "fr": "le sel",
       "es": "la sal",
       "icon": "salt"
+    },
+    {
+      "en": "sugar",
+      "de": "der Zucker",
+      "fr": "le sucre",
+      "es": "el azúcar",
+      "icon": "sugar"
+    },
+    {
+      "en": "butter",
+      "de": "die Butter",
+      "fr": "le beurre",
+      "es": "la mantequilla",
+      "icon": "butter"
+    },
+    {
+      "en": "pizza",
+      "de": "die Pizza",
+      "fr": "la pizza",
+      "es": "la pizza",
+      "icon": "pizza"
+    },
+    {
+      "en": "sandwich",
+      "de": "das Sandwich",
+      "fr": "le sandwich",
+      "es": "el sándwich",
+      "icon": "sandwich"
+    },
+    {
+      "en": "chocolate",
+      "de": "die Schokolade",
+      "fr": "le chocolat",
+      "es": "el chocolate",
+      "icon": "chocolate"
+    },
+    {
+      "en": "ice cream",
+      "de": "das Eis",
+      "fr": "la glace",
+      "es": "el helado",
+      "icon": "ice-cream"
+    },
+    {
+      "en": "pasta",
+      "de": "die Nudeln",
+      "fr": "les pâtes",
+      "es": "la pasta",
+      "icon": "pasta"
     }
   ]
 }

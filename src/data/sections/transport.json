@@ -54,6 +54,48 @@
       "fr": "la carte",
       "es": "el mapa",
       "icon": "map"
+    },
+    {
+      "en": "truck",
+      "de": "der Lastwagen",
+      "fr": "le camion",
+      "es": "el camión",
+      "icon": "truck"
+    },
+    {
+      "en": "tram",
+      "de": "die Straßenbahn",
+      "fr": "le tramway",
+      "es": "el tranvía",
+      "icon": "tram"
+    },
+    {
+      "en": "underground",
+      "de": "die U-Bahn",
+      "fr": "le métro",
+      "es": "el metro",
+      "icon": "underground"
+    },
+    {
+      "en": "ship",
+      "de": "das Schiff",
+      "fr": "le navire",
+      "es": "el buque",
+      "icon": "ship"
+    },
+    {
+      "en": "helicopter",
+      "de": "der Hubschrauber",
+      "fr": "l'hélicoptère (m)",
+      "es": "el helicóptero",
+      "icon": "helicopter"
+    },
+    {
+      "en": "traffic light",
+      "de": "die Ampel",
+      "fr": "le feu",
+      "es": "el semáforo",
+      "icon": "traffic-light"
     }
   ]
 }

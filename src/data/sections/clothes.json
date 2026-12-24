@@ -88,6 +88,48 @@
       "fr": "les gants",
       "es": "los guantes",
       "icon": "gloves"
+    },
+    {
+      "en": "sweater",
+      "de": "der Pullover",
+      "fr": "le pull",
+      "es": "el jersey",
+      "icon": "sweater"
+    },
+    {
+      "en": "shorts",
+      "de": "die Shorts",
+      "fr": "le short",
+      "es": "los pantalones cortos",
+      "icon": "shorts"
+    },
+    {
+      "en": "boots",
+      "de": "die Stiefel",
+      "fr": "les bottes",
+      "es": "las botas",
+      "icon": "boots"
+    },
+    {
+      "en": "belt",
+      "de": "der Gürtel",
+      "fr": "la ceinture",
+      "es": "el cinturón",
+      "icon": "belt"
+    },
+    {
+      "en": "cap",
+      "de": "die Kappe",
+      "fr": "la casquette",
+      "es": "la gorra",
+      "icon": "cap"
+    },
+    {
+      "en": "pyjamas",
+      "de": "der Schlafanzug",
+      "fr": "le pyjama",
+      "es": "el pijama",
+      "icon": "pyjamas"
     }
   ]
 }

@@ -60,6 +60,55 @@
       "fr": "le supermarché",
       "es": "el supermercado",
       "icon": "supermarket"
+    },
+    {
+      "en": "church",
+      "de": "die Kirche",
+      "fr": "l'église (f)",
+      "es": "la iglesia",
+      "icon": "church"
+    },
+    {
+      "en": "museum",
+      "de": "das Museum",
+      "fr": "le musée",
+      "es": "el museo",
+      "icon": "museum"
+    },
+    {
+      "en": "post office",
+      "de": "die Post",
+      "fr": "la poste",
+      "es": "la oficina de correos",
+      "icon": "post-office"
+    },
+    {
+      "en": "cinema",
+      "de": "das Kino",
+      "fr": "le cinéma",
+      "es": "el cine",
+      "icon": "cinema"
+    },
+    {
+      "en": "pharmacy",
+      "de": "die Apotheke",
+      "fr": "la pharmacie",
+      "es": "la farmacia",
+      "icon": "pharmacy"
+    },
+    {
+      "en": "bakery",
+      "de": "die Bäckerei",
+      "fr": "la boulangerie",
+      "es": "la panadería",
+      "icon": "bakery"
+    },
+    {
+      "en": "police station",
+      "de": "die Polizeiwache",
+      "fr": "le commissariat",
+      "es": "la comisaría",
+      "icon": "police-station"
     }
   ]
 }

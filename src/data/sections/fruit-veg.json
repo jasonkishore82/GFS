@@ -83,6 +83,55 @@
       "fr": "la laitue",
       "es": "la lechuga",
       "icon": "lettuce"
+    },
+    {
+      "en": "cherry",
+      "de": "die Kirsche",
+      "fr": "la cerise",
+      "es": "la cereza",
+      "icon": "cherry"
+    },
+    {
+      "en": "peach",
+      "de": "der Pfirsich",
+      "fr": "la pêche",
+      "es": "el melocotón",
+      "icon": "peach"
+    },
+    {
+      "en": "pineapple",
+      "de": "die Ananas",
+      "fr": "l'ananas (m)",
+      "es": "la piña",
+      "icon": "pineapple"
+    },
+    {
+      "en": "watermelon",
+      "de": "die Wassermelone",
+      "fr": "la pastèque",
+      "es": "la sandía",
+      "icon": "watermelon"
+    },
+    {
+      "en": "cucumber",
+      "de": "die Gurke",
+      "fr": "le concombre",
+      "es": "el pepino",
+      "icon": "cucumber"
+    },
+    {
+      "en": "pepper",
+      "de": "die Paprika",
+      "fr": "le poivron",
+      "es": "el pimiento",
+      "icon": "pepper"
+    },
+    {
+      "en": "mushroom",
+      "de": "der Pilz",
+      "fr": "le champignon",
+      "es": "el champiñón",
+      "icon": "mushroom"
     }
   ]
 }

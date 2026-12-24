@@ -1,0 +1,82 @@
+{
+  "title": "Professions",
+  "order": 9,
+  "blurb": "Jobs people do, from doctor to farmer.",
+  "cover": "nurse",
+  "fromDays": [
+    "doctor",
+    "teacher"
+  ],
+  "words": [
+    {
+      "en": "nurse",
+      "de": "der Krankenpfleger / die Krankenschwester",
+      "fr": "l'infirmier / l'infirmière",
+      "es": "el enfermero / la enfermera",
+      "icon": "nurse"
+    },
+    {
+      "en": "police officer",
+      "de": "der Polizist / die Polizistin",
+      "fr": "le policier / la policière",
+      "es": "el policía / la policía",
+      "icon": "police-officer"
+    },
+    {
+      "en": "cook",
+      "de": "der Koch / die Köchin",
+      "fr": "le cuisinier / la cuisinière",
+      "es": "el cocinero / la cocinera",
+      "icon": "cook"
+    },
+    {
+      "en": "farmer",
+      "de": "der Bauer / die Bäuerin",
+      "fr": "l'agriculteur / l'agricultrice",
+      "es": "el agricultor / la agricultora",
+      "icon": "farmer"
+    },
+    {
+      "en": "driver",
+      "de": "der Fahrer / die Fahrerin",
+      "fr": "le chauffeur / la chauffeuse",
+      "es": "el conductor / la conductora",
+      "icon": "driver"
+    },
+    {
+      "en": "waiter",
+      "de": "der Kellner / die Kellnerin",
+      "fr": "le serveur / la serveuse",
+      "es": "el camarero / la camarera",
+      "icon": "waiter"
+    },
+    {
+      "en": "engineer",
+      "de": "der Ingenieur / die Ingenieurin",
+      "fr": "l'ingénieur / l'ingénieure",
+      "es": "el ingeniero / la ingeniera",
+      "icon": "engineer"
+    },
+    {
+      "en": "firefighter",
+      "de": "der Feuerwehrmann / die Feuerwehrfrau",
+      "fr": "le pompier / la pompière",
+      "es": "el bombero / la bombera",
+      "icon": "firefighter"
+    },
+    {
+      "en": "student",
+      "de": "der Student / die Studentin",
+      "fr": "l'étudiant / l'étudiante",
+      "es": "el estudiante / la estudiante",
+      "icon": "student"
+    },
+    {
+      "en": "artist",
+      "de": "der Künstler / die Künstlerin",
+      "fr": "l'artiste (m/f)",
+      "es": "el artista / la artista",
+      "icon": "artist"
+    }
+  ]
+}

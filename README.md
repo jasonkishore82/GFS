@@ -215,8 +215,15 @@ section is one file in `src/data/sections/`:
 
 To put a new day word into a topic section, add its English word to that section's `fromDays`.
 
-Each topic also has its own tab in the Daily Vocabulary sheet (Animals, Birds, Family members, Verbs, Colours,
-Adjectives, Parts of the body), with English, German, French, Spanish and the day the word came from.
+There are 21 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives, Numbers, Parts of the body,
+Professions, Food and drinks, Fruits and vegetables, Clothes, Weather and seasons, Days, months and time, Places in
+town, Transport and travel, Feelings and emotions, Sports and hobbies, School and office things, Home, kitchen and
+furniture, and Nature. Each one (apart from Numbers) also has its own tab in the Daily Vocabulary sheet, with
+English, German, French, Spanish and the day the word came from, and a green line under its last word.
+
+Professions are ink portraits with a small badge for the job (`badge` in `src/ink/people.js`, drawn in
+`src/illustrations/flat/badges.jsx`). Feelings are ink portraits with their own `mood`; the extra moods (angry,
+scared, worried, calm, bored, excited) are at the top of `src/ink/InkPortrait.jsx`.
 
 The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.

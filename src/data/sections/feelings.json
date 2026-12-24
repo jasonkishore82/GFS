@@ -1,0 +1,82 @@
+{
+  "title": "Feelings and emotions",
+  "order": 17,
+  "blurb": "How you feel, and how to say it.",
+  "cover": "feel-angry",
+  "fromDays": [
+    "happy",
+    "sad"
+  ],
+  "words": [
+    {
+      "en": "angry",
+      "de": "wütend",
+      "fr": "en colère",
+      "es": "enfadado",
+      "icon": "feel-angry"
+    },
+    {
+      "en": "tired",
+      "de": "müde",
+      "fr": "fatigué",
+      "es": "cansado",
+      "icon": "feel-tired"
+    },
+    {
+      "en": "scared",
+      "de": "ängstlich",
+      "fr": "effrayé",
+      "es": "asustado",
+      "icon": "feel-scared"
+    },
+    {
+      "en": "surprised",
+      "de": "überrascht",
+      "fr": "surpris",
+      "es": "sorprendido",
+      "icon": "feel-surprised"
+    },
+    {
+      "en": "calm",
+      "de": "ruhig",
+      "fr": "calme",
+      "es": "tranquilo",
+      "icon": "feel-calm"
+    },
+    {
+      "en": "bored",
+      "de": "gelangweilt",
+      "fr": "ennuyé",
+      "es": "aburrido",
+      "icon": "feel-bored"
+    },
+    {
+      "en": "excited",
+      "de": "aufgeregt",
+      "fr": "enthousiaste",
+      "es": "emocionado",
+      "icon": "feel-excited"
+    },
+    {
+      "en": "worried",
+      "de": "besorgt",
+      "fr": "inquiet",
+      "es": "preocupado",
+      "icon": "feel-worried"
+    },
+    {
+      "en": "hungry",
+      "de": "hungrig",
+      "fr": "affamé",
+      "es": "hambriento",
+      "icon": "hungry"
+    },
+    {
+      "en": "thirsty",
+      "de": "durstig",
+      "fr": "assoiffé",
+      "es": "sediento",
+      "icon": "thirsty"
+    }
+  ]
+}

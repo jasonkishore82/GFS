@@ -1,0 +1,71 @@
+{
+  "title": "Nature",
+  "order": 21,
+  "blurb": "Mountains, rivers, the sea and the sky.",
+  "cover": "mountain",
+  "fromDays": [
+    "tree",
+    "flower",
+    "sun",
+    "moon",
+    "star"
+  ],
+  "words": [
+    {
+      "en": "mountain",
+      "de": "der Berg",
+      "fr": "la montagne",
+      "es": "la montaña",
+      "icon": "mountain"
+    },
+    {
+      "en": "river",
+      "de": "der Fluss",
+      "fr": "la rivière",
+      "es": "el río",
+      "icon": "river"
+    },
+    {
+      "en": "sea",
+      "de": "das Meer",
+      "fr": "la mer",
+      "es": "el mar",
+      "icon": "sea"
+    },
+    {
+      "en": "forest",
+      "de": "der Wald",
+      "fr": "la forêt",
+      "es": "el bosque",
+      "icon": "forest"
+    },
+    {
+      "en": "beach",
+      "de": "der Strand",
+      "fr": "la plage",
+      "es": "la playa",
+      "icon": "beach"
+    },
+    {
+      "en": "sky",
+      "de": "der Himmel",
+      "fr": "le ciel",
+      "es": "el cielo",
+      "icon": "sky"
+    },
+    {
+      "en": "lake",
+      "de": "der See",
+      "fr": "le lac",
+      "es": "el lago",
+      "icon": "lake"
+    },
+    {
+      "en": "grass",
+      "de": "das Gras",
+      "fr": "l'herbe (f)",
+      "es": "la hierba",
+      "icon": "grass"
+    }
+  ]
+}

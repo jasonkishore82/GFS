@@ -1,0 +1,59 @@
+{
+  "title": "Transport and travel",
+  "order": 16,
+  "blurb": "Getting around, near and far.",
+  "cover": "plane",
+  "fromDays": [
+    "car",
+    "bus",
+    "train",
+    "boat",
+    "bicycle",
+    "ticket",
+    "airport"
+  ],
+  "words": [
+    {
+      "en": "plane",
+      "de": "das Flugzeug",
+      "fr": "l'avion (m)",
+      "es": "el avión",
+      "icon": "plane"
+    },
+    {
+      "en": "taxi",
+      "de": "das Taxi",
+      "fr": "le taxi",
+      "es": "el taxi",
+      "icon": "taxi"
+    },
+    {
+      "en": "motorbike",
+      "de": "das Motorrad",
+      "fr": "la moto",
+      "es": "la moto",
+      "icon": "motorbike"
+    },
+    {
+      "en": "suitcase",
+      "de": "der Koffer",
+      "fr": "la valise",
+      "es": "la maleta",
+      "icon": "suitcase"
+    },
+    {
+      "en": "passport",
+      "de": "der Reisepass",
+      "fr": "le passeport",
+      "es": "el pasaporte",
+      "icon": "passport"
+    },
+    {
+      "en": "map",
+      "de": "die Karte",
+      "fr": "la carte",
+      "es": "el mapa",
+      "icon": "map"
+    }
+  ]
+}

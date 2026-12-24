@@ -33,6 +33,13 @@ const MOODS = {
   confused: { smile: -3, w: 10, brow: -1, browR: 6, worry: -1, tilt: -8, lidL: 0.8, blush: 0.2 },
   sad: { smile: -6, w: 11, brow: 1, worry: 5, pitch: 6, tilt: -4, lidL: 0.85, lidR: 0.85, blush: 0.2 },
   sleepy: { smile: 2, open: 2, w: 6, lidL: 0, lidR: 0, brow: 1, pitch: 8, tilt: 8, blush: 0.6 },
+  // GFS: extra moods for the Feelings and emotions words
+  angry: { smile: -6, w: 12, brow: -4, worry: -6, lidL: 0.75, lidR: 0.75, pitch: 3, blush: 0.9 },
+  scared: { smile: -5, open: 12, w: 8, lidL: 1.4, lidR: 1.4, brow: 9, worry: 8, pitch: 5, tilt: -4 },
+  worried: { smile: -3, w: 9, brow: 2, worry: 7, lidL: 0.9, lidR: 0.9, tilt: -6, pitch: 3 },
+  calm: { smile: 4, w: 12, lidL: 0, lidR: 0, arc: 1, brow: 1, tilt: 3, blush: 0.4 },
+  bored: { smile: -1, w: 10, lidL: 0.5, lidR: 0.5, brow: -1, tilt: 10, pitch: 4 },
+  excited: { smile: 7, open: 14, w: 16, lidL: 1.25, lidR: 1.25, brow: 7, pitch: -3, blush: 1.1 },
 }
 for (const k in MOODS) MOODS[k] = { ...REST, ...MOODS[k] }
 

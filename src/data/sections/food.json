@@ -1,0 +1,53 @@
+{
+  "title": "Food and drinks",
+  "order": 10,
+  "blurb": "What you eat and drink every day.",
+  "cover": "bread",
+  "fromDays": [
+    "bread",
+    "water",
+    "coffee",
+    "tea",
+    "milk",
+    "cheese",
+    "egg",
+    "cake"
+  ],
+  "words": [
+    {
+      "en": "rice",
+      "de": "der Reis",
+      "fr": "le riz",
+      "es": "el arroz",
+      "icon": "rice"
+    },
+    {
+      "en": "soup",
+      "de": "die Suppe",
+      "fr": "la soupe",
+      "es": "la sopa",
+      "icon": "soup"
+    },
+    {
+      "en": "meat",
+      "de": "das Fleisch",
+      "fr": "la viande",
+      "es": "la carne",
+      "icon": "meat"
+    },
+    {
+      "en": "juice",
+      "de": "der Saft",
+      "fr": "le jus",
+      "es": "el zumo",
+      "icon": "juice"
+    },
+    {
+      "en": "salt",
+      "de": "das Salz",
+      "fr": "le sel",
+      "es": "la sal",
+      "icon": "salt"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "title": "Days, months and time",
+  "order": 14,
+  "blurb": "The days of the week, the months and telling time.",
+  "cover": "monday",
+  "fromDays": [
+    "day",
+    "week",
+    "month",
+    "year",
+    "today",
+    "tomorrow",
+    "morning",
+    "night",
+    "time"
+  ],
+  "words": [
+    {
+      "en": "yesterday",
+      "de": "gestern",
+      "fr": "hier",
+      "es": "ayer",
+      "icon": "yesterday"
+    },
+    {
+      "en": "evening",
+      "de": "der Abend",
+      "fr": "le soir",
+      "es": "la tarde",
+      "icon": "evening"
+    },
+    {
+      "en": "hour",
+      "de": "die Stunde",
+      "fr": "l'heure (f)",
+      "es": "la hora",
+      "icon": "hour"
+    },
+    {
+      "en": "minute",
+      "de": "die Minute",
+      "fr": "la minute",
+      "es": "el minuto",
+      "icon": "minute"
+    },
+    {
+      "en": "Monday",
+      "de": "der Montag",
+      "fr": "le lundi",
+      "es": "el lunes",
+      "icon": "monday"
+    },
+    {
+      "en": "Tuesday",
+      "de": "der Dienstag",
+      "fr": "le mardi",
+      "es": "el martes",
+      "icon": "tuesday"
+    },
+    {
+      "en": "Wednesday",
+      "de": "der Mittwoch",
+      "fr": "le mercredi",
+      "es": "el miércoles",
+      "icon": "wednesday"
+    },
+    {
+      "en": "Thursday",
+      "de": "der Donnerstag",
+      "fr": "le jeudi",
+      "es": "el jueves",
+      "icon": "thursday"
+    },
+    {
+      "en": "Friday",
+      "de": "der Freitag",
+      "fr": "le vendredi",
+      "es": "el viernes",
+      "icon": "friday"
+    },
+    {
+      "en": "Saturday",
+      "de": "der Samstag",
+      "fr": "le samedi",
+      "es": "el sábado",
+      "icon": "saturday"
+    },
+    {
+      "en": "Sunday",
+      "de": "der Sonntag",
+      "fr": "le dimanche",
+      "es": "el domingo",
+      "icon": "sunday"
+    },
+    {
+      "en": "January",
+      "de": "der Januar",
+      "fr": "janvier",
+      "es": "enero",
+      "icon": "january"
+    },
+    {
+      "en": "February",
+      "de": "der Februar",
+      "fr": "février",
+      "es": "febrero",
+      "icon": "february"
+    },
+    {
+      "en": "March",
+      "de": "der März",
+      "fr": "mars",
+      "es": "marzo",
+      "icon": "march"
+    },
+    {
+      "en": "April",
+      "de": "der April",
+      "fr": "avril",
+      "es": "abril",
+      "icon": "april"
+    },
+    {
+      "en": "May",
+      "de": "der Mai",
+      "fr": "mai",
+      "es": "mayo",
+      "icon": "may"
+    },
+    {
+      "en": "June",
+      "de": "der Juni",
+      "fr": "juin",
+      "es": "junio",
+      "icon": "june"
+    },
+    {
+      "en": "July",
+      "de": "der Juli",
+      "fr": "juillet",
+      "es": "julio",
+      "icon": "july"
+    },
+    {
+      "en": "August",
+      "de": "der August",
+      "fr": "août",
+      "es": "agosto",
+      "icon": "august"
+    },
+    {
+      "en": "September",
+      "de": "der September",
+      "fr": "septembre",
+      "es": "septiembre",
+      "icon": "september"
+    },
+    {
+      "en": "October",
+      "de": "der Oktober",
+      "fr": "octobre",
+      "es": "octubre",
+      "icon": "october"
+    },
+    {
+      "en": "November",
+      "de": "der November",
+      "fr": "novembre",
+      "es": "noviembre",
+      "icon": "november"
+    },
+    {
+      "en": "December",
+      "de": "der Dezember",
+      "fr": "décembre",
+      "es": "diciembre",
+      "icon": "december"
+    }
+  ]
+}

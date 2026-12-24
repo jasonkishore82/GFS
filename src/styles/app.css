@@ -1746,9 +1746,17 @@ ol {
 /* ---------- Ink portraits ---------- */
 
 .ink-person {
+  position: relative;
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
+}
+
+.ink-person > .ink-person__badge {
+  position: absolute;
+  right: 0;
+  bottom: 2%;
+  filter: drop-shadow(0 1px 1px rgba(38, 43, 99, 0.18));
 }
 
 .ink-person > div {

@@ -1,0 +1,93 @@
+{
+  "title": "Sports and hobbies",
+  "order": 18,
+  "blurb": "Games, sports and things to do for fun.",
+  "cover": "football",
+  "fromDays": [],
+  "words": [
+    {
+      "en": "football",
+      "de": "der Fußball",
+      "fr": "le football",
+      "es": "el fútbol",
+      "icon": "football"
+    },
+    {
+      "en": "tennis",
+      "de": "das Tennis",
+      "fr": "le tennis",
+      "es": "el tenis",
+      "icon": "tennis"
+    },
+    {
+      "en": "basketball",
+      "de": "der Basketball",
+      "fr": "le basket",
+      "es": "el baloncesto",
+      "icon": "basketball"
+    },
+    {
+      "en": "swimming",
+      "de": "das Schwimmen",
+      "fr": "la natation",
+      "es": "la natación",
+      "icon": "swimming"
+    },
+    {
+      "en": "cycling",
+      "de": "das Radfahren",
+      "fr": "le cyclisme",
+      "es": "el ciclismo",
+      "icon": "cycling"
+    },
+    {
+      "en": "skiing",
+      "de": "das Skifahren",
+      "fr": "le ski",
+      "es": "el esquí",
+      "icon": "skiing"
+    },
+    {
+      "en": "music",
+      "de": "die Musik",
+      "fr": "la musique",
+      "es": "la música",
+      "icon": "music"
+    },
+    {
+      "en": "guitar",
+      "de": "die Gitarre",
+      "fr": "la guitare",
+      "es": "la guitarra",
+      "icon": "guitar"
+    },
+    {
+      "en": "painting",
+      "de": "das Malen",
+      "fr": "la peinture",
+      "es": "la pintura",
+      "icon": "painting"
+    },
+    {
+      "en": "dancing",
+      "de": "das Tanzen",
+      "fr": "la danse",
+      "es": "el baile",
+      "icon": "dancing"
+    },
+    {
+      "en": "photography",
+      "de": "die Fotografie",
+      "fr": "la photographie",
+      "es": "la fotografía",
+      "icon": "photography"
+    },
+    {
+      "en": "chess",
+      "de": "das Schach",
+      "fr": "les échecs",
+      "es": "el ajedrez",
+      "icon": "chess"
+    }
+  ]
+}

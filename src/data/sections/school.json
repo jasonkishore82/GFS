@@ -1,0 +1,76 @@
+{
+  "title": "School and office things",
+  "order": 19,
+  "blurb": "What is on your desk and in your bag.",
+  "cover": "pencil",
+  "fromDays": [
+    "book",
+    "phone",
+    "bag"
+  ],
+  "words": [
+    {
+      "en": "pen",
+      "de": "der Kugelschreiber",
+      "fr": "le stylo",
+      "es": "el bolígrafo",
+      "icon": "pen"
+    },
+    {
+      "en": "pencil",
+      "de": "der Bleistift",
+      "fr": "le crayon",
+      "es": "el lápiz",
+      "icon": "pencil"
+    },
+    {
+      "en": "paper",
+      "de": "das Papier",
+      "fr": "le papier",
+      "es": "el papel",
+      "icon": "paper"
+    },
+    {
+      "en": "notebook",
+      "de": "das Heft",
+      "fr": "le cahier",
+      "es": "el cuaderno",
+      "icon": "notebook"
+    },
+    {
+      "en": "computer",
+      "de": "der Computer",
+      "fr": "l'ordinateur (m)",
+      "es": "el ordenador",
+      "icon": "computer"
+    },
+    {
+      "en": "scissors",
+      "de": "die Schere",
+      "fr": "les ciseaux",
+      "es": "las tijeras",
+      "icon": "scissors"
+    },
+    {
+      "en": "ruler",
+      "de": "das Lineal",
+      "fr": "la règle",
+      "es": "la regla",
+      "icon": "ruler"
+    },
+    {
+      "en": "eraser",
+      "de": "der Radiergummi",
+      "fr": "la gomme",
+      "es": "la goma",
+      "icon": "eraser"
+    },
+    {
+      "en": "calculator",
+      "de": "der Taschenrechner",
+      "fr": "la calculatrice",
+      "es": "la calculadora",
+      "icon": "calculator"
+    }
+  ]
+}

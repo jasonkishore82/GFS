@@ -1,0 +1,65 @@
+{
+  "title": "Places in town",
+  "order": 15,
+  "blurb": "Where you go in a town or city.",
+  "cover": "hospital",
+  "fromDays": [
+    "house",
+    "school",
+    "shop",
+    "hotel",
+    "city",
+    "street"
+  ],
+  "words": [
+    {
+      "en": "hospital",
+      "de": "das Krankenhaus",
+      "fr": "l'hôpital (m)",
+      "es": "el hospital",
+      "icon": "hospital"
+    },
+    {
+      "en": "bank",
+      "de": "die Bank",
+      "fr": "la banque",
+      "es": "el banco",
+      "icon": "bank"
+    },
+    {
+      "en": "restaurant",
+      "de": "das Restaurant",
+      "fr": "le restaurant",
+      "es": "el restaurante",
+      "icon": "restaurant"
+    },
+    {
+      "en": "park",
+      "de": "der Park",
+      "fr": "le parc",
+      "es": "el parque",
+      "icon": "park"
+    },
+    {
+      "en": "station",
+      "de": "der Bahnhof",
+      "fr": "la gare",
+      "es": "la estación",
+      "icon": "station"
+    },
+    {
+      "en": "library",
+      "de": "die Bibliothek",
+      "fr": "la bibliothèque",
+      "es": "la biblioteca",
+      "icon": "library"
+    },
+    {
+      "en": "supermarket",
+      "de": "der Supermarkt",
+      "fr": "le supermarché",
+      "es": "el supermercado",
+      "icon": "supermarket"
+    }
+  ]
+}

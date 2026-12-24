@@ -1,0 +1,88 @@
+{
+  "title": "Fruits and vegetables",
+  "order": 11,
+  "blurb": "From the market: fruit first, then vegetables.",
+  "cover": "fruit-orange",
+  "fromDays": [
+    "apple"
+  ],
+  "words": [
+    {
+      "en": "banana",
+      "de": "die Banane",
+      "fr": "la banane",
+      "es": "el plátano",
+      "icon": "banana"
+    },
+    {
+      "en": "orange",
+      "de": "die Orange",
+      "fr": "l'orange (f)",
+      "es": "la naranja",
+      "icon": "fruit-orange"
+    },
+    {
+      "en": "lemon",
+      "de": "die Zitrone",
+      "fr": "le citron",
+      "es": "el limón",
+      "icon": "lemon"
+    },
+    {
+      "en": "strawberry",
+      "de": "die Erdbeere",
+      "fr": "la fraise",
+      "es": "la fresa",
+      "icon": "strawberry"
+    },
+    {
+      "en": "grapes",
+      "de": "die Trauben",
+      "fr": "le raisin",
+      "es": "las uvas",
+      "icon": "grapes"
+    },
+    {
+      "en": "pear",
+      "de": "die Birne",
+      "fr": "la poire",
+      "es": "la pera",
+      "icon": "pear"
+    },
+    {
+      "en": "tomato",
+      "de": "die Tomate",
+      "fr": "la tomate",
+      "es": "el tomate",
+      "icon": "tomato"
+    },
+    {
+      "en": "potato",
+      "de": "die Kartoffel",
+      "fr": "la pomme de terre",
+      "es": "la patata",
+      "icon": "potato"
+    },
+    {
+      "en": "carrot",
+      "de": "die Karotte",
+      "fr": "la carotte",
+      "es": "la zanahoria",
+      "icon": "carrot"
+    },
+    {
+      "en": "onion",
+      "de": "die Zwiebel",
+      "fr": "l'oignon (m)",
+      "es": "la cebolla",
+      "icon": "onion"
+    },
+    {
+      "en": "lettuce",
+      "de": "der Salat",
+      "fr": "la laitue",
+      "es": "la lechuga",
+      "icon": "lettuce"
+    }
+  ]
+}

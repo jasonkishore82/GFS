@@ -1,0 +1,74 @@
+{
+  "title": "Home, kitchen and furniture",
+  "order": 20,
+  "blurb": "Rooms, furniture and things in the kitchen.",
+  "cover": "sofa",
+  "fromDays": [
+    "table",
+    "chair",
+    "bed",
+    "door",
+    "window",
+    "lamp",
+    "key",
+    "kitchen"
+  ],
+  "words": [
+    {
+      "en": "sofa",
+      "de": "das Sofa",
+      "fr": "le canapé",
+      "es": "el sofá",
+      "icon": "sofa"
+    },
+    {
+      "en": "cupboard",
+      "de": "der Schrank",
+      "fr": "l'armoire (f)",
+      "es": "el armario",
+      "icon": "cupboard"
+    },
+    {
+      "en": "fridge",
+      "de": "der Kühlschrank",
+      "fr": "le réfrigérateur",
+      "es": "la nevera",
+      "icon": "fridge"
+    },
+    {
+      "en": "plate",
+      "de": "der Teller",
+      "fr": "l'assiette (f)",
+      "es": "el plato",
+      "icon": "plate"
+    },
+    {
+      "en": "cup",
+      "de": "die Tasse",
+      "fr": "la tasse",
+      "es": "la taza",
+      "icon": "cup"
+    },
+    {
+      "en": "spoon",
+      "de": "der Löffel",
+      "fr": "la cuillère",
+      "es": "la cuchara",
+      "icon": "spoon"
+    },
+    {
+      "en": "fork",
+      "de": "die Gabel",
+      "fr": "la fourchette",
+      "es": "el tenedor",
+      "icon": "fork"
+    },
+    {
+      "en": "knife",
+      "de": "das Messer",
+      "fr": "le couteau",
+      "es": "el cuchillo",
+      "icon": "knife"
+    }
+  ]
+}

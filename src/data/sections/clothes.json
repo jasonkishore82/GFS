@@ -1,0 +1,93 @@
+{
+  "title": "Clothes",
+  "order": 12,
+  "blurb": "What you wear, from head to toe.",
+  "cover": "dress",
+  "fromDays": [],
+  "words": [
+    {
+      "en": "shirt",
+      "de": "das Hemd",
+      "fr": "la chemise",
+      "es": "la camisa",
+      "icon": "shirt"
+    },
+    {
+      "en": "T-shirt",
+      "de": "das T-Shirt",
+      "fr": "le t-shirt",
+      "es": "la camiseta",
+      "icon": "t-shirt"
+    },
+    {
+      "en": "trousers",
+      "de": "die Hose",
+      "fr": "le pantalon",
+      "es": "los pantalones",
+      "icon": "trousers"
+    },
+    {
+      "en": "dress",
+      "de": "das Kleid",
+      "fr": "la robe",
+      "es": "el vestido",
+      "icon": "dress"
+    },
+    {
+      "en": "skirt",
+      "de": "der Rock",
+      "fr": "la jupe",
+      "es": "la falda",
+      "icon": "skirt"
+    },
+    {
+      "en": "jacket",
+      "de": "die Jacke",
+      "fr": "la veste",
+      "es": "la chaqueta",
+      "icon": "jacket"
+    },
+    {
+      "en": "coat",
+      "de": "der Mantel",
+      "fr": "le manteau",
+      "es": "el abrigo",
+      "icon": "coat"
+    },
+    {
+      "en": "shoes",
+      "de": "die Schuhe",
+      "fr": "les chaussures",
+      "es": "los zapatos",
+      "icon": "shoes"
+    },
+    {
+      "en": "socks",
+      "de": "die Socken",
+      "fr": "les chaussettes",
+      "es": "los calcetines",
+      "icon": "socks"
+    },
+    {
+      "en": "hat",
+      "de": "der Hut",
+      "fr": "le chapeau",
+      "es": "el sombrero",
+      "icon": "hat"
+    },
+    {
+      "en": "scarf",
+      "de": "der Schal",
+      "fr": "l'écharpe (f)",
+      "es": "la bufanda",
+      "icon": "scarf"
+    },
+    {
+      "en": "gloves",
+      "de": "die Handschuhe",
+      "fr": "les gants",
+      "es": "los guantes",
+      "icon": "gloves"
+    }
+  ]
+}

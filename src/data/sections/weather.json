@@ -1,0 +1,64 @@
+{
+  "title": "Weather and seasons",
+  "order": 13,
+  "blurb": "Sun, rain and the four seasons.",
+  "cover": "cloud",
+  "fromDays": [
+    "sun",
+    "rain",
+    "snow",
+    "hot",
+    "cold"
+  ],
+  "words": [
+    {
+      "en": "wind",
+      "de": "der Wind",
+      "fr": "le vent",
+      "es": "el viento",
+      "icon": "wind"
+    },
+    {
+      "en": "cloud",
+      "de": "die Wolke",
+      "fr": "le nuage",
+      "es": "la nube",
+      "icon": "cloud"
+    },
+    {
+      "en": "storm",
+      "de": "der Sturm",
+      "fr": "la tempête",
+      "es": "la tormenta",
+      "icon": "storm"
+    },
+    {
+      "en": "spring",
+      "de": "der Frühling",
+      "fr": "le printemps",
+      "es": "la primavera",
+      "icon": "spring"
+    },
+    {
+      "en": "summer",
+      "de": "der Sommer",
+      "fr": "l'été (m)",
+      "es": "el verano",
+      "icon": "summer"
+    },
+    {
+      "en": "autumn",
+      "de": "der Herbst",
+      "fr": "l'automne (m)",
+      "es": "el otoño",
+      "icon": "autumn"
+    },
+    {
+      "en": "winter",
+      "de": "der Winter",
+      "fr": "l'hiver (m)",
+      "es": "el invierno",
+      "icon": "winter"
+    }
+  ]
+}

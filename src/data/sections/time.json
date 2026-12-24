@@ -20,6 +20,7 @@
       "de": "gestern",
       "fr": "hier",
       "es": "ayer",
+      "hi": "बीता हुआ कल",
       "icon": "yesterday"
     },
     {
@@ -27,6 +28,7 @@
       "de": "der Abend",
       "fr": "le soir",
       "es": "la tarde",
+      "hi": "शाम",
       "icon": "evening"
     },
     {
@@ -34,6 +36,7 @@
       "de": "die Stunde",
       "fr": "l'heure (f)",
       "es": "la hora",
+      "hi": "घंटा",
       "icon": "hour"
     },
     {
@@ -41,6 +44,7 @@
       "de": "die Minute",
       "fr": "la minute",
       "es": "el minuto",
+      "hi": "मिनट",
       "icon": "minute"
     },
     {
@@ -48,6 +52,7 @@
       "de": "der Montag",
       "fr": "le lundi",
       "es": "el lunes",
+      "hi": "सोमवार",
       "icon": "monday"
     },
     {
@@ -55,6 +60,7 @@
       "de": "der Dienstag",
       "fr": "le mardi",
       "es": "el martes",
+      "hi": "मंगलवार",
       "icon": "tuesday"
     },
     {
@@ -62,6 +68,7 @@
       "de": "der Mittwoch",
       "fr": "le mercredi",
       "es": "el miércoles",
+      "hi": "बुधवार",
       "icon": "wednesday"
     },
     {
@@ -69,6 +76,7 @@
       "de": "der Donnerstag",
       "fr": "le jeudi",
       "es": "el jueves",
+      "hi": "गुरुवार",
       "icon": "thursday"
     },
     {
@@ -76,6 +84,7 @@
       "de": "der Freitag",
       "fr": "le vendredi",
       "es": "el viernes",
+      "hi": "शुक्रवार",
       "icon": "friday"
     },
     {
@@ -83,6 +92,7 @@
       "de": "der Samstag",
       "fr": "le samedi",
       "es": "el sábado",
+      "hi": "शनिवार",
       "icon": "saturday"
     },
     {
@@ -90,6 +100,7 @@
       "de": "der Sonntag",
       "fr": "le dimanche",
       "es": "el domingo",
+      "hi": "रविवार",
       "icon": "sunday"
     },
     {
@@ -97,6 +108,7 @@
       "de": "der Januar",
       "fr": "janvier",
       "es": "enero",
+      "hi": "जनवरी",
       "icon": "january"
     },
     {
@@ -104,6 +116,7 @@
       "de": "der Februar",
       "fr": "février",
       "es": "febrero",
+      "hi": "फ़रवरी",
       "icon": "february"
     },
     {
@@ -111,6 +124,7 @@
       "de": "der März",
       "fr": "mars",
       "es": "marzo",
+      "hi": "मार्च",
       "icon": "march"
     },
     {
@@ -118,6 +132,7 @@
       "de": "der April",
       "fr": "avril",
       "es": "abril",
+      "hi": "अप्रैल",
       "icon": "april"
     },
     {
@@ -125,6 +140,7 @@
       "de": "der Mai",
       "fr": "mai",
       "es": "mayo",
+      "hi": "मई",
       "icon": "may"
     },
     {
@@ -132,6 +148,7 @@
       "de": "der Juni",
       "fr": "juin",
       "es": "junio",
+      "hi": "जून",
       "icon": "june"
     },
     {
@@ -139,6 +156,7 @@
       "de": "der Juli",
       "fr": "juillet",
       "es": "julio",
+      "hi": "जुलाई",
       "icon": "july"
     },
     {
@@ -146,6 +164,7 @@
       "de": "der August",
       "fr": "août",
       "es": "agosto",
+      "hi": "अगस्त",
       "icon": "august"
     },
     {
@@ -153,6 +172,7 @@
       "de": "der September",
       "fr": "septembre",
       "es": "septiembre",
+      "hi": "सितंबर",
       "icon": "september"
     },
     {
@@ -160,6 +180,7 @@
       "de": "der Oktober",
       "fr": "octobre",
       "es": "octubre",
+      "hi": "अक्टूबर",
       "icon": "october"
     },
     {
@@ -167,6 +188,7 @@
       "de": "der November",
       "fr": "novembre",
       "es": "noviembre",
+      "hi": "नवंबर",
       "icon": "november"
     },
     {
@@ -174,6 +196,7 @@
       "de": "der Dezember",
       "fr": "décembre",
       "es": "diciembre",
+      "hi": "दिसंबर",
       "icon": "december"
     },
     {
@@ -181,6 +204,7 @@
       "de": "der Nachmittag",
       "fr": "l'après-midi (m)",
       "es": "la tarde",
+      "hi": "दोपहर",
       "icon": "afternoon"
     },
     {
@@ -188,6 +212,7 @@
       "de": "der Mittag",
       "fr": "midi",
       "es": "el mediodía",
+      "hi": "दोपहर बारह बजे",
       "icon": "noon"
     },
     {
@@ -195,6 +220,7 @@
       "de": "die Mitternacht",
       "fr": "minuit",
       "es": "la medianoche",
+      "hi": "आधी रात",
       "icon": "midnight"
     },
     {
@@ -202,6 +228,7 @@
       "de": "der Kalender",
       "fr": "le calendrier",
       "es": "el calendario",
+      "hi": "कैलेंडर",
       "icon": "calendar"
     },
     {
@@ -209,6 +236,7 @@
       "de": "die Uhr",
       "fr": "l'horloge (f)",
       "es": "el reloj",
+      "hi": "घड़ी",
       "icon": "clock"
     }
   ]

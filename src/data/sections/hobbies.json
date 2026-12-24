@@ -10,6 +10,7 @@
       "de": "der Fußball",
       "fr": "le football",
       "es": "el fútbol",
+      "hi": "फ़ुटबॉल",
       "icon": "football"
     },
     {
@@ -17,6 +18,7 @@
       "de": "das Tennis",
       "fr": "le tennis",
       "es": "el tenis",
+      "hi": "टेनिस",
       "icon": "tennis"
     },
     {
@@ -24,6 +26,7 @@
       "de": "der Basketball",
       "fr": "le basket",
       "es": "el baloncesto",
+      "hi": "बास्केटबॉल",
       "icon": "basketball"
     },
     {
@@ -31,6 +34,7 @@
       "de": "das Schwimmen",
       "fr": "la natation",
       "es": "la natación",
+      "hi": "तैराकी",
       "icon": "swimming"
     },
     {
@@ -38,6 +42,7 @@
       "de": "das Radfahren",
       "fr": "le cyclisme",
       "es": "el ciclismo",
+      "hi": "साइकिल चलाना",
       "icon": "cycling"
     },
     {
@@ -45,6 +50,7 @@
       "de": "das Skifahren",
       "fr": "le ski",
       "es": "el esquí",
+      "hi": "स्कीइंग",
       "icon": "skiing"
     },
     {
@@ -52,6 +58,7 @@
       "de": "die Musik",
       "fr": "la musique",
       "es": "la música",
+      "hi": "संगीत",
       "icon": "music"
     },
     {
@@ -59,6 +66,7 @@
       "de": "die Gitarre",
       "fr": "la guitare",
       "es": "la guitarra",
+      "hi": "गिटार",
       "icon": "guitar"
     },
     {
@@ -66,6 +74,7 @@
       "de": "das Malen",
       "fr": "la peinture",
       "es": "la pintura",
+      "hi": "चित्रकारी",
       "icon": "painting"
     },
     {
@@ -73,6 +82,7 @@
       "de": "das Tanzen",
       "fr": "la danse",
       "es": "el baile",
+      "hi": "नाचना",
       "icon": "dancing"
     },
     {
@@ -80,6 +90,7 @@
       "de": "die Fotografie",
       "fr": "la photographie",
       "es": "la fotografía",
+      "hi": "फ़ोटोग्राफ़ी",
       "icon": "photography"
     },
     {
@@ -87,6 +98,7 @@
       "de": "das Schach",
       "fr": "les échecs",
       "es": "el ajedrez",
+      "hi": "शतरंज",
       "icon": "chess"
     },
     {
@@ -94,6 +106,7 @@
       "de": "das Lesen",
       "fr": "la lecture",
       "es": "la lectura",
+      "hi": "पढ़ाई",
       "icon": "reading"
     },
     {
@@ -101,6 +114,7 @@
       "de": "das Kochen",
       "fr": "la cuisine",
       "es": "la cocina",
+      "hi": "खाना बनाना",
       "icon": "cooking"
     },
     {
@@ -108,6 +122,7 @@
       "de": "die Gartenarbeit",
       "fr": "le jardinage",
       "es": "la jardinería",
+      "hi": "बागवानी",
       "icon": "gardening"
     },
     {
@@ -115,6 +130,7 @@
       "de": "das Singen",
       "fr": "le chant",
       "es": "el canto",
+      "hi": "गाना",
       "icon": "singing"
     },
     {
@@ -122,6 +138,7 @@
       "de": "die Videospiele",
       "fr": "les jeux vidéo",
       "es": "los videojuegos",
+      "hi": "वीडियो गेम",
       "icon": "video-games"
     },
     {
@@ -129,6 +146,7 @@
       "de": "das Angeln",
       "fr": "la pêche",
       "es": "la pesca",
+      "hi": "मछली पकड़ना",
       "icon": "fishing"
     }
   ]

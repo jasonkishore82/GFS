@@ -12,6 +12,7 @@
       "de": "die Katze",
       "fr": "le chat",
       "es": "el gato",
+      "hi": "बिल्ली",
       "icon": "animal-cat"
     },
     {
@@ -19,6 +20,7 @@
       "de": "der Hund",
       "fr": "le chien",
       "es": "el perro",
+      "hi": "कुत्ता",
       "icon": "animal-dog"
     },
     {
@@ -26,6 +28,7 @@
       "de": "das Kaninchen",
       "fr": "le lapin",
       "es": "el conejo",
+      "hi": "ख़रगोश",
       "icon": "animal-rabbit"
     },
     {
@@ -33,6 +36,7 @@
       "de": "der Hamster",
       "fr": "le hamster",
       "es": "el hámster",
+      "hi": "हैम्स्टर",
       "icon": "animal-hamster"
     },
     {
@@ -40,6 +44,7 @@
       "de": "der Igel",
       "fr": "le hérisson",
       "es": "el erizo",
+      "hi": "साही",
       "icon": "animal-hedgehog"
     },
     {
@@ -47,6 +52,7 @@
       "de": "der Panda",
       "fr": "le panda",
       "es": "el panda",
+      "hi": "पांडा",
       "icon": "animal-panda"
     },
     {
@@ -54,6 +60,7 @@
       "de": "der Pinguin",
       "fr": "le pingouin",
       "es": "el pingüino",
+      "hi": "पेंगुइन",
       "icon": "animal-penguin"
     },
     {
@@ -61,6 +68,7 @@
       "de": "die Eule",
       "fr": "le hibou",
       "es": "el búho",
+      "hi": "उल्लू",
       "icon": "animal-owl"
     },
     {
@@ -68,6 +76,7 @@
       "de": "das Eichhörnchen",
       "fr": "l'écureuil (m)",
       "es": "la ardilla",
+      "hi": "गिलहरी",
       "icon": "animal-squirrel"
     },
     {
@@ -75,6 +84,7 @@
       "de": "der Hirsch",
       "fr": "le cerf",
       "es": "el ciervo",
+      "hi": "हिरण",
       "icon": "animal-deer"
     },
     {
@@ -82,6 +92,7 @@
       "de": "der Fuchs",
       "fr": "le renard",
       "es": "el zorro",
+      "hi": "लोमड़ी",
       "icon": "animal-fox"
     },
     {
@@ -89,6 +100,7 @@
       "de": "der Waschbär",
       "fr": "le raton laveur",
       "es": "el mapache",
+      "hi": "रैकून",
       "icon": "animal-raccoon"
     },
     {
@@ -96,6 +108,7 @@
       "de": "der Bär",
       "fr": "l'ours (m)",
       "es": "el oso",
+      "hi": "भालू",
       "icon": "animal-bear"
     },
     {
@@ -103,6 +116,7 @@
       "de": "der Koala",
       "fr": "le koala",
       "es": "el koala",
+      "hi": "कोआला",
       "icon": "animal-koala"
     },
     {
@@ -110,6 +124,7 @@
       "de": "die Kuh",
       "fr": "la vache",
       "es": "la vaca",
+      "hi": "गाय",
       "icon": "animal-cow"
     },
     {
@@ -117,6 +132,7 @@
       "de": "das Schwein",
       "fr": "le cochon",
       "es": "el cerdo",
+      "hi": "सूअर",
       "icon": "animal-pig"
     },
     {
@@ -124,6 +140,7 @@
       "de": "das Schaf",
       "fr": "le mouton",
       "es": "la oveja",
+      "hi": "भेड़",
       "icon": "animal-sheep"
     },
     {
@@ -131,6 +148,7 @@
       "de": "der Tiger",
       "fr": "le tigre",
       "es": "el tigre",
+      "hi": "बाघ",
       "icon": "animal-tiger"
     },
     {
@@ -138,6 +156,7 @@
       "de": "der Elefant",
       "fr": "l'éléphant (m)",
       "es": "el elefante",
+      "hi": "हाथी",
       "icon": "animal-elephant"
     },
     {
@@ -145,6 +164,7 @@
       "de": "die Giraffe",
       "fr": "la girafe",
       "es": "la jirafa",
+      "hi": "जिराफ़",
       "icon": "animal-giraffe"
     },
     {
@@ -152,6 +172,7 @@
       "de": "der Frosch",
       "fr": "la grenouille",
       "es": "la rana",
+      "hi": "मेंढक",
       "icon": "animal-frog"
     },
     {
@@ -159,6 +180,7 @@
       "de": "die Schildkröte",
       "fr": "la tortue",
       "es": "la tortuga",
+      "hi": "कछुआ",
       "icon": "animal-turtle"
     },
     {
@@ -166,6 +188,7 @@
       "de": "der Wal",
       "fr": "la baleine",
       "es": "la ballena",
+      "hi": "व्हेल",
       "icon": "animal-whale"
     },
     {
@@ -173,6 +196,7 @@
       "de": "der Delfin",
       "fr": "le dauphin",
       "es": "el delfín",
+      "hi": "डॉल्फ़िन",
       "icon": "animal-dolphin"
     },
     {
@@ -180,6 +204,7 @@
       "de": "das Krokodil",
       "fr": "le crocodile",
       "es": "el cocodrilo",
+      "hi": "मगरमच्छ",
       "icon": "animal-crocodile"
     }
   ]

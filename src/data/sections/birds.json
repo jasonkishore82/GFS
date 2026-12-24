@@ -12,6 +12,7 @@
       "de": "die Eule",
       "fr": "le hibou",
       "es": "el búho",
+      "hi": "उल्लू",
       "icon": "animal-owl"
     },
     {
@@ -19,6 +20,7 @@
       "de": "der Pinguin",
       "fr": "le pingouin",
       "es": "el pingüino",
+      "hi": "पेंगुइन",
       "icon": "animal-penguin"
     },
     {
@@ -26,6 +28,7 @@
       "de": "die Ente",
       "fr": "le canard",
       "es": "el pato",
+      "hi": "बत्तख़",
       "icon": "bird-duck"
     },
     {
@@ -33,6 +36,7 @@
       "de": "das Huhn",
       "fr": "la poule",
       "es": "la gallina",
+      "hi": "मुर्गी",
       "icon": "bird-chicken"
     },
     {
@@ -40,6 +44,7 @@
       "de": "der Papagei",
       "fr": "le perroquet",
       "es": "el loro",
+      "hi": "तोता",
       "icon": "bird-parrot"
     },
     {
@@ -47,6 +52,7 @@
       "de": "der Adler",
       "fr": "l'aigle (m)",
       "es": "el águila",
+      "hi": "चील",
       "icon": "bird-eagle"
     },
     {
@@ -54,6 +60,7 @@
       "de": "der Schwan",
       "fr": "le cygne",
       "es": "el cisne",
+      "hi": "हंस",
       "icon": "bird-swan"
     },
     {
@@ -61,6 +68,7 @@
       "de": "der Flamingo",
       "fr": "le flamant",
       "es": "el flamenco",
+      "hi": "राजहंस",
       "icon": "bird-flamingo"
     },
     {
@@ -68,6 +76,7 @@
       "de": "der Pfau",
       "fr": "le paon",
       "es": "el pavo real",
+      "hi": "मोर",
       "icon": "bird-peacock"
     }
   ]

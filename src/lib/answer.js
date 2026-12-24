@@ -1,6 +1,8 @@
 // Marking typed answers in the exam. Lenient about capitals, extra spaces, bracketed notes
 // like "(f)" and end punctuation, and about a missing article ("Wasser" for "das Wasser").
-// Accents still count, because "a" and "ä" are different letters.
+// Accents still count, because "a" and "ä" are different letters. Hindi may be typed
+// in Hindi script or in Roman letters (see hindi.js).
+import { isDevanagari, romanMatches, sameScript } from './hindi.js';
 
 const ARTICLES = {
   de: ['der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine'],
@@ -44,6 +46,10 @@ export function mark(typed, expected, lang) {
   if (!given) return 'wrong';
   const options = forms(expected);
   if (options.includes(given)) return 'right';
+  if (lang === 'hi') {
+    if (isDevanagari(given)) return options.some((o) => sameScript(o, given)) ? 'right' : 'wrong';
+    return romanMatches(given, options) ? 'right' : 'wrong';
+  }
   const bare = dropArticle(given, lang);
   if (options.some((o) => dropArticle(o, lang) === bare)) return 'article';
   if (options.some((o) => plain(dropArticle(o, lang)) === plain(bare))) return 'accents';
@@ -54,4 +60,13 @@ export const SPECIAL_LETTERS = {
   de: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'],
   fr: ['é', 'è', 'ê', 'à', 'â', 'ç', 'ô', 'î', 'ù', 'û', 'ë', 'ï', 'œ'],
   es: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'],
+  hi: [],
+};
+
+// The line under the answer box in the exam.
+export const EXAM_HINT = {
+  de: 'Include the article, like der, die or das. Capitals don\'t matter.',
+  fr: 'Include the article, like le, la or l\'. Capitals don\'t matter.',
+  es: 'Include the article, like el or la. Capitals don\'t matter.',
+  hi: 'Type in Hindi script, or in Roman letters like "billi" for बिल्ली.',
 };

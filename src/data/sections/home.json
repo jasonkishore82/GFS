@@ -19,6 +19,7 @@
       "de": "das Sofa",
       "fr": "le canapé",
       "es": "el sofá",
+      "hi": "सोफ़ा",
       "icon": "sofa"
     },
     {
@@ -26,6 +27,7 @@
       "de": "der Schrank",
       "fr": "l'armoire (f)",
       "es": "el armario",
+      "hi": "अलमारी",
       "icon": "cupboard"
     },
     {
@@ -33,6 +35,7 @@
       "de": "der Kühlschrank",
       "fr": "le réfrigérateur",
       "es": "la nevera",
+      "hi": "फ़्रिज",
       "icon": "fridge"
     },
     {
@@ -40,6 +43,7 @@
       "de": "der Teller",
       "fr": "l'assiette (f)",
       "es": "el plato",
+      "hi": "थाली",
       "icon": "plate"
     },
     {
@@ -47,6 +51,7 @@
       "de": "die Tasse",
       "fr": "la tasse",
       "es": "la taza",
+      "hi": "कप",
       "icon": "cup"
     },
     {
@@ -54,6 +59,7 @@
       "de": "der Löffel",
       "fr": "la cuillère",
       "es": "la cuchara",
+      "hi": "चम्मच",
       "icon": "spoon"
     },
     {
@@ -61,6 +67,7 @@
       "de": "die Gabel",
       "fr": "la fourchette",
       "es": "el tenedor",
+      "hi": "काँटा",
       "icon": "fork"
     },
     {
@@ -68,6 +75,7 @@
       "de": "das Messer",
       "fr": "le couteau",
       "es": "el cuchillo",
+      "hi": "चाकू",
       "icon": "knife"
     },
     {
@@ -75,6 +83,7 @@
       "de": "die Dusche",
       "fr": "la douche",
       "es": "la ducha",
+      "hi": "शावर",
       "icon": "shower"
     },
     {
@@ -82,6 +91,7 @@
       "de": "der Spiegel",
       "fr": "le miroir",
       "es": "el espejo",
+      "hi": "शीशा",
       "icon": "mirror"
     },
     {
@@ -89,6 +99,7 @@
       "de": "das Handtuch",
       "fr": "la serviette",
       "es": "la toalla",
+      "hi": "तौलिया",
       "icon": "towel"
     },
     {
@@ -96,6 +107,7 @@
       "de": "das Kissen",
       "fr": "l'oreiller (m)",
       "es": "la almohada",
+      "hi": "तकिया",
       "icon": "pillow"
     },
     {
@@ -103,6 +115,7 @@
       "de": "der Ofen",
       "fr": "le four",
       "es": "el horno",
+      "hi": "ओवन",
       "icon": "oven"
     },
     {
@@ -110,6 +123,7 @@
       "de": "das Glas",
       "fr": "le verre",
       "es": "el vaso",
+      "hi": "गिलास",
       "icon": "glass"
     }
   ]

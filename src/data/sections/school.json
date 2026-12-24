@@ -14,6 +14,7 @@
       "de": "der Kugelschreiber",
       "fr": "le stylo",
       "es": "el bolígrafo",
+      "hi": "कलम",
       "icon": "pen"
     },
     {
@@ -21,6 +22,7 @@
       "de": "der Bleistift",
       "fr": "le crayon",
       "es": "el lápiz",
+      "hi": "पेंसिल",
       "icon": "pencil"
     },
     {
@@ -28,6 +30,7 @@
       "de": "das Papier",
       "fr": "le papier",
       "es": "el papel",
+      "hi": "काग़ज़",
       "icon": "paper"
     },
     {
@@ -35,6 +38,7 @@
       "de": "das Heft",
       "fr": "le cahier",
       "es": "el cuaderno",
+      "hi": "कॉपी",
       "icon": "notebook"
     },
     {
@@ -42,6 +46,7 @@
       "de": "der Computer",
       "fr": "l'ordinateur (m)",
       "es": "el ordenador",
+      "hi": "कंप्यूटर",
       "icon": "computer"
     },
     {
@@ -49,6 +54,7 @@
       "de": "die Schere",
       "fr": "les ciseaux",
       "es": "las tijeras",
+      "hi": "कैंची",
       "icon": "scissors"
     },
     {
@@ -56,6 +62,7 @@
       "de": "das Lineal",
       "fr": "la règle",
       "es": "la regla",
+      "hi": "पटरी",
       "icon": "ruler"
     },
     {
@@ -63,6 +70,7 @@
       "de": "der Radiergummi",
       "fr": "la gomme",
       "es": "la goma",
+      "hi": "रबड़",
       "icon": "eraser"
     },
     {
@@ -70,6 +78,7 @@
       "de": "der Taschenrechner",
       "fr": "la calculatrice",
       "es": "la calculadora",
+      "hi": "कैलकुलेटर",
       "icon": "calculator"
     },
     {
@@ -77,6 +86,7 @@
       "de": "der Schreibtisch",
       "fr": "le bureau",
       "es": "el escritorio",
+      "hi": "डेस्क",
       "icon": "desk"
     },
     {
@@ -84,6 +94,7 @@
       "de": "der Kleber",
       "fr": "la colle",
       "es": "el pegamento",
+      "hi": "गोंद",
       "icon": "glue"
     },
     {
@@ -91,6 +102,7 @@
       "de": "der Ordner",
       "fr": "le classeur",
       "es": "la carpeta",
+      "hi": "फ़ोल्डर",
       "icon": "folder"
     },
     {
@@ -98,6 +110,7 @@
       "de": "der Hefter",
       "fr": "l'agrafeuse (f)",
       "es": "la grapadora",
+      "hi": "स्टेपलर",
       "icon": "stapler"
     },
     {
@@ -105,6 +118,7 @@
       "de": "das Wörterbuch",
       "fr": "le dictionnaire",
       "es": "el diccionario",
+      "hi": "शब्दकोश",
       "icon": "dictionary"
     },
     {
@@ -112,6 +126,7 @@
       "de": "der Umschlag",
       "fr": "l'enveloppe (f)",
       "es": "el sobre",
+      "hi": "लिफ़ाफ़ा",
       "icon": "envelope"
     }
   ]

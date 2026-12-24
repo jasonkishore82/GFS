@@ -18,6 +18,7 @@
       "de": "das Flugzeug",
       "fr": "l'avion (m)",
       "es": "el avión",
+      "hi": "हवाई जहाज़",
       "icon": "plane"
     },
     {
@@ -25,6 +26,7 @@
       "de": "das Taxi",
       "fr": "le taxi",
       "es": "el taxi",
+      "hi": "टैक्सी",
       "icon": "taxi"
     },
     {
@@ -32,6 +34,7 @@
       "de": "das Motorrad",
       "fr": "la moto",
       "es": "la moto",
+      "hi": "मोटरसाइकिल",
       "icon": "motorbike"
     },
     {
@@ -39,6 +42,7 @@
       "de": "der Koffer",
       "fr": "la valise",
       "es": "la maleta",
+      "hi": "सूटकेस",
       "icon": "suitcase"
     },
     {
@@ -46,6 +50,7 @@
       "de": "der Reisepass",
       "fr": "le passeport",
       "es": "el pasaporte",
+      "hi": "पासपोर्ट",
       "icon": "passport"
     },
     {
@@ -53,6 +58,7 @@
       "de": "die Karte",
       "fr": "la carte",
       "es": "el mapa",
+      "hi": "नक्शा",
       "icon": "map"
     },
     {
@@ -60,6 +66,7 @@
       "de": "der Lastwagen",
       "fr": "le camion",
       "es": "el camión",
+      "hi": "ट्रक",
       "icon": "truck"
     },
     {
@@ -67,6 +74,7 @@
       "de": "die Straßenbahn",
       "fr": "le tramway",
       "es": "el tranvía",
+      "hi": "ट्राम",
       "icon": "tram"
     },
     {
@@ -74,6 +82,7 @@
       "de": "die U-Bahn",
       "fr": "le métro",
       "es": "el metro",
+      "hi": "मेट्रो",
       "icon": "underground"
     },
     {
@@ -81,6 +90,7 @@
       "de": "das Schiff",
       "fr": "le navire",
       "es": "el buque",
+      "hi": "जहाज़",
       "icon": "ship"
     },
     {
@@ -88,6 +98,7 @@
       "de": "der Hubschrauber",
       "fr": "l'hélicoptère (m)",
       "es": "el helicóptero",
+      "hi": "हेलीकॉप्टर",
       "icon": "helicopter"
     },
     {
@@ -95,6 +106,7 @@
       "de": "die Ampel",
       "fr": "le feu",
       "es": "el semáforo",
+      "hi": "ट्रैफ़िक लाइट",
       "icon": "traffic-light"
     }
   ]

@@ -17,6 +17,7 @@
       "de": "das Krankenhaus",
       "fr": "l'hôpital (m)",
       "es": "el hospital",
+      "hi": "अस्पताल",
       "icon": "hospital"
     },
     {
@@ -24,6 +25,7 @@
       "de": "die Bank",
       "fr": "la banque",
       "es": "el banco",
+      "hi": "बैंक",
       "icon": "bank"
     },
     {
@@ -31,6 +33,7 @@
       "de": "das Restaurant",
       "fr": "le restaurant",
       "es": "el restaurante",
+      "hi": "रेस्टोरेंट",
       "icon": "restaurant"
     },
     {
@@ -38,6 +41,7 @@
       "de": "der Park",
       "fr": "le parc",
       "es": "el parque",
+      "hi": "पार्क",
       "icon": "park"
     },
     {
@@ -45,6 +49,7 @@
       "de": "der Bahnhof",
       "fr": "la gare",
       "es": "la estación",
+      "hi": "स्टेशन",
       "icon": "station"
     },
     {
@@ -52,6 +57,7 @@
       "de": "die Bibliothek",
       "fr": "la bibliothèque",
       "es": "la biblioteca",
+      "hi": "पुस्तकालय",
       "icon": "library"
     },
     {
@@ -59,6 +65,7 @@
       "de": "der Supermarkt",
       "fr": "le supermarché",
       "es": "el supermercado",
+      "hi": "सुपरमार्केट",
       "icon": "supermarket"
     },
     {
@@ -66,6 +73,7 @@
       "de": "die Kirche",
       "fr": "l'église (f)",
       "es": "la iglesia",
+      "hi": "गिरजाघर",
       "icon": "church"
     },
     {
@@ -73,6 +81,7 @@
       "de": "das Museum",
       "fr": "le musée",
       "es": "el museo",
+      "hi": "संग्रहालय",
       "icon": "museum"
     },
     {
@@ -80,6 +89,7 @@
       "de": "die Post",
       "fr": "la poste",
       "es": "la oficina de correos",
+      "hi": "डाकघर",
       "icon": "post-office"
     },
     {
@@ -87,6 +97,7 @@
       "de": "das Kino",
       "fr": "le cinéma",
       "es": "el cine",
+      "hi": "सिनेमाघर",
       "icon": "cinema"
     },
     {
@@ -94,6 +105,7 @@
       "de": "die Apotheke",
       "fr": "la pharmacie",
       "es": "la farmacia",
+      "hi": "दवाख़ाना",
       "icon": "pharmacy"
     },
     {
@@ -101,6 +113,7 @@
       "de": "die Bäckerei",
       "fr": "la boulangerie",
       "es": "la panadería",
+      "hi": "बेकरी",
       "icon": "bakery"
     },
     {
@@ -108,6 +121,7 @@
       "de": "die Polizeiwache",
       "fr": "le commissariat",
       "es": "la comisaría",
+      "hi": "थाना",
       "icon": "police-station"
     }
   ]

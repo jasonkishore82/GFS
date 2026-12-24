@@ -18,6 +18,7 @@
       "de": "orange",
       "fr": "orange",
       "es": "naranja",
+      "hi": "नारंगी",
       "icon": "orange"
     },
     {
@@ -25,6 +26,7 @@
       "de": "rosa",
       "fr": "rose",
       "es": "rosa",
+      "hi": "गुलाबी",
       "icon": "pink"
     },
     {
@@ -32,6 +34,7 @@
       "de": "lila",
       "fr": "violet",
       "es": "morado",
+      "hi": "बैंगनी",
       "icon": "purple"
     },
     {
@@ -39,6 +42,7 @@
       "de": "grau",
       "fr": "gris",
       "es": "gris",
+      "hi": "स्लेटी",
       "icon": "grey"
     },
     {
@@ -46,6 +50,7 @@
       "de": "golden",
       "fr": "doré",
       "es": "dorado",
+      "hi": "सुनहरा",
       "icon": "gold"
     },
     {
@@ -53,6 +58,7 @@
       "de": "silbern",
       "fr": "argenté",
       "es": "plateado",
+      "hi": "चाँदी जैसा",
       "icon": "silver"
     },
     {
@@ -60,6 +66,7 @@
       "de": "beige",
       "fr": "beige",
       "es": "beige",
+      "hi": "हल्का भूरा",
       "icon": "beige"
     },
     {
@@ -67,6 +74,7 @@
       "de": "türkis",
       "fr": "turquoise",
       "es": "turquesa",
+      "hi": "फ़िरोज़ी",
       "icon": "turquoise"
     },
     {
@@ -74,6 +82,7 @@
       "de": "hellblau",
       "fr": "bleu clair",
       "es": "azul claro",
+      "hi": "आसमानी",
       "icon": "light-blue"
     },
     {
@@ -81,6 +90,7 @@
       "de": "dunkelblau",
       "fr": "bleu foncé",
       "es": "azul oscuro",
+      "hi": "गहरा नीला",
       "icon": "dark-blue"
     },
     {
@@ -88,6 +98,7 @@
       "de": "hellgrün",
       "fr": "vert clair",
       "es": "verde claro",
+      "hi": "हल्का हरा",
       "icon": "light-green"
     },
     {
@@ -95,6 +106,7 @@
       "de": "dunkelgrün",
       "fr": "vert foncé",
       "es": "verde oscuro",
+      "hi": "गहरा हरा",
       "icon": "dark-green"
     },
     {
@@ -102,6 +114,7 @@
       "de": "weinrot",
       "fr": "bordeaux",
       "es": "granate",
+      "hi": "मैरून",
       "icon": "burgundy"
     },
     {
@@ -109,6 +122,7 @@
       "de": "cremefarben",
       "fr": "crème",
       "es": "crema",
+      "hi": "क्रीम",
       "icon": "cream"
     }
   ]

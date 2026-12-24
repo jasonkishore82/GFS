@@ -1,15 +1,16 @@
 # GFS
 
-Learn **G**erman, **F**rench and **S**panish one word at a time.
+Learn **G**erman, **F**rench and **S**panish, and Hindi, one word at a time.
 
 GFS is a static React site for complete beginners. Each day is a lesson of word cards. Every card shows a small
-drawing on the left and the word in four languages on the right:
+drawing on the left and the word in five languages on the right:
 
 ```
 [drawing]   EN  hello
             DE  Hallo
             FR  bonjour
             ES  hola
+            HI  नमस्ते
 ```
 
 Tapping a row plays a recording of the word made with Edge TTS. If a recording is missing, the browser's own
@@ -54,7 +55,8 @@ After that, re-run the latest "Publish to GitHub Pages" run from the Actions tab
 
 Every word and number is recorded with [Edge TTS](https://pypi.org/project/edge-tts/) by
 `scripts/record_audio.py`, with a native voice per language: `en-US-AvaMultilingualNeural` (English),
-`de-DE-KatjaNeural` (German), `fr-FR-DeniseNeural` (French) and `es-ES-ElviraNeural` (Spanish). One multilingual
+`de-DE-KatjaNeural` (German), `fr-FR-DeniseNeural` (French), `es-ES-ElviraNeural` (Spanish) and
+`hi-IN-SwaraNeural` (Hindi). One multilingual
 voice for everything was tried first, but the free Edge service does not accept a language tag for it, so it
 guessed each word's language and often read short words in English. Notes in brackets, such as `(f)`, are not spoken.
 
@@ -91,11 +93,11 @@ Each day is one JSON file in `src/data/days/`. The site picks up every file in t
   "day": 2,
   "date": "2026-12-21",
   "words": [
-    { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana" },
-    { "en": "cat", "de": "die Katze", "fr": "le chat", "es": "el gato", "icon": "cat" }
+    { "en": "apple", "de": "der Apfel", "fr": "la pomme", "es": "la manzana", "hi": "सेब" },
+    { "en": "cat", "de": "die Katze", "fr": "le chat", "es": "el gato", "hi": "बिल्ली", "icon": "cat" }
   ],
   "numbers": [
-    { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once" }
+    { "value": 11, "roman": "XI", "en": "eleven", "de": "elf", "fr": "onze", "es": "once", "hi": "ग्यारह" }
   ]
 }
 ```
@@ -115,11 +117,12 @@ Each **word**:
 | `de`   | yes      | German. Nouns include the article and a capital letter: `das Wasser`, `die Katze`. |
 | `fr`   | yes      | French. Nouns include the article; add `(m)` or `(f)` after `l'`: `l'eau (f)`.     |
 | `es`   | yes      | Spanish. Nouns include the article: `el agua`, `la casa`.                          |
+| `hi`   | yes      | Hindi, in Hindi script: `पानी`, `घर`. No article. Two forms can be joined with ` / `. |
 | `icon` | no       | Id of a drawing from the list below. Leave it out when there is no drawing yet.    |
 
 Anything in brackets, such as `(f)`, is shown on the card but skipped when the word is read aloud.
 
-Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `en`, `de`, `fr`, `es`, all required.
+Each **number**: `value` (whole number), `roman` (Roman numeral as text), and `en`, `de`, `fr`, `es`, `hi`, all required.
 
 ### Drawings
 
@@ -203,7 +206,7 @@ section is one file in `src/data/sections/`:
   "blurb": "Every colour, from red to grey.",
   "cover": "red",
   "fromDays": ["red", "blue"],
-  "words": [{ "en": "pink", "de": "rosa", "fr": "rose", "es": "rosa", "icon": "pink" }]
+  "words": [{ "en": "pink", "de": "rosa", "fr": "rose", "es": "rosa", "hi": "गुलाबी", "icon": "pink" }]
 }
 ```
 
@@ -219,13 +222,14 @@ There are 21 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives,
 Professions, Food and drinks, Fruits and vegetables, Clothes, Weather and seasons, Days, months and time, Places in
 town, Transport and travel, Feelings and emotions, Sports and hobbies, School and office things, Home, kitchen and
 furniture, and Nature. Each one (apart from Numbers) also has its own tab in the Daily Vocabulary sheet, with
-English, German, French, Spanish and the day the word came from, and a green line under its last word.
+English, German, French, Spanish, the day the word came from and Hindi (the last column, F), and a green line
+under its last word. The Words tab has Hindi in column F and the Numbers tab in column G.
 
 Professions are ink portraits with a small badge for the job (`badge` in `src/ink/people.js`, drawn in
 `src/illustrations/flat/badges.jsx`). Feelings are ink portraits with their own `mood`; the extra moods (angry,
 scared, worried, calm, bored, excited) are at the top of `src/ink/InkPortrait.jsx`.
 
-The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
+The language pill (German, French, Spanish, Hindi) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.
 
 Assessment (`#/assessment`) has a By day / By topic switch: one test per day, and one per Words topic
@@ -239,6 +243,8 @@ first, in two forms:
   bracketed notes like "(f)" and end punctuation don't matter, and either half of "der Cousin / die Cousine"
   counts. A right word with a missing or wrong article, or with wrong accents, shows as "Almost" and isn't
   counted in the score.
+  Hindi can be typed in Hindi script or in Roman letters (`billi` for बिल्ली); `src/lib/hindi.js` turns both
+  into a loose key, so `billee`, `ghar` and `ghara` all count. Hindi has no letter buttons and no article check.
 
 The latest score of each is kept in the browser. The game described in `GAME.md` isn't built yet.
 

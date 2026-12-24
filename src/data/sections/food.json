@@ -19,6 +19,7 @@
       "de": "der Reis",
       "fr": "le riz",
       "es": "el arroz",
+      "hi": "चावल",
       "icon": "rice"
     },
     {
@@ -26,6 +27,7 @@
       "de": "die Suppe",
       "fr": "la soupe",
       "es": "la sopa",
+      "hi": "सूप",
       "icon": "soup"
     },
     {
@@ -33,6 +35,7 @@
       "de": "das Fleisch",
       "fr": "la viande",
       "es": "la carne",
+      "hi": "मांस",
       "icon": "meat"
     },
     {
@@ -40,6 +43,7 @@
       "de": "der Saft",
       "fr": "le jus",
       "es": "el zumo",
+      "hi": "रस",
       "icon": "juice"
     },
     {
@@ -47,6 +51,7 @@
       "de": "das Salz",
       "fr": "le sel",
       "es": "la sal",
+      "hi": "नमक",
       "icon": "salt"
     },
     {
@@ -54,6 +59,7 @@
       "de": "der Zucker",
       "fr": "le sucre",
       "es": "el azúcar",
+      "hi": "चीनी",
       "icon": "sugar"
     },
     {
@@ -61,6 +67,7 @@
       "de": "die Butter",
       "fr": "le beurre",
       "es": "la mantequilla",
+      "hi": "मक्खन",
       "icon": "butter"
     },
     {
@@ -68,6 +75,7 @@
       "de": "die Pizza",
       "fr": "la pizza",
       "es": "la pizza",
+      "hi": "पिज़्ज़ा",
       "icon": "pizza"
     },
     {
@@ -75,6 +83,7 @@
       "de": "das Sandwich",
       "fr": "le sandwich",
       "es": "el sándwich",
+      "hi": "सैंडविच",
       "icon": "sandwich"
     },
     {
@@ -82,6 +91,7 @@
       "de": "die Schokolade",
       "fr": "le chocolat",
       "es": "el chocolate",
+      "hi": "चॉकलेट",
       "icon": "chocolate"
     },
     {
@@ -89,6 +99,7 @@
       "de": "das Eis",
       "fr": "la glace",
       "es": "el helado",
+      "hi": "आइसक्रीम",
       "icon": "ice-cream"
     },
     {
@@ -96,6 +107,7 @@
       "de": "die Nudeln",
       "fr": "les pâtes",
       "es": "la pasta",
+      "hi": "पास्ता",
       "icon": "pasta"
     }
   ]

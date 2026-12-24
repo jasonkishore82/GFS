@@ -4,7 +4,7 @@ import { assessmentHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import { saveLesson } from '../lib/progress.js';
-import { mark, SPECIAL_LETTERS } from '../lib/answer.js';
+import { EXAM_HINT, mark, SPECIAL_LETTERS } from '../lib/answer.js';
 import Doodle from '../components/Doodle.jsx';
 import Owl from '../components/Owl.jsx';
 import { CloseIcon, SpeakerIcon } from '../components/Icons.jsx';
@@ -182,6 +182,7 @@ export default function Exam({ id }) {
             placeholder={`Answer in ${target.english}`}
             aria-label={`${item.en} in ${target.english}`}
           />
+          {SPECIAL_LETTERS[language].length > 0 && (
           <div className="exam__letters" aria-label="Special letters">
             {SPECIAL_LETTERS[language].map((ch) => (
               <button
@@ -197,13 +198,19 @@ export default function Exam({ id }) {
               </button>
             ))}
           </div>
-          <p className="muted exam__hint">Include the article, like der, la or el. Capitals don't matter.</p>
+          )}
+          <p className="muted exam__hint">{EXAM_HINT[language]}</p>
         </form>
       </section>
 
       <footer className={`lesson__foot is-${tone}`}>
         <div className="lesson__footin">
-          {result === 'right' && <p className="verdict">Correct</p>}
+          {result === 'right' && language !== 'hi' && <p className="verdict">Correct</p>}
+          {result === 'right' && language === 'hi' && (
+            <p className="verdict">
+              <span>Correct:</span> <strong lang="hi">{answer}</strong>
+            </p>
+          )}
           {(result === 'article' || result === 'accents') && (
             <p className="verdict">
               <span>{result === 'article' ? 'Almost, check the article:' : 'Almost, check the accents:'}</span>{' '}

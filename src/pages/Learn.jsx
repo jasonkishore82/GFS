@@ -24,7 +24,7 @@ const COLOURS = ['green', 'blue', 'purple', 'orange', 'coral', 'teal'];
 export default function Learn() {
   const { isDone, done } = useProgress();
   useEffect(() => {
-    document.title = 'GFS · German, French, Spanish';
+    document.title = 'GFS · German, French, Spanish, Hindi';
   }, []);
 
   const [view, setViewState] = useState(initialView);

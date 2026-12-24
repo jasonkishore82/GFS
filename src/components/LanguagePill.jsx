@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 
-// Pill-shaped switch for German, French and Spanish. When the choice changes, the
+// Pill-shaped switch for German, French, Spanish and Hindi. When the choice changes, the
 // highlight first stretches to cover both the old and the new option, then settles
 // on the new one, so it reads as sliding across.
 export default function LanguagePill() {

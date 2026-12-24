@@ -21,6 +21,7 @@
       "de": "die Großmutter",
       "fr": "la grand-mère",
       "es": "la abuela",
+      "hi": "दादी",
       "icon": "grandmother"
     },
     {
@@ -28,6 +29,7 @@
       "de": "der Großvater",
       "fr": "le grand-père",
       "es": "el abuelo",
+      "hi": "दादा",
       "icon": "grandfather"
     },
     {
@@ -35,6 +37,7 @@
       "de": "der Sohn",
       "fr": "le fils",
       "es": "el hijo",
+      "hi": "बेटा",
       "icon": "son"
     },
     {
@@ -42,6 +45,7 @@
       "de": "die Tochter",
       "fr": "la fille",
       "es": "la hija",
+      "hi": "बेटी",
       "icon": "daughter"
     },
     {
@@ -49,6 +53,7 @@
       "de": "der Onkel",
       "fr": "l'oncle (m)",
       "es": "el tío",
+      "hi": "चाचा",
       "icon": "uncle"
     },
     {
@@ -56,6 +61,7 @@
       "de": "die Tante",
       "fr": "la tante",
       "es": "la tía",
+      "hi": "चाची",
       "icon": "aunt"
     },
     {
@@ -63,6 +69,7 @@
       "de": "der Cousin / die Cousine",
       "fr": "le cousin / la cousine",
       "es": "el primo / la prima",
+      "hi": "चचेरा भाई / चचेरी बहन",
       "icon": "cousin"
     },
     {
@@ -70,6 +77,7 @@
       "de": "der Neffe",
       "fr": "le neveu",
       "es": "el sobrino",
+      "hi": "भतीजा",
       "icon": "nephew"
     },
     {
@@ -77,6 +85,7 @@
       "de": "die Nichte",
       "fr": "la nièce",
       "es": "la sobrina",
+      "hi": "भतीजी",
       "icon": "niece"
     },
     {
@@ -84,6 +93,7 @@
       "de": "der Enkel",
       "fr": "le petit-fils",
       "es": "el nieto",
+      "hi": "पोता",
       "icon": "grandson"
     },
     {
@@ -91,6 +101,7 @@
       "de": "die Enkelin",
       "fr": "la petite-fille",
       "es": "la nieta",
+      "hi": "पोती",
       "icon": "granddaughter"
     },
     {
@@ -98,6 +109,7 @@
       "de": "der Ehemann",
       "fr": "le mari",
       "es": "el esposo",
+      "hi": "पति",
       "icon": "husband"
     },
     {
@@ -105,6 +117,7 @@
       "de": "die Ehefrau",
       "fr": "la femme",
       "es": "la esposa",
+      "hi": "पत्नी",
       "icon": "wife"
     },
     {
@@ -112,6 +125,7 @@
       "de": "der Schwiegervater",
       "fr": "le beau-père",
       "es": "el suegro",
+      "hi": "ससुर",
       "icon": "father-in-law"
     },
     {
@@ -119,6 +133,7 @@
       "de": "die Schwiegermutter",
       "fr": "la belle-mère",
       "es": "la suegra",
+      "hi": "सास",
       "icon": "mother-in-law"
     },
     {
@@ -126,6 +141,7 @@
       "de": "der Schwager",
       "fr": "le beau-frère",
       "es": "el cuñado",
+      "hi": "साला / देवर",
       "icon": "brother-in-law"
     },
     {
@@ -133,6 +149,7 @@
       "de": "die Schwägerin",
       "fr": "la belle-sœur",
       "es": "la cuñada",
+      "hi": "साली / ननद",
       "icon": "sister-in-law"
     },
     {
@@ -140,6 +157,7 @@
       "de": "der Schwiegersohn",
       "fr": "le gendre",
       "es": "el yerno",
+      "hi": "दामाद",
       "icon": "son-in-law"
     },
     {
@@ -147,6 +165,7 @@
       "de": "die Schwiegertochter",
       "fr": "la belle-fille",
       "es": "la nuera",
+      "hi": "बहू",
       "icon": "daughter-in-law"
     },
     {
@@ -154,6 +173,7 @@
       "de": "der Stiefvater",
       "fr": "le beau-père",
       "es": "el padrastro",
+      "hi": "सौतेला पिता",
       "icon": "stepfather"
     },
     {
@@ -161,6 +181,7 @@
       "de": "die Stiefmutter",
       "fr": "la belle-mère",
       "es": "la madrastra",
+      "hi": "सौतेली माँ",
       "icon": "stepmother"
     },
     {
@@ -168,6 +189,7 @@
       "de": "der Zwilling",
       "fr": "le jumeau / la jumelle",
       "es": "el gemelo / la gemela",
+      "hi": "जुड़वाँ",
       "icon": "twin"
     },
     {
@@ -175,6 +197,7 @@
       "de": "der Urgroßvater",
       "fr": "l'arrière-grand-père (m)",
       "es": "el bisabuelo",
+      "hi": "परदादा",
       "icon": "great-grandfather"
     },
     {
@@ -182,6 +205,7 @@
       "de": "die Urgroßmutter",
       "fr": "l'arrière-grand-mère (f)",
       "es": "la bisabuela",
+      "hi": "परदादी",
       "icon": "great-grandmother"
     },
     {
@@ -189,6 +213,7 @@
       "de": "der Pate",
       "fr": "le parrain",
       "es": "el padrino",
+      "hi": "धर्मपिता",
       "icon": "godfather"
     },
     {
@@ -196,6 +221,7 @@
       "de": "die Patin",
       "fr": "la marraine",
       "es": "la madrina",
+      "hi": "धर्ममाता",
       "icon": "godmother"
     }
   ]

@@ -10,6 +10,7 @@
       "de": "das Hemd",
       "fr": "la chemise",
       "es": "la camisa",
+      "hi": "कमीज़",
       "icon": "shirt"
     },
     {
@@ -17,6 +18,7 @@
       "de": "das T-Shirt",
       "fr": "le t-shirt",
       "es": "la camiseta",
+      "hi": "टी-शर्ट",
       "icon": "t-shirt"
     },
     {
@@ -24,6 +26,7 @@
       "de": "die Hose",
       "fr": "le pantalon",
       "es": "los pantalones",
+      "hi": "पतलून",
       "icon": "trousers"
     },
     {
@@ -31,6 +34,7 @@
       "de": "das Kleid",
       "fr": "la robe",
       "es": "el vestido",
+      "hi": "पोशाक",
       "icon": "dress"
     },
     {
@@ -38,6 +42,7 @@
       "de": "der Rock",
       "fr": "la jupe",
       "es": "la falda",
+      "hi": "स्कर्ट",
       "icon": "skirt"
     },
     {
@@ -45,6 +50,7 @@
       "de": "die Jacke",
       "fr": "la veste",
       "es": "la chaqueta",
+      "hi": "जैकेट",
       "icon": "jacket"
     },
     {
@@ -52,6 +58,7 @@
       "de": "der Mantel",
       "fr": "le manteau",
       "es": "el abrigo",
+      "hi": "कोट",
       "icon": "coat"
     },
     {
@@ -59,6 +66,7 @@
       "de": "die Schuhe",
       "fr": "les chaussures",
       "es": "los zapatos",
+      "hi": "जूते",
       "icon": "shoes"
     },
     {
@@ -66,6 +74,7 @@
       "de": "die Socken",
       "fr": "les chaussettes",
       "es": "los calcetines",
+      "hi": "मोज़े",
       "icon": "socks"
     },
     {
@@ -73,6 +82,7 @@
       "de": "der Hut",
       "fr": "le chapeau",
       "es": "el sombrero",
+      "hi": "टोपी",
       "icon": "hat"
     },
     {
@@ -80,6 +90,7 @@
       "de": "der Schal",
       "fr": "l'écharpe (f)",
       "es": "la bufanda",
+      "hi": "दुपट्टा",
       "icon": "scarf"
     },
     {
@@ -87,6 +98,7 @@
       "de": "die Handschuhe",
       "fr": "les gants",
       "es": "los guantes",
+      "hi": "दस्ताने",
       "icon": "gloves"
     },
     {
@@ -94,6 +106,7 @@
       "de": "der Pullover",
       "fr": "le pull",
       "es": "el jersey",
+      "hi": "स्वेटर",
       "icon": "sweater"
     },
     {
@@ -101,6 +114,7 @@
       "de": "die Shorts",
       "fr": "le short",
       "es": "los pantalones cortos",
+      "hi": "निकर",
       "icon": "shorts"
     },
     {
@@ -108,6 +122,7 @@
       "de": "die Stiefel",
       "fr": "les bottes",
       "es": "las botas",
+      "hi": "बूट",
       "icon": "boots"
     },
     {
@@ -115,6 +130,7 @@
       "de": "der Gürtel",
       "fr": "la ceinture",
       "es": "el cinturón",
+      "hi": "बेल्ट",
       "icon": "belt"
     },
     {
@@ -122,6 +138,7 @@
       "de": "die Kappe",
       "fr": "la casquette",
       "es": "la gorra",
+      "hi": "कैप",
       "icon": "cap"
     },
     {
@@ -129,6 +146,7 @@
       "de": "der Schlafanzug",
       "fr": "le pyjama",
       "es": "el pijama",
+      "hi": "पाजामा",
       "icon": "pyjamas"
     }
   ]

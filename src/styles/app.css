@@ -513,7 +513,7 @@ ol {
   display: grid;
   justify-items: center;
   gap: 6px;
-  transform: translateX(var(--x));
+  transform: translateX(calc(var(--k, 0) * min(72px, 19vw)));
 }
 
 .node {

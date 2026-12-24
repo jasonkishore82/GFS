@@ -17,8 +17,8 @@ import LanguagePill from '../components/LanguagePill.jsx';
 import { CheckIcon, StarIcon, BookIcon } from '../components/Icons.jsx';
 
 // The lesson path: each unit (a day or a topic) is a banner followed by its lessons as
-// round buttons that wind left and right down the page.
-const OFFSETS = [0, 44, 66, 44, 0, -44, -66, -44];
+// round buttons on one full S-curve, so every unit swings as far left as right.
+const swing = (i, n) => (n < 3 ? 0 : Math.round(Math.sin((2 * Math.PI * i) / n) * 100) / 100);
 const COLOURS = ['green', 'blue', 'purple', 'orange', 'coral', 'teal'];
 
 export default function Learn() {
@@ -89,7 +89,7 @@ export default function Learn() {
               {unit.lessons.map((lesson, l) => {
                 const state = isDone(lesson.id) ? 'done' : lesson.id === nextId ? 'next' : 'open';
                 return (
-                  <li key={lesson.id} className="trail__step" style={{ '--x': `${OFFSETS[l % OFFSETS.length]}px` }}>
+                  <li key={lesson.id} className="trail__step" style={{ '--k': swing(l, unit.lessons.length) }}>
                     {state === 'next' && <span className="trail__start">Start</span>}
                     <a
                       href={lessonHref(lesson.id)}

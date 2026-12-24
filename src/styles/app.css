@@ -1804,6 +1804,13 @@ ol {
 .tests {
   display: grid;
   gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.test__badge .doodle,
+.test__badge .ink-person {
+  width: 40px;
+  height: 40px;
 }
 
 .test {

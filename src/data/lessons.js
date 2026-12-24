@@ -70,6 +70,38 @@ export const assessments = days.map((day) => {
 });
 assessments.forEach((a) => byId.set(a.id, a));
 
+// Topic assessments: one per Words topic. A topic with more than 20 words asks 20 of them,
+// picked afresh each time the site loads, so every try is a little different.
+const TEST_SIZE = 20;
+function sample(list, n) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out.slice(0, n);
+}
+export const topicTests = sections.map((section) => {
+  const all = section.kind === 'numbers' ? section.numbers : section.words;
+  const items = all.length > TEST_SIZE ? sample(all, TEST_SIZE) : all;
+  const unit = { id: `assessment-t-${section.id}`, title: section.title, topic: section.id, cover: section.cover, lessons: [] };
+  const lesson = {
+    id: `t-${section.id}`,
+    title: items.length < all.length ? `${items.length} of ${all.length} words` : `${all.length} words`,
+    kind: section.kind === 'numbers' ? 'numbers' : 'words',
+    test: true,
+    items,
+    total: all.length,
+    unit,
+  };
+  unit.lessons.push(lesson);
+  return { ...lesson, unitIndex: -1, lessonIndex: 0 };
+});
+topicTests.forEach((t) => byId.set(t.id, t));
+
+// Where an exam's result is saved: "e-3" for Day 3, "e-t-animals" for the Animals topic.
+export const examKey = (testId) => testId.replace(/^a-/, 'e-').replace(/^t-/, 'e-t-');
+
 export function getLesson(id) {
   return byId.get(id) || null;
 }

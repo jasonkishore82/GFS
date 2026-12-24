@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getLesson } from '../data/lessons.js';
+import { examKey, getLesson } from '../data/lessons.js';
 import { assessmentHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
@@ -10,8 +10,8 @@ import Owl from '../components/Owl.jsx';
 import { CloseIcon, SpeakerIcon } from '../components/Icons.jsx';
 
 // The exam version of an assessment: each word is shown as a picture and its English, and
-// the learner types it in the chosen language. One try per word; the best score is kept as
-// "e-N" next to the quiz's "a-N".
+// the learner types it in the chosen language. One try per word; the score is kept as
+// "e-N" next to the quiz's "a-N" (for a topic, "e-t-animals" next to "t-animals").
 
 function shuffle(list, seed) {
   const out = [...list];
@@ -24,10 +24,9 @@ function shuffle(list, seed) {
   return out;
 }
 
-export const examId = (day) => `e-${day}`;
-
-export default function Exam({ day }) {
-  const lesson = getLesson(`a-${day}`);
+export default function Exam({ id }) {
+  const lesson = getLesson(id);
+  const day = lesson?.unit.day;
   const { language } = useLanguage();
   const target = TARGETS.find((t) => t.code === language);
   const [seed] = useState(() => Math.floor(Math.random() * 100000));
@@ -62,14 +61,14 @@ export default function Exam({ day }) {
 
   const next = useCallback(() => {
     if (index + 1 >= items.length) {
-      saveLesson(examId(day), Math.round((tally.right / items.length) * 100) / 100);
+      saveLesson(examKey(id), Math.round((tally.right / items.length) * 100) / 100);
       setFinished(true);
       return;
     }
     setIndex((i) => i + 1);
     setTyped('');
     setResult(null);
-  }, [index, items.length, day, tally.right]);
+  }, [index, items.length, id, tally.right]);
 
   const addLetter = (ch) => {
     const el = input.current;
@@ -101,7 +100,9 @@ export default function Exam({ day }) {
         <div className="lesson__end">
           <Owl size={150} />
           <h1>{lesson.unit.title} exam finished</h1>
-          <p className="muted">Day {day} words, typed in {target.english}</p>
+          <p className="muted">
+            {day ? `Day ${day} words` : lesson.unit.title}, typed in {target.english}
+          </p>
           <div className="end-stats">
             <div className="end-stat end-stat--gold">
               <span>Score</span>

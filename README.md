@@ -228,7 +228,9 @@ scared, worried, calm, bored, excited) are at the top of `src/ink/InkPortrait.js
 The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.
 
-Assessment (`#/assessment`) has one test per day, every word from that day as a question with no teaching
+Assessment (`#/assessment`) has a By day / By topic switch: one test per day, and one per Words topic
+(`#/assessment/t/animals`, `#/exam/t/animals`, saved as `t-animals` and `e-t-animals`; a topic with more than
+20 words asks 20 of them, a new mix each time the site loads). Every word is a question with no teaching
 first, in two forms:
 
 - **Quiz** (`#/assessment/3`, saved as `a-3`): pick the answer from four.

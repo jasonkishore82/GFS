@@ -40,7 +40,7 @@ export default function App() {
       {route.name === 'lesson' ? (
         <Lesson key={route.lesson} id={route.lesson} />
       ) : route.name === 'exam' ? (
-        <Exam key={route.day} day={route.day} />
+        <Exam key={route.test} id={route.test} />
       ) : (
         <div className="app">
           <Header route={route} />

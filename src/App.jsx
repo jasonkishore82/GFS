@@ -7,6 +7,7 @@ import Day from './pages/Day.jsx';
 import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
 import Body from './pages/Body.jsx';
+import Routine from './pages/Routine.jsx';
 import Progress from './pages/Progress.jsx';
 import Assessment from './pages/Assessment.jsx';
 
@@ -20,6 +21,8 @@ function Page({ route }) {
       return <Section id={route.section} />;
     case 'body':
       return <Body />;
+    case 'routine':
+      return <Routine />;
     case 'progress':
       return <Progress />;
     case 'assessment':

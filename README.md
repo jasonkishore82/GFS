@@ -192,7 +192,8 @@ code change. The site is white by default, with a dark mode switch in the header
 
 ## Sections
 
-Besides the daily timeline, the site has word cards by topic, a Parts of the body page and a Progress page. Each
+The bottom bar has Learn (the lesson path), Words (topics, including Parts of the body), Routine (the days),
+Assessment and Progress. Topic pages show ten cards at a time. Each
 section is one file in `src/data/sections/`:
 
 ```json

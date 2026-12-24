@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { assessments } from '../data/lessons.js';
-import { formatDate, getDay } from '../data/index.js';
+import { getDay } from '../data/index.js';
 import { assessmentTestHref, dayHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -38,7 +38,7 @@ export default function Assessment() {
               <div className="test__text">
                 <strong>{a.unit.title}</strong>
                 <span className="muted">
-                  Day {day.day} words, {formatDate(day.date, 'short')} · {a.items.length} questions
+                  Day {day.day} words · {a.items.length} questions
                 </span>
                 <a className="link test__list" href={dayHref(day.day)}>
                   Review the words

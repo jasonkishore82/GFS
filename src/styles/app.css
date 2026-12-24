@@ -1890,3 +1890,66 @@ ol {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Routine ---------- */
+
+.days {
+  display: grid;
+  gap: var(--s3);
+}
+
+.dayitem {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--radius);
+}
+
+.dayitem__main {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.dayitem__art {
+  display: flex;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border-radius: var(--radius-s);
+  background: var(--art);
+}
+
+.dayitem__art > * + * {
+  margin-left: -6px;
+}
+
+.dayitem__text {
+  display: grid;
+  line-height: 1.35;
+}
+
+.dayitem__text strong {
+  font-size: 1.05rem;
+}
+
+.dayitem__text .muted {
+  font-size: 0.88rem;
+}
+
+.dayitem__go {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .dayitem__art {
+    display: none;
+  }
+}

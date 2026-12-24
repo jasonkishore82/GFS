@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { sections } from '../data/index.js';
-import { days, formatDate } from '../data/index.js';
-import { dayHref, sectionHref } from '../lib/router.js';
+import { sectionHref } from '../lib/router.js';
 import Doodle from '../components/Doodle.jsx';
 
 export default function Words() {
@@ -12,11 +11,10 @@ export default function Words() {
     <main className="wrap page">
       <header className="page-head">
         <h1>Words</h1>
-        <p className="muted">Every word, by topic and by day.</p>
+        <p className="muted">Every word, by topic.</p>
       </header>
 
       <section>
-        <h2 className="section-title">Topics</h2>
         <ul className="tiles">
           {sections.map((s) => (
             <li key={s.id}>
@@ -38,22 +36,6 @@ export default function Words() {
         </ul>
       </section>
 
-      <section>
-        <h2 className="section-title">Days</h2>
-        <ul className="daylist">
-          {days.map((d) => (
-            <li key={d.day}>
-              <a className="dayrow" href={dayHref(d.day)}>
-                <strong>Day {d.day}</strong>
-                <span className="muted">{formatDate(d.date, 'short')}</span>
-                <span className="muted dayrow__count">
-                  {d.words.length} words{d.numbers?.length ? `, ${d.numbers.length} numbers` : ''}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </main>
   );
 }

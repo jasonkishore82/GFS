@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 //   #/day/3          a day's full word list
 //   #/words          topics
 //   #/words/birds    one topic's word cards
-//   #/body           Parts of the body
+//   #/body           Parts of the body (a topic under Words)
+//   #/routine        the days
 //   #/progress       Progress
 //   #/assessment     Assessments, one per day
 //   #/assessment/3   Assessment 3 (a test of Day 3)
@@ -23,6 +24,7 @@ function parse(hash) {
   if (/^\/animals\/?$/.test(path)) return { name: 'section', section: 'animals' };
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
+  if (/^\/routine\/?$/.test(path)) return { name: 'routine' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
   if (/^\/(?:assessment|play)\/?$/.test(path)) return { name: 'assessment' };
   return { name: 'learn' };
@@ -48,6 +50,7 @@ export const wordsHref = '#/words';
 export const cardsHref = wordsHref;
 export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/words/${id}`);
 export const bodyHref = '#/body';
+export const routineHref = '#/routine';
 export const progressHref = '#/progress';
 export const assessmentHref = '#/assessment';
 export const assessmentTestHref = (n) => `#/assessment/${n}`;

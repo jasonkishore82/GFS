@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { days, getDay, formatDate } from '../data/index.js';
-import { dayHref, homeHref, lessonHref, wordsHref } from '../lib/router.js';
+import { days, getDay } from '../data/index.js';
+import { dayHref, homeHref, lessonHref, routineHref } from '../lib/router.js';
 import { units } from '../data/lessons.js';
 import { WordEntry, NumberEntry } from '../components/Entry.jsx';
 import { ArrowLeft, ArrowRight } from '../components/Icons.jsx';
@@ -34,14 +34,13 @@ export default function Day({ number }) {
 
   return (
     <main className="wrap page">
-      <a className="back" href={wordsHref}>
-        <ArrowLeft /> Words
+      <a className="back" href={routineHref}>
+        <ArrowLeft /> Routine
       </a>
 
       <header className="page-head page-head--bar">
         <div>
           <h1>Day {day.day}</h1>
-          <p className="muted">{formatDate(day.date)}</p>
         </div>
         {unit && (
           <a className="btn btn--go" href={lessonHref(unit.lessons[0].id)}>

@@ -1,4 +1,4 @@
-import { days, formatDate, sections } from './index.js';
+import { days, sections } from './index.js';
 
 // Everything on the Learn path is a lesson of up to five words (or ten numbers).
 // Units come from the day files first, then from the topic sections, so new days and new
@@ -31,7 +31,7 @@ const dayUnits = days.map((day) => {
   return {
     id: `day-${day.day}`,
     title: `Day ${day.day}`,
-    subtitle: formatDate(day.date, 'short'),
+    subtitle: `${day.words.length} words${day.numbers?.length ? `, ${day.numbers.length} numbers` : ''}`,
     day: day.day,
     lessons: [...wordLessons, ...numberLessons],
   };

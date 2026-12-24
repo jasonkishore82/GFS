@@ -4,6 +4,8 @@ import { speak } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
 import InkPortrait from '../ink/InkPortrait.jsx';
+import { ArrowLeft } from '../components/Icons.jsx';
+import { wordsHref } from '../lib/router.js';
 import { BODY_MAN } from '../ink/people.js';
 
 // The man is a full-body ink portrait, whose own grid runs from x -40 to 280 and y -4 to 548.
@@ -60,6 +62,9 @@ export default function Body() {
 
   return (
     <main className="wrap page">
+      <a className="back" href={wordsHref}>
+        <ArrowLeft /> Words
+      </a>
       <header className="page-head page-head--bar">
         <div>
           <h1>Parts of the body</h1>

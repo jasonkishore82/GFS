@@ -77,8 +77,8 @@ export default {
   ),
   'light-blue': (
     <>
-      <R f={K.skyL} x="6" y="28" w="76" h="58" r="6" o={0.5} />
-      <g className="a-float">
+      <Shadow y={88} rx={14} />
+      <g className="a-bob">
         <E f={K.sky} x={46} y={42} rx={18} ry={22} />
         <P f={K.sky} d="M42 62 L50 62 L46 68 Z" />
         <E f={K.white} x={40} y={34} rx={4} ry={7} o={0.6} />

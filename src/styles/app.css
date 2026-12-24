@@ -1875,8 +1875,19 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s4);
+  gap: var(--s3);
   margin-top: calc(-1 * var(--s3));
+}
+
+.more .btn {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.more .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
 }
 
 .more__count {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Topic pages show ten cards at a time; the button under them adds the next ten.
+// Topic pages show ten cards per page; Previous and Next swap the page in place.
 const PAGE = 10;
 import { getSection } from '../data/index.js';
 import { cardsHref } from '../lib/router.js';
@@ -10,8 +10,12 @@ import { ArrowLeft } from '../components/Icons.jsx';
 
 export default function Section({ id }) {
   const section = getSection(id);
-  const [shown, setShown] = useState(PAGE);
-  useEffect(() => setShown(PAGE), [id]);
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [id]);
+  const goTo = (n) => {
+    setPage(n);
+    window.scrollTo({ top: 0 });
+  };
   useEffect(() => {
     document.title = section ? `${section.title} · GFS` : 'Not found · GFS';
   }, [section]);
@@ -28,6 +32,9 @@ export default function Section({ id }) {
   }
 
   const items = section.kind === 'numbers' ? section.numbers : section.words;
+  const start = page * PAGE;
+  const end = Math.min(start + PAGE, items.length);
+  const lastPage = Math.ceil(items.length / PAGE) - 1;
   return (
     <main className="wrap page">
       <a className="back" href={cardsHref}>
@@ -43,26 +50,35 @@ export default function Section({ id }) {
         <LanguagePill />
       </header>
       <ul className="cardgrid">
-        {items.slice(0, shown).map((word, i) => (
-          <li key={`${word.en}-${i}`}>
-            <WordCard word={word} index={i} />
+        {items.slice(start, end).map((word, i) => (
+          <li key={`${word.en}-${start + i}`}>
+            <WordCard word={word} index={start + i} />
           </li>
         ))}
       </ul>
 
       {items.length > PAGE && (
-        <div className="more">
+        <nav className="more" aria-label="Pages">
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => goTo(page - 1)}
+            disabled={page === 0}
+          >
+            Previous
+          </button>
           <span className="more__count" aria-live="polite">
-            {Math.min(shown, items.length)}/{items.length}
+            {end}/{items.length}
           </span>
-          {shown < items.length ? (
-            <button type="button" className="btn btn--ghost" onClick={() => setShown((n) => n + PAGE)}>
-              Next {Math.min(PAGE, items.length - shown)}
-            </button>
-          ) : (
-            <span className="muted">All {items.length} shown</span>
-          )}
-        </div>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => goTo(page + 1)}
+            disabled={page >= lastPage}
+          >
+            Next {page < lastPage ? Math.min(PAGE, items.length - end) : ''}
+          </button>
+        </nav>
       )}
     </main>
   );

@@ -1,5 +1,14 @@
-import { useEffect, useMemo } from 'react';
-import { units, allLessons } from '../data/lessons.js';
+import { useEffect, useMemo, useState } from 'react';
+import { units } from '../data/lessons.js';
+
+const VIEW_KEY = 'gfs-learn-view';
+function initialView() {
+  try {
+    return window.localStorage.getItem(VIEW_KEY) === 'topic' ? 'topic' : 'routine';
+  } catch {
+    return 'routine';
+  }
+}
 import { dayHref, lessonHref, sectionHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
 import Owl from '../components/Owl.jsx';
@@ -18,8 +27,20 @@ export default function Learn() {
     document.title = 'GFS · German, French, Spanish';
   }, []);
 
-  const nextId = useMemo(() => (allLessons.find((l) => !isDone(l.id)) || allLessons[0]).id, [isDone]);
-  const finished = Object.keys(done).length;
+  const [view, setViewState] = useState(initialView);
+  const setView = (v) => {
+    setViewState(v);
+    try {
+      window.localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      // Not saved; the choice holds for this visit.
+    }
+  };
+  // By routine: the day-by-day units. By topic: the topic units.
+  const shown = units.filter((u) => (view === 'routine' ? u.day : !u.day));
+  const lessons = shown.flatMap((u) => u.lessons);
+  const nextId = useMemo(() => (lessons.find((l) => !isDone(l.id)) || lessons[0])?.id, [lessons, isDone]);
+  const finished = lessons.filter((l) => isDone(l.id)).length;
 
   return (
     <main className="wrap page learn">
@@ -27,21 +48,32 @@ export default function Learn() {
         <div>
           <h1>Learn</h1>
           <p className="muted">
-            {finished} of {allLessons.length} lessons finished
+            {finished} of {lessons.length} lessons finished
           </p>
         </div>
         <LanguagePill />
       </div>
 
-      {units.map((unit, u) => {
-        const colour = COLOURS[u % COLOURS.length];
+      <div className="viewswitch" role="tablist" aria-label="Learn by">
+        <button type="button" role="tab" aria-selected={view === 'routine'} onClick={() => setView('routine')}>
+          <strong>By routine</strong>
+          <span>Day by day</span>
+        </button>
+        <button type="button" role="tab" aria-selected={view === 'topic'} onClick={() => setView('topic')}>
+          <strong>By topic</strong>
+          <span>Topic by topic</span>
+        </button>
+      </div>
+
+      {shown.map((unit, u) => {
+        const colour = COLOURS[(view === 'topic' ? u + 2 : u) % COLOURS.length];
         const unitDone = unit.lessons.every((l) => isDone(l.id));
         const firstItem = unit.lessons[0].items.find((i) => i.icon);
         return (
           <section key={unit.id} className="unit" aria-labelledby={`${unit.id}-title`}>
             <header className={`unit__banner unit__banner--${colour}`}>
               <div>
-                <p className="unit__kicker">{unit.day ? `Unit ${u + 1}` : 'Topic'}</p>
+                <p className="unit__kicker">{unit.day ? `Unit ${u + 1}` : `Topic ${u + 1}`}</p>
                 <h2 id={`${unit.id}-title`}>{unit.title}</h2>
                 <p className="unit__sub">
                   {unit.subtitle} · {unit.lessons.length} lessons

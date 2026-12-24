@@ -24,9 +24,9 @@ function shuffle(list, seed) {
 
 const keyOf = (item) => item.en + (item.value ?? '');
 
-function Picture({ item, size = 120 }) {
+function Picture({ item, size = 120, animate = false }) {
   if (item.value !== undefined) return <span className="pic-numeral">{item.value}</span>;
-  if (item.icon) return <Doodle id={item.icon} size={size} />;
+  if (item.icon) return <Doodle id={item.icon} size={size} animate={animate} />;
   return <span className="pic-word">{item.en}</span>;
 }
 
@@ -205,7 +205,7 @@ export default function Lesson({ id }) {
         {step.type === 'teach' && (
           <div className="teach">
             <div className="teach__pic">
-              <Picture item={step.item} size={150} />
+              <Picture item={step.item} size={170} animate />
             </div>
             <button type="button" className="teach__word" onClick={() => say(step.item)} lang={language}>
               <SpeakerIcon active />

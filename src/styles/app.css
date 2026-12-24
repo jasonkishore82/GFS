@@ -1701,3 +1701,93 @@ ol {
     width: 100%;
   }
 }
+
+/* ---------- Learn: by routine or by topic ---------- */
+
+.viewswitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+  padding: 5px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+
+.viewswitch button {
+  display: grid;
+  gap: 1px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.viewswitch strong {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.viewswitch span {
+  font-size: 0.82rem;
+}
+
+.viewswitch button[aria-selected='true'] {
+  background: var(--surface);
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 3px 0 var(--line-strong);
+}
+
+/* ---------- Ink portraits ---------- */
+
+.ink-person {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ink-person > div {
+  flex: none;
+}
+
+.ink-person--2 > div + div,
+.ink-person--3 > div + div {
+  margin-left: -8%;
+}
+
+.ink-person svg {
+  cursor: default !important;
+}
+
+.tile .ink-person,
+.trail__art .ink-person {
+  padding: 6px;
+  border-radius: var(--radius-s);
+  background: var(--art);
+  box-sizing: content-box;
+}
+
+.body__stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+}
+
+.body__man {
+  position: absolute;
+  top: 0;
+}
+
+.body__stage .body__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

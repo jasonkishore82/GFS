@@ -1,0 +1,67 @@
+// Which words are drawn as ink portraits, and how each person looks. A look is the props
+// of InkPortrait (see InkPortrait.jsx for every option); an array draws people side by side.
+// The PNG pictures used by the assessment docs still come from the flat drawings.
+
+const SKIN = { light: '#f6d2b5', fair: '#fbdcc4', warm: '#f3cba6', tan: '#e8b48c', brown: '#c98f64', deep: '#8d5a3e', amber: '#d9935f' };
+const GREY = '#b9b4ba';
+const WHITE = '#f1eeec';
+
+const mother = { hair: 'waves', top: 'dots', neck: 'scoop', lashes: true, earrings: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#e0625c', patternColor: '#fff1e2' };
+const father = { hair: 'parted', top: 'checks', neck: 'collar', beard: 'moustache', nose: 'straight', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.tan, topColor: '#2f78c4', patternColor: '#dbe8ff' };
+const child = { young: true, hair: 'curls', top: 'stripes', neck: 'crew', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.fair, topColor: '#f5b700', patternColor: '#fff4cf' };
+const baby = { baby: true, hair: 'tuft', top: 'plain', neck: 'crew', nose: 'small', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.fair, topColor: '#9cc8f5', innerColor: '#fffaf0' };
+
+export const PEOPLE = {
+  family: [father, mother, child],
+  mother,
+  father,
+  sister: { young: true, hair: 'bob', top: 'hearts', neck: 'crew', freckles: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#b6a6ea', patternColor: '#7d62c9' },
+  brother: { young: true, hair: 'quiff', top: 'bars', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.tan, topColor: '#3fa66a', patternColor: '#e3f5e9' },
+  child,
+  baby,
+  man: { hair: 'brushed', beard: 'full', boldBrows: true, top: 'plain', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#5d8fd6' },
+  woman: { hair: 'long', top: 'plain', neck: 'scoop', lashes: true, nose: 'small', hairColor: '#5a2a27', shineColor: '#8c524a', skinColor: SKIN.light, topColor: '#e8508a' },
+  friend: [
+    { hair: 'sideswept', top: 'stipple', neck: 'crew', nose: 'small', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.warm, topColor: '#58a86e', patternColor: '#e6f6d8' },
+    { hair: 'afro', top: 'speckle', neck: 'crew', earrings: true, earringColor: '#ffd35c', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#e8508a', patternColor: '#ffd9e6' },
+  ],
+  grandmother: { hair: 'bun', glasses: true, wrinkles: 'some', top: 'knit', neck: 'cardigan', hairColor: GREY, shineColor: '#e6e2e6', skinColor: SKIN.fair, topColor: '#7d62c9', patternColor: '#e8e0ff' },
+  grandfather: { hair: 'thinning', beard: 'moustache', glasses: true, wrinkles: 'some', boldBrows: true, top: 'plain', neck: 'cardigan', hairColor: WHITE, shineColor: '#aaa5a8', beardColor: WHITE, browColor: '#d8d4d2', skinColor: SKIN.tan, topColor: '#a0694f', innerColor: '#a9cbf0' },
+  son: { young: true, hair: 'buzz', top: 'plain', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.brown, topColor: '#e0625c' },
+  daughter: { young: true, hair: 'layered', top: 'leaves', neck: 'crew', lashes: true, hairColor: '#2b2233', shineColor: '#6d5a80', skinColor: SKIN.amber, topColor: '#58a86e', patternColor: '#e6f6d8' },
+  uncle: { hair: 'buzz', beard: 'full', top: 'checks', neck: 'collar', hairColor: '#5a2a27', shineColor: '#8c524a', skinColor: SKIN.tan, topColor: '#d9483b', patternColor: '#ffe3c2' },
+  aunt: { hair: 'straight', glasses: true, glassesShape: 'large', earrings: true, top: 'bands', neck: 'cardigan', hairColor: '#a8432a', shineColor: '#e08a62', skinColor: SKIN.fair, topColor: '#f2a33c', patternColor: '#fff0d0' },
+  cousin: [
+    { young: true, hair: 'sideswept', top: 'stripes', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.warm, topColor: '#2f78c4', patternColor: '#e5f0fb' },
+    { young: true, hair: 'bob', top: 'dots', neck: 'crew', hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#e0625c', patternColor: '#fff1e2' },
+  ],
+  nephew: { young: true, hair: 'swept', top: 'bars', neck: 'crew', nose: 'round', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.amber, topColor: '#4a90e2', patternColor: '#f4f8ff' },
+  niece: { young: true, hair: 'waves', top: 'dots', neck: 'crew', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.fair, topColor: '#e8508a', patternColor: '#ffd9e6' },
+  grandson: { young: true, hair: 'parted', top: 'fairisle', neck: 'ribbed', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#2f7f86', patternColor: '#ffe7b8' },
+  granddaughter: { young: true, hair: 'curls', top: 'hearts', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#ffd45e', patternColor: '#e8476a' },
+  husband: { hair: 'quiff', top: 'plain', neck: 'collar', nose: 'straight', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.warm, topColor: '#262b63' },
+  wife: { hair: 'layered', top: 'plain', neck: 'wrap', lashes: true, earrings: true, hairColor: '#2b2233', shineColor: '#6d5a80', skinColor: SKIN.tan, topColor: '#e0625c' },
+  'father-in-law': { hair: 'thinning', beard: 'full', wrinkles: 'some', top: 'checks', neck: 'collar', hairColor: '#8f898d', shineColor: '#c9c4c7', beardColor: '#9a9599', skinColor: SKIN.light, topColor: '#5f7d4a', patternColor: '#e9f2dc' },
+  'mother-in-law': { hair: 'bob', glasses: true, wrinkles: 'some', top: 'leaves', neck: 'wrap', hairColor: GREY, shineColor: '#e6e2e6', skinColor: SKIN.brown, topColor: '#2f6f78', patternColor: '#dff3f5' },
+  'brother-in-law': { hair: 'brushed', beard: 'moustache', top: 'stipple', neck: 'crew', hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#e08a2b', patternColor: '#ffe9cc' },
+  'sister-in-law': { hair: 'afro', earrings: true, top: 'speckle', neck: 'cardigan', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#1f9a90', patternColor: '#d8f4f1', innerColor: '#fff0c2' },
+  'son-in-law': { hair: 'sideswept', glasses: true, glassesShape: 'square', top: 'plain', neck: 'collar', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.warm, topColor: '#4a4955' },
+  'daughter-in-law': { hair: 'straight', lashes: true, top: 'plain', neck: 'scoop', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.tan, topColor: '#f6f3ee' },
+  stepfather: { hair: 'crop', beard: 'full', top: 'knit', neck: 'ribbed', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.brown, topColor: '#2f5f9e', patternColor: '#a9c8ee' },
+  stepmother: { hair: 'wavy', top: 'stripes', neck: 'scoop', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.light, topColor: '#e8663d', patternColor: '#ffe9d2' },
+  twin: [
+    { young: true, hair: 'curls', top: 'bars', neck: 'crew', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.tan, topColor: '#f5b700', patternColor: '#fff4cf' },
+    { young: true, hair: 'curls', top: 'bars', neck: 'crew', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.tan, topColor: '#f5b700', patternColor: '#fff4cf' },
+  ],
+  'great-grandfather': { hair: 'thinning', beard: 'full', wrinkles: 'many', glasses: true, boldBrows: true, top: 'plain', neck: 'cardigan', hairColor: WHITE, shineColor: '#aaa5a8', beardColor: '#f6f3f0', browColor: '#f6f3f0', skinColor: SKIN.fair, topColor: '#8a7d6a', innerColor: '#dfe8f2' },
+  'great-grandmother': { hair: 'bun', wrinkles: 'many', glasses: true, glassesShape: 'large', top: 'knit', neck: 'cardigan', hairColor: WHITE, shineColor: '#c9c4c7', skinColor: SKIN.brown, topColor: '#b6a6ea', patternColor: '#f1e6ff' },
+  godfather: [{ hair: 'parted', beard: 'moustache', top: 'plain', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#262b63' }, baby],
+  godmother: [{ hair: 'bun', earrings: true, top: 'plain', neck: 'wrap', hairColor: '#5a2a27', shineColor: '#8c524a', skinColor: SKIN.warm, topColor: '#e0625c' }, baby],
+  teacher: { hair: 'bun', glasses: true, glassesShape: 'square', top: 'plain', neck: 'cardigan', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.tan, topColor: '#2f7f86', innerColor: '#ffffff' },
+  doctor: { hair: 'crop', top: 'plain', neck: 'collar', nose: 'straight', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.amber, topColor: '#ffffff', accentColor: '#2f78c4' },
+};
+
+// The man on the Parts of the body page.
+export const BODY_MAN = { hair: 'parted', top: 'plain', neck: 'crew', bottoms: 'shorts', nose: 'straight', hairColor: '#5a3a2a', shineColor: '#8c5a44', skinColor: '#f2c9a5', topColor: '#e0625c', bottomColor: '#2f5f9e', shoeColor: '#262b63' };
+
+export const isPerson = (id) => Boolean(PEOPLE[id]);

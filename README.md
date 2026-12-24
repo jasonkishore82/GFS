@@ -174,9 +174,16 @@ Finneas is the GFS owl. He is a flat 2D vector drawn in `src/components/Owl.jsx`
 palette, with a slow blink and head tilt, and appears on the home page and in the header. `npm run doodles` also
 writes `public/doodles/finneas.png` and the site icon, `public/favicon.svg`, from the same drawing.
 
+## People
+
+Words with people in them (family members, man, woman, teacher, doctor and so on) and the Parts of the
+body figure are drawn as ink portraits, copied from the Sketchlab repository. `INK-PORTRAITS.md` explains how
+they are built and how to add a person.
+
 ## Lessons
 
-The Learn page (`#/`) turns everything into lessons on one path. Each day is a unit with lessons of five words
+The Learn page (`#/`) turns everything into lessons on one path, shown either by routine (day by day) or by
+topic. Each day is a unit with lessons of five words
 plus one numbers lesson, and each topic section is a unit after the days (`src/data/lessons.js`). A lesson
 (`#/lesson/<id>`) first shows each new word with its drawing and recording, then asks one question per word: pick
 the picture, pick the word for a picture, or pick what you hear. A wrong answer comes back at the end. Finished

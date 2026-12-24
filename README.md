@@ -230,7 +230,8 @@ Professions are ink portraits with a small badge for the job (`badge` in `src/in
 scared, worried, calm, bored, excited) are at the top of `src/ink/InkPortrait.jsx`.
 
 The language pill (German, French, Spanish, Hindi) is shared by every section and remembered on the device. Progress
-("Mark as learned" on a day) is also kept on the device only.
+("Mark as learned" on a day), lesson results and assessment scores are kept on the device only, separately for
+each language (`gfs-lessons-de`, `gfs-lessons-hi` and so on), so a quiz taken in German doesn't count for Hindi.
 
 Assessment (`#/assessment`) has a By day / By topic switch: one test per day, and one per Words topic
 (`#/assessment/t/animals`, `#/exam/t/animals`, saved as `t-animals` and `e-t-animals`; a topic with more than

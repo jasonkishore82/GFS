@@ -98,14 +98,14 @@ export default function Lesson({ id }) {
   const next = useCallback(() => {
     if (index + 1 >= steps.length) {
       const score = Math.max(0, (firstTry.current - mistakes) / firstTry.current);
-      saveLesson(id, Math.round(score * 100) / 100);
+      saveLesson(id, Math.round(score * 100) / 100, language);
       setFinished(true);
       return;
     }
     setIndex((i) => i + 1);
     setChoice(null);
     setStatus('idle');
-  }, [index, steps.length, id, mistakes]);
+  }, [index, steps.length, id, mistakes, language]);
 
   useEffect(() => {
     const onKey = (e) => {

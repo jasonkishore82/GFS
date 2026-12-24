@@ -4,6 +4,7 @@ import { units } from '../data/lessons.js';
 import { dayHref, lessonHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
 import Doodle from '../components/Doodle.jsx';
+import LanguagePill from '../components/LanguagePill.jsx';
 
 // The days, in order: each opens its full word list, or its first lesson.
 export default function Routine() {
@@ -14,9 +15,12 @@ export default function Routine() {
 
   return (
     <main className="wrap page">
-      <header className="page-head">
-        <h1>Routine</h1>
-        <p className="muted">Twenty new words every day, plus ten numbers.</p>
+      <header className="page-head page-head--bar">
+        <div>
+          <h1>Routine</h1>
+          <p className="muted">Twenty new words every day, plus ten numbers.</p>
+        </div>
+        <LanguagePill />
       </header>
 
       <ul className="days">

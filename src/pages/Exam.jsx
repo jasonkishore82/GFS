@@ -61,14 +61,14 @@ export default function Exam({ id }) {
 
   const next = useCallback(() => {
     if (index + 1 >= items.length) {
-      saveLesson(examKey(id), Math.round((tally.right / items.length) * 100) / 100);
+      saveLesson(examKey(id), Math.round((tally.right / items.length) * 100) / 100, language);
       setFinished(true);
       return;
     }
     setIndex((i) => i + 1);
     setTyped('');
     setResult(null);
-  }, [index, items.length, id, tally.right]);
+  }, [index, items.length, id, tally.right, language]);
 
   const addLetter = (ch) => {
     const el = input.current;

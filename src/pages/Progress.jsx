@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { units, allLessons } from '../data/lessons.js';
 import { useProgress } from '../lib/progress.js';
 import { FlameIcon } from '../components/Icons.jsx';
+import LanguagePill from '../components/LanguagePill.jsx';
 
 export default function Progress() {
   const { done, isDone, streak } = useProgress();
@@ -16,9 +17,12 @@ export default function Progress() {
 
   return (
     <main className="wrap page">
-      <header className="page-head">
-        <h1>Progress</h1>
-        <p className="muted">Saved in this browser only.</p>
+      <header className="page-head page-head--bar">
+        <div>
+          <h1>Progress</h1>
+          <p className="muted">Kept for each language on its own, in this browser only.</p>
+        </div>
+        <LanguagePill />
       </header>
 
       <section className="stats">

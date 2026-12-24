@@ -221,8 +221,17 @@ Adjectives, Parts of the body), with English, German, French, Spanish and the da
 The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.
 
-Assessment (`#/assessment`) has one test per day: every word from that day as a question, with no teaching
-first, and the best score kept in the browser. The game described in `GAME.md` isn't built yet.
+Assessment (`#/assessment`) has one test per day, every word from that day as a question with no teaching
+first, in two forms:
+
+- **Quiz** (`#/assessment/3`, saved as `a-3`): pick the answer from four.
+- **Exam** (`#/exam/3`, saved as `e-3`): see the picture and the English, then type the word. Buttons add
+  special letters (ä ö ü ß, é è ç, ñ and so on). Marking is in `src/lib/answer.js`: capitals, extra spaces,
+  bracketed notes like "(f)" and end punctuation don't matter, and either half of "der Cousin / die Cousine"
+  counts. A right word with a missing or wrong article, or with wrong accents, shows as "Almost" and isn't
+  counted in the score.
+
+The latest score of each is kept in the browser. The game described in `GAME.md` isn't built yet.
 
 ## Project layout
 

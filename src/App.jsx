@@ -3,6 +3,7 @@ import { LanguageProvider } from './lib/language.jsx';
 import { Footer, Header, TabBar } from './components/AppShell.jsx';
 import Learn from './pages/Learn.jsx';
 import Lesson from './pages/Lesson.jsx';
+import Exam from './pages/Exam.jsx';
 import Day from './pages/Day.jsx';
 import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
@@ -38,6 +39,8 @@ export default function App() {
     <LanguageProvider>
       {route.name === 'lesson' ? (
         <Lesson key={route.lesson} id={route.lesson} />
+      ) : route.name === 'exam' ? (
+        <Exam key={route.day} day={route.day} />
       ) : (
         <div className="app">
           <Header route={route} />

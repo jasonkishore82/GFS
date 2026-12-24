@@ -1839,22 +1839,63 @@ ol {
   font-size: 0.9rem;
 }
 
-.test__end {
-  display: flex;
-  align-items: center;
+.test__modes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--s3);
 }
 
-.test__end .btn {
-  min-width: 120px;
+.mode {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
 }
 
-.test__score {
+.mode:hover {
+  background: var(--surface-2);
+}
+
+.mode:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.mode__name {
   font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.mode__what {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.mode__score {
+  margin-top: 6px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.mode.is-done .mode__score {
   color: var(--muted);
 }
 
-.test__score.is-good {
+.mode.is-done .mode__score.is-good {
+  color: var(--green);
+}
+
+.test.is-next .mode:first-child {
+  border-color: var(--green);
+}
+
+.test.is-next .mode:first-child .mode__score {
   color: var(--green);
 }
 
@@ -1862,11 +1903,110 @@ ol {
   .test {
     grid-template-columns: auto 1fr;
   }
+}
 
-  .test__end {
-    grid-column: 1 / -1;
-    justify-content: space-between;
-  }
+/* ---------- Exam: typed answers ---------- */
+
+.exam {
+  display: grid;
+  gap: var(--s3);
+  width: 100%;
+  max-width: 520px;
+  margin: var(--s4) auto 0;
+}
+
+.exam__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.exam__input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.exam__input.is-correct {
+  border-color: var(--green);
+}
+
+.exam__input.is-almost {
+  border-color: #d69e2e;
+}
+
+.exam__input.is-wrong {
+  border-color: var(--red, #e5484d);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.exam__letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam__letter {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 2px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exam__letter:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.exam__hint {
+  font-size: 0.88rem;
+}
+
+.lesson__foot.is-almost {
+  background: #fdf3dc;
+}
+
+[data-theme='dark'] .lesson__foot.is-almost {
+  background: #2a2210;
+}
+
+.lesson__foot.is-almost .verdict {
+  color: #9a6b00;
+}
+
+[data-theme='dark'] .lesson__foot.is-almost .verdict {
+  color: #f0c050;
+}
+
+.verdict__say {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.verdict__say svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* ---------- Ten at a time on topic pages ---------- */

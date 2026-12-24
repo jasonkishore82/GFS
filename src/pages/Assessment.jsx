@@ -1,26 +1,29 @@
 import { useEffect } from 'react';
 import { assessments } from '../data/lessons.js';
 import { getDay } from '../data/index.js';
-import { assessmentTestHref, dayHref } from '../lib/router.js';
+import { assessmentTestHref, dayHref, examHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
 import LanguagePill from '../components/LanguagePill.jsx';
 
-// One assessment per day: every word from that day as a question, with no teaching first.
-// The best result is kept in this browser.
+// One assessment per day, in two forms: a quiz (pick the answer) and an exam (type it).
+// Every word from that day is one question, with no teaching first. The latest result of
+// each is kept in this browser.
 export default function Assessment() {
   const { done, isDone } = useProgress();
   useEffect(() => {
     document.title = 'Assessment · GFS';
   }, []);
 
-  const next = assessments.find((a) => !isDone(a.id)) || assessments[assessments.length - 1];
+  const next = assessments.find((a) => !isDone(a.id) && !isDone(`e-${a.unit.day}`)) || assessments[assessments.length - 1];
 
   return (
     <main className="wrap page">
       <header className="page-head page-head--bar">
         <div>
           <h1>Assessment</h1>
-          <p className="muted">Test yourself on each day's words. Each assessment is one question per word.</p>
+          <p className="muted">
+            Test yourself on each day's words. Pick the answers in the quiz, or type them in the exam.
+          </p>
         </div>
         <LanguagePill />
       </header>
@@ -28,30 +31,39 @@ export default function Assessment() {
       <ul className="tests">
         {assessments.map((a) => {
           const day = getDay(a.unit.day);
-          const result = done[a.id];
-          const right = result ? Math.round(result.score * a.items.length) : null;
+          const quiz = done[a.id];
+          const exam = done[`e-${a.unit.day}`];
+          const total = a.items.length;
+          const scoreOf = (r) => `${Math.round(r.score * total)} / ${total}`;
+          const fresh = !quiz && !exam;
           return (
-            <li key={a.id} className={`test${a.id === next.id && !result ? ' is-next' : ''}`}>
+            <li key={a.id} className={`test${a.id === next.id && fresh ? ' is-next' : ''}`}>
               <div className="test__badge" aria-hidden="true">
                 {a.unit.day}
               </div>
               <div className="test__text">
                 <strong>{a.unit.title}</strong>
                 <span className="muted">
-                  Day {day.day} words · {a.items.length} questions
+                  Day {day.day} words · {total} questions
                 </span>
                 <a className="link test__list" href={dayHref(day.day)}>
                   Review the words
                 </a>
               </div>
-              <div className="test__end">
-                {result && (
-                  <span className={`test__score${result.score >= 0.8 ? ' is-good' : ''}`}>
-                    {right} / {a.items.length}
+              <div className="test__modes">
+                <a className={`mode${quiz ? ' is-done' : ''}`} href={assessmentTestHref(a.unit.day)}>
+                  <span className="mode__name">Quiz</span>
+                  <span className="mode__what">Pick the answer</span>
+                  <span className={`mode__score${quiz && quiz.score >= 0.8 ? ' is-good' : ''}`}>
+                    {quiz ? scoreOf(quiz) : 'Start'}
                   </span>
-                )}
-                <a className={`btn ${result ? 'btn--ghost' : 'btn--go'}`} href={assessmentTestHref(a.unit.day)}>
-                  {result ? 'Try again' : 'Start'}
+                </a>
+                <a className={`mode${exam ? ' is-done' : ''}`} href={examHref(a.unit.day)}>
+                  <span className="mode__name">Exam</span>
+                  <span className="mode__what">Type the answer</span>
+                  <span className={`mode__score${exam && exam.score >= 0.8 ? ' is-good' : ''}`}>
+                    {exam ? scoreOf(exam) : 'Start'}
+                  </span>
                 </a>
               </div>
             </li>

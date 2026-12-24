@@ -10,13 +10,16 @@ import { useEffect, useState } from 'react';
 //   #/routine        the days
 //   #/progress       Progress
 //   #/assessment     Assessments, one per day
-//   #/assessment/3   Assessment 3 (a test of Day 3)
+//   #/assessment/3   Assessment 3 as a quiz (a test of Day 3)
+//   #/exam/3         Assessment 3 as an exam: type each answer
 function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
   if (m) return { name: 'lesson', lesson: m[1] };
   m = path.match(/^\/assessment\/(\d+)\/?$/);
   if (m) return { name: 'lesson', lesson: `a-${m[1]}` };
+  m = path.match(/^\/exam\/(\d+)\/?$/);
+  if (m) return { name: 'exam', day: Number(m[1]) };
   m = path.match(/^\/day\/(\d+)\/?$/);
   if (m) return { name: 'day', day: Number(m[1]) };
   m = path.match(/^\/(?:words|cards)\/([a-z-]+)\/?$/);
@@ -54,3 +57,4 @@ export const routineHref = '#/routine';
 export const progressHref = '#/progress';
 export const assessmentHref = '#/assessment';
 export const assessmentTestHref = (n) => `#/assessment/${n}`;
+export const examHref = (n) => `#/exam/${n}`;

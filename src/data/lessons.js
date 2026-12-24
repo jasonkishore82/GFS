@@ -60,8 +60,18 @@ units.forEach((unit, u) =>
   unit.lessons.forEach((lesson, l) => byId.set(lesson.id, { ...lesson, unit, unitIndex: u, lessonIndex: l })),
 );
 
+// Assessments: one per day, a test of all that day's words with no teaching first.
+// "Yesterday's work is today's assessment": Assessment N tests Day N.
+export const assessments = days.map((day) => {
+  const unit = { id: `assessment-${day.day}`, title: `Assessment ${day.day}`, day: day.day, lessons: [] };
+  const lesson = { id: `a-${day.day}`, title: `Day ${day.day} words`, kind: 'words', test: true, items: day.words, unit };
+  unit.lessons.push(lesson);
+  return { ...lesson, unitIndex: -1, lessonIndex: 0 };
+});
+assessments.forEach((a) => byId.set(a.id, a));
+
 export function getLesson(id) {
   return byId.get(id) || null;
 }
 
-export const allLessons = [...byId.values()];
+export const allLessons = [...byId.values()].filter((l) => !l.test);

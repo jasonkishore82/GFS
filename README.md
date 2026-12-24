@@ -220,7 +220,8 @@ Adjectives, Parts of the body), with English, German, French, Spanish and the da
 The language pill (German, French, Spanish) is shared by every section and remembered on the device. Progress
 ("Mark as learned" on a day) is also kept on the device only.
 
-Play (`#/play`) is a placeholder for the game described in `GAME.md`; it isn't built yet.
+Assessment (`#/assessment`) has one test per day: every word from that day as a question, with no teaching
+first, and the best score kept in the browser. The game described in `GAME.md` isn't built yet.
 
 ## Project layout
 

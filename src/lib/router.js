@@ -8,11 +8,14 @@ import { useEffect, useState } from 'react';
 //   #/words/birds    one topic's word cards
 //   #/body           Parts of the body
 //   #/progress       Progress
-//   #/play           Play (planned, see GAME.md)
+//   #/assessment     Assessments, one per day
+//   #/assessment/3   Assessment 3 (a test of Day 3)
 function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
   if (m) return { name: 'lesson', lesson: m[1] };
+  m = path.match(/^\/assessment\/(\d+)\/?$/);
+  if (m) return { name: 'lesson', lesson: `a-${m[1]}` };
   m = path.match(/^\/day\/(\d+)\/?$/);
   if (m) return { name: 'day', day: Number(m[1]) };
   m = path.match(/^\/(?:words|cards)\/([a-z-]+)\/?$/);
@@ -21,7 +24,7 @@ function parse(hash) {
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
-  if (/^\/play\/?$/.test(path)) return { name: 'play' };
+  if (/^\/(?:assessment|play)\/?$/.test(path)) return { name: 'assessment' };
   return { name: 'learn' };
 }
 
@@ -46,4 +49,5 @@ export const cardsHref = wordsHref;
 export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/words/${id}`);
 export const bodyHref = '#/body';
 export const progressHref = '#/progress';
-export const playHref = '#/play';
+export const assessmentHref = '#/assessment';
+export const assessmentTestHref = (n) => `#/assessment/${n}`;

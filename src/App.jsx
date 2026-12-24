@@ -8,7 +8,7 @@ import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
 import Body from './pages/Body.jsx';
 import Progress from './pages/Progress.jsx';
-import Play from './pages/Play.jsx';
+import Assessment from './pages/Assessment.jsx';
 
 function Page({ route }) {
   switch (route.name) {
@@ -22,8 +22,8 @@ function Page({ route }) {
       return <Body />;
     case 'progress':
       return <Progress />;
-    case 'play':
-      return <Play />;
+    case 'assessment':
+      return <Assessment />;
     default:
       return <Learn />;
   }

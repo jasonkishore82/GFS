@@ -1,13 +1,13 @@
 import Owl from './Owl.jsx';
-import { BodyIcon, CardsIcon, ChartIcon, PathIcon, PlayIcon } from './Icons.jsx';
+import { BodyIcon, CardsIcon, ChartIcon, PathIcon, TestIcon } from './Icons.jsx';
 import { ThemeToggle } from '../lib/theme.jsx';
-import { bodyHref, homeHref, playHref, progressHref, wordsHref } from '../lib/router.js';
+import { assessmentHref, bodyHref, homeHref, progressHref, wordsHref } from '../lib/router.js';
 
 const NAV = [
   { id: 'learn', label: 'Learn', href: homeHref, Icon: PathIcon, match: ['learn'] },
   { id: 'words', label: 'Words', href: wordsHref, Icon: CardsIcon, match: ['words', 'section', 'day'] },
   { id: 'body', label: 'Body', href: bodyHref, Icon: BodyIcon, match: ['body'] },
-  { id: 'play', label: 'Play', href: playHref, Icon: PlayIcon, match: ['play'] },
+  { id: 'assessment', label: 'Assessment', href: assessmentHref, Icon: TestIcon, match: ['assessment'] },
   { id: 'progress', label: 'Progress', href: progressHref, Icon: ChartIcon, match: ['progress'] },
 ];
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLesson, allLessons } from '../data/lessons.js';
-import { homeHref, lessonHref } from '../lib/router.js';
+import { assessmentHref, homeHref, lessonHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import { saveLesson } from '../lib/progress.js';
@@ -32,7 +32,7 @@ function Picture({ item, size = 120, animate = false }) {
 
 function buildSteps(lesson, pool, seed) {
   const items = lesson.items;
-  const teach = items.map((item) => ({ type: 'teach', item }));
+  const teach = lesson.test ? [] : items.map((item) => ({ type: 'teach', item }));
   const types = ['pick-picture', 'pick-word', 'listen'];
   const quiz = shuffle(items, seed).map((item, i) => {
     let type = types[i % types.length];
@@ -135,19 +135,20 @@ export default function Lesson({ id }) {
 
   if (finished) {
     const score = Math.round(Math.max(0, (firstTry.current - mistakes) / firstTry.current) * 100);
-    const nextLesson = allLessons[allLessons.findIndex((l) => l.id === id) + 1];
+    const nextLesson = lesson.test ? null : allLessons[allLessons.findIndex((l) => l.id === id) + 1];
+    const right = Math.max(0, firstTry.current - mistakes);
     return (
       <main className="lesson lesson--end">
         <div className="lesson__end">
           <Owl size={150} />
-          <h1>Lesson finished</h1>
+          <h1>{lesson.test ? `${lesson.unit.title} finished` : 'Lesson finished'}</h1>
           <p className="muted">
             {lesson.unit.title}, {lesson.title}
           </p>
           <div className="end-stats">
             <div className="end-stat end-stat--gold">
-              <span>Words</span>
-              <strong>{lesson.items.length}</strong>
+              <span>{lesson.test ? 'Score' : 'Words'}</span>
+              <strong>{lesson.test ? `${right} / ${lesson.items.length}` : lesson.items.length}</strong>
             </div>
             <div className="end-stat end-stat--green">
               <span>Right first time</span>
@@ -157,8 +158,8 @@ export default function Lesson({ id }) {
         </div>
         <footer className="lesson__foot">
           <div className="lesson__footin">
-            <a className="btn btn--ghost" href={homeHref}>
-              Back to path
+            <a className="btn btn--ghost" href={lesson.test ? assessmentHref : homeHref}>
+              {lesson.test ? 'All assessments' : 'Back to path'}
             </a>
             {nextLesson && (
               <a className="btn btn--go" href={lessonHref(nextLesson.id)}>
@@ -183,7 +184,7 @@ export default function Lesson({ id }) {
   return (
     <main className="lesson">
       <header className="lesson__head">
-        <a className="lesson__close" href={homeHref} aria-label="Leave the lesson">
+        <a className="lesson__close" href={lesson.test ? assessmentHref : homeHref} aria-label="Leave the lesson">
           <CloseIcon />
         </a>
         <div

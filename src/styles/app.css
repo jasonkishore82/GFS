@@ -1749,7 +1749,6 @@ ol {
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
 }
 
 .ink-person > div {
@@ -1758,7 +1757,7 @@ ol {
 
 .ink-person--2 > div + div,
 .ink-person--3 > div + div {
-  margin-left: -8%;
+  margin-left: -12px;
 }
 
 .ink-person svg {

@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+// Topic pages show ten cards at a time; the button under them adds the next ten.
+const PAGE = 10;
 import { getSection } from '../data/index.js';
 import { cardsHref } from '../lib/router.js';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -7,6 +10,8 @@ import { ArrowLeft } from '../components/Icons.jsx';
 
 export default function Section({ id }) {
   const section = getSection(id);
+  const [shown, setShown] = useState(PAGE);
+  useEffect(() => setShown(PAGE), [id]);
   useEffect(() => {
     document.title = section ? `${section.title} · GFS` : 'Not found · GFS';
   }, [section]);
@@ -38,12 +43,27 @@ export default function Section({ id }) {
         <LanguagePill />
       </header>
       <ul className="cardgrid">
-        {items.map((word, i) => (
+        {items.slice(0, shown).map((word, i) => (
           <li key={`${word.en}-${i}`}>
             <WordCard word={word} index={i} />
           </li>
         ))}
       </ul>
+
+      {items.length > PAGE && (
+        <div className="more">
+          <span className="more__count" aria-live="polite">
+            {Math.min(shown, items.length)}/{items.length}
+          </span>
+          {shown < items.length ? (
+            <button type="button" className="btn btn--ghost" onClick={() => setShown((n) => n + PAGE)}>
+              Next {Math.min(PAGE, items.length - shown)}
+            </button>
+          ) : (
+            <span className="muted">All {items.length} shown</span>
+          )}
+        </div>
+      )}
     </main>
   );
 }

@@ -2206,19 +2206,6 @@ ol {
   background: var(--surface-2);
 }
 
-.dag__chain,
-.dag__branch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.dag__step {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-}
-
 .dag__arrow--up {
   width: 3px;
   height: 34px;
@@ -2254,12 +2241,6 @@ ol {
   fill: var(--navy);
 }
 
-.dag__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s3);
-  width: 100%;
-}
 
 .dag__node {
   display: grid;
@@ -2273,9 +2254,6 @@ ol {
   text-align: center;
 }
 
-.dag__row .dag__node {
-  width: 100%;
-}
 
 .dag__node--me {
   border-color: var(--navy);
@@ -2378,4 +2356,77 @@ ol {
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
+}
+
+.dag__tiers,
+.dag__tierwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.dag__tier {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  gap: var(--s3);
+  width: 100%;
+  justify-items: center;
+}
+
+.dag__tier--1 { --n: 1; }
+.dag__tier--2 { --n: 2; }
+.dag__tier--3 { --n: 3; }
+.dag__tier--4 { --n: 4; }
+
+.dag__tier .dag__node {
+  width: 100%;
+  max-width: 240px;
+}
+
+.dag__fork {
+  width: 100%;
+  height: 40px;
+}
+
+.dag__note {
+  margin: 0 0 var(--s2);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.dag__fill--solo {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.dag__print {
+  margin-top: var(--s3);
+}
+
+@media (max-width: 560px) {
+  .dag__tier--3,
+  .dag__tier--4 {
+    --n: 2;
+  }
+  .dag__node {
+    padding: var(--s2);
+  }
+}
+
+@media print {
+  .topbar, .tabbar, .footer, .library, .dag__print, .pill {
+    display: none !important;
+  }
+  .dag {
+    break-after: page;
+    border: 0;
+    background: none;
+  }
+  .dag__input {
+    border-color: #999;
+  }
+  .dag__fill .dag__input {
+    background: #fff !important;
+  }
 }

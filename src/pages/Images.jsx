@@ -10,7 +10,8 @@ import Doodle from '../components/Doodle.jsx';
 import { ASSET_LOOKS, isPerson } from '../ink/people.js';
 
 // Game assets: charts drawn from "my" point of view (me, then arrows out to my family),
-// where each person can be filled in in German, French and Spanish, and below them a library
+// covering every Family members word, where each person can be filled in in German, French
+// and Spanish and each chart prints on its own page, and below them a library
 // of every picture on the site, grouped by topic. Charts are in src/data/assets.json; the
 // family words come from the Family members topic. Reachable at #/images and at /images/.
 const NAME_KEY = 'gfs-images-name';
@@ -88,38 +89,80 @@ function PersonNode({ word, fills, setFill, language, onPlay }) {
   );
 }
 
+function Connector({ from, to, dir, id }) {
+  // One tier to the next: a fork when one node leads to several (or several to one), else a
+  // single arrow. Arrows point away from "me": up to ancestors, down to everyone else.
+  const headId = `${id}-head`;
+  const xs = (n) => Array.from({ length: n }, (_, i) => ((i + 0.5) / n) * 100);
+  let paths;
+  if (from === 1 && to > 1) paths = xs(to).map((x) => `M50 0 V14 H${x} V34`);
+  else if (from > 1 && to === 1) paths = xs(from).map((x) => `M${x} 0 V14 H50 V34`);
+  else paths = ['M50 0 V34'];
+  const up = dir === 'up';
+  return (
+    <svg className={`dag__fork${up ? ' dag__fork--up' : ''}`} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker id={headId} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" className="dag__head" />
+        </marker>
+      </defs>
+      {paths.map((d) => (
+        <path key={d} d={d} className="dag__link" {...(up ? { markerStart: `url(#${headId})` } : { markerEnd: `url(#${headId})` })} />
+      ))}
+    </svg>
+  );
+}
+
+function WordChart({ word, fills, setFill, language, onPlay, id }) {
+  return (
+    <div className="dag__tiers">
+      <div className="dag__tier dag__tier--1">
+        <div className="dag__node">
+          <button type="button" className="dag__pic" onClick={() => onPlay(word)} aria-label={`Hear ${word[language]}`}>
+            <Doodle id={word.icon} size={80} />
+          </button>
+          <strong>{word.en}</strong>
+        </div>
+      </div>
+      <Connector from={1} to={TARGETS.length} dir="down" id={id} />
+      <div className={`dag__tier dag__tier--${TARGETS.length}`}>
+        {TARGETS.map((t) => {
+          const value = fills[`${word.en}:${t.code}`] || '';
+          const verdict = value.trim() ? mark(value, word[t.code], t.code) : null;
+          return (
+            <label key={t.code} className={`dag__node dag__fill dag__fill--solo${verdict ? ` is-${verdict === 'right' ? 'right' : verdict === 'wrong' ? 'wrong' : 'almost'}` : ''}`}>
+              <span className="dag__lang">{t.english}</span>
+              <input className="dag__input" value={value} lang={t.code} onChange={(e) => setFill(`${word.en}:${t.code}`, e.target.value)} aria-label={`${word.en} in ${t.english}`} />
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Chart({ chart, family, name, setName, fills, setFill, language, onPlay }) {
-  const words = chart.nodes.map((en) => family.words.find((w) => w.en === en)).filter(Boolean);
-  const me = <MeNode name={name} setName={setName} language={language} />;
-  const person = (w) => <PersonNode key={w.en} word={w} fills={fills} setFill={setFill} language={language} onPlay={onPlay} />;
+  const find = (en) => family.words.find((w) => w.en === en);
+  const node = (en) =>
+    en === 'me' ? (
+      <MeNode key="me" name={name} setName={setName} language={language} />
+    ) : find(en) ? (
+      <PersonNode key={en} word={find(en)} fills={fills} setFill={setFill} language={language} onPlay={onPlay} />
+    ) : null;
   return (
     <section className="dag" aria-label={chart.title}>
       <h2 className="section-title">{chart.title}</h2>
-      {chart.layout === 'chain' ? (
-        <div className="dag__chain">
-          {[...words].reverse().map((w) => (
-            <div key={w.en} className="dag__step">
-              {person(w)}
-              <span className="dag__arrow dag__arrow--up" aria-hidden="true" />
+      {chart.layout === 'word' ? (
+        <WordChart word={find(chart.tiers[0][0])} fills={fills} setFill={setFill} language={language} onPlay={onPlay} id={chart.id} />
+      ) : (
+        <div className="dag__tiers">
+          {chart.tiers.map((tier, i) => (
+            <div key={i} className="dag__tierwrap">
+              {i > 0 && <Connector from={chart.tiers[i - 1].length} to={tier.length} dir={chart.dir} id={`${chart.id}-${i}`} />}
+              {chart.notes?.[String(i)] && <p className="dag__note muted">{chart.notes[String(i)]}</p>}
+              <div className={`dag__tier dag__tier--${tier.length}`}>{tier.map(node)}</div>
             </div>
           ))}
-          {me}
-        </div>
-      ) : (
-        <div className="dag__branch">
-          {me}
-          <svg className="dag__fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <marker id={`${chart.id}-head`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 Z" className="dag__head" />
-              </marker>
-            </defs>
-            {words.map((w, i) => {
-              const x = ((i + 0.5) / words.length) * 100;
-              return <path key={w.en} d={`M50 0 V16 H${x} V36`} className="dag__link" markerEnd={`url(#${chart.id}-head)`} />;
-            })}
-          </svg>
-          <div className="dag__row">{words.map(person)}</div>
         </div>
       )}
     </section>
@@ -174,6 +217,9 @@ export default function Images() {
           <p className="muted">
             Family charts from your point of view, labelled in {target.english}. Fill each person in German, French and Spanish: a box turns green when it's right.
           </p>
+          <button type="button" className="btn btn--ghost dag__print" onClick={() => window.print()}>
+            Print the charts
+          </button>
         </div>
         <LanguagePill />
       </header>

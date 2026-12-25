@@ -14,21 +14,201 @@
   "charts": [
     {
       "id": "ancestors",
-      "title": "My father's line",
-      "layout": "chain",
-      "nodes": [
-        "father",
-        "grandfather",
-        "great-grandfather"
+      "title": "My ancestors",
+      "dir": "up",
+      "tiers": [
+        [
+          "great-grandfather",
+          "great-grandmother"
+        ],
+        [
+          "grandfather",
+          "grandmother"
+        ],
+        [
+          "father",
+          "mother"
+        ],
+        [
+          "me"
+        ]
       ]
     },
     {
       "id": "siblings",
       "title": "My siblings",
-      "layout": "branch",
-      "nodes": [
-        "brother",
-        "sister"
+      "dir": "down",
+      "tiers": [
+        [
+          "me"
+        ],
+        [
+          "brother",
+          "sister",
+          "twin"
+        ],
+        [
+          "only child"
+        ]
+      ],
+      "notes": {
+        "2": "If I have no brothers or sisters, I am an only child."
+      }
+    },
+    {
+      "id": "own-family",
+      "title": "My own family",
+      "dir": "down",
+      "tiers": [
+        [
+          "me",
+          "partner"
+        ],
+        [
+          "son",
+          "daughter"
+        ],
+        [
+          "grandson",
+          "granddaughter"
+        ]
+      ]
+    },
+    {
+      "id": "in-laws",
+      "title": "My in-laws",
+      "dir": "up",
+      "tiers": [
+        [
+          "father-in-law",
+          "mother-in-law"
+        ],
+        [
+          "husband",
+          "wife"
+        ],
+        [
+          "brother-in-law",
+          "sister-in-law"
+        ],
+        [
+          "me"
+        ],
+        [
+          "son-in-law",
+          "daughter-in-law"
+        ]
+      ],
+      "notes": {
+        "4": "My children's partners."
+      }
+    },
+    {
+      "id": "extended",
+      "title": "My extended family",
+      "dir": "down",
+      "tiers": [
+        [
+          "uncle",
+          "aunt"
+        ],
+        [
+          "me",
+          "cousin"
+        ],
+        [
+          "nephew",
+          "niece"
+        ]
+      ]
+    },
+    {
+      "id": "step-god",
+      "title": "Stepparents and godparents",
+      "dir": "up",
+      "tiers": [
+        [
+          "stepfather",
+          "stepmother"
+        ],
+        [
+          "godfather",
+          "godmother"
+        ],
+        [
+          "me"
+        ]
+      ]
+    },
+    {
+      "id": "growing-up",
+      "title": "Growing up",
+      "dir": "down",
+      "tiers": [
+        [
+          "baby",
+          "toddler"
+        ],
+        [
+          "kid",
+          "child"
+        ],
+        [
+          "boy",
+          "girl"
+        ],
+        [
+          "teenager"
+        ],
+        [
+          "man",
+          "woman"
+        ],
+        [
+          "adult"
+        ]
+      ]
+    },
+    {
+      "id": "groups",
+      "title": "Family words for groups",
+      "dir": "down",
+      "tiers": [
+        [
+          "family"
+        ],
+        [
+          "parents",
+          "grandparents",
+          "siblings",
+          "relatives"
+        ]
+      ]
+    },
+    {
+      "id": "around-me",
+      "title": "People around me",
+      "dir": "down",
+      "tiers": [
+        [
+          "me"
+        ],
+        [
+          "friend",
+          "neighbour",
+          "guest"
+        ]
+      ]
+    },
+    {
+      "id": "word",
+      "title": "One word, three languages",
+      "dir": "down",
+      "layout": "word",
+      "tiers": [
+        [
+          "family"
+        ]
       ]
     }
   ]

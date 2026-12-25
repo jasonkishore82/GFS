@@ -223,7 +223,7 @@ export default {
   'good-luck': (
     <>
       <B c={K.greenD} w={3} d="M48 86 C48 74 44 66 48 56" />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 44px' }}>
+      <g className="a-spin" style={{ animationDuration: '10s', transformBox: 'view-box', transformOrigin: '48px 44px' }}>
         {[0, 90, 180, 270].map((a) => (
           <g key={a} transform={`rotate(${a} 48 44)`}><P f={K.green} d="M48 44 C40 36 40 22 48 26 C56 22 56 36 48 44 Z" /></g>
         ))}

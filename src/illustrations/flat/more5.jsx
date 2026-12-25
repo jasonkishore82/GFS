@@ -169,7 +169,7 @@ export default {
   coin: (
     <>
       <Shadow y={88} rx={26} />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 50px' }}>
+      <g className="a-spin" style={{ animationDuration: '6s', transformBox: 'view-box', transformOrigin: '48px 50px' }}>
         <C f={K.mustardD} x={48} y={50} r={30} />
         <C f={K.mustard} x={48} y={48} r={28} />
         <C f={K.mustardD} x={48} y={48} r={20} />
@@ -266,7 +266,7 @@ export default {
       <P f={K.brownD} d="M24 52 C24 30 72 30 72 52 C66 42 30 42 24 52 Z" />
       <L c={K.navy} w={1.8} d="M38 56 L44 58 M58 56 L52 58" />
       <L c={K.navy} w={1.8} d="M42 68 Q48 64 54 68" />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 22px' }}>
+      <g className="a-spin" style={{ animationDuration: '5s', transformBox: 'view-box', transformOrigin: '48px 22px' }}>
         <P f={K.mustard} d="M30 18 L32 22 L36 22 L33 25 L34 29 L30 27 L26 29 L27 25 L24 22 L28 22 Z" />
         <P f={K.mustard} d="M66 18 L68 22 L72 22 L69 25 L70 29 L66 27 L62 29 L63 25 L60 22 L64 22 Z" />
       </g>
@@ -359,7 +359,7 @@ export default {
   internet: (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 46px' }}>
+      <g className="a-rock" style={{ transformBox: 'view-box', transformOrigin: '48px 46px' }}>
         <C f={K.blue} x={48} y={46} r={32} />
         <E f={K.sky} x={48} y={46} rx={14} ry={32} />
         <E f={K.blue} x={48} y={46} rx={6} ry={32} />

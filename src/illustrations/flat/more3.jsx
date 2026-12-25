@@ -324,7 +324,7 @@ export default {
   wheel: (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 50px' }}>
+      <g className="a-spin" style={{ animationDuration: '4s', transformBox: 'view-box', transformOrigin: '48px 50px' }}>
         <C f={K.navy} x={48} y={50} r={34} />
         <C f={K.grey} x={48} y={50} r={24} />
         {[0, 60, 120].map((a) => (
@@ -454,7 +454,7 @@ export default {
       <R f={K.greyD} x="24" y="15" w="18" h="4" r="2" />
       <C f={K.greyD} x={48} y={56} r={22} />
       <C f={K.sky} x={48} y={56} r={16} />
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 56px' }}>
+      <g className="a-spin" style={{ animationDuration: '3s', transformBox: 'view-box', transformOrigin: '48px 56px' }}>
         <P f={K.coral} d="M38 56 C38 48 48 46 52 52 C56 58 50 66 44 64 Z" />
         <C f={K.mustard} x={56} y={60} r={4} />
       </g>
@@ -587,7 +587,7 @@ export default {
   ),
   earth: (
     <>
-      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 48px' }}>
+      <g className="a-spin" style={{ animationDuration: '30s', transformBox: 'view-box', transformOrigin: '48px 48px' }}>
         <C f={K.blue} x={48} y={48} r={36} />
         <P f={K.green} d="M30 26 C40 20 50 26 46 36 C42 44 30 40 26 50 C22 44 22 32 30 26 Z" />
         <P f={K.green} d="M56 50 C64 46 74 52 72 62 C70 72 60 76 54 70 C50 64 50 54 56 50 Z" />

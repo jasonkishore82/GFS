@@ -273,3 +273,5 @@ scripts/
   record_audio.py    Edge TTS recordings (days and sections)
   render-doodles.mjs drawing PNGs for public/doodles
 ```
+
+Hindi and Korean are in every data file, in the recordings and in the sheet, but are hidden from the site for now (`shown: false` in `ALL_TARGETS`, `src/lib/language.jsx`). Set `shown` back to `true` to show one again; its saved progress is kept.

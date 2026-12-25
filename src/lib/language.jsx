@@ -2,13 +2,16 @@ import { createContext, useCallback, useContext, useState } from 'react';
 
 // The language picked in the language pill. Shared by every section and remembered on
 // this device, so a choice made on one page carries over to the next.
-export const TARGETS = [
-  { code: 'de', name: 'Deutsch', english: 'German' },
-  { code: 'fr', name: 'Français', english: 'French' },
-  { code: 'es', name: 'Español', english: 'Spanish' },
-  { code: 'hi', name: 'हिन्दी', english: 'Hindi' },
-  { code: 'ko', name: '한국어', english: 'Korean' },
+// Hindi and Korean stay in the data, the recordings and the sheet, but are hidden from the
+// site for now: set shown to true to bring one back.
+export const ALL_TARGETS = [
+  { code: 'de', name: 'Deutsch', english: 'German', shown: true },
+  { code: 'fr', name: 'Français', english: 'French', shown: true },
+  { code: 'es', name: 'Español', english: 'Spanish', shown: true },
+  { code: 'hi', name: 'हिन्दी', english: 'Hindi', shown: false },
+  { code: 'ko', name: '한국어', english: 'Korean', shown: false },
 ];
+export const TARGETS = ALL_TARGETS.filter((t) => t.shown);
 
 const KEY = 'gfs-language';
 const LanguageContext = createContext(null);

@@ -1,0 +1,76 @@
+{
+  "title": "Game assets",
+  "words": [
+    {
+      "en": "me",
+      "de": "mich",
+      "fr": "moi",
+      "es": "mí",
+      "hi": "मुझे",
+      "ko": "나",
+      "asset": "me",
+      "map": {
+        "de": [
+          {
+            "w": "ich",
+            "en": "I",
+            "ex": "Ich bin hier.",
+            "exEn": "I am here."
+          },
+          {
+            "w": "mich",
+            "en": "me",
+            "ex": "Er sieht mich.",
+            "exEn": "He sees me."
+          },
+          {
+            "w": "mir",
+            "en": "(to/with) me",
+            "ex": "Komm mit mir.",
+            "exEn": "Come with me."
+          }
+        ],
+        "fr": [
+          {
+            "w": "je",
+            "en": "I",
+            "ex": "Je suis ici.",
+            "exEn": "I am here."
+          },
+          {
+            "w": "me",
+            "en": "me",
+            "ex": "Il me voit.",
+            "exEn": "He sees me."
+          },
+          {
+            "w": "moi",
+            "en": "me",
+            "ex": "Viens avec moi.",
+            "exEn": "Come with me."
+          }
+        ],
+        "es": [
+          {
+            "w": "yo",
+            "en": "I",
+            "ex": "Yo estoy aquí.",
+            "exEn": "I am here."
+          },
+          {
+            "w": "me",
+            "en": "me",
+            "ex": "Él me ve.",
+            "exEn": "He sees me."
+          },
+          {
+            "w": "mí",
+            "en": "me",
+            "ex": "Es para mí.",
+            "exEn": "It is for me."
+          }
+        ]
+      }
+    }
+  ]
+}

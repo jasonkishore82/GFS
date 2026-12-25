@@ -277,3 +277,5 @@ scripts/
 Hindi and Korean are in every data file, in the recordings and in the sheet, but are hidden from the site for now (`shown: false` in `ALL_TARGETS`, `src/lib/language.jsx`). Set `shown` back to `true` to show one again; its saved progress is kept.
 
 Words also has an Interactive learning group: Family portrait (`#/interactive/family`, `src/pages/FamilyPortrait.jsx`) shows the family posed together in a framed photo (father, mother, brother, sister and baby, full-body ink portraits) with a label line to each, and lists what each person is (a man, a boy and a son, and so on), using the words from the Family members topic; its looks are `FAMILY_PORTRAIT` in `src/ink/people.js`. Parts of the body is listed there too.
+
+Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Images.jsx`) holds drawings for the interactive learning games. Each asset is a word in `src/data/assets.json` (with an optional `map`: a mind map of the word's forms and example sentences per language) and a full-body look in `ASSET_LOOKS` (`src/ink/people.js`). The recorder reads `assets.json` too, mind map words and examples included.

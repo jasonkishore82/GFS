@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 //   #/words/birds    one topic's word cards
 //   #/body           Parts of the body (a topic under Words)
 //   #/interactive/family  Family portrait (Interactive learning, under Words)
+//   #/images         Game assets: drawings for the interactive learning games (also /images/)
 //   #/routine        the days
 //   #/progress       Progress
 //   #/assessment     Assessments, one per day
@@ -34,6 +35,7 @@ function parse(hash) {
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
   if (/^\/interactive\/family\/?$/.test(path)) return { name: 'family' };
+  if (/^\/images\/?$/.test(path)) return { name: 'images' };
   if (/^\/routine\/?$/.test(path)) return { name: 'routine' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
   if (/^\/(?:assessment|play)\/?$/.test(path)) return { name: 'assessment' };
@@ -61,6 +63,7 @@ export const cardsHref = wordsHref;
 export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/words/${id}`);
 export const bodyHref = '#/body';
 export const familyPortraitHref = '#/interactive/family';
+export const imagesHref = '#/images';
 export const routineHref = '#/routine';
 export const progressHref = '#/progress';
 export const assessmentHref = '#/assessment';

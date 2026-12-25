@@ -9,6 +9,7 @@ import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
 import Body from './pages/Body.jsx';
 import FamilyPortrait from './pages/FamilyPortrait.jsx';
+import Images from './pages/Images.jsx';
 import Routine from './pages/Routine.jsx';
 import Progress from './pages/Progress.jsx';
 import Assessment from './pages/Assessment.jsx';
@@ -25,6 +26,8 @@ function Page({ route }) {
       return <Body />;
     case 'family':
       return <FamilyPortrait />;
+    case 'images':
+      return <Images />;
     case 'routine':
       return <Routine />;
     case 'progress':

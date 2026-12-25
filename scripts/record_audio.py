@@ -58,14 +58,24 @@ def slug(lang: str, text: str) -> str:
 
 def collect() -> set[tuple[str, str]]:
     items = set()
-    paths = sorted(DAYS_DIR.glob("day-*.json")) + sorted(SECTIONS_DIR.glob("*.json"))
+    paths = sorted(DAYS_DIR.glob("day-*.json")) + sorted(SECTIONS_DIR.glob("*.json")) + [DAYS_DIR.parent / "assets.json"]
     for path in paths:
+        if not path.exists():
+            continue
         day = json.loads(path.read_text(encoding="utf-8"))
         for entry in day.get("words", []) + day.get("numbers", []):
             for lang in VOICES:
                 value = entry.get(lang)
                 if isinstance(value, str) and spoken(value):
                     items.add((lang, spoken(value)))
+            # Game assets carry a mind map per language: its words and example sentences.
+            for lang, branches in (entry.get("map") or {}).items():
+                if lang not in VOICES:
+                    continue
+                for branch in branches:
+                    for value in (branch.get("w"), branch.get("ex")):
+                        if isinstance(value, str) and spoken(value):
+                            items.add((lang, spoken(value)))
     return items
 
 

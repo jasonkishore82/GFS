@@ -145,6 +145,11 @@ export const FAMILY_PORTRAIT = [
   { en: 'sister', is: ['girl', 'daughter'], x: 750, front: true, look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
 ];
 
+// Game assets (the Images page), full body, keyed by the asset's id.
+export const ASSET_LOOKS = {
+  me: { hair: 'quiff', top: 'plain', neck: 'crew', nose: 'straight', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.tan, topColor: '#3fa66a', bottoms: 'trousers', bottomColor: '#2f5f9e', shoeColor: '#262b63', mood: 'happy' },
+};
+
 // The man on the Parts of the body page.
 export const BODY_MAN = { hair: 'parted', top: 'plain', neck: 'crew', bottoms: 'shorts', nose: 'straight', hairColor: '#5a3a2a', shineColor: '#8c5a44', skinColor: '#f2c9a5', topColor: '#e0625c', bottomColor: '#2f5f9e', shoeColor: '#262b63' };
 

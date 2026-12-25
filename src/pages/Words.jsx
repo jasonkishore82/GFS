@@ -43,7 +43,7 @@ export default function Words() {
             <a className="tile" href={familyPortraitHref}>
               <Doodle id="family" size={64} />
               <strong>Family portrait</strong>
-              <span className="muted">Mother, father, brother, sister</span>
+              <span className="muted">A family photo, labelled</span>
             </a>
           </li>
           <li>

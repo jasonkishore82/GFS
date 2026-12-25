@@ -285,6 +285,96 @@
       "hi": "रिश्तेदार",
       "ko": "친척",
       "icon": "relatives"
+    },
+    {
+      "en": "boy",
+      "de": "der Junge",
+      "fr": "le garçon",
+      "es": "el niño",
+      "hi": "लड़का",
+      "ko": "남자아이",
+      "icon": "boy"
+    },
+    {
+      "en": "girl",
+      "de": "das Mädchen",
+      "fr": "la fille",
+      "es": "la niña",
+      "hi": "लड़की",
+      "ko": "여자아이",
+      "icon": "girl"
+    },
+    {
+      "en": "kid",
+      "de": "der Knirps",
+      "fr": "le gamin / la gamine",
+      "es": "el chaval / la chavala",
+      "hi": "छोटा बच्चा",
+      "ko": "꼬마",
+      "icon": "kid"
+    },
+    {
+      "en": "teenager",
+      "de": "der Teenager",
+      "fr": "l'adolescent (m)",
+      "es": "el adolescente",
+      "hi": "किशोर",
+      "ko": "십대",
+      "icon": "teenager"
+    },
+    {
+      "en": "toddler",
+      "de": "das Kleinkind",
+      "fr": "le bambin",
+      "es": "el niño pequeño",
+      "hi": "नन्हा बच्चा",
+      "ko": "유아",
+      "icon": "toddler"
+    },
+    {
+      "en": "adult",
+      "de": "der Erwachsene",
+      "fr": "l'adulte (m)",
+      "es": "el adulto",
+      "hi": "वयस्क",
+      "ko": "어른",
+      "icon": "adult"
+    },
+    {
+      "en": "only child",
+      "de": "das Einzelkind",
+      "fr": "l'enfant unique (m)",
+      "es": "el hijo único",
+      "hi": "इकलौता बच्चा",
+      "ko": "외동",
+      "icon": "only-child"
+    },
+    {
+      "en": "partner",
+      "de": "der Partner / die Partnerin",
+      "fr": "le partenaire / la partenaire",
+      "es": "el compañero / la compañera",
+      "hi": "साथी",
+      "ko": "동반자",
+      "icon": "partner"
+    },
+    {
+      "en": "neighbour",
+      "de": "der Nachbar / die Nachbarin",
+      "fr": "le voisin / la voisine",
+      "es": "el vecino / la vecina",
+      "hi": "पड़ोसी",
+      "ko": "이웃",
+      "icon": "neighbour"
+    },
+    {
+      "en": "guest",
+      "de": "der Gast",
+      "fr": "l'invité (m)",
+      "es": "el invitado",
+      "hi": "मेहमान",
+      "ko": "방문객",
+      "icon": "guest"
     }
   ]
 }

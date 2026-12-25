@@ -8,17 +8,22 @@ import { ArrowLeft } from '../components/Icons.jsx';
 import { wordsHref } from '../lib/router.js';
 import { FAMILY_PORTRAIT } from '../ink/people.js';
 
-// Interactive learning: the family standing together, each person full body, with a label
-// above and a line down to them. Each person sits in a slot as wide as one full-body
-// portrait (its grid is 320 x 552); the labels sit in a band above.
-const SLOT = 320;
-const TOP = 96;
-const FIG = 552;
-const W = SLOT * FAMILY_PORTRAIT.length;
-const H = TOP + FIG;
-// Where the line ends, in the portrait's own grid: the middle of the chest. Children are
-// drawn smaller from the feet up, so theirs sits lower.
-const chestY = (look) => TOP + (look.young ? 335 : 285);
+// Interactive learning: the family posed together like a photograph, in a frame. Names sit
+// above the photo (the baby's below it), each with a line to the person. Under the photo,
+// each person's role is listed with what they are: the father is a man, the brother a boy
+// and a son. Everything is in the photo's grid; each full-body portrait is 320 x 552.
+const FIG_W = 320;
+const FIG_H = 552;
+const W = 960;
+const TOP = 150;
+const BOTTOM = 90;
+const PHOTO_Y = TOP;
+const PHOTO_H = FIG_H - 20;
+const H = TOP + PHOTO_H + BOTTOM;
+// Where each line ends, in the portrait's own grid: the middle of the chest. Children and
+// babies are drawn smaller from the feet up, so theirs sits lower.
+const chestY = (look) => (look.baby ? 440 : look.young ? 335 : 285);
+const LABEL_ROWS = [40, 100];
 
 export default function FamilyPortrait() {
   const family = getSection('family');
@@ -30,22 +35,24 @@ export default function FamilyPortrait() {
     document.title = 'Family portrait · GFS';
   }, []);
 
-  const people = useMemo(
-    () =>
-      FAMILY_PORTRAIT.map(({ en, look }, i) => ({
-        en,
-        look,
-        word: family?.words.find((w) => w.en === en),
-        x: SLOT * i + SLOT / 2,
-        y: chestY(look),
-      })).filter((p) => p.word),
-    [family],
-  );
+  const find = (en) => family?.words.find((w) => w.en === en);
+
+  const people = useMemo(() => {
+    let back = 0;
+    return FAMILY_PORTRAIT.map((p) => {
+      const word = find(p.en);
+      const labelY = p.front ? H - BOTTOM / 2 : LABEL_ROWS[back++ % 2];
+      return { ...p, word, is: p.is.map(find).filter(Boolean), y: PHOTO_Y + chestY(p.look) - 10, labelY };
+    }).filter((p) => p.word);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [family]);
 
   const play = (word) => {
     setActive(word.en);
     speak(word[language], language, { onEnd: () => setActive((a) => (a === word.en ? null : a)) });
   };
+  const isOn = (p) => active === p.en || p.is.some((w) => w.en === active);
+  const drawOrder = [...people.filter((p) => !p.front), ...people.filter((p) => p.front)];
 
   return (
     <main className="wrap page">
@@ -55,30 +62,38 @@ export default function FamilyPortrait() {
       <header className="page-head page-head--bar">
         <div>
           <h1>Family portrait</h1>
-          <p className="muted">
-            {people.length} family members in {target.english}. Tap a name to hear it.
-          </p>
+          <p className="muted">A family photo in {target.english}. Tap a name to hear it.</p>
         </div>
         <LanguagePill />
       </header>
 
       <div className="body">
         <div className="body__stage family__stage" style={{ aspectRatio: `${W} / ${H}` }}>
-          {people.map((p, i) => (
+          <svg viewBox={`0 0 ${W} ${H}`} className="body__svg family__frame" aria-hidden="true">
+            <rect x="40" y={PHOTO_Y - 10} width={W - 80} height={PHOTO_H + 20} rx="10" className="family__mat" />
+            <rect x="62" y={PHOTO_Y + 12} width={W - 124} height={PHOTO_H - 24} rx="4" className="family__backdrop" />
+            <rect x="62" y={PHOTO_Y + PHOTO_H - 120} width={W - 124} height="108" className="family__floor" />
+          </svg>
+          {drawOrder.map((p) => (
             <div
               key={p.en}
-              className="body__man"
-              style={{ left: `${((SLOT * i) / W) * 100}%`, top: `${(TOP / H) * 100}%`, width: `${(SLOT / W) * 100}%` }}
+              className="body__man family__person"
+              style={{
+                left: `${((p.x - FIG_W / 2) / W) * 100}%`,
+                top: `${((PHOTO_Y + PHOTO_H - FIG_H - 6) / H) * 100}%`,
+                width: `${(FIG_W / W) * 100}%`,
+                zIndex: p.front ? 2 : 1,
+              }}
             >
-              <InkPortrait body="full" mood={active === p.en ? 'happy' : 'idle'} label={false} size={300} style={{ width: '100%' }} {...p.look} />
+              <InkPortrait body="full" mood={isOn(p) ? 'laugh' : p.look.mood || 'idle'} label={false} size={300} style={{ width: '100%' }} {...p.look} />
             </div>
           ))}
-          <svg viewBox={`0 0 ${W} ${H}`} className="body__svg" aria-hidden="true">
+          <svg viewBox={`0 0 ${W} ${H}`} className="body__svg family__lines" aria-hidden="true">
             {people.map((p) => {
-              const on = active === p.en;
+              const on = isOn(p);
               return (
                 <g key={p.en} className={`body__mark${on ? ' is-on' : ''}`}>
-                  <path d={`M${p.x} 64 V${p.y}`} className="body__leader family__leader" />
+                  <path d={`M${p.x} ${p.labelY} V${p.y}`} className="body__leader family__leader" />
                   <circle cx={p.x} cy={p.y} r={on ? 12 : 9} className="body__dot" />
                   <circle cx={p.x} cy={p.y} r="3.5" fill="#fff" />
                 </g>
@@ -89,8 +104,8 @@ export default function FamilyPortrait() {
             <button
               key={p.en}
               type="button"
-              className={`body__label family__label${active === p.en ? ' is-on' : ''}`}
-              style={{ left: `${(p.x / W) * 100}%`, top: `${(36 / H) * 100}%` }}
+              className={`body__label family__label${isOn(p) ? ' is-on' : ''}`}
+              style={{ left: `${(p.x / W) * 100}%`, top: `${(p.labelY / H) * 100}%` }}
               onClick={() => play(p.word)}
               aria-label={`${p.word[language]}, ${p.en}`}
             >
@@ -102,13 +117,22 @@ export default function FamilyPortrait() {
         </div>
       </div>
 
-      <ul className="chips" aria-label="Family members">
+      <ul className="family__list" aria-label="Who is who">
         {people.map((p) => (
-          <li key={p.en}>
-            <button type="button" className={`chip${active === p.en ? ' is-on' : ''}`} onClick={() => play(p.word)}>
+          <li key={p.en} className="family__row">
+            <button type="button" className={`chip chip--strong${active === p.en ? ' is-on' : ''}`} onClick={() => play(p.word)}>
               <span lang={language}>{p.word[language]}</span>
               <span className="muted">{p.en}</span>
             </button>
+            <span className="family__is muted" aria-hidden="true">
+              =
+            </span>
+            {p.is.map((w) => (
+              <button key={w.en} type="button" className={`chip${active === w.en ? ' is-on' : ''}`} onClick={() => play(w)}>
+                <span lang={language}>{w[language]}</span>
+                <span className="muted">{w.en}</span>
+              </button>
+            ))}
           </li>
         ))}
       </ul>

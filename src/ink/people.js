@@ -99,6 +99,19 @@ export const PEOPLE = {
   carpenter: { hair: 'parted', beard: 'full', top: 'checks', neck: 'collar', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.tan, topColor: '#b83d36', patternColor: '#ffd6cf', badge: 'carpenter' },
   shopkeeper: { hair: 'afro', top: 'stripes', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#3fa66a', patternColor: '#ffffff', badge: 'shopkeeper' },
   customer: { hair: 'bob', top: 'plain', neck: 'scoop', earrings: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#f8c249', badge: 'customer' },
+  boy: { young: true, hair: 'crop', top: 'stripes', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#2f78c4', patternColor: '#ffffff' },
+  girl: { young: true, hair: 'bun', top: 'dots', neck: 'crew', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#f2736d', patternColor: '#ffffff' },
+  kid: { young: true, hair: 'curls', top: 'plain', neck: 'crew', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.fair, topColor: '#3fa66a', mood: 'happy' },
+  teenager: { young: true, hair: 'sideswept', top: 'plain', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#262b63' },
+  toddler: { baby: true, hair: 'curls', top: 'stripes', neck: 'crew', nose: 'small', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.warm, topColor: '#f8c249', patternColor: '#ffffff' },
+  adult: { hair: 'parted', top: 'plain', neck: 'collar', nose: 'straight', hairColor: '#5a3a2a', shineColor: '#8c5a44', skinColor: SKIN.amber, topColor: '#7d62c9' },
+  'only-child': { young: true, hair: 'bob', top: 'hearts', neck: 'crew', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.deep, topColor: '#f8c249', patternColor: '#e8508a', mood: 'happy' },
+  partner: [
+    { hair: 'waves', top: 'plain', neck: 'scoop', lashes: true, hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#e8508a', mood: 'love' },
+    { hair: 'brushed', beard: 'moustache', top: 'checks', neck: 'collar', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#2f78c4', patternColor: '#dbe8ff', mood: 'love' },
+  ],
+  neighbour: { hair: 'thinning', glasses: true, top: 'knit', neck: 'cardigan', hairColor: GREY, shineColor: '#e6e2e6', skinColor: SKIN.tan, topColor: '#3fa66a', patternColor: '#e3f5e9', mood: 'happy' },
+  guest: { hair: 'long', top: 'dots', neck: 'scoop', earrings: true, hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#7fc6d8', patternColor: '#ffffff', mood: 'happy' },
   'feel-angry': { hair: 'brushed', beard: 'full', top: 'plain', neck: 'crew', boldBrows: true, hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.tan, topColor: '#e8584d', mood: 'angry' },
   'feel-tired': { hair: 'long', top: 'stripes', neck: 'scoop', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#9cc8f5', patternColor: '#ffffff', mood: 'sleepy' },
   'feel-scared': { young: true, hair: 'curls', top: 'plain', neck: 'crew', hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.fair, topColor: '#b6a6ea', mood: 'scared' },
@@ -119,12 +132,15 @@ export const PEOPLE = {
   'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
 };
 
-// The family on the Family portrait page, full body, left to right.
+// The family on the Family portrait page, posed like a photograph. x is the middle of each
+// person in the photo's grid (each full-body portrait is 320 wide); front people are drawn
+// last. is lists the words for what each person is, besides their role.
 export const FAMILY_PORTRAIT = [
-  { en: 'father', look: { ...father, bottoms: 'trousers', bottomColor: '#3a3f6b', shoeColor: '#5a3a2a' } },
-  { en: 'mother', look: { ...mother, bottoms: 'skirt', bottomColor: '#2f5f9e', shoeColor: '#262b63' } },
-  { en: 'brother', look: { ...PEOPLE.brother, bottoms: 'shorts', bottomColor: '#2f5f9e', shoeColor: '#e8584d' } },
-  { en: 'sister', look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
+  { en: 'brother', is: ['boy', 'son'], x: 205, look: { ...PEOPLE.brother, bottoms: 'shorts', bottomColor: '#2f5f9e', shoeColor: '#e8584d' } },
+  { en: 'father', is: ['man'], x: 375, look: { ...father, bottoms: 'trousers', bottomColor: '#3a3f6b', shoeColor: '#5a3a2a', mood: 'happy' } },
+  { en: 'mother', is: ['woman'], x: 585, look: { ...mother, bottoms: 'skirt', bottomColor: '#2f5f9e', shoeColor: '#262b63', mood: 'happy' } },
+  { en: 'sister', is: ['girl', 'daughter'], x: 755, look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
+  { en: 'baby', is: ['kid'], x: 480, front: true, look: { ...baby, bottoms: 'trousers', bottomColor: '#9cc8f5', shoeColor: '#9cc8f5' } },
 ];
 
 // The man on the Parts of the body page.

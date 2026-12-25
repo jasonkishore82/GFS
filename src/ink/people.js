@@ -119,6 +119,14 @@ export const PEOPLE = {
   'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
 };
 
+// The family on the Family portrait page, full body, left to right.
+export const FAMILY_PORTRAIT = [
+  { en: 'father', look: { ...father, bottoms: 'trousers', bottomColor: '#3a3f6b', shoeColor: '#5a3a2a' } },
+  { en: 'mother', look: { ...mother, bottoms: 'skirt', bottomColor: '#2f5f9e', shoeColor: '#262b63' } },
+  { en: 'brother', look: { ...PEOPLE.brother, bottoms: 'shorts', bottomColor: '#2f5f9e', shoeColor: '#e8584d' } },
+  { en: 'sister', look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
+];
+
 // The man on the Parts of the body page.
 export const BODY_MAN = { hair: 'parted', top: 'plain', neck: 'crew', bottoms: 'shorts', nose: 'straight', hairColor: '#5a3a2a', shineColor: '#8c5a44', skinColor: '#f2c9a5', topColor: '#e0625c', bottomColor: '#2f5f9e', shoeColor: '#262b63' };
 

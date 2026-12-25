@@ -275,3 +275,5 @@ scripts/
 ```
 
 Hindi and Korean are in every data file, in the recordings and in the sheet, but are hidden from the site for now (`shown: false` in `ALL_TARGETS`, `src/lib/language.jsx`). Set `shown` back to `true` to show one again; its saved progress is kept.
+
+Words also has an Interactive learning group: Family portrait (`#/interactive/family`, `src/pages/FamilyPortrait.jsx`) shows father, mother, brother and sister as full-body ink portraits with a label line to each, using the words from the Family members topic; its looks are `FAMILY_PORTRAIT` in `src/ink/people.js`. Parts of the body is listed there too.

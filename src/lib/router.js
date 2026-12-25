@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 //   #/words          topics
 //   #/words/birds    one topic's word cards
 //   #/body           Parts of the body (a topic under Words)
+//   #/interactive/family  Family portrait (Interactive learning, under Words)
 //   #/routine        the days
 //   #/progress       Progress
 //   #/assessment     Assessments, one per day
@@ -32,6 +33,7 @@ function parse(hash) {
   if (/^\/animals\/?$/.test(path)) return { name: 'section', section: 'animals' };
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
+  if (/^\/interactive\/family\/?$/.test(path)) return { name: 'family' };
   if (/^\/routine\/?$/.test(path)) return { name: 'routine' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
   if (/^\/(?:assessment|play)\/?$/.test(path)) return { name: 'assessment' };
@@ -58,6 +60,7 @@ export const wordsHref = '#/words';
 export const cardsHref = wordsHref;
 export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/words/${id}`);
 export const bodyHref = '#/body';
+export const familyPortraitHref = '#/interactive/family';
 export const routineHref = '#/routine';
 export const progressHref = '#/progress';
 export const assessmentHref = '#/assessment';

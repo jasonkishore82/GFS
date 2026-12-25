@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { sections } from '../data/index.js';
-import { sectionHref } from '../lib/router.js';
+import { getSection, sections } from '../data/index.js';
+import { bodyHref, familyPortraitHref, sectionHref } from '../lib/router.js';
 import Doodle from '../components/Doodle.jsx';
 
 export default function Words() {
@@ -36,6 +36,25 @@ export default function Words() {
         </ul>
       </section>
 
+      <section className="interactive">
+        <h2 className="section-title">Interactive learning</h2>
+        <ul className="tiles">
+          <li>
+            <a className="tile" href={familyPortraitHref}>
+              <Doodle id="family" size={64} />
+              <strong>Family portrait</strong>
+              <span className="muted">Mother, father, brother, sister</span>
+            </a>
+          </li>
+          <li>
+            <a className="tile" href={bodyHref}>
+              <Doodle id={getSection('body')?.cover || 'hand'} size={64} />
+              <strong>Parts of the body</strong>
+              <span className="muted">20 labelled parts</span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </main>
   );
 }

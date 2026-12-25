@@ -16,9 +16,9 @@ const TOP = 96;
 const FIG = 552;
 const W = SLOT * FAMILY_PORTRAIT.length;
 const H = TOP + FIG;
-// Where the line ends, in the portrait's own grid: the chest of an adult; children are drawn
-// smaller from the feet up, so their chest sits lower.
-const chestY = (look) => TOP + (look.young ? 530 - (530 - 236) * 0.84 : 236);
+// Where the line ends, in the portrait's own grid: the middle of the chest. Children are
+// drawn smaller from the feet up, so theirs sits lower.
+const chestY = (look) => TOP + (look.young ? 335 : 285);
 
 export default function FamilyPortrait() {
   const family = getSection('family');

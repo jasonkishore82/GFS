@@ -105,6 +105,276 @@
       "hi": "ख़ाली",
       "ko": "비어 있다",
       "icon": "empty"
+    },
+    {
+      "en": "young",
+      "de": "jung",
+      "fr": "jeune",
+      "es": "joven",
+      "hi": "जवान",
+      "ko": "젊다",
+      "icon": "young"
+    },
+    {
+      "en": "beautiful",
+      "de": "schön",
+      "fr": "beau",
+      "es": "hermoso",
+      "hi": "सुंदर",
+      "ko": "아름답다",
+      "icon": "beautiful"
+    },
+    {
+      "en": "ugly",
+      "de": "hässlich",
+      "fr": "laid",
+      "es": "feo",
+      "hi": "बदसूरत",
+      "ko": "못생기다",
+      "icon": "ugly"
+    },
+    {
+      "en": "clean",
+      "de": "sauber",
+      "fr": "propre",
+      "es": "limpio",
+      "hi": "साफ़",
+      "ko": "깨끗하다",
+      "icon": "clean"
+    },
+    {
+      "en": "dirty",
+      "de": "schmutzig",
+      "fr": "sale",
+      "es": "sucio",
+      "hi": "गंदा",
+      "ko": "더럽다",
+      "icon": "dirty"
+    },
+    {
+      "en": "strong",
+      "de": "stark",
+      "fr": "fort",
+      "es": "fuerte",
+      "hi": "मज़बूत",
+      "ko": "강하다",
+      "icon": "strong"
+    },
+    {
+      "en": "weak",
+      "de": "schwach",
+      "fr": "faible",
+      "es": "débil",
+      "hi": "कमज़ोर",
+      "ko": "약하다",
+      "icon": "weak"
+    },
+    {
+      "en": "heavy",
+      "de": "schwer",
+      "fr": "lourd",
+      "es": "pesado",
+      "hi": "भारी",
+      "ko": "무겁다",
+      "icon": "heavy"
+    },
+    {
+      "en": "light",
+      "de": "leicht",
+      "fr": "léger",
+      "es": "ligero",
+      "hi": "हल्का",
+      "ko": "가볍다",
+      "icon": "light"
+    },
+    {
+      "en": "soft",
+      "de": "weich",
+      "fr": "doux",
+      "es": "suave",
+      "hi": "मुलायम",
+      "ko": "부드럽다",
+      "icon": "soft"
+    },
+    {
+      "en": "hard",
+      "de": "hart",
+      "fr": "dur",
+      "es": "duro",
+      "hi": "सख़्त",
+      "ko": "딱딱하다",
+      "icon": "hard"
+    },
+    {
+      "en": "wet",
+      "de": "nass",
+      "fr": "mouillé",
+      "es": "mojado",
+      "hi": "गीला",
+      "ko": "젖다",
+      "icon": "wet"
+    },
+    {
+      "en": "dry",
+      "de": "trocken",
+      "fr": "sec",
+      "es": "seco",
+      "hi": "सूखा",
+      "ko": "건조하다",
+      "icon": "dry"
+    },
+    {
+      "en": "quiet",
+      "de": "leise",
+      "fr": "calme",
+      "es": "tranquilo",
+      "hi": "शांत",
+      "ko": "조용하다",
+      "icon": "quiet"
+    },
+    {
+      "en": "loud",
+      "de": "laut",
+      "fr": "bruyant",
+      "es": "ruidoso",
+      "hi": "शोर भरा",
+      "ko": "시끄럽다",
+      "icon": "loud"
+    },
+    {
+      "en": "rich",
+      "de": "reich",
+      "fr": "riche",
+      "es": "rico",
+      "hi": "अमीर",
+      "ko": "부유하다",
+      "icon": "rich"
+    },
+    {
+      "en": "poor",
+      "de": "arm",
+      "fr": "pauvre",
+      "es": "pobre",
+      "hi": "ग़रीब",
+      "ko": "가난하다",
+      "icon": "poor"
+    },
+    {
+      "en": "high",
+      "de": "hoch",
+      "fr": "haut",
+      "es": "alto",
+      "hi": "ऊँचा",
+      "ko": "높다",
+      "icon": "high"
+    },
+    {
+      "en": "thin",
+      "de": "dünn",
+      "fr": "mince",
+      "es": "delgado",
+      "hi": "पतला",
+      "ko": "얇다",
+      "icon": "thin"
+    },
+    {
+      "en": "round",
+      "de": "rund",
+      "fr": "rond",
+      "es": "redondo",
+      "hi": "गोल",
+      "ko": "둥글다",
+      "icon": "round"
+    },
+    {
+      "en": "sweet",
+      "de": "süß",
+      "fr": "sucré",
+      "es": "dulce",
+      "hi": "मीठा",
+      "ko": "달다",
+      "icon": "sweet"
+    },
+    {
+      "en": "sour",
+      "de": "sauer",
+      "fr": "acide",
+      "es": "ácido",
+      "hi": "खट्टा",
+      "ko": "시다",
+      "icon": "sour"
+    },
+    {
+      "en": "salty",
+      "de": "salzig",
+      "fr": "salé",
+      "es": "salado",
+      "hi": "नमकीन",
+      "ko": "짜다",
+      "icon": "salty"
+    },
+    {
+      "en": "spicy",
+      "de": "scharf",
+      "fr": "épicé",
+      "es": "picante",
+      "hi": "तीखा",
+      "ko": "맵다",
+      "icon": "spicy"
+    },
+    {
+      "en": "dark",
+      "de": "dunkel",
+      "fr": "sombre",
+      "es": "oscuro",
+      "hi": "अँधेरा",
+      "ko": "어둡다",
+      "icon": "dark"
+    },
+    {
+      "en": "bright",
+      "de": "hell",
+      "fr": "lumineux",
+      "es": "luminoso",
+      "hi": "उजला",
+      "ko": "밝다",
+      "icon": "bright"
+    },
+    {
+      "en": "open",
+      "de": "offen",
+      "fr": "ouvert",
+      "es": "abierto",
+      "hi": "खुला",
+      "ko": "열려 있다",
+      "icon": "open"
+    },
+    {
+      "en": "closed",
+      "de": "geschlossen",
+      "fr": "fermé",
+      "es": "cerrado",
+      "hi": "बंद",
+      "ko": "닫혀 있다",
+      "icon": "closed"
+    },
+    {
+      "en": "safe",
+      "de": "sicher",
+      "fr": "sûr",
+      "es": "seguro",
+      "hi": "सुरक्षित",
+      "ko": "안전하다",
+      "icon": "safe"
+    },
+    {
+      "en": "dangerous",
+      "de": "gefährlich",
+      "fr": "dangereux",
+      "es": "peligroso",
+      "hi": "ख़तरनाक",
+      "ko": "위험하다",
+      "icon": "dangerous"
     }
   ]
 }

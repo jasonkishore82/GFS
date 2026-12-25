@@ -1,0 +1,92 @@
+{
+  "title": "At the restaurant",
+  "order": 28,
+  "blurb": "Ordering, eating out and paying the bill.",
+  "cover": "menu",
+  "fromDays": [
+    "table"
+  ],
+  "words": [
+    {
+      "en": "menu",
+      "de": "die Speisekarte",
+      "fr": "le menu",
+      "es": "el menú",
+      "hi": "मेन्यू",
+      "ko": "메뉴",
+      "icon": "menu"
+    },
+    {
+      "en": "bill",
+      "de": "die Rechnung",
+      "fr": "l'addition (f)",
+      "es": "la cuenta",
+      "hi": "बिल",
+      "ko": "계산서",
+      "icon": "bill"
+    },
+    {
+      "en": "tip",
+      "de": "das Trinkgeld",
+      "fr": "le pourboire",
+      "es": "la propina",
+      "hi": "टिप",
+      "ko": "팁",
+      "icon": "tip"
+    },
+    {
+      "en": "reservation",
+      "de": "die Reservierung",
+      "fr": "la réservation",
+      "es": "la reserva",
+      "hi": "आरक्षण",
+      "ko": "예약",
+      "icon": "reservation"
+    },
+    {
+      "en": "starter",
+      "de": "die Vorspeise",
+      "fr": "l'entrée (f)",
+      "es": "el entrante",
+      "hi": "स्टार्टर",
+      "ko": "전채 요리",
+      "icon": "starter"
+    },
+    {
+      "en": "main course",
+      "de": "das Hauptgericht",
+      "fr": "le plat principal",
+      "es": "el plato principal",
+      "hi": "मुख्य व्यंजन",
+      "ko": "메인 요리",
+      "icon": "main-course"
+    },
+    {
+      "en": "dessert",
+      "de": "der Nachtisch",
+      "fr": "le dessert",
+      "es": "el postre",
+      "hi": "मिठाई",
+      "ko": "디저트",
+      "icon": "dessert"
+    },
+    {
+      "en": "drink",
+      "de": "das Getränk",
+      "fr": "la boisson",
+      "es": "la bebida",
+      "hi": "पेय",
+      "ko": "음료",
+      "icon": "drink"
+    },
+    {
+      "en": "napkin",
+      "de": "die Serviette",
+      "fr": "la serviette",
+      "es": "la servilleta",
+      "hi": "नैपकिन",
+      "ko": "냅킨",
+      "icon": "napkin"
+    }
+  ]
+}

@@ -77,6 +77,46 @@
       "es": "la rodilla",
       "hi": "घुटना",
       "ko": "무릎"
+    },
+    {
+      "en": "chin",
+      "de": "das Kinn",
+      "fr": "le menton",
+      "es": "la barbilla",
+      "hi": "ठोड़ी",
+      "ko": "턱"
+    },
+    {
+      "en": "chest",
+      "de": "die Brust",
+      "fr": "la poitrine",
+      "es": "el pecho",
+      "hi": "छाती",
+      "ko": "가슴"
+    },
+    {
+      "en": "elbow",
+      "de": "der Ellbogen",
+      "fr": "le coude",
+      "es": "el codo",
+      "hi": "कोहनी",
+      "ko": "팔꿈치"
+    },
+    {
+      "en": "wrist",
+      "de": "das Handgelenk",
+      "fr": "le poignet",
+      "es": "la muñeca",
+      "hi": "कलाई",
+      "ko": "손목"
+    },
+    {
+      "en": "toe",
+      "de": "der Zeh",
+      "fr": "l'orteil (m)",
+      "es": "el dedo del pie",
+      "hi": "पैर की उँगली",
+      "ko": "발가락"
     }
   ],
   "points": {
@@ -154,6 +194,31 @@
       154,
       518,
       "r"
+    ],
+    "chin": [
+      121,
+      171,
+      "l"
+    ],
+    "chest": [
+      138,
+      236,
+      "r"
+    ],
+    "elbow": [
+      66,
+      292,
+      "l"
+    ],
+    "wrist": [
+      190,
+      326,
+      "r"
+    ],
+    "toe": [
+      84,
+      532,
+      "l"
     ]
   }
 }

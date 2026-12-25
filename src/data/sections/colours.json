@@ -138,6 +138,87 @@
       "hi": "क्रीम",
       "ko": "크림색",
       "icon": "cream"
+    },
+    {
+      "en": "olive green",
+      "de": "olivgrün",
+      "fr": "vert olive",
+      "es": "verde oliva",
+      "hi": "जैतूनी हरा",
+      "ko": "올리브색",
+      "icon": "olive-green"
+    },
+    {
+      "en": "lavender",
+      "de": "lavendel",
+      "fr": "lavande",
+      "es": "lavanda",
+      "hi": "लैवेंडर",
+      "ko": "라벤더색",
+      "icon": "lavender"
+    },
+    {
+      "en": "mint green",
+      "de": "mintgrün",
+      "fr": "vert menthe",
+      "es": "verde menta",
+      "hi": "पुदीना हरा",
+      "ko": "민트색",
+      "icon": "mint-green"
+    },
+    {
+      "en": "coral",
+      "de": "korallenrot",
+      "fr": "corail",
+      "es": "coral",
+      "hi": "मूँगिया",
+      "ko": "산호색",
+      "icon": "coral"
+    },
+    {
+      "en": "magenta",
+      "de": "magenta",
+      "fr": "magenta",
+      "es": "magenta",
+      "hi": "मैजेंटा",
+      "ko": "자홍색",
+      "icon": "magenta"
+    },
+    {
+      "en": "khaki",
+      "de": "khaki",
+      "fr": "kaki",
+      "es": "caqui",
+      "hi": "ख़ाकी",
+      "ko": "카키색",
+      "icon": "khaki"
+    },
+    {
+      "en": "bronze",
+      "de": "bronzefarben",
+      "fr": "bronze",
+      "es": "bronce",
+      "hi": "काँस्य रंग",
+      "ko": "청동색",
+      "icon": "bronze"
+    },
+    {
+      "en": "copper",
+      "de": "kupferfarben",
+      "fr": "cuivré",
+      "es": "cobrizo",
+      "hi": "ताँबई",
+      "ko": "구리색",
+      "icon": "copper"
+    },
+    {
+      "en": "light pink",
+      "de": "hellrosa",
+      "fr": "rose clair",
+      "es": "rosa claro",
+      "hi": "हल्का गुलाबी",
+      "ko": "연분홍색",
+      "icon": "light-pink"
     }
   ]
 }

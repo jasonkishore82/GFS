@@ -15,5 +15,96 @@
     "happy",
     "sad"
   ],
-  "words": []
+  "words": [
+    {
+      "en": "fast",
+      "de": "schnell",
+      "fr": "rapide",
+      "es": "rápido",
+      "hi": "तेज़",
+      "ko": "빠르다",
+      "icon": "fast"
+    },
+    {
+      "en": "slow",
+      "de": "langsam",
+      "fr": "lent",
+      "es": "lento",
+      "hi": "धीमा",
+      "ko": "느리다",
+      "icon": "slow"
+    },
+    {
+      "en": "long",
+      "de": "lang",
+      "fr": "long",
+      "es": "largo",
+      "hi": "लंबा",
+      "ko": "길다",
+      "icon": "long"
+    },
+    {
+      "en": "short",
+      "de": "kurz",
+      "fr": "court",
+      "es": "corto",
+      "hi": "छोटा (लंबाई में)",
+      "ko": "짧다",
+      "icon": "short"
+    },
+    {
+      "en": "easy",
+      "de": "einfach",
+      "fr": "facile",
+      "es": "fácil",
+      "hi": "आसान",
+      "ko": "쉽다",
+      "icon": "easy"
+    },
+    {
+      "en": "difficult",
+      "de": "schwierig",
+      "fr": "difficile",
+      "es": "difícil",
+      "hi": "कठिन",
+      "ko": "어렵다",
+      "icon": "difficult"
+    },
+    {
+      "en": "cheap",
+      "de": "billig",
+      "fr": "bon marché",
+      "es": "barato",
+      "hi": "सस्ता",
+      "ko": "싸다",
+      "icon": "cheap"
+    },
+    {
+      "en": "expensive",
+      "de": "teuer",
+      "fr": "cher",
+      "es": "caro",
+      "hi": "महँगा",
+      "ko": "비싸다",
+      "icon": "expensive"
+    },
+    {
+      "en": "full",
+      "de": "voll",
+      "fr": "plein",
+      "es": "lleno",
+      "hi": "भरा हुआ",
+      "ko": "가득하다",
+      "icon": "full"
+    },
+    {
+      "en": "empty",
+      "de": "leer",
+      "fr": "vide",
+      "es": "vacío",
+      "hi": "ख़ाली",
+      "ko": "비어 있다",
+      "icon": "empty"
+    }
+  ]
 }

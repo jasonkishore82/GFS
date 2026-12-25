@@ -197,4 +197,73 @@ export default {
       <C f={K.sky} x={86} y={44} r={2.5} />
     </>
   ),
+  pharmacist: (
+    <>
+      <R f={K.white} x="28" y="30" w="40" h="50" r="5" />
+      <R f={K.green} x="26" y="20" w="44" h="14" r="4" />
+      <R f={K.green} x="44" y="42" w="8" h="28" r="2" />
+      <R f={K.green} x="34" y="52" w="28" h="8" r="2" />
+    </>
+  ),
+  plumber: (
+    <>
+      <B c={K.greyD} w={10} d="M30 70 L58 42" />
+      <P f={K.greyD} d="M52 30 C58 22 72 22 76 30 L66 34 L70 44 L80 40 C82 50 72 58 62 54 Z" />
+      <C f={K.red} x={28} y={72} r={8} />
+    </>
+  ),
+  electrician: (
+    <>
+      <P f={K.mustard} d="M56 14 L30 54 H46 L38 82 L68 40 H52 Z" />
+    </>
+  ),
+  tailor: (
+    <>
+      <B c={K.greyD} w={4} d="M26 26 L70 70 M70 26 L26 70" />
+      <C f={K.red} x={24} y={24} r={8} />
+      <C f={K.white} x={24} y={24} r={4} />
+      <C f={K.red} x={72} y={24} r={8} />
+      <C f={K.white} x={72} y={24} r={4} />
+      <C f={K.navy} x={48} y={48} r={3} />
+    </>
+  ),
+  photographer: (
+    <>
+      <R f={K.navy} x="16" y="32" w="64" h="42" r="6" />
+      <R f={K.navy} x="34" y="24" w="20" h="10" r="3" />
+      <C f={K.greyD} x={48} y={53} r={14} />
+      <C f={K.blue} x={48} y={53} r={9} />
+      <R f={K.mustard} x="64" y="38" w="10" h="5" r="2" />
+    </>
+  ),
+  singer: (
+    <>
+      <R f={K.greyD} x="44" y="44" w="8" h="34" r="3" />
+      <C f={K.navy} x={48} y={34} r={14} />
+      <L c={K.greyD} w={1.5} d="M38 30 H58 M36 36 H60" />
+    </>
+  ),
+  carpenter: (
+    <>
+      <R f={K.brown} x="42" y="40" w="10" h="42" r="3" transform="rotate(-30 48 60)" />
+      <P f={K.greyD} d="M26 22 H62 C66 22 68 26 66 30 L60 36 H30 C26 36 24 32 24 28 Z" transform="rotate(-30 48 60)" />
+    </>
+  ),
+  shopkeeper: (
+    <>
+      <R f={K.cream} x="20" y="40" w="56" h="38" r="2" />
+      <P f={K.red} d="M16 26 H80 L76 42 H20 Z" />
+      <P f={K.white} d="M30 26 H40 L39 42 H31 Z M56 26 H66 L65 42 H57 Z" />
+      <R f={K.brownD} x="42" y="54" w="12" h="24" />
+    </>
+  ),
+  customer: (
+    <>
+      <B c={K.navy} w={4} d="M14 22 H24 L32 60 H70 L76 34 H28" />
+      <C f={K.navy} x={36} y={72} r={5} />
+      <C f={K.navy} x={66} y={72} r={5} />
+      <R f={K.orange} x="36" y="38" w="14" h="16" r="2" />
+      <R f={K.green} x="52" y="40" w="14" h="14" r="2" />
+    </>
+  ),
 };

@@ -187,6 +187,78 @@
       "hi": "माली",
       "ko": "정원사",
       "icon": "gardener"
+    },
+    {
+      "en": "pharmacist",
+      "de": "der Apotheker / die Apothekerin",
+      "fr": "le pharmacien / la pharmacienne",
+      "es": "el farmacéutico / la farmacéutica",
+      "hi": "फ़ार्मासिस्ट",
+      "ko": "약사",
+      "icon": "pharmacist"
+    },
+    {
+      "en": "plumber",
+      "de": "der Klempner / die Klempnerin",
+      "fr": "le plombier / la plombière",
+      "es": "el fontanero / la fontanera",
+      "hi": "प्लंबर",
+      "ko": "배관공",
+      "icon": "plumber"
+    },
+    {
+      "en": "electrician",
+      "de": "der Elektriker / die Elektrikerin",
+      "fr": "l'électricien / l'électricienne",
+      "es": "el electricista / la electricista",
+      "hi": "बिजली मिस्त्री",
+      "ko": "전기 기사",
+      "icon": "electrician"
+    },
+    {
+      "en": "tailor",
+      "de": "der Schneider / die Schneiderin",
+      "fr": "le tailleur / la couturière",
+      "es": "el sastre / la sastra",
+      "hi": "दर्ज़ी",
+      "ko": "재단사",
+      "icon": "tailor"
+    },
+    {
+      "en": "photographer",
+      "de": "der Fotograf / die Fotografin",
+      "fr": "le photographe / la photographe",
+      "es": "el fotógrafo / la fotógrafa",
+      "hi": "फ़ोटोग्राफ़र",
+      "ko": "사진작가",
+      "icon": "photographer"
+    },
+    {
+      "en": "singer",
+      "de": "der Sänger / die Sängerin",
+      "fr": "le chanteur / la chanteuse",
+      "es": "el cantante / la cantante",
+      "hi": "गायक",
+      "ko": "가수",
+      "icon": "singer"
+    },
+    {
+      "en": "carpenter",
+      "de": "der Tischler / die Tischlerin",
+      "fr": "le menuisier / la menuisière",
+      "es": "el carpintero / la carpintera",
+      "hi": "बढ़ई",
+      "ko": "목수",
+      "icon": "carpenter"
+    },
+    {
+      "en": "shopkeeper",
+      "de": "der Ladenbesitzer / die Ladenbesitzerin",
+      "fr": "le commerçant / la commerçante",
+      "es": "el tendero / la tendera",
+      "hi": "दुकानदार",
+      "ko": "가게 주인",
+      "icon": "shopkeeper"
     }
   ]
 }

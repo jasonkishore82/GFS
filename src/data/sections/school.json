@@ -143,6 +143,24 @@
       "hi": "लिफ़ाफ़ा",
       "ko": "봉투",
       "icon": "envelope"
+    },
+    {
+      "en": "whiteboard",
+      "de": "das Whiteboard",
+      "fr": "le tableau blanc",
+      "es": "la pizarra blanca",
+      "hi": "व्हाइटबोर्ड",
+      "ko": "화이트보드",
+      "icon": "whiteboard"
+    },
+    {
+      "en": "sharpener",
+      "de": "der Anspitzer",
+      "fr": "le taille-crayon",
+      "es": "el sacapuntas",
+      "hi": "शार्पनर",
+      "ko": "연필깎이",
+      "icon": "sharpener"
     }
   ]
 }

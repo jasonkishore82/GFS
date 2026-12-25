@@ -136,6 +136,105 @@
       "hi": "झरना",
       "ko": "폭포",
       "icon": "waterfall"
+    },
+    {
+      "en": "hill",
+      "de": "der Hügel",
+      "fr": "la colline",
+      "es": "la colina",
+      "hi": "पहाड़ी",
+      "ko": "언덕",
+      "icon": "hill"
+    },
+    {
+      "en": "cave",
+      "de": "die Höhle",
+      "fr": "la grotte",
+      "es": "la cueva",
+      "hi": "गुफा",
+      "ko": "동굴",
+      "icon": "cave"
+    },
+    {
+      "en": "valley",
+      "de": "das Tal",
+      "fr": "la vallée",
+      "es": "el valle",
+      "hi": "घाटी",
+      "ko": "계곡",
+      "icon": "valley"
+    },
+    {
+      "en": "sand",
+      "de": "der Sand",
+      "fr": "le sable",
+      "es": "la arena",
+      "hi": "रेत",
+      "ko": "모래",
+      "icon": "sand"
+    },
+    {
+      "en": "wave",
+      "de": "die Welle",
+      "fr": "la vague",
+      "es": "la ola",
+      "hi": "लहर",
+      "ko": "파도",
+      "icon": "wave"
+    },
+    {
+      "en": "field",
+      "de": "das Feld",
+      "fr": "le champ",
+      "es": "el campo",
+      "hi": "खेत",
+      "ko": "들판",
+      "icon": "field"
+    },
+    {
+      "en": "pond",
+      "de": "der Teich",
+      "fr": "l'étang (m)",
+      "es": "el estanque",
+      "hi": "तालाब",
+      "ko": "연못",
+      "icon": "pond"
+    },
+    {
+      "en": "earth",
+      "de": "die Erde",
+      "fr": "la Terre",
+      "es": "la Tierra",
+      "hi": "पृथ्वी",
+      "ko": "지구",
+      "icon": "earth"
+    },
+    {
+      "en": "sunrise",
+      "de": "der Sonnenaufgang",
+      "fr": "le lever du soleil",
+      "es": "el amanecer",
+      "hi": "सूर्योदय",
+      "ko": "일출",
+      "icon": "sunrise"
+    },
+    {
+      "en": "sunset",
+      "de": "der Sonnenuntergang",
+      "fr": "le coucher du soleil",
+      "es": "la puesta de sol",
+      "hi": "सूर्यास्त",
+      "ko": "일몰",
+      "icon": "sunset"
+    },
+    {
+      "en": "branch",
+      "de": "der Ast",
+      "fr": "la branche",
+      "es": "la rama",
+      "hi": "डाल",
+      "ko": "나뭇가지",
+      "icon": "branch"
     }
   ]
 }

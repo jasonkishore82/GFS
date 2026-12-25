@@ -1,0 +1,188 @@
+{
+  "title": "Questions and directions",
+  "order": 23,
+  "blurb": "Ask what, where and why, and find your way.",
+  "cover": "where",
+  "words": [
+    {
+      "en": "what",
+      "de": "was",
+      "fr": "quoi",
+      "es": "qué",
+      "hi": "क्या",
+      "ko": "무엇",
+      "icon": "what"
+    },
+    {
+      "en": "where",
+      "de": "wo",
+      "fr": "où",
+      "es": "dónde",
+      "hi": "कहाँ",
+      "ko": "어디",
+      "icon": "where"
+    },
+    {
+      "en": "when",
+      "de": "wann",
+      "fr": "quand",
+      "es": "cuándo",
+      "hi": "कब",
+      "ko": "언제",
+      "icon": "when"
+    },
+    {
+      "en": "who",
+      "de": "wer",
+      "fr": "qui",
+      "es": "quién",
+      "hi": "कौन",
+      "ko": "누구",
+      "icon": "who"
+    },
+    {
+      "en": "why",
+      "de": "warum",
+      "fr": "pourquoi",
+      "es": "por qué",
+      "hi": "क्यों",
+      "ko": "왜",
+      "icon": "why"
+    },
+    {
+      "en": "how",
+      "de": "wie",
+      "fr": "comment",
+      "es": "cómo",
+      "hi": "कैसे",
+      "ko": "어떻게",
+      "icon": "how"
+    },
+    {
+      "en": "how much",
+      "de": "wie viel",
+      "fr": "combien",
+      "es": "cuánto",
+      "hi": "कितना",
+      "ko": "얼마",
+      "icon": "how-much"
+    },
+    {
+      "en": "which",
+      "de": "welcher",
+      "fr": "quel",
+      "es": "cuál",
+      "hi": "कौन सा",
+      "ko": "어느",
+      "icon": "which"
+    },
+    {
+      "en": "left",
+      "de": "links",
+      "fr": "à gauche",
+      "es": "a la izquierda",
+      "hi": "बाएँ",
+      "ko": "왼쪽",
+      "icon": "left"
+    },
+    {
+      "en": "right",
+      "de": "rechts",
+      "fr": "à droite",
+      "es": "a la derecha",
+      "hi": "दाएँ",
+      "ko": "오른쪽",
+      "icon": "right"
+    },
+    {
+      "en": "straight ahead",
+      "de": "geradeaus",
+      "fr": "tout droit",
+      "es": "todo recto",
+      "hi": "सीधे",
+      "ko": "직진",
+      "icon": "straight-ahead"
+    },
+    {
+      "en": "near",
+      "de": "nah",
+      "fr": "près",
+      "es": "cerca",
+      "hi": "पास",
+      "ko": "가깝다",
+      "icon": "near"
+    },
+    {
+      "en": "far",
+      "de": "weit",
+      "fr": "loin",
+      "es": "lejos",
+      "hi": "दूर",
+      "ko": "멀다",
+      "icon": "far"
+    },
+    {
+      "en": "here",
+      "de": "hier",
+      "fr": "ici",
+      "es": "aquí",
+      "hi": "यहाँ",
+      "ko": "여기",
+      "icon": "here"
+    },
+    {
+      "en": "there",
+      "de": "dort",
+      "fr": "là-bas",
+      "es": "allí",
+      "hi": "वहाँ",
+      "ko": "저기",
+      "icon": "there"
+    },
+    {
+      "en": "up",
+      "de": "oben",
+      "fr": "en haut",
+      "es": "arriba",
+      "hi": "ऊपर",
+      "ko": "위",
+      "icon": "up"
+    },
+    {
+      "en": "down",
+      "de": "unten",
+      "fr": "en bas",
+      "es": "abajo",
+      "hi": "नीचे",
+      "ko": "아래",
+      "icon": "down"
+    },
+    {
+      "en": "in front of",
+      "de": "vor",
+      "fr": "devant",
+      "es": "delante de",
+      "hi": "सामने",
+      "ko": "앞",
+      "icon": "in-front-of"
+    },
+    {
+      "en": "behind",
+      "de": "hinter",
+      "fr": "derrière",
+      "es": "detrás de",
+      "hi": "पीछे",
+      "ko": "뒤",
+      "icon": "behind"
+    },
+    {
+      "en": "next to",
+      "de": "neben",
+      "fr": "à côté de",
+      "es": "al lado de",
+      "hi": "बगल में",
+      "ko": "옆",
+      "icon": "next-to"
+    }
+  ]
+}

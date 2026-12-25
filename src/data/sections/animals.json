@@ -231,6 +231,42 @@
       "hi": "मगरमच्छ",
       "ko": "악어",
       "icon": "animal-crocodile"
+    },
+    {
+      "en": "horse",
+      "de": "das Pferd",
+      "fr": "le cheval",
+      "es": "el caballo",
+      "hi": "घोड़ा",
+      "ko": "말",
+      "icon": "animal-horse"
+    },
+    {
+      "en": "lion",
+      "de": "der Löwe",
+      "fr": "le lion",
+      "es": "el león",
+      "hi": "शेर",
+      "ko": "사자",
+      "icon": "animal-lion"
+    },
+    {
+      "en": "monkey",
+      "de": "der Affe",
+      "fr": "le singe",
+      "es": "el mono",
+      "hi": "बंदर",
+      "ko": "원숭이",
+      "icon": "animal-monkey"
+    },
+    {
+      "en": "mouse",
+      "de": "die Maus",
+      "fr": "la souris",
+      "es": "el ratón",
+      "hi": "चूहा",
+      "ko": "쥐",
+      "icon": "animal-mouse"
     }
   ]
 }

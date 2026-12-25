@@ -13,6 +13,10 @@ const baby = { baby: true, hair: 'tuft', top: 'plain', neck: 'crew', nose: 'smal
 
 export const PEOPLE = {
   family: [father, mother, child],
+  parents: [father, mother],
+  grandparents: 'GRANDPARENTS',
+  siblings: 'SIBLINGS',
+  relatives: 'RELATIVES',
   mother,
   father,
   sister: { young: true, hair: 'bob', top: 'hearts', neck: 'crew', freckles: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#b6a6ea', patternColor: '#7d62c9' },
@@ -86,6 +90,15 @@ export const PEOPLE = {
 
   // Feelings and emotions: one look per word with its own mood. Happy and sad are day words
   // with flat drawings, so they stay as they are.
+  pharmacist: { hair: 'bun', glasses: true, top: 'plain', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.warm, topColor: '#f1eeec', badge: 'pharmacist' },
+  plumber: { hair: 'crop', beard: 'stubble', top: 'plain', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.brown, topColor: '#2f78c4', badge: 'plumber' },
+  electrician: { hair: 'brushed', top: 'checks', neck: 'collar', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.fair, topColor: '#f39a3c', patternColor: '#ffe0bd', badge: 'electrician' },
+  tailor: { hair: 'waves', top: 'knit', neck: 'cardigan', lashes: true, hairColor: '#5a2a27', shineColor: '#8c524a', skinColor: SKIN.amber, topColor: '#7d62c9', patternColor: '#e8e0ff', badge: 'tailor' },
+  photographer: { hair: 'sideswept', top: 'plain', neck: 'crew', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.light, topColor: '#262b63', badge: 'photographer' },
+  singer: { hair: 'long', top: 'dots', neck: 'scoop', earrings: true, lashes: true, hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#e8508a', patternColor: '#ffffff', mood: 'happy', badge: 'singer' },
+  carpenter: { hair: 'parted', beard: 'full', top: 'checks', neck: 'collar', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.tan, topColor: '#b83d36', patternColor: '#ffd6cf', badge: 'carpenter' },
+  shopkeeper: { hair: 'afro', top: 'stripes', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#3fa66a', patternColor: '#ffffff', badge: 'shopkeeper' },
+  customer: { hair: 'bob', top: 'plain', neck: 'scoop', earrings: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#f8c249', badge: 'customer' },
   'feel-angry': { hair: 'brushed', beard: 'full', top: 'plain', neck: 'crew', boldBrows: true, hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.tan, topColor: '#e8584d', mood: 'angry' },
   'feel-tired': { hair: 'long', top: 'stripes', neck: 'scoop', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#9cc8f5', patternColor: '#ffffff', mood: 'sleepy' },
   'feel-scared': { young: true, hair: 'curls', top: 'plain', neck: 'crew', hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.fair, topColor: '#b6a6ea', mood: 'scared' },
@@ -101,10 +114,16 @@ export const PEOPLE = {
   'feel-nervous': { hair: 'crop', top: 'knit', neck: 'ribbed', hairColor: '#7a3b2a', shineColor: '#c98058', skinColor: SKIN.fair, topColor: '#f39a3c', patternColor: '#ffd6a8', mood: 'nervous' },
   'feel-confused': { hair: 'afro', top: 'plain', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#3fa66a', mood: 'confused' },
   'feel-lonely': { hair: 'waves', top: 'plain', neck: 'cardigan', hairColor: '#8f5a3a', shineColor: '#c9905f', skinColor: SKIN.warm, topColor: '#8a8fa3', mood: 'lonely' },
+  'feel-embarrassed': { hair: 'bob', top: 'stripes', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.light, topColor: '#f2736d', patternColor: '#ffffff', mood: 'embarrassed' },
+  'feel-disappointed': { hair: 'crop', top: 'plain', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#8a8fa3', mood: 'disappointed' },
   'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
 };
 
 // The man on the Parts of the body page.
 export const BODY_MAN = { hair: 'parted', top: 'plain', neck: 'crew', bottoms: 'shorts', nose: 'straight', hairColor: '#5a3a2a', shineColor: '#8c5a44', skinColor: '#f2c9a5', topColor: '#e0625c', bottomColor: '#2f5f9e', shoeColor: '#262b63' };
+
+PEOPLE.grandparents = [PEOPLE.grandfather, PEOPLE.grandmother];
+PEOPLE.siblings = [PEOPLE.brother, PEOPLE.sister];
+PEOPLE.relatives = [PEOPLE.aunt || PEOPLE.woman, PEOPLE.uncle || PEOPLE.man, Array.isArray(PEOPLE.cousin) ? PEOPLE.cousin[0] : PEOPLE.cousin];
 
 export const isPerson = (id) => Boolean(PEOPLE[id]);

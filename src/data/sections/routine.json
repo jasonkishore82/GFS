@@ -1,0 +1,98 @@
+{
+  "title": "Daily routine",
+  "order": 29,
+  "blurb": "From waking up to going to bed.",
+  "cover": "to-wake-up",
+  "words": [
+    {
+      "en": "to wake up",
+      "de": "aufwachen",
+      "fr": "se réveiller",
+      "es": "despertarse",
+      "hi": "जागना",
+      "ko": "잠에서 깨다",
+      "icon": "to-wake-up"
+    },
+    {
+      "en": "to get up",
+      "de": "aufstehen",
+      "fr": "se lever",
+      "es": "levantarse",
+      "hi": "उठना",
+      "ko": "일어나다",
+      "icon": "to-get-up"
+    },
+    {
+      "en": "to brush your teeth",
+      "de": "Zähne putzen",
+      "fr": "se brosser les dents",
+      "es": "cepillarse los dientes",
+      "hi": "दाँत साफ़ करना",
+      "ko": "이를 닦다",
+      "icon": "to-brush-teeth"
+    },
+    {
+      "en": "to take a shower",
+      "de": "duschen",
+      "fr": "prendre une douche",
+      "es": "ducharse",
+      "hi": "नहाना",
+      "ko": "샤워하다",
+      "icon": "to-shower"
+    },
+    {
+      "en": "to get dressed",
+      "de": "sich anziehen",
+      "fr": "s'habiller",
+      "es": "vestirse",
+      "hi": "कपड़े पहनना",
+      "ko": "옷을 입다",
+      "icon": "to-get-dressed"
+    },
+    {
+      "en": "to have breakfast",
+      "de": "frühstücken",
+      "fr": "prendre le petit-déjeuner",
+      "es": "desayunar",
+      "hi": "नाश्ता करना",
+      "ko": "아침을 먹다",
+      "icon": "to-have-breakfast"
+    },
+    {
+      "en": "to go to work",
+      "de": "zur Arbeit gehen",
+      "fr": "aller au travail",
+      "es": "ir al trabajo",
+      "hi": "काम पर जाना",
+      "ko": "출근하다",
+      "icon": "to-go-to-work"
+    },
+    {
+      "en": "to come home",
+      "de": "nach Hause kommen",
+      "fr": "rentrer à la maison",
+      "es": "volver a casa",
+      "hi": "घर आना",
+      "ko": "집에 오다",
+      "icon": "to-come-home"
+    },
+    {
+      "en": "to cook dinner",
+      "de": "das Abendessen kochen",
+      "fr": "préparer le dîner",
+      "es": "hacer la cena",
+      "hi": "रात का खाना बनाना",
+      "ko": "저녁을 만들다",
+      "icon": "to-cook-dinner"
+    },
+    {
+      "en": "to go to bed",
+      "de": "ins Bett gehen",
+      "fr": "aller au lit",
+      "es": "ir a la cama",
+      "hi": "सोने जाना",
+      "ko": "잠자리에 들다",
+      "icon": "to-go-to-bed"
+    }
+  ]
+}

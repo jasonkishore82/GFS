@@ -87,6 +87,96 @@
       "hi": "मोर",
       "ko": "공작",
       "icon": "bird-peacock"
+    },
+    {
+      "en": "pigeon",
+      "de": "die Taube",
+      "fr": "le pigeon",
+      "es": "la paloma",
+      "hi": "कबूतर",
+      "ko": "비둘기",
+      "icon": "bird-pigeon"
+    },
+    {
+      "en": "crow",
+      "de": "die Krähe",
+      "fr": "le corbeau",
+      "es": "el cuervo",
+      "hi": "कौआ",
+      "ko": "까마귀",
+      "icon": "bird-crow"
+    },
+    {
+      "en": "sparrow",
+      "de": "der Spatz",
+      "fr": "le moineau",
+      "es": "el gorrión",
+      "hi": "गौरैया",
+      "ko": "참새",
+      "icon": "bird-sparrow"
+    },
+    {
+      "en": "ostrich",
+      "de": "der Strauß",
+      "fr": "l'autruche (f)",
+      "es": "el avestruz",
+      "hi": "शुतुरमुर्ग",
+      "ko": "타조",
+      "icon": "bird-ostrich"
+    },
+    {
+      "en": "goose",
+      "de": "die Gans",
+      "fr": "l'oie (f)",
+      "es": "el ganso",
+      "hi": "कलहंस",
+      "ko": "거위",
+      "icon": "bird-goose"
+    },
+    {
+      "en": "seagull",
+      "de": "die Möwe",
+      "fr": "la mouette",
+      "es": "la gaviota",
+      "hi": "समुद्री चिड़िया",
+      "ko": "갈매기",
+      "icon": "bird-seagull"
+    },
+    {
+      "en": "woodpecker",
+      "de": "der Specht",
+      "fr": "le pic",
+      "es": "el pájaro carpintero",
+      "hi": "कठफोड़वा",
+      "ko": "딱따구리",
+      "icon": "bird-woodpecker"
+    },
+    {
+      "en": "hummingbird",
+      "de": "der Kolibri",
+      "fr": "le colibri",
+      "es": "el colibrí",
+      "hi": "हमिंगबर्ड",
+      "ko": "벌새",
+      "icon": "bird-hummingbird"
+    },
+    {
+      "en": "toucan",
+      "de": "der Tukan",
+      "fr": "le toucan",
+      "es": "el tucán",
+      "hi": "टूकन",
+      "ko": "큰부리새",
+      "icon": "bird-toucan"
+    },
+    {
+      "en": "kingfisher",
+      "de": "der Eisvogel",
+      "fr": "le martin-pêcheur",
+      "es": "el martín pescador",
+      "hi": "किलकिला",
+      "ko": "물총새",
+      "icon": "bird-kingfisher"
     }
   ]
 }

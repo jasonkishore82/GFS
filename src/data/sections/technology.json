@@ -1,0 +1,92 @@
+{
+  "title": "Technology",
+  "order": 26,
+  "blurb": "Phones, computers and the words around them.",
+  "cover": "laptop",
+  "fromDays": [
+    "phone"
+  ],
+  "words": [
+    {
+      "en": "charger",
+      "de": "das Ladegerät",
+      "fr": "le chargeur",
+      "es": "el cargador",
+      "hi": "चार्जर",
+      "ko": "충전기",
+      "icon": "charger"
+    },
+    {
+      "en": "message",
+      "de": "die Nachricht",
+      "fr": "le message",
+      "es": "el mensaje",
+      "hi": "संदेश",
+      "ko": "메시지",
+      "icon": "message"
+    },
+    {
+      "en": "internet",
+      "de": "das Internet",
+      "fr": "Internet",
+      "es": "internet",
+      "hi": "इंटरनेट",
+      "ko": "인터넷",
+      "icon": "internet"
+    },
+    {
+      "en": "laptop",
+      "de": "der Laptop",
+      "fr": "l'ordinateur portable (m)",
+      "es": "el portátil",
+      "hi": "लैपटॉप",
+      "ko": "노트북",
+      "icon": "laptop"
+    },
+    {
+      "en": "tablet",
+      "de": "das Tablet",
+      "fr": "la tablette",
+      "es": "la tableta",
+      "hi": "टैबलेट",
+      "ko": "태블릿",
+      "icon": "tablet"
+    },
+    {
+      "en": "camera",
+      "de": "die Kamera",
+      "fr": "l'appareil photo (m)",
+      "es": "la cámara",
+      "hi": "कैमरा",
+      "ko": "카메라",
+      "icon": "camera"
+    },
+    {
+      "en": "keyboard",
+      "de": "die Tastatur",
+      "fr": "le clavier",
+      "es": "el teclado",
+      "hi": "कीबोर्ड",
+      "ko": "키보드",
+      "icon": "keyboard"
+    },
+    {
+      "en": "email",
+      "de": "die E-Mail",
+      "fr": "l'e-mail (m)",
+      "es": "el correo electrónico",
+      "hi": "ईमेल",
+      "ko": "이메일",
+      "icon": "email"
+    },
+    {
+      "en": "password",
+      "de": "das Passwort",
+      "fr": "le mot de passe",
+      "es": "la contraseña",
+      "hi": "पासवर्ड",
+      "ko": "비밀번호",
+      "icon": "password"
+    }
+  ]
+}

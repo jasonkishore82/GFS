@@ -4,5 +4,78 @@
   "blurb": "Doing words: to eat, to drink, to go and more.",
   "cover": "to-run",
   "auto": "verbs",
-  "words": []
+  "words": [
+    {
+      "en": "to work",
+      "de": "arbeiten",
+      "fr": "travailler",
+      "es": "trabajar",
+      "hi": "काम करना",
+      "ko": "일하다",
+      "icon": "to-work"
+    },
+    {
+      "en": "to play",
+      "de": "spielen",
+      "fr": "jouer",
+      "es": "jugar",
+      "hi": "खेलना",
+      "ko": "놀다",
+      "icon": "to-play"
+    },
+    {
+      "en": "to sing",
+      "de": "singen",
+      "fr": "chanter",
+      "es": "cantar",
+      "hi": "गाना गाना",
+      "ko": "노래하다",
+      "icon": "to-sing"
+    },
+    {
+      "en": "to dance",
+      "de": "tanzen",
+      "fr": "danser",
+      "es": "bailar",
+      "hi": "नाचना",
+      "ko": "춤추다",
+      "icon": "to-dance"
+    },
+    {
+      "en": "to cook",
+      "de": "kochen",
+      "fr": "cuisiner",
+      "es": "cocinar",
+      "hi": "खाना पकाना",
+      "ko": "요리하다",
+      "icon": "to-cook"
+    },
+    {
+      "en": "to swim",
+      "de": "schwimmen",
+      "fr": "nager",
+      "es": "nadar",
+      "hi": "तैरना",
+      "ko": "수영하다",
+      "icon": "to-swim"
+    },
+    {
+      "en": "to wait",
+      "de": "warten",
+      "fr": "attendre",
+      "es": "esperar",
+      "hi": "इंतज़ार करना",
+      "ko": "기다리다",
+      "icon": "to-wait"
+    },
+    {
+      "en": "to walk",
+      "de": "zu Fuß gehen",
+      "fr": "marcher",
+      "es": "caminar",
+      "hi": "चलना",
+      "ko": "걷다",
+      "icon": "to-walk"
+    }
+  ]
 }

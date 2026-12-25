@@ -121,6 +121,96 @@
       "hi": "पास्ता",
       "ko": "파스타",
       "icon": "pasta"
+    },
+    {
+      "en": "honey",
+      "de": "der Honig",
+      "fr": "le miel",
+      "es": "la miel",
+      "hi": "शहद",
+      "ko": "꿀",
+      "icon": "honey"
+    },
+    {
+      "en": "jam",
+      "de": "die Marmelade",
+      "fr": "la confiture",
+      "es": "la mermelada",
+      "hi": "जैम",
+      "ko": "잼",
+      "icon": "jam"
+    },
+    {
+      "en": "yoghurt",
+      "de": "der Joghurt",
+      "fr": "le yaourt",
+      "es": "el yogur",
+      "hi": "दही",
+      "ko": "요거트",
+      "icon": "yoghurt"
+    },
+    {
+      "en": "oil",
+      "de": "das Öl",
+      "fr": "l'huile (f)",
+      "es": "el aceite",
+      "hi": "तेल",
+      "ko": "기름",
+      "icon": "oil"
+    },
+    {
+      "en": "biscuit",
+      "de": "der Keks",
+      "fr": "le biscuit",
+      "es": "la galleta",
+      "hi": "बिस्कुट",
+      "ko": "비스킷",
+      "icon": "biscuit"
+    },
+    {
+      "en": "burger",
+      "de": "der Burger",
+      "fr": "le burger",
+      "es": "la hamburguesa",
+      "hi": "बर्गर",
+      "ko": "햄버거",
+      "icon": "burger"
+    },
+    {
+      "en": "chips",
+      "de": "die Pommes",
+      "fr": "les frites",
+      "es": "las patatas fritas",
+      "hi": "फ्रेंच फ्राइज़",
+      "ko": "감자튀김",
+      "icon": "chips"
+    },
+    {
+      "en": "cereal",
+      "de": "das Müsli",
+      "fr": "les céréales",
+      "es": "los cereales",
+      "hi": "सीरियल",
+      "ko": "시리얼",
+      "icon": "cereal"
+    },
+    {
+      "en": "lentils",
+      "de": "die Linsen",
+      "fr": "les lentilles",
+      "es": "las lentejas",
+      "hi": "दाल",
+      "ko": "렌틸콩",
+      "icon": "lentils"
+    },
+    {
+      "en": "popcorn",
+      "de": "das Popcorn",
+      "fr": "le pop-corn",
+      "es": "las palomitas",
+      "hi": "पॉपकॉर्न",
+      "ko": "팝콘",
+      "icon": "popcorn"
     }
   ]
 }

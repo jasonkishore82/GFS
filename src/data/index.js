@@ -46,7 +46,13 @@ function buildSection([path, data]) {
     data.auto === 'verbs'
       ? [...dayWords.values()].filter((w) => w.en.startsWith('to '))
       : (data.fromDays || []).map((en) => dayWords.get(en.toLowerCase())).filter(Boolean);
-  const words = [...pulled, ...(data.words || [])];
+  const seen = new Set();
+  const words = [...pulled, ...(data.words || [])].filter((w) => {
+    const key = w.en.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   return { id, ...data, kind: data.page || 'words', words, count: words.length };
 }
 

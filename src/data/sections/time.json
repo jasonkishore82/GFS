@@ -266,6 +266,33 @@
       "hi": "घड़ी",
       "ko": "시계",
       "icon": "clock"
+    },
+    {
+      "en": "second",
+      "de": "die Sekunde",
+      "fr": "la seconde",
+      "es": "el segundo",
+      "hi": "सेकंड",
+      "ko": "초",
+      "icon": "second"
+    },
+    {
+      "en": "weekend",
+      "de": "das Wochenende",
+      "fr": "le week-end",
+      "es": "el fin de semana",
+      "hi": "सप्ताहांत",
+      "ko": "주말",
+      "icon": "weekend"
+    },
+    {
+      "en": "now",
+      "de": "jetzt",
+      "fr": "maintenant",
+      "es": "ahora",
+      "hi": "अभी",
+      "ko": "지금",
+      "icon": "now"
     }
   ]
 }

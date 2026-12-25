@@ -166,6 +166,24 @@
       "hi": "मछली पकड़ना",
       "ko": "낚시",
       "icon": "fishing"
+    },
+    {
+      "en": "hiking",
+      "de": "das Wandern",
+      "fr": "la randonnée",
+      "es": "el senderismo",
+      "hi": "पैदल यात्रा",
+      "ko": "등산",
+      "icon": "hiking"
+    },
+    {
+      "en": "cricket",
+      "de": "das Cricket",
+      "fr": "le cricket",
+      "es": "el críquet",
+      "hi": "क्रिकेट",
+      "ko": "크리켓",
+      "icon": "cricket"
     }
   ]
 }

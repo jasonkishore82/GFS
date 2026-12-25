@@ -1,0 +1,188 @@
+{
+  "title": "Countries and languages",
+  "order": 27,
+  "blurb": "Where people live, and the languages they speak.",
+  "cover": "country-india",
+  "words": [
+    {
+      "en": "Germany",
+      "de": "Deutschland",
+      "fr": "l'Allemagne (f)",
+      "es": "Alemania",
+      "hi": "जर्मनी",
+      "ko": "독일",
+      "icon": "country-germany"
+    },
+    {
+      "en": "France",
+      "de": "Frankreich",
+      "fr": "la France",
+      "es": "Francia",
+      "hi": "फ़्रांस",
+      "ko": "프랑스",
+      "icon": "country-france"
+    },
+    {
+      "en": "Spain",
+      "de": "Spanien",
+      "fr": "l'Espagne (f)",
+      "es": "España",
+      "hi": "स्पेन",
+      "ko": "스페인",
+      "icon": "country-spain"
+    },
+    {
+      "en": "India",
+      "de": "Indien",
+      "fr": "l'Inde (f)",
+      "es": "India",
+      "hi": "भारत",
+      "ko": "인도",
+      "icon": "country-india"
+    },
+    {
+      "en": "South Korea",
+      "de": "Südkorea",
+      "fr": "la Corée du Sud",
+      "es": "Corea del Sur",
+      "hi": "दक्षिण कोरिया",
+      "ko": "한국",
+      "icon": "country-korea"
+    },
+    {
+      "en": "United Kingdom",
+      "de": "das Vereinigte Königreich",
+      "fr": "le Royaume-Uni",
+      "es": "el Reino Unido",
+      "hi": "यूनाइटेड किंगडम",
+      "ko": "영국",
+      "icon": "country-uk"
+    },
+    {
+      "en": "Japan",
+      "de": "Japan",
+      "fr": "le Japon",
+      "es": "Japón",
+      "hi": "जापान",
+      "ko": "일본",
+      "icon": "country-japan"
+    },
+    {
+      "en": "China",
+      "de": "China",
+      "fr": "la Chine",
+      "es": "China",
+      "hi": "चीन",
+      "ko": "중국",
+      "icon": "country-china"
+    },
+    {
+      "en": "United States",
+      "de": "die USA",
+      "fr": "les États-Unis",
+      "es": "Estados Unidos",
+      "hi": "अमेरिका",
+      "ko": "미국",
+      "icon": "country-usa"
+    },
+    {
+      "en": "Italy",
+      "de": "Italien",
+      "fr": "l'Italie (f)",
+      "es": "Italia",
+      "hi": "इटली",
+      "ko": "이탈리아",
+      "icon": "country-italy"
+    },
+    {
+      "en": "German",
+      "de": "Deutsch",
+      "fr": "l'allemand (m)",
+      "es": "el alemán",
+      "hi": "जर्मन",
+      "ko": "독일어",
+      "icon": "lang-german"
+    },
+    {
+      "en": "French",
+      "de": "Französisch",
+      "fr": "le français",
+      "es": "el francés",
+      "hi": "फ़्रेंच",
+      "ko": "프랑스어",
+      "icon": "lang-french"
+    },
+    {
+      "en": "Spanish",
+      "de": "Spanisch",
+      "fr": "l'espagnol (m)",
+      "es": "el español",
+      "hi": "स्पेनिश",
+      "ko": "스페인어",
+      "icon": "lang-spanish"
+    },
+    {
+      "en": "Hindi",
+      "de": "Hindi",
+      "fr": "le hindi",
+      "es": "el hindi",
+      "hi": "हिन्दी",
+      "ko": "힌디어",
+      "icon": "lang-hindi"
+    },
+    {
+      "en": "Korean",
+      "de": "Koreanisch",
+      "fr": "le coréen",
+      "es": "el coreano",
+      "hi": "कोरियाई",
+      "ko": "한국어",
+      "icon": "lang-korean"
+    },
+    {
+      "en": "English",
+      "de": "Englisch",
+      "fr": "l'anglais (m)",
+      "es": "el inglés",
+      "hi": "अंग्रेज़ी",
+      "ko": "영어",
+      "icon": "lang-english"
+    },
+    {
+      "en": "Japanese",
+      "de": "Japanisch",
+      "fr": "le japonais",
+      "es": "el japonés",
+      "hi": "जापानी",
+      "ko": "일본어",
+      "icon": "lang-japanese"
+    },
+    {
+      "en": "Chinese",
+      "de": "Chinesisch",
+      "fr": "le chinois",
+      "es": "el chino",
+      "hi": "चीनी भाषा",
+      "ko": "중국어",
+      "icon": "lang-chinese"
+    },
+    {
+      "en": "Italian",
+      "de": "Italienisch",
+      "fr": "l'italien (m)",
+      "es": "el italiano",
+      "hi": "इतालवी",
+      "ko": "이탈리아어",
+      "icon": "lang-italian"
+    },
+    {
+      "en": "Arabic",
+      "de": "Arabisch",
+      "fr": "l'arabe (m)",
+      "es": "el árabe",
+      "hi": "अरबी",
+      "ko": "아랍어",
+      "icon": "lang-arabic"
+    }
+  ]
+}

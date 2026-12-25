@@ -139,6 +139,78 @@
       "hi": "गिलास",
       "ko": "유리잔",
       "icon": "glass"
+    },
+    {
+      "en": "wardrobe",
+      "de": "der Kleiderschrank",
+      "fr": "l'armoire (f)",
+      "es": "el armario",
+      "hi": "कपड़ों की अलमारी",
+      "ko": "옷장",
+      "icon": "wardrobe"
+    },
+    {
+      "en": "curtain",
+      "de": "der Vorhang",
+      "fr": "le rideau",
+      "es": "la cortina",
+      "hi": "पर्दा",
+      "ko": "커튼",
+      "icon": "curtain"
+    },
+    {
+      "en": "carpet",
+      "de": "der Teppich",
+      "fr": "le tapis",
+      "es": "la alfombra",
+      "hi": "कालीन",
+      "ko": "카펫",
+      "icon": "carpet"
+    },
+    {
+      "en": "fan",
+      "de": "der Ventilator",
+      "fr": "le ventilateur",
+      "es": "el ventilador",
+      "hi": "पंखा",
+      "ko": "선풍기",
+      "icon": "fan"
+    },
+    {
+      "en": "washing machine",
+      "de": "die Waschmaschine",
+      "fr": "la machine à laver",
+      "es": "la lavadora",
+      "hi": "वॉशिंग मशीन",
+      "ko": "세탁기",
+      "icon": "washing-machine"
+    },
+    {
+      "en": "bathtub",
+      "de": "die Badewanne",
+      "fr": "la baignoire",
+      "es": "la bañera",
+      "hi": "बाथटब",
+      "ko": "욕조",
+      "icon": "bathtub"
+    },
+    {
+      "en": "toilet",
+      "de": "die Toilette",
+      "fr": "les toilettes",
+      "es": "el inodoro",
+      "hi": "शौचालय",
+      "ko": "변기",
+      "icon": "toilet"
+    },
+    {
+      "en": "roof",
+      "de": "das Dach",
+      "fr": "le toit",
+      "es": "el tejado",
+      "hi": "छत",
+      "ko": "지붕",
+      "icon": "roof"
     }
   ]
 }

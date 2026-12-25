@@ -127,6 +127,24 @@
       "hi": "मौसम",
       "ko": "계절",
       "icon": "season"
+    },
+    {
+      "en": "sunny",
+      "de": "sonnig",
+      "fr": "ensoleillé",
+      "es": "soleado",
+      "hi": "धूप वाला",
+      "ko": "맑다",
+      "icon": "sunny"
+    },
+    {
+      "en": "cloudy",
+      "de": "bewölkt",
+      "fr": "nuageux",
+      "es": "nublado",
+      "hi": "बादल वाला",
+      "ko": "흐리다",
+      "icon": "cloudy"
     }
   ]
 }

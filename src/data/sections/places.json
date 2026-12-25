@@ -137,6 +137,96 @@
       "hi": "थाना",
       "ko": "경찰서",
       "icon": "police-station"
+    },
+    {
+      "en": "market",
+      "de": "der Markt",
+      "fr": "le marché",
+      "es": "el mercado",
+      "hi": "बाज़ार",
+      "ko": "시장",
+      "icon": "market"
+    },
+    {
+      "en": "temple",
+      "de": "der Tempel",
+      "fr": "le temple",
+      "es": "el templo",
+      "hi": "मंदिर",
+      "ko": "사원",
+      "icon": "temple"
+    },
+    {
+      "en": "mosque",
+      "de": "die Moschee",
+      "fr": "la mosquée",
+      "es": "la mezquita",
+      "hi": "मस्जिद",
+      "ko": "모스크",
+      "icon": "mosque"
+    },
+    {
+      "en": "university",
+      "de": "die Universität",
+      "fr": "l'université (f)",
+      "es": "la universidad",
+      "hi": "विश्वविद्यालय",
+      "ko": "대학교",
+      "icon": "university"
+    },
+    {
+      "en": "zoo",
+      "de": "der Zoo",
+      "fr": "le zoo",
+      "es": "el zoo",
+      "hi": "चिड़ियाघर",
+      "ko": "동물원",
+      "icon": "zoo"
+    },
+    {
+      "en": "stadium",
+      "de": "das Stadion",
+      "fr": "le stade",
+      "es": "el estadio",
+      "hi": "स्टेडियम",
+      "ko": "경기장",
+      "icon": "stadium"
+    },
+    {
+      "en": "gym",
+      "de": "das Fitnessstudio",
+      "fr": "la salle de sport",
+      "es": "el gimnasio",
+      "hi": "जिम",
+      "ko": "헬스장",
+      "icon": "gym"
+    },
+    {
+      "en": "bus stop",
+      "de": "die Bushaltestelle",
+      "fr": "l'arrêt de bus (m)",
+      "es": "la parada de autobús",
+      "hi": "बस स्टॉप",
+      "ko": "버스 정류장",
+      "icon": "bus-stop"
+    },
+    {
+      "en": "bridge",
+      "de": "die Brücke",
+      "fr": "le pont",
+      "es": "el puente",
+      "hi": "पुल",
+      "ko": "다리 (교량)",
+      "icon": "bridge"
+    },
+    {
+      "en": "factory",
+      "de": "die Fabrik",
+      "fr": "l'usine (f)",
+      "es": "la fábrica",
+      "hi": "कारख़ाना",
+      "ko": "공장",
+      "icon": "factory"
     }
   ]
 }

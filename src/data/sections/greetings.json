@@ -1,0 +1,142 @@
+{
+  "title": "Greetings and phrases",
+  "order": 22,
+  "blurb": "What to say when you meet, thank or leave someone.",
+  "cover": "hello",
+  "fromDays": [
+    "hello",
+    "goodbye",
+    "thank you",
+    "please",
+    "yes",
+    "no"
+  ],
+  "words": [
+    {
+      "en": "good morning",
+      "de": "Guten Morgen",
+      "fr": "bonjour (le matin)",
+      "es": "buenos días",
+      "hi": "सुप्रभात",
+      "ko": "좋은 아침이에요",
+      "icon": "good-morning"
+    },
+    {
+      "en": "good night",
+      "de": "Gute Nacht",
+      "fr": "bonne nuit",
+      "es": "buenas noches",
+      "hi": "शुभ रात्रि",
+      "ko": "안녕히 주무세요",
+      "icon": "good-night"
+    },
+    {
+      "en": "how are you?",
+      "de": "Wie geht's?",
+      "fr": "Comment ça va ?",
+      "es": "¿Cómo estás?",
+      "hi": "आप कैसे हैं?",
+      "ko": "어떻게 지내세요?",
+      "icon": "how-are-you"
+    },
+    {
+      "en": "I'm fine",
+      "de": "Mir geht's gut",
+      "fr": "Je vais bien",
+      "es": "Estoy bien",
+      "hi": "मैं ठीक हूँ",
+      "ko": "잘 지내요",
+      "icon": "im-fine"
+    },
+    {
+      "en": "sorry",
+      "de": "Es tut mir leid",
+      "fr": "Désolé",
+      "es": "Lo siento",
+      "hi": "माफ़ कीजिए",
+      "ko": "미안해요",
+      "icon": "sorry"
+    },
+    {
+      "en": "excuse me",
+      "de": "Entschuldigung",
+      "fr": "Excusez-moi",
+      "es": "Disculpe",
+      "hi": "सुनिए",
+      "ko": "실례합니다",
+      "icon": "excuse-me"
+    },
+    {
+      "en": "you're welcome",
+      "de": "Gern geschehen",
+      "fr": "De rien",
+      "es": "De nada",
+      "hi": "कोई बात नहीं",
+      "ko": "천만에요",
+      "icon": "youre-welcome"
+    },
+    {
+      "en": "nice to meet you",
+      "de": "Freut mich",
+      "fr": "Enchanté",
+      "es": "Encantado",
+      "hi": "आपसे मिलकर ख़ुशी हुई",
+      "ko": "만나서 반가워요",
+      "icon": "nice-to-meet-you"
+    },
+    {
+      "en": "see you later",
+      "de": "Bis später",
+      "fr": "À plus tard",
+      "es": "Hasta luego",
+      "hi": "फिर मिलेंगे",
+      "ko": "나중에 봐요",
+      "icon": "see-you-later"
+    },
+    {
+      "en": "my name is Anna",
+      "de": "Ich heiße Anna",
+      "fr": "Je m'appelle Anna",
+      "es": "Me llamo Anna",
+      "hi": "मेरा नाम अन्ना है",
+      "ko": "제 이름은 안나예요",
+      "icon": "my-name-is"
+    },
+    {
+      "en": "welcome",
+      "de": "Willkommen",
+      "fr": "Bienvenue",
+      "es": "Bienvenido",
+      "hi": "स्वागत है",
+      "ko": "환영합니다",
+      "icon": "welcome"
+    },
+    {
+      "en": "congratulations",
+      "de": "Herzlichen Glückwunsch",
+      "fr": "Félicitations",
+      "es": "Felicidades",
+      "hi": "बधाई हो",
+      "ko": "축하해요",
+      "icon": "congratulations"
+    },
+    {
+      "en": "happy birthday",
+      "de": "Alles Gute zum Geburtstag",
+      "fr": "Joyeux anniversaire",
+      "es": "Feliz cumpleaños",
+      "hi": "जन्मदिन मुबारक",
+      "ko": "생일 축하해요",
+      "icon": "happy-birthday"
+    },
+    {
+      "en": "good luck",
+      "de": "Viel Glück",
+      "fr": "Bonne chance",
+      "es": "Buena suerte",
+      "hi": "शुभकामनाएँ",
+      "ko": "행운을 빌어요",
+      "icon": "good-luck"
+    }
+  ]
+}

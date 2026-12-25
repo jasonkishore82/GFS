@@ -1,0 +1,84 @@
+{
+  "title": "Shopping and money",
+  "order": 24,
+  "blurb": "Prices, paying and what you see at the till.",
+  "cover": "money",
+  "fromDays": [
+    "money",
+    "to buy"
+  ],
+  "words": [
+    {
+      "en": "price",
+      "de": "der Preis",
+      "fr": "le prix",
+      "es": "el precio",
+      "hi": "क़ीमत",
+      "ko": "가격",
+      "icon": "price"
+    },
+    {
+      "en": "receipt",
+      "de": "der Kassenbon",
+      "fr": "le reçu",
+      "es": "el recibo",
+      "hi": "रसीद",
+      "ko": "영수증",
+      "icon": "receipt"
+    },
+    {
+      "en": "cash",
+      "de": "das Bargeld",
+      "fr": "l'argent liquide (m)",
+      "es": "el efectivo",
+      "hi": "नक़द",
+      "ko": "현금",
+      "icon": "cash"
+    },
+    {
+      "en": "credit card",
+      "de": "die Kreditkarte",
+      "fr": "la carte bancaire",
+      "es": "la tarjeta de crédito",
+      "hi": "क्रेडिट कार्ड",
+      "ko": "신용카드",
+      "icon": "credit-card"
+    },
+    {
+      "en": "coin",
+      "de": "die Münze",
+      "fr": "la pièce",
+      "es": "la moneda",
+      "hi": "सिक्का",
+      "ko": "동전",
+      "icon": "coin"
+    },
+    {
+      "en": "discount",
+      "de": "der Rabatt",
+      "fr": "la réduction",
+      "es": "el descuento",
+      "hi": "छूट",
+      "ko": "할인",
+      "icon": "discount"
+    },
+    {
+      "en": "customer",
+      "de": "der Kunde / die Kundin",
+      "fr": "le client / la cliente",
+      "es": "el cliente / la clienta",
+      "hi": "ग्राहक",
+      "ko": "손님",
+      "icon": "customer"
+    },
+    {
+      "en": "checkout",
+      "de": "die Kasse",
+      "fr": "la caisse",
+      "es": "la caja",
+      "hi": "बिलिंग काउंटर",
+      "ko": "계산대",
+      "icon": "checkout"
+    }
+  ]
+}

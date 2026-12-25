@@ -120,6 +120,105 @@
       "hi": "ट्रैफ़िक लाइट",
       "ko": "신호등",
       "icon": "traffic-light"
+    },
+    {
+      "en": "ambulance",
+      "de": "der Krankenwagen",
+      "fr": "l'ambulance (f)",
+      "es": "la ambulancia",
+      "hi": "एम्बुलेंस",
+      "ko": "구급차",
+      "icon": "ambulance"
+    },
+    {
+      "en": "fire engine",
+      "de": "das Feuerwehrauto",
+      "fr": "le camion de pompiers",
+      "es": "el camión de bomberos",
+      "hi": "दमकल गाड़ी",
+      "ko": "소방차",
+      "icon": "fire-engine"
+    },
+    {
+      "en": "scooter",
+      "de": "der Motorroller",
+      "fr": "le scooter",
+      "es": "el escúter",
+      "hi": "स्कूटर",
+      "ko": "스쿠터",
+      "icon": "scooter"
+    },
+    {
+      "en": "van",
+      "de": "der Lieferwagen",
+      "fr": "la camionnette",
+      "es": "la furgoneta",
+      "hi": "वैन",
+      "ko": "승합차",
+      "icon": "van"
+    },
+    {
+      "en": "auto rickshaw",
+      "de": "die Autorikscha",
+      "fr": "le rickshaw",
+      "es": "el mototaxi",
+      "hi": "ऑटो रिक्शा",
+      "ko": "오토릭샤",
+      "icon": "auto-rickshaw"
+    },
+    {
+      "en": "ferry",
+      "de": "die Fähre",
+      "fr": "le ferry",
+      "es": "el ferri",
+      "hi": "फ़ेरी",
+      "ko": "여객선",
+      "icon": "ferry"
+    },
+    {
+      "en": "tractor",
+      "de": "der Traktor",
+      "fr": "le tracteur",
+      "es": "el tractor",
+      "hi": "ट्रैक्टर",
+      "ko": "트랙터",
+      "icon": "tractor"
+    },
+    {
+      "en": "submarine",
+      "de": "das U-Boot",
+      "fr": "le sous-marin",
+      "es": "el submarino",
+      "hi": "पनडुब्बी",
+      "ko": "잠수함",
+      "icon": "submarine"
+    },
+    {
+      "en": "hot-air balloon",
+      "de": "der Heißluftballon",
+      "fr": "la montgolfière",
+      "es": "el globo aerostático",
+      "hi": "गर्म हवा का गुब्बारा",
+      "ko": "열기구",
+      "icon": "hot-air-balloon"
+    },
+    {
+      "en": "skateboard",
+      "de": "das Skateboard",
+      "fr": "le skateboard",
+      "es": "el monopatín",
+      "hi": "स्केटबोर्ड",
+      "ko": "스케이트보드",
+      "icon": "skateboard"
+    },
+    {
+      "en": "wheel",
+      "de": "das Rad",
+      "fr": "la roue",
+      "es": "la rueda",
+      "hi": "पहिया",
+      "ko": "바퀴",
+      "icon": "wheel"
     }
   ]
 }

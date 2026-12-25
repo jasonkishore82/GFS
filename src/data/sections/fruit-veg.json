@@ -168,6 +168,105 @@
       "hi": "मशरूम",
       "ko": "버섯",
       "icon": "mushroom"
+    },
+    {
+      "en": "mango",
+      "de": "die Mango",
+      "fr": "la mangue",
+      "es": "el mango",
+      "hi": "आम",
+      "ko": "망고",
+      "icon": "mango"
+    },
+    {
+      "en": "kiwi",
+      "de": "die Kiwi",
+      "fr": "le kiwi",
+      "es": "el kiwi",
+      "hi": "कीवी",
+      "ko": "키위",
+      "icon": "kiwi"
+    },
+    {
+      "en": "plum",
+      "de": "die Pflaume",
+      "fr": "la prune",
+      "es": "la ciruela",
+      "hi": "आलूबुख़ारा",
+      "ko": "자두",
+      "icon": "plum"
+    },
+    {
+      "en": "coconut",
+      "de": "die Kokosnuss",
+      "fr": "la noix de coco",
+      "es": "el coco",
+      "hi": "नारियल",
+      "ko": "코코넛",
+      "icon": "coconut"
+    },
+    {
+      "en": "avocado",
+      "de": "die Avocado",
+      "fr": "l'avocat (m)",
+      "es": "el aguacate",
+      "hi": "एवोकाडो",
+      "ko": "아보카도",
+      "icon": "avocado"
+    },
+    {
+      "en": "garlic",
+      "de": "der Knoblauch",
+      "fr": "l'ail (m)",
+      "es": "el ajo",
+      "hi": "लहसुन",
+      "ko": "마늘",
+      "icon": "garlic"
+    },
+    {
+      "en": "cabbage",
+      "de": "der Kohl",
+      "fr": "le chou",
+      "es": "la col",
+      "hi": "पत्तागोभी",
+      "ko": "양배추",
+      "icon": "cabbage"
+    },
+    {
+      "en": "spinach",
+      "de": "der Spinat",
+      "fr": "les épinards",
+      "es": "las espinacas",
+      "hi": "पालक",
+      "ko": "시금치",
+      "icon": "spinach"
+    },
+    {
+      "en": "corn",
+      "de": "der Mais",
+      "fr": "le maïs",
+      "es": "el maíz",
+      "hi": "मक्का",
+      "ko": "옥수수",
+      "icon": "corn"
+    },
+    {
+      "en": "peas",
+      "de": "die Erbsen",
+      "fr": "les petits pois",
+      "es": "los guisantes",
+      "hi": "मटर",
+      "ko": "완두콩",
+      "icon": "peas"
+    },
+    {
+      "en": "cauliflower",
+      "de": "der Blumenkohl",
+      "fr": "le chou-fleur",
+      "es": "la coliflor",
+      "hi": "फूलगोभी",
+      "ko": "콜리플라워",
+      "icon": "cauliflower"
     }
   ]
 }

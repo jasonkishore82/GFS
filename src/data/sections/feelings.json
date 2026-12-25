@@ -166,6 +166,24 @@
       "hi": "बीमार",
       "ko": "아프다",
       "icon": "feel-sick"
+    },
+    {
+      "en": "embarrassed",
+      "de": "verlegen",
+      "fr": "gêné",
+      "es": "avergonzado",
+      "hi": "शर्मिंदा",
+      "ko": "창피하다",
+      "icon": "feel-embarrassed"
+    },
+    {
+      "en": "disappointed",
+      "de": "enttäuscht",
+      "fr": "déçu",
+      "es": "decepcionado",
+      "hi": "निराश",
+      "ko": "실망하다",
+      "icon": "feel-disappointed"
     }
   ]
 }

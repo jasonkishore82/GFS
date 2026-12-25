@@ -166,6 +166,24 @@
       "hi": "पाजामा",
       "ko": "잠옷",
       "icon": "pyjamas"
+    },
+    {
+      "en": "tie",
+      "de": "die Krawatte",
+      "fr": "la cravate",
+      "es": "la corbata",
+      "hi": "टाई",
+      "ko": "넥타이",
+      "icon": "tie"
+    },
+    {
+      "en": "sandals",
+      "de": "die Sandalen",
+      "fr": "les sandales",
+      "es": "las sandalias",
+      "hi": "सैंडल",
+      "ko": "샌들",
+      "icon": "sandals"
     }
   ]
 }

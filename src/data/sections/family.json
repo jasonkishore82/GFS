@@ -249,6 +249,42 @@
       "hi": "धर्ममाता",
       "ko": "대모",
       "icon": "godmother"
+    },
+    {
+      "en": "parents",
+      "de": "die Eltern",
+      "fr": "les parents",
+      "es": "los padres",
+      "hi": "माता-पिता",
+      "ko": "부모님",
+      "icon": "parents"
+    },
+    {
+      "en": "grandparents",
+      "de": "die Großeltern",
+      "fr": "les grands-parents",
+      "es": "los abuelos",
+      "hi": "दादा-दादी",
+      "ko": "조부모님",
+      "icon": "grandparents"
+    },
+    {
+      "en": "siblings",
+      "de": "die Geschwister",
+      "fr": "les frères et sœurs",
+      "es": "los hermanos",
+      "hi": "भाई-बहन",
+      "ko": "형제자매",
+      "icon": "siblings"
+    },
+    {
+      "en": "relatives",
+      "de": "die Verwandten",
+      "fr": "la famille élargie",
+      "es": "los parientes",
+      "hi": "रिश्तेदार",
+      "ko": "친척",
+      "icon": "relatives"
     }
   ]
 }

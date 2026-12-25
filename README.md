@@ -216,15 +216,18 @@ section is one file in `src/data/sections/`:
 - `fromDays` lists English words taken from the day files, with their translations and drawings.
 - `words` holds words that are only in this section. They are recorded like day words.
 - `"auto": "verbs"` collects every day word that starts with "to ", and `"auto": "numbers"` every day number, so
-  new days fill those two sections by themselves.
+  new days fill those two sections by themselves. Verbs can also list its own `words`; a word that appears twice in
+  a topic is shown once.
 - `body.json` also has `points`: where each part sits on the figure, as `[x, y, side]` on a 400 × 400 grid.
 
 To put a new day word into a topic section, add its English word to that section's `fromDays`.
 
-There are 21 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives, Numbers, Parts of the body,
+There are 29 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives, Numbers, Parts of the body,
 Professions, Food and drinks, Fruits and vegetables, Clothes, Weather and seasons, Days, months and time, Places in
 town, Transport and travel, Feelings and emotions, Sports and hobbies, School and office things, Home, kitchen and
-furniture, and Nature. Each one (apart from Numbers) also has its own tab in the Daily Vocabulary sheet, with
+furniture, Nature, Greetings and phrases, Questions and directions, Shopping and money, Health and the doctor,
+Technology, Countries and languages, At the restaurant, and Daily routine. Every topic's word count is kept to a
+multiple of ten (Numbers grows with the days). Each one (apart from Numbers) also has its own tab in the Daily Vocabulary sheet, with
 English, German, French, Spanish, the day the word came from, Hindi (column F) and Korean (column G), and a
 green line under its last word. The Words tab has Hindi and Korean in columns F and G, the Numbers tab in G and H.
 

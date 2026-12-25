@@ -1,0 +1,92 @@
+{
+  "title": "Health and the doctor",
+  "order": 25,
+  "blurb": "How you feel, and what the doctor gives you.",
+  "cover": "medicine",
+  "fromDays": [
+    "doctor"
+  ],
+  "words": [
+    {
+      "en": "fever",
+      "de": "das Fieber",
+      "fr": "la fièvre",
+      "es": "la fiebre",
+      "hi": "बुख़ार",
+      "ko": "열",
+      "icon": "fever"
+    },
+    {
+      "en": "medicine",
+      "de": "das Medikament",
+      "fr": "le médicament",
+      "es": "la medicina",
+      "hi": "दवा",
+      "ko": "약",
+      "icon": "medicine"
+    },
+    {
+      "en": "pain",
+      "de": "der Schmerz",
+      "fr": "la douleur",
+      "es": "el dolor",
+      "hi": "दर्द",
+      "ko": "통증",
+      "icon": "pain"
+    },
+    {
+      "en": "cough",
+      "de": "der Husten",
+      "fr": "la toux",
+      "es": "la tos",
+      "hi": "खाँसी",
+      "ko": "기침",
+      "icon": "cough"
+    },
+    {
+      "en": "headache",
+      "de": "die Kopfschmerzen",
+      "fr": "le mal de tête",
+      "es": "el dolor de cabeza",
+      "hi": "सिरदर्द",
+      "ko": "두통",
+      "icon": "headache"
+    },
+    {
+      "en": "injection",
+      "de": "die Spritze",
+      "fr": "la piqûre",
+      "es": "la inyección",
+      "hi": "इंजेक्शन",
+      "ko": "주사",
+      "icon": "injection"
+    },
+    {
+      "en": "plaster",
+      "de": "das Pflaster",
+      "fr": "le pansement",
+      "es": "la tirita",
+      "hi": "पट्टी",
+      "ko": "반창고",
+      "icon": "plaster"
+    },
+    {
+      "en": "thermometer",
+      "de": "das Thermometer",
+      "fr": "le thermomètre",
+      "es": "el termómetro",
+      "hi": "थर्मामीटर",
+      "ko": "체온계",
+      "icon": "thermometer"
+    },
+    {
+      "en": "appointment",
+      "de": "der Termin",
+      "fr": "le rendez-vous",
+      "es": "la cita",
+      "hi": "अपॉइंटमेंट",
+      "ko": "진료 예약",
+      "icon": "appointment"
+    }
+  ]
+}

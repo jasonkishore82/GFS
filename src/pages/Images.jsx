@@ -42,8 +42,7 @@ function MeNode({ name, setName, language }) {
       <div className="dag__pic">
         <InkPortrait body="bust" mood="happy" label={false} size={88} {...ASSET_LOOKS.me} />
       </div>
-      <strong lang={language}>{me?.[language] || 'me'}</strong>
-      <span className="muted">me</span>
+      <strong>{me?.en || 'me'}</strong>
       <input
         className="dag__input dag__input--name"
         value={name}
@@ -58,13 +57,10 @@ function MeNode({ name, setName, language }) {
 function PersonNode({ word, fills, setFill, language, onPlay }) {
   return (
     <div className="dag__node">
-      <button type="button" className="dag__pic" onClick={() => onPlay(word)} aria-label={`Hear ${word[language]}`}>
+      <div className="dag__pic">
         <Doodle id={word.icon} size={80} />
-      </button>
-      <button type="button" className="dag__word" onClick={() => onPlay(word)} lang={language}>
-        {word[language]}
-      </button>
-      <span className="muted">{word.en}</span>
+      </div>
+      <strong className="dag__word">{word.en}</strong>
       <div className="dag__fills">
         {TARGETS.map((t) => {
           const value = fills[`${word.en}:${t.code}`] || '';
@@ -118,9 +114,9 @@ function WordChart({ word, fills, setFill, language, onPlay, id }) {
     <div className="dag__tiers">
       <div className="dag__tier dag__tier--1">
         <div className="dag__node">
-          <button type="button" className="dag__pic" onClick={() => onPlay(word)} aria-label={`Hear ${word[language]}`}>
+          <div className="dag__pic">
             <Doodle id={word.icon} size={80} />
-          </button>
+          </div>
           <strong>{word.en}</strong>
         </div>
       </div>
@@ -215,7 +211,7 @@ export default function Images() {
         <div>
           <h1>Game assets</h1>
           <p className="muted">
-            Family charts from your point of view, labelled in {target.english}. Fill each person in German, French and Spanish: a box turns green when it's right.
+            Family charts from your point of view, labelled in English only, for assessments. Write each person in German, French and Spanish: a box turns green when it's right.
           </p>
           <button type="button" className="btn btn--ghost dag__print" onClick={() => window.print()}>
             Print the charts
@@ -230,7 +226,7 @@ export default function Images() {
 
       <section className="library" aria-label="Picture library">
         <h2 className="section-title">Picture library</h2>
-        <p className="muted">Every picture on the site, by topic. Tap one to hear it.</p>
+        <p className="muted">Every picture on the site, by topic. Tap one to hear it in {target.english}.</p>
         {library.map((g) => (
           <div key={g.id} className="library__group">
             <h3>
@@ -239,13 +235,13 @@ export default function Images() {
             <ul className="library__grid">
               {g.items.map((w) => (
                 <li key={w.icon}>
-                  <button type="button" className="library__item" onClick={() => play(w)}>
+                  <button type="button" className="library__item" onClick={() => play(w)} aria-label={`${w.en}, tap to hear it in ${target.english}`}>
                     {isPerson(w.icon) ? (
                       <Doodle id={w.icon} size={56} />
                     ) : (
                       <img src={`doodles/${w.icon}.png`} alt="" width="56" height="56" loading="lazy" decoding="async" />
                     )}
-                    <span lang={language}>{w[language]}</span>
+                    <span>{w.en}</span>
                   </button>
                 </li>
               ))}

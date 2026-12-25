@@ -8,22 +8,24 @@ import { ArrowLeft } from '../components/Icons.jsx';
 import { wordsHref } from '../lib/router.js';
 import { FAMILY_PORTRAIT } from '../ink/people.js';
 
-// Interactive learning: the family posed together like a photograph, in a frame. Names sit
-// above the photo (the baby's below it), each with a line to the person. Under the photo,
+// Interactive learning: the family posed together like a photograph, in a frame. The adults'
+// names sit above the photo and the children's below it, each with a line to the person. Under the photo,
 // each person's role is listed with what they are: the father is a man, the brother a boy
 // and a son. Everything is in the photo's grid; each full-body portrait is 320 x 552.
 const FIG_W = 320;
 const FIG_H = 552;
-const W = 960;
+const W = 1040;
 const TOP = 150;
-const BOTTOM = 90;
+const BOTTOM = 150;
+const FRONT_DROP = 12;
 const PHOTO_Y = TOP;
 const PHOTO_H = FIG_H - 20;
 const H = TOP + PHOTO_H + BOTTOM;
 // Where each line ends, in the portrait's own grid: the middle of the chest. Children and
 // babies are drawn smaller from the feet up, so theirs sits lower.
 const chestY = (look) => (look.baby ? 440 : look.young ? 335 : 285);
-const LABEL_ROWS = [40, 100];
+const BACK_ROWS = [40, 100];
+const FRONT_ROWS = [H - 105, H - 45];
 
 export default function FamilyPortrait() {
   const family = getSection('family');
@@ -39,10 +41,12 @@ export default function FamilyPortrait() {
 
   const people = useMemo(() => {
     let back = 0;
+    let front = 0;
     return FAMILY_PORTRAIT.map((p) => {
       const word = find(p.en);
-      const labelY = p.front ? H - BOTTOM / 2 : LABEL_ROWS[back++ % 2];
-      return { ...p, word, is: p.is.map(find).filter(Boolean), y: PHOTO_Y + chestY(p.look) - 10, labelY };
+      const labelY = p.front ? FRONT_ROWS[front++ % 2] : BACK_ROWS[back++ % 2];
+      const drop = p.front ? FRONT_DROP : 0;
+      return { ...p, word, drop, is: p.is.map(find).filter(Boolean), y: PHOTO_Y + chestY(p.look) - 24 + drop, labelY };
     }).filter((p) => p.word);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [family]);
@@ -80,7 +84,7 @@ export default function FamilyPortrait() {
               className="body__man family__person"
               style={{
                 left: `${((p.x - FIG_W / 2) / W) * 100}%`,
-                top: `${((PHOTO_Y + PHOTO_H - FIG_H - 6) / H) * 100}%`,
+                top: `${((PHOTO_Y + PHOTO_H - FIG_H - 20 + p.drop) / H) * 100}%`,
                 width: `${(FIG_W / W) * 100}%`,
                 zIndex: p.front ? 2 : 1,
               }}

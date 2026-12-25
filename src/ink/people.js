@@ -132,15 +132,17 @@ export const PEOPLE = {
   'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
 };
 
-// The family on the Family portrait page, posed like a photograph. x is the middle of each
-// person in the photo's grid (each full-body portrait is 320 wide); front people are drawn
-// last. is lists the words for what each person is, besides their role.
+// The family on the Family portrait page, posed like a photograph: adults at the back,
+// children in front. x is the middle of each person in the photo's grid (each full-body
+// portrait is 320 wide); front people are drawn last, a little lower. is lists the words for what each person is, besides their role.
 export const FAMILY_PORTRAIT = [
-  { en: 'brother', is: ['boy', 'son'], x: 205, look: { ...PEOPLE.brother, bottoms: 'shorts', bottomColor: '#2f5f9e', shoeColor: '#e8584d' } },
-  { en: 'father', is: ['man'], x: 375, look: { ...father, bottoms: 'trousers', bottomColor: '#3a3f6b', shoeColor: '#5a3a2a', mood: 'happy' } },
-  { en: 'mother', is: ['woman'], x: 585, look: { ...mother, bottoms: 'skirt', bottomColor: '#2f5f9e', shoeColor: '#262b63', mood: 'happy' } },
-  { en: 'sister', is: ['girl', 'daughter'], x: 755, look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
-  { en: 'baby', is: ['kid'], x: 480, front: true, look: { ...baby, bottoms: 'trousers', bottomColor: '#9cc8f5', shoeColor: '#9cc8f5' } },
+  { en: 'grandfather', is: ['man'], x: 180, look: { ...PEOPLE.grandfather, bottoms: 'trousers', bottomColor: '#6b5a4a', shoeColor: '#3a2a22', mood: 'happy' } },
+  { en: 'father', is: ['man'], x: 400, look: { ...father, bottoms: 'trousers', bottomColor: '#3a3f6b', shoeColor: '#5a3a2a', mood: 'happy' } },
+  { en: 'mother', is: ['woman'], x: 640, look: { ...mother, bottoms: 'skirt', bottomColor: '#2f5f9e', shoeColor: '#262b63', mood: 'happy' } },
+  { en: 'grandmother', is: ['woman'], x: 860, look: { ...PEOPLE.grandmother, bottoms: 'skirt', bottomColor: '#5a4a7a', shoeColor: '#3a2a22', mood: 'happy' } },
+  { en: 'brother', is: ['boy', 'son'], x: 290, front: true, look: { ...PEOPLE.brother, bottoms: 'shorts', bottomColor: '#2f5f9e', shoeColor: '#e8584d' } },
+  { en: 'baby', is: ['kid'], x: 520, front: true, look: { ...baby, bottoms: 'trousers', bottomColor: '#9cc8f5', shoeColor: '#9cc8f5' } },
+  { en: 'sister', is: ['girl', 'daughter'], x: 750, front: true, look: { ...PEOPLE.sister, bottoms: 'skirt', bottomColor: '#e8508a', shoeColor: '#262b63' } },
 ];
 
 // The man on the Parts of the body page.

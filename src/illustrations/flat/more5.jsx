@@ -765,3 +765,5 @@ export default {
     </>
   ),
 };
+
+export { flagPole, bands };

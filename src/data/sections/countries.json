@@ -95,6 +95,276 @@
       "icon": "country-italy"
     },
     {
+      "en": "Brazil",
+      "de": "Brasilien",
+      "fr": "le Brésil",
+      "es": "Brasil",
+      "hi": "ब्राज़ील",
+      "ko": "브라질",
+      "icon": "country-brazil"
+    },
+    {
+      "en": "Mexico",
+      "de": "Mexiko",
+      "fr": "le Mexique",
+      "es": "México",
+      "hi": "मेक्सिको",
+      "ko": "멕시코",
+      "icon": "country-mexico"
+    },
+    {
+      "en": "Canada",
+      "de": "Kanada",
+      "fr": "le Canada",
+      "es": "Canadá",
+      "hi": "कनाडा",
+      "ko": "캐나다",
+      "icon": "country-canada"
+    },
+    {
+      "en": "Australia",
+      "de": "Australien",
+      "fr": "l'Australie (f)",
+      "es": "Australia",
+      "hi": "ऑस्ट्रेलिया",
+      "ko": "호주",
+      "icon": "country-australia"
+    },
+    {
+      "en": "Russia",
+      "de": "Russland",
+      "fr": "la Russie",
+      "es": "Rusia",
+      "hi": "रूस",
+      "ko": "러시아",
+      "icon": "country-russia"
+    },
+    {
+      "en": "Egypt",
+      "de": "Ägypten",
+      "fr": "l'Égypte (f)",
+      "es": "Egipto",
+      "hi": "मिस्र",
+      "ko": "이집트",
+      "icon": "country-egypt"
+    },
+    {
+      "en": "Nigeria",
+      "de": "Nigeria",
+      "fr": "le Nigeria",
+      "es": "Nigeria",
+      "hi": "नाइजीरिया",
+      "ko": "나이지리아",
+      "icon": "country-nigeria"
+    },
+    {
+      "en": "South Africa",
+      "de": "Südafrika",
+      "fr": "l'Afrique du Sud (f)",
+      "es": "Sudáfrica",
+      "hi": "दक्षिण अफ़्रीका",
+      "ko": "남아프리카 공화국",
+      "icon": "country-south-africa"
+    },
+    {
+      "en": "Argentina",
+      "de": "Argentinien",
+      "fr": "l'Argentine (f)",
+      "es": "Argentina",
+      "hi": "अर्जेंटीना",
+      "ko": "아르헨티나",
+      "icon": "country-argentina"
+    },
+    {
+      "en": "Colombia",
+      "de": "Kolumbien",
+      "fr": "la Colombie",
+      "es": "Colombia",
+      "hi": "कोलंबिया",
+      "ko": "콜롬비아",
+      "icon": "country-colombia"
+    },
+    {
+      "en": "Portugal",
+      "de": "Portugal",
+      "fr": "le Portugal",
+      "es": "Portugal",
+      "hi": "पुर्तगाल",
+      "ko": "포르투갈",
+      "icon": "country-portugal"
+    },
+    {
+      "en": "Netherlands",
+      "de": "die Niederlande",
+      "fr": "les Pays-Bas",
+      "es": "los Países Bajos",
+      "hi": "नीदरलैंड",
+      "ko": "네덜란드",
+      "icon": "country-netherlands"
+    },
+    {
+      "en": "Belgium",
+      "de": "Belgien",
+      "fr": "la Belgique",
+      "es": "Bélgica",
+      "hi": "बेल्जियम",
+      "ko": "벨기에",
+      "icon": "country-belgium"
+    },
+    {
+      "en": "Switzerland",
+      "de": "die Schweiz",
+      "fr": "la Suisse",
+      "es": "Suiza",
+      "hi": "स्विट्ज़रलैंड",
+      "ko": "스위스",
+      "icon": "country-switzerland"
+    },
+    {
+      "en": "Austria",
+      "de": "Österreich",
+      "fr": "l'Autriche (f)",
+      "es": "Austria",
+      "hi": "ऑस्ट्रिया",
+      "ko": "오스트리아",
+      "icon": "country-austria"
+    },
+    {
+      "en": "Sweden",
+      "de": "Schweden",
+      "fr": "la Suède",
+      "es": "Suecia",
+      "hi": "स्वीडन",
+      "ko": "스웨덴",
+      "icon": "country-sweden"
+    },
+    {
+      "en": "Norway",
+      "de": "Norwegen",
+      "fr": "la Norvège",
+      "es": "Noruega",
+      "hi": "नॉर्वे",
+      "ko": "노르웨이",
+      "icon": "country-norway"
+    },
+    {
+      "en": "Denmark",
+      "de": "Dänemark",
+      "fr": "le Danemark",
+      "es": "Dinamarca",
+      "hi": "डेनमार्क",
+      "ko": "덴마크",
+      "icon": "country-denmark"
+    },
+    {
+      "en": "Finland",
+      "de": "Finnland",
+      "fr": "la Finlande",
+      "es": "Finlandia",
+      "hi": "फ़िनलैंड",
+      "ko": "핀란드",
+      "icon": "country-finland"
+    },
+    {
+      "en": "Ireland",
+      "de": "Irland",
+      "fr": "l'Irlande (f)",
+      "es": "Irlanda",
+      "hi": "आयरलैंड",
+      "ko": "아일랜드",
+      "icon": "country-ireland"
+    },
+    {
+      "en": "Poland",
+      "de": "Polen",
+      "fr": "la Pologne",
+      "es": "Polonia",
+      "hi": "पोलैंड",
+      "ko": "폴란드",
+      "icon": "country-poland"
+    },
+    {
+      "en": "Greece",
+      "de": "Griechenland",
+      "fr": "la Grèce",
+      "es": "Grecia",
+      "hi": "यूनान",
+      "ko": "그리스",
+      "icon": "country-greece"
+    },
+    {
+      "en": "Turkey",
+      "de": "die Türkei",
+      "fr": "la Turquie",
+      "es": "Turquía",
+      "hi": "तुर्की",
+      "ko": "튀르키예",
+      "icon": "country-turkey"
+    },
+    {
+      "en": "Thailand",
+      "de": "Thailand",
+      "fr": "la Thaïlande",
+      "es": "Tailandia",
+      "hi": "थाईलैंड",
+      "ko": "태국",
+      "icon": "country-thailand"
+    },
+    {
+      "en": "Vietnam",
+      "de": "Vietnam",
+      "fr": "le Viêt Nam",
+      "es": "Vietnam",
+      "hi": "वियतनाम",
+      "ko": "베트남",
+      "icon": "country-vietnam"
+    },
+    {
+      "en": "Indonesia",
+      "de": "Indonesien",
+      "fr": "l'Indonésie (f)",
+      "es": "Indonesia",
+      "hi": "इंडोनेशिया",
+      "ko": "인도네시아",
+      "icon": "country-indonesia"
+    },
+    {
+      "en": "Pakistan",
+      "de": "Pakistan",
+      "fr": "le Pakistan",
+      "es": "Pakistán",
+      "hi": "पाकिस्तान",
+      "ko": "파키스탄",
+      "icon": "country-pakistan"
+    },
+    {
+      "en": "Bangladesh",
+      "de": "Bangladesch",
+      "fr": "le Bangladesh",
+      "es": "Bangladés",
+      "hi": "बांग्लादेश",
+      "ko": "방글라데시",
+      "icon": "country-bangladesh"
+    },
+    {
+      "en": "Nepal",
+      "de": "Nepal",
+      "fr": "le Népal",
+      "es": "Nepal",
+      "hi": "नेपाल",
+      "ko": "네팔",
+      "icon": "country-nepal"
+    },
+    {
+      "en": "Kenya",
+      "de": "Kenia",
+      "fr": "le Kenya",
+      "es": "Kenia",
+      "hi": "केन्या",
+      "ko": "케냐",
+      "icon": "country-kenya"
+    },
+    {
       "en": "German",
       "de": "Deutsch",
       "fr": "l'allemand (m)",

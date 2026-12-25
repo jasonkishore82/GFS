@@ -24,8 +24,10 @@ import more2 from './flat/more2.jsx';
 import more3 from './flat/more3.jsx';
 import more4 from './flat/more4.jsx';
 import more5 from './flat/more5.jsx';
+import tech2 from './flat/tech2.jsx';
+import flags2 from './flat/flags2.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5 };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2 };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

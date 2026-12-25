@@ -87,6 +87,186 @@
       "hi": "पासवर्ड",
       "ko": "비밀번호",
       "icon": "password"
+    },
+    {
+      "en": "screen",
+      "de": "der Bildschirm",
+      "fr": "l'écran (m)",
+      "es": "la pantalla",
+      "hi": "स्क्रीन",
+      "ko": "화면",
+      "icon": "screen"
+    },
+    {
+      "en": "computer mouse",
+      "de": "die Maus",
+      "fr": "la souris",
+      "es": "el ratón",
+      "hi": "माउस",
+      "ko": "마우스",
+      "icon": "computer-mouse"
+    },
+    {
+      "en": "printer",
+      "de": "der Drucker",
+      "fr": "l'imprimante (f)",
+      "es": "la impresora",
+      "hi": "प्रिंटर",
+      "ko": "프린터",
+      "icon": "printer"
+    },
+    {
+      "en": "headphones",
+      "de": "die Kopfhörer",
+      "fr": "le casque",
+      "es": "los auriculares",
+      "hi": "हेडफ़ोन",
+      "ko": "헤드폰",
+      "icon": "headphones"
+    },
+    {
+      "en": "speaker",
+      "de": "der Lautsprecher",
+      "fr": "l'enceinte (f)",
+      "es": "el altavoz",
+      "hi": "स्पीकर",
+      "ko": "스피커",
+      "icon": "speaker"
+    },
+    {
+      "en": "battery",
+      "de": "der Akku",
+      "fr": "la batterie",
+      "es": "la batería",
+      "hi": "बैटरी",
+      "ko": "배터리",
+      "icon": "battery"
+    },
+    {
+      "en": "cable",
+      "de": "das Kabel",
+      "fr": "le câble",
+      "es": "el cable",
+      "hi": "केबल",
+      "ko": "케이블",
+      "icon": "cable"
+    },
+    {
+      "en": "website",
+      "de": "die Webseite",
+      "fr": "le site web",
+      "es": "el sitio web",
+      "hi": "वेबसाइट",
+      "ko": "웹사이트",
+      "icon": "website"
+    },
+    {
+      "en": "app",
+      "de": "die App",
+      "fr": "l'application (f)",
+      "es": "la aplicación",
+      "hi": "ऐप",
+      "ko": "앱",
+      "icon": "app"
+    },
+    {
+      "en": "video",
+      "de": "das Video",
+      "fr": "la vidéo",
+      "es": "el vídeo",
+      "hi": "वीडियो",
+      "ko": "동영상",
+      "icon": "video"
+    },
+    {
+      "en": "photo",
+      "de": "das Foto",
+      "fr": "la photo",
+      "es": "la foto",
+      "hi": "फ़ोटो",
+      "ko": "사진",
+      "icon": "photo"
+    },
+    {
+      "en": "file",
+      "de": "die Datei",
+      "fr": "le fichier",
+      "es": "el archivo",
+      "hi": "फ़ाइल",
+      "ko": "파일",
+      "icon": "file"
+    },
+    {
+      "en": "wifi",
+      "de": "das WLAN",
+      "fr": "le wifi",
+      "es": "el wifi",
+      "hi": "वाई-फ़ाई",
+      "ko": "와이파이",
+      "icon": "wifi"
+    },
+    {
+      "en": "robot",
+      "de": "der Roboter",
+      "fr": "le robot",
+      "es": "el robot",
+      "hi": "रोबोट",
+      "ko": "로봇",
+      "icon": "robot"
+    },
+    {
+      "en": "smartwatch",
+      "de": "die Smartwatch",
+      "fr": "la montre connectée",
+      "es": "el reloj inteligente",
+      "hi": "स्मार्टवॉच",
+      "ko": "스마트워치",
+      "icon": "smartwatch"
+    },
+    {
+      "en": "microphone",
+      "de": "das Mikrofon",
+      "fr": "le micro",
+      "es": "el micrófono",
+      "hi": "माइक्रोफ़ोन",
+      "ko": "마이크",
+      "icon": "microphone"
+    },
+    {
+      "en": "video call",
+      "de": "der Videoanruf",
+      "fr": "l'appel vidéo (m)",
+      "es": "la videollamada",
+      "hi": "वीडियो कॉल",
+      "ko": "영상 통화",
+      "icon": "video-call"
+    },
+    {
+      "en": "selfie",
+      "de": "das Selfie",
+      "fr": "le selfie",
+      "es": "el selfie",
+      "hi": "सेल्फ़ी",
+      "ko": "셀카",
+      "icon": "selfie"
+    },
+    {
+      "en": "to download",
+      "de": "herunterladen",
+      "fr": "télécharger",
+      "es": "descargar",
+      "hi": "डाउनलोड करना",
+      "ko": "다운로드하다",
+      "icon": "to-download"
+    },
+    {
+      "en": "to search",
+      "de": "suchen",
+      "fr": "chercher",
+      "es": "buscar",
+      "hi": "खोजना",
+      "ko": "검색하다",
+      "icon": "to-search"
     }
   ]
 }

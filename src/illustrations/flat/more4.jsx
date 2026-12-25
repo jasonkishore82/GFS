@@ -169,7 +169,7 @@ export default {
   'my-name-is': (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-swing" style={{ transformOrigin: '48px 10px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '48px 10px' }}>
         <B c={K.navy} w={2} d="M48 10 L30 28 M48 10 L66 28" />
         <R f={K.red} x="14" y="26" w="68" h="48" r="6" />
         <R f={K.white} x="18" y="40" w="60" h="28" r="3" />
@@ -182,7 +182,7 @@ export default {
     <>
       <Shadow y={88} rx={34} />
       <R f={K.cream} x="16" y="10" w="64" h="76" r="2" />
-      <g className="a-open" style={{ transformOrigin: '22px 48px' }}>
+      <g className="a-open" style={{ transformBox: 'view-box', transformOrigin: '22px 48px' }}>
         <R f={K.brown} x="22" y="16" w="44" h="70" r="2" />
         <C f={K.mustard} x={58} y={52} r={3} />
       </g>
@@ -223,7 +223,7 @@ export default {
   'good-luck': (
     <>
       <B c={K.greenD} w={3} d="M48 86 C48 74 44 66 48 56" />
-      <g className="a-spin" style={{ transformOrigin: '48px 44px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 44px' }}>
         {[0, 90, 180, 270].map((a) => (
           <g key={a} transform={`rotate(${a} 48 44)`}><P f={K.green} d="M48 44 C40 36 40 22 48 26 C56 22 56 36 48 44 Z" /></g>
         ))}
@@ -252,9 +252,9 @@ export default {
   when: ask(K.skyL, (
     <>
       <C f={K.white} x={46} y={48} r={20} />
-      <B c={K.navy} w={3} d="M46 48 V34" />
-      <g className="a-tick" style={{ transformOrigin: '46px 48px' }}>
-        <B c={K.red} w={2.5} d="M46 48 L58 54" />
+      <B c={K.navy} w={3} d="M46 48 L55 53" />
+      <g className="a-tick">
+        <B c={K.red} w={2.5} d="M46 48 V31" />
       </g>
       <C f={K.navy} x={46} y={48} r={2.5} />
     </>
@@ -285,7 +285,7 @@ export default {
     </g>
   )),
   'how-much': ask(K.skyL, (
-    <g className="a-swing" style={{ transformOrigin: '30px 32px' }}>
+    <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '30px 32px' }}>
       <P f={K.mustard} d="M24 36 H50 L66 52 L50 68 H24 Z" />
       <C f={K.white} x={30} y={52} r={3} />
       <B c={K.navy} w={2.5} d="M40 46 H54 M40 52 H50 M40 58 H54" />

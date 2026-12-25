@@ -192,8 +192,8 @@ export default {
   hour: clockFace(
     <>
       <R f={K.greyD} x="46.5" y="26" w="3" h="25" r="1.5" />
-      <g className="a-tick" style={{ animationDuration: '24s' }}>
-        <R f={K.navy} x="45.5" y="34" w="5" h="18" r="2.5" transform="rotate(90 48 50)" />
+      <g className="a-tick" style={{ animationDuration: '24s', animationDelay: '-6s' }}>
+        <R f={K.navy} x="45.5" y="34" w="5" h="16" r="2.5" />
       </g>
     </>,
   ),

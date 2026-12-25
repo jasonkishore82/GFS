@@ -291,9 +291,9 @@ export default {
       {[0, 90, 180, 270].map((a) => (
         <C key={a} f={K.navy} x={48 + Math.cos((a * Math.PI) / 180) * 19} y={44 + Math.sin((a * Math.PI) / 180) * 19} r={1.8} />
       ))}
-      <B c={K.navy} w={3} d="M48 44 V30" />
-      <g className="a-tick" style={{ transformOrigin: '48px 44px' }}>
-        <B c={K.red} w={2} d="M48 44 L60 50" />
+      <B c={K.navy} w={3} d="M48 44 L58 49" />
+      <g className="a-tick">
+        <B c={K.red} w={2} d="M48 44 V27" />
       </g>
       <C f={K.navy} x={48} y={44} r={3} />
     </>
@@ -441,7 +441,7 @@ export default {
   long: (
     <>
       <Shadow y={70} rx={42} />
-      <g className="a-grow" style={{ transformOrigin: '8px 56px' }}>
+      <g className="a-grow" style={{ transformBox: 'view-box', transformOrigin: '8px 56px' }}>
         <R f={K.mustard} x="8" y="44" w="78" h="20" r="2" />
         <P f={K.tan} d="M86 44 L94 54 L86 64 Z" />
         <P f={K.navy} d="M92 51 L94 54 L92 57 Z" />
@@ -453,7 +453,7 @@ export default {
   short: (
     <>
       <Shadow y={70} rx={20} />
-      <g className="a-shrink" style={{ transformOrigin: '30px 56px' }}>
+      <g className="a-shrink" style={{ transformBox: 'view-box', transformOrigin: '30px 56px' }}>
         <R f={K.mustard} x="30" y="44" w="26" h="20" r="2" />
         <P f={K.tan} d="M56 44 L64 54 L56 64 Z" />
         <P f={K.navy} d="M62 51 L64 54 L62 57 Z" />
@@ -486,7 +486,7 @@ export default {
   cheap: (
     <>
       <Shadow y={86} rx={28} />
-      <g className="a-swing" style={{ transformOrigin: '28px 20px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '28px 20px' }}>
         <P f={K.mustard} d="M20 30 L52 30 L80 58 L54 84 L20 50 Z" />
         <C f={K.white} x={30} y={40} r={4} />
         <R f={K.green} x="40" y="50" w="22" h="12" r="3" />

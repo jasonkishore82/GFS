@@ -7,7 +7,7 @@ const flagPole = (body) => (
     <Shadow y={90} rx={18} />
     <R f={K.greyD} x="14" y="10" w="4" h="80" r="2" />
     <C f={K.mustard} x={16} y={10} r={3.5} />
-    <g className="a-flag" style={{ transformOrigin: '18px 40px' }}>
+    <g className="a-flag" style={{ transformBox: 'view-box', transformOrigin: '18px 40px' }}>
       <svg x="18" y="16" width="66" height="44" viewBox="0 0 66 44" overflow="hidden">
         {body}
       </svg>
@@ -120,7 +120,7 @@ export default {
     <>
       <Shadow y={88} rx={28} />
       <B c={K.navy} w={2} d="M22 14 C30 14 30 26 36 30" />
-      <g className="a-swing" style={{ transformOrigin: '36px 30px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '36px 30px' }}>
         <P f={K.mustard} d="M30 30 H62 L82 54 L62 78 H30 Z" transform="rotate(10 50 54)" />
         <C f={K.white} x={38} y={36} r={4} />
         <B c={K.navy} w={3} d="M44 54 H64 M44 62 H58" transform="rotate(10 50 54)" />
@@ -169,7 +169,7 @@ export default {
   coin: (
     <>
       <Shadow y={88} rx={26} />
-      <g className="a-spin" style={{ transformOrigin: '48px 50px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 50px' }}>
         <C f={K.mustardD} x={48} y={50} r={30} />
         <C f={K.mustard} x={48} y={48} r={28} />
         <C f={K.mustardD} x={48} y={48} r={20} />
@@ -266,7 +266,7 @@ export default {
       <P f={K.brownD} d="M24 52 C24 30 72 30 72 52 C66 42 30 42 24 52 Z" />
       <L c={K.navy} w={1.8} d="M38 56 L44 58 M58 56 L52 58" />
       <L c={K.navy} w={1.8} d="M42 68 Q48 64 54 68" />
-      <g className="a-spin" style={{ transformOrigin: '48px 22px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 22px' }}>
         <P f={K.mustard} d="M30 18 L32 22 L36 22 L33 25 L34 29 L30 27 L26 29 L27 25 L24 22 L28 22 Z" />
         <P f={K.mustard} d="M66 18 L68 22 L72 22 L69 25 L70 29 L66 27 L62 29 L63 25 L60 22 L64 22 Z" />
       </g>
@@ -304,7 +304,7 @@ export default {
       <R f={K.white} x="40" y="10" w="16" h="64" r="8" />
       <C f={K.white} x={48} y={74} r={12} />
       <C f={K.red} x={48} y={74} r={8} />
-      <g className="a-grow" style={{ transformOrigin: '48px 74px' }}>
+      <g className="a-grow" style={{ transformBox: 'view-box', transformOrigin: '48px 74px' }}>
         <R f={K.red} x="45" y="30" w="6" h="44" r="3" />
       </g>
       <L c={K.greyD} w={1.5} d="M56 22 H62 M56 32 H60 M56 42 H62 M56 52 H60 M56 62 H62" />
@@ -359,7 +359,7 @@ export default {
   internet: (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-spin" style={{ transformOrigin: '48px 46px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 46px' }}>
         <C f={K.blue} x={48} y={46} r={32} />
         <E f={K.sky} x={48} y={46} rx={14} ry={32} />
         <E f={K.blue} x={48} y={46} rx={6} ry={32} />
@@ -416,7 +416,7 @@ export default {
       <R f={K.greyD} x="6" y="32" w="84" h="40" r="5" />
       {[0, 1, 2].map((r) =>
         Array.from({ length: 8 }, (_, c) => (
-          <R key={r + '-' + c} f={K.white} x={11 + c * 10} y={37 + r * 10} w="8" h="7" r="1.5" className={r === 1 && c === 3 ? 'a-tick' : ''} />
+          <R key={r + '-' + c} f={K.white} x={11 + c * 10} y={37 + r * 10} w="8" h="7" r="1.5" className={r === 1 && c === 3 ? 'a-pulse' : ''} />
         )),
       )}
       <R f={K.white} x="26" y="64" w="44" h="5" r="1.5" />
@@ -493,7 +493,7 @@ export default {
   menu: (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-page" style={{ transformOrigin: '48px 48px' }}>
+      <g className="a-page" style={{ transformBox: 'view-box', transformOrigin: '48px 48px' }}>
         <R f={K.red} x="20" y="10" w="56" h="76" r="4" />
         <R f={K.cream} x="26" y="16" w="44" h="64" r="2" />
         <C f={K.mustard} x={48} y={28} r={6} />
@@ -679,7 +679,7 @@ export default {
     <>
       <B c={K.greyD} w={3} d="M48 8 V16" />
       <B c={K.greyD} w={3} d="M48 16 L22 30 H74 Z" />
-      <g className="a-swing" style={{ transformOrigin: '48px 16px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '48px 16px' }}>
         <P f={K.blue} d="M30 30 L22 40 L30 46 V82 H66 V46 L74 40 L66 30 H58 C58 36 38 36 38 30 Z" />
         <R f={K.sky} x="44" y="40" w="8" h="42" />
         {[48, 58, 68].map((y) => (

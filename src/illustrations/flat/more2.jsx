@@ -286,7 +286,7 @@ export default {
   tie: (
     <>
       <P f={K.white} d="M24 4 H72 V20 L48 28 L24 20 Z" />
-      <g className="a-swing" style={{ transformOrigin: '48px 22px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '48px 22px' }}>
         <P f={K.blue} d="M42 18 H54 L56 26 L48 30 L40 26 Z" />
         <P f={K.blue} d="M42 30 H54 L60 74 L48 88 L36 74 Z" />
         {[40, 54, 68].map((y) => (
@@ -310,7 +310,7 @@ export default {
   ),
   sunny: (
     <>
-      <g className="a-rays" style={{ transformOrigin: '48px 48px' }}>
+      <g className="a-rays" style={{ transformBox: 'view-box', transformOrigin: '48px 48px' }}>
         {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
           <R key={a} f={K.mustardD} x="45" y="8" w="6" h="16" r="3" transform={`rotate(${a} 48 48)`} />
         ))}
@@ -341,7 +341,7 @@ export default {
       {Array.from({ length: 12 }, (_, i) => (
         <R key={i} f={K.navy} x="47" y="28" w="2" h={i % 3 ? 3 : 6} transform={`rotate(${i * 30} 48 52)`} />
       ))}
-      <g className="a-tick" style={{ transformOrigin: '48px 52px' }}>
+      <g className="a-tick">
         <B c={K.red} w={2.5} d="M48 52 V30" />
       </g>
       <C f={K.navy} x={48} y={52} r={3} />

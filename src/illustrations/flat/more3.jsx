@@ -133,7 +133,7 @@ export default {
       <R f={K.navy} x="16" y="24" w="58" h="8" r="2" />
       <R f={K.brown} x="28" y="64" w="34" h="5" r="2" />
       <B c={K.greyD} w={3} d="M84 40 V86" />
-      <g className="a-swing" style={{ transformOrigin: '84px 40px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '84px 40px' }}>
         <C f={K.green} x={84} y={30} r={10} />
         <R f={K.white} x="78" y="26" w="12" h="8" r="2" />
       </g>
@@ -324,7 +324,7 @@ export default {
   wheel: (
     <>
       <Shadow y={88} rx={30} />
-      <g className="a-spin" style={{ transformOrigin: '48px 50px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 50px' }}>
         <C f={K.navy} x={48} y={50} r={34} />
         <C f={K.grey} x={48} y={50} r={24} />
         {[0, 60, 120].map((a) => (
@@ -351,7 +351,7 @@ export default {
   cricket: (
     <>
       <Shadow y={88} rx={34} />
-      <g className="a-swing" style={{ transformOrigin: '30px 20px' }}>
+      <g className="a-swing" style={{ transformBox: 'view-box', transformOrigin: '30px 20px' }}>
         <R f={K.tan} x="24" y="30" w="14" h="52" r="4" transform="rotate(-20 30 50)" />
         <R f={K.navy} x="26" y="10" w="6" h="22" r="2" transform="rotate(-20 30 50)" />
       </g>
@@ -399,7 +399,7 @@ export default {
       <R f={K.brown} x="18" y="8" w="60" h="78" r="3" />
       <R f={K.brownD} x="18" y="80" w="60" h="6" />
       <R f={K.tan} x="22" y="12" w="25" h="66" r="1" />
-      <g className="a-open" style={{ transformOrigin: '74px 45px' }}>
+      <g className="a-open" style={{ transformBox: 'view-box', transformOrigin: '74px 45px' }}>
         <R f={K.tan} x="49" y="12" w="25" h="66" r="1" />
         <C f={K.mustard} x={53} y={46} r={2} />
       </g>
@@ -437,7 +437,7 @@ export default {
       <R f={K.greyD} x="46" y="50" w="4" h="34" />
       <R f={K.navy} x="32" y="82" w="32" h="6" r="3" />
       <C f={K.grey} x={48} y={40} r={28} o={0.6} />
-      <g className="a-spin" style={{ transformOrigin: '48px 40px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 40px' }}>
         {[0, 120, 240].map((a) => (
           <g key={a} transform={`rotate(${a} 48 40)`}><E f={K.sky} x={48} y={26} rx={8} ry={14} /></g>
         ))}
@@ -454,7 +454,7 @@ export default {
       <R f={K.greyD} x="24" y="15" w="18" h="4" r="2" />
       <C f={K.greyD} x={48} y={56} r={22} />
       <C f={K.sky} x={48} y={56} r={16} />
-      <g className="a-spin" style={{ transformOrigin: '48px 56px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 56px' }}>
         <P f={K.coral} d="M38 56 C38 48 48 46 52 52 C56 58 50 66 44 64 Z" />
         <C f={K.mustard} x={56} y={60} r={4} />
       </g>
@@ -587,7 +587,7 @@ export default {
   ),
   earth: (
     <>
-      <g className="a-spin" style={{ transformOrigin: '48px 48px' }}>
+      <g className="a-spin" style={{ transformBox: 'view-box', transformOrigin: '48px 48px' }}>
         <C f={K.blue} x={48} y={48} r={36} />
         <P f={K.green} d="M30 26 C40 20 50 26 46 36 C42 44 30 40 26 50 C22 44 22 32 30 26 Z" />
         <P f={K.green} d="M56 50 C64 46 74 52 72 62 C70 72 60 76 54 70 C50 64 50 54 56 50 Z" />

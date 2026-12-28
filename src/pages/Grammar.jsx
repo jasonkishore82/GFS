@@ -7,7 +7,7 @@ import LanguagePill from '../components/LanguagePill.jsx';
 import Doodle from '../components/Doodle.jsx';
 import { ArrowLeft, SpeakerIcon } from '../components/Icons.jsx';
 
-// Grammar (Words > Interactive learning > Grammar). Each topic has three parts:
+// Grammar: a section under Words whose subsections are interactive. Each subsection has three parts:
 //   1. a table in the language chosen in the pill: tap a row to hear it;
 //   2. "Cover the words": hide the column and tap each row to check yourself;
 //   3. a short quiz: see the picture and the English, pick the word.
@@ -23,7 +23,9 @@ export function Grammar() {
       </a>
       <header className="page-head">
         <h1>Grammar</h1>
-        <p className="muted">Small word families to learn as a set: a table to listen to, then a quick quiz.</p>
+        <p className="muted">
+          {grammarTopics.length} interactive subsections. Each has a table to listen to, a way to test yourself and a quiz.
+        </p>
       </header>
       <ul className="tiles">
         {grammarTopics.map((t) => (
@@ -31,7 +33,7 @@ export function Grammar() {
             <a className="tile" href={grammarTopicHref(t.id)}>
               <Doodle id={t.cover} size={64} />
               <strong>{t.title}</strong>
-              <span className="muted">{t.words.length} words</span>
+              <span className="muted">{t.words.length} words · table and quiz</span>
             </a>
           </li>
         ))}

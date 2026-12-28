@@ -66,7 +66,7 @@ export function getSection(id) {
 
 export const totalWords = dayWords.size;
 
-// Grammar: one file each in ./grammar, shown under Words > Interactive learning > Grammar.
+// Grammar: a section under Words; each file in ./grammar is one of its interactive subsections.
 // A topic is like a section (title, blurb, cover, words) plus groups (rows of its table)
 // and notes (one short tip per language). Its words are not word sections.
 const grammarModules = import.meta.glob('./grammar/*.json', { eager: true, import: 'default' });

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getSection, sections } from '../data/index.js';
+import { getSection, grammarTopics, sections } from '../data/index.js';
 import { bodyHref, familyPortraitHref, grammarHref, sectionHref } from '../lib/router.js';
 import Doodle from '../components/Doodle.jsx';
 
@@ -33,6 +33,13 @@ export default function Words() {
               </a>
             </li>
           ))}
+          <li>
+            <a className="tile" href={grammarHref}>
+              <Doodle id="pronoun-we" size={64} />
+              <strong>Grammar</strong>
+              <span className="muted">{grammarTopics.length} interactive subsections</span>
+            </a>
+          </li>
         </ul>
       </section>
 
@@ -51,13 +58,6 @@ export default function Words() {
               <Doodle id={getSection('body')?.cover || 'hand'} size={64} />
               <strong>Parts of the body</strong>
               <span className="muted">20 labelled parts</span>
-            </a>
-          </li>
-          <li>
-            <a className="tile" href={grammarHref}>
-              <Doodle id="pronoun-we" size={64} />
-              <strong>Grammar</strong>
-              <span className="muted">Pronouns and possessives</span>
             </a>
           </li>
         </ul>

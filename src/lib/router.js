@@ -8,8 +8,8 @@ import { useEffect, useState } from 'react';
 //   #/words/birds    one topic's word cards
 //   #/body           Parts of the body (a topic under Words)
 //   #/interactive/family  Family portrait (Interactive learning, under Words)
-//   #/grammar        Grammar topics (Interactive learning, under Words)
-//   #/grammar/pronouns  one grammar topic: its table and a short quiz
+//   #/grammar        Grammar, a section under Words, with its interactive subsections
+//   #/grammar/pronouns  one subsection: its table and a short quiz
 //   #/images         Game assets: drawings for the interactive learning games (also /images/)
 //   #/routine        the days
 //   #/progress       Progress

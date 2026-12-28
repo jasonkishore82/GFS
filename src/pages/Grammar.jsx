@@ -92,7 +92,7 @@ function Table({ topic, lang, covered, revealed, onRow, playing }) {
                     aria-label={hidden ? `${w.en}: tap to show the word` : `${w[lang]}, ${w.en}. Play`}
                   >
                     <span className="grow__art">
-                      <Doodle id={w.icon} index={i} size={56} />
+                      <Doodle id={w.icon} index={i} size={62} />
                     </span>
                     <span className="grow__en">{w.en}</span>
                     <span className="grow__word" lang={lang}>

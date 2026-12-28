@@ -2435,6 +2435,8 @@ ol {
 
 .gtabs {
   display: inline-flex;
+  justify-self: start;
+  width: fit-content;
   gap: var(--s1);
   margin-bottom: var(--s4);
   padding: var(--s1);

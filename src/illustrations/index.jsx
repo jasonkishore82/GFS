@@ -36,8 +36,10 @@ import romance from './flat/romance.jsx';
 import pronouns from './flat/pronouns.jsx';
 import grammar2 from './flat/grammar2.jsx';
 import verbs2 from './flat/verbs2.jsx';
+import verbs3 from './flat/verbs3.jsx';
+import verbs4 from './flat/verbs4.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9, ...workplaces, ...schoollife, ...collegelife, ...worklife, ...romance, ...pronouns, ...grammar2, ...verbs2 };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9, ...workplaces, ...schoollife, ...collegelife, ...worklife, ...romance, ...pronouns, ...grammar2, ...verbs2, ...verbs3, ...verbs4 };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

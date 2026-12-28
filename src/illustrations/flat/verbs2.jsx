@@ -84,6 +84,23 @@ export default {
       </g>
     </>
   ),
+  'to-pay': (
+    <>
+      <Shadow y={88} rx={30} />
+      <R f={K.navy} x="30" y="30" w="36" h="54" r="6" />
+      <R f={K.skyL} x="35" y="36" w="26" h="16" r="2" />
+      <g className="a-pulse">
+        <C f={K.green} x={48} y={44} r={6} />
+        <B c={K.white} w={2.4} d="M45 44 L47.5 46.5 L51.5 41.5" />
+      </g>
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <R key={`${r}${c}`} f={K.greyD} x={36 + c * 9} y={58 + r * 8} w={6} h={5} r={1} />))}
+      <g className="a-nudge">
+        <R f={K.mustard} x="56" y="14" w="32" h="20" r="3" transform="rotate(-18 72 24)" />
+        <R f={K.mustardD} x="58" y="18" w="28" h="4" transform="rotate(-18 72 24)" />
+        <R f={K.white} x="60" y="26" w="8" h="5" r="1" transform="rotate(-18 72 24)" />
+      </g>
+    </>
+  ),
 };
 
 export const badges = {};

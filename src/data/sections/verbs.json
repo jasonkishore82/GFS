@@ -1,7 +1,7 @@
 {
   "title": "Verbs",
   "order": 4,
-  "blurb": "Doing words: the 20 most useful first, then every verb from the days.",
+  "blurb": "Doing words: the 55 most useful first, then every other verb from the days.",
   "cover": "to-run",
   "auto": "verbs",
   "words": [
@@ -40,6 +40,267 @@
       "hi": "पसंद करना",
       "ko": "좋아하다",
       "icon": "to-like"
+    },
+    {
+      "en": "to say",
+      "de": "sagen",
+      "fr": "dire",
+      "es": "decir",
+      "hi": "कहना",
+      "ko": "말하다",
+      "icon": "to-say"
+    },
+    {
+      "en": "to get",
+      "de": "bekommen",
+      "fr": "obtenir",
+      "es": "conseguir",
+      "hi": "पाना",
+      "ko": "받다",
+      "icon": "to-get"
+    },
+    {
+      "en": "to look",
+      "de": "schauen",
+      "fr": "regarder",
+      "es": "mirar",
+      "hi": "देखना",
+      "ko": "쳐다보다",
+      "icon": "to-look"
+    },
+    {
+      "en": "to use",
+      "de": "benutzen",
+      "fr": "utiliser",
+      "es": "usar",
+      "hi": "इस्तेमाल करना",
+      "ko": "사용하다",
+      "icon": "to-use"
+    },
+    {
+      "en": "to tell",
+      "de": "erzählen",
+      "fr": "raconter",
+      "es": "contar",
+      "hi": "बताना",
+      "ko": "이야기하다",
+      "icon": "to-tell"
+    },
+    {
+      "en": "to call",
+      "de": "anrufen",
+      "fr": "appeler",
+      "es": "llamar",
+      "hi": "फ़ोन करना",
+      "ko": "전화하다",
+      "icon": "to-call"
+    },
+    {
+      "en": "to try",
+      "de": "versuchen",
+      "fr": "essayer",
+      "es": "intentar",
+      "hi": "कोशिश करना",
+      "ko": "시도하다",
+      "icon": "to-try"
+    },
+    {
+      "en": "to feel",
+      "de": "fühlen",
+      "fr": "sentir",
+      "es": "sentir",
+      "hi": "महसूस करना",
+      "ko": "느끼다",
+      "icon": "to-feel"
+    },
+    {
+      "en": "to become",
+      "de": "werden",
+      "fr": "devenir",
+      "es": "llegar a ser",
+      "hi": "बनना",
+      "ko": "되다",
+      "icon": "to-become"
+    },
+    {
+      "en": "to leave",
+      "de": "weggehen (verlassen)",
+      "fr": "partir (quitter)",
+      "es": "irse (salir)",
+      "hi": "जाना (छोड़ना)",
+      "ko": "떠나다",
+      "icon": "to-leave"
+    },
+    {
+      "en": "to put",
+      "de": "legen (stellen)",
+      "fr": "mettre",
+      "es": "poner",
+      "hi": "रखना",
+      "ko": "놓다",
+      "icon": "to-put"
+    },
+    {
+      "en": "to mean",
+      "de": "bedeuten",
+      "fr": "vouloir dire (signifier)",
+      "es": "significar",
+      "hi": "मतलब होना",
+      "ko": "의미하다",
+      "icon": "to-mean"
+    },
+    {
+      "en": "to keep",
+      "de": "behalten",
+      "fr": "garder",
+      "es": "guardar",
+      "hi": "संभालकर रखना",
+      "ko": "간직하다",
+      "icon": "to-keep"
+    },
+    {
+      "en": "to let",
+      "de": "lassen",
+      "fr": "laisser",
+      "es": "dejar",
+      "hi": "करने देना",
+      "ko": "허락하다",
+      "icon": "to-let"
+    },
+    {
+      "en": "to begin",
+      "de": "beginnen",
+      "fr": "commencer",
+      "es": "empezar",
+      "hi": "आरंभ करना",
+      "ko": "시작하다",
+      "icon": "to-begin"
+    },
+    {
+      "en": "to seem",
+      "de": "scheinen",
+      "fr": "sembler",
+      "es": "parecer",
+      "hi": "लगना",
+      "ko": "보이다",
+      "icon": "to-seem"
+    },
+    {
+      "en": "to talk",
+      "de": "reden",
+      "fr": "discuter",
+      "es": "charlar",
+      "hi": "बात करना",
+      "ko": "대화하다",
+      "icon": "to-talk"
+    },
+    {
+      "en": "to turn",
+      "de": "abbiegen (drehen)",
+      "fr": "tourner",
+      "es": "girar",
+      "hi": "मुड़ना",
+      "ko": "돌다",
+      "icon": "to-turn"
+    },
+    {
+      "en": "to start",
+      "de": "anfangen",
+      "fr": "débuter (démarrer)",
+      "es": "comenzar",
+      "hi": "शुरू करना",
+      "ko": "시작하다",
+      "icon": "to-start"
+    },
+    {
+      "en": "to show",
+      "de": "zeigen",
+      "fr": "montrer",
+      "es": "mostrar",
+      "hi": "दिखाना",
+      "ko": "보여 주다",
+      "icon": "to-show"
+    },
+    {
+      "en": "to hear",
+      "de": "hören",
+      "fr": "entendre",
+      "es": "oír",
+      "hi": "सुनना",
+      "ko": "듣다",
+      "icon": "to-hear"
+    },
+    {
+      "en": "to move",
+      "de": "bewegen",
+      "fr": "bouger",
+      "es": "mover",
+      "hi": "हिलाना",
+      "ko": "움직이다",
+      "icon": "to-move"
+    },
+    {
+      "en": "to believe",
+      "de": "glauben",
+      "fr": "croire",
+      "es": "creer",
+      "hi": "विश्वास करना",
+      "ko": "믿다",
+      "icon": "to-believe"
+    },
+    {
+      "en": "to bring",
+      "de": "bringen",
+      "fr": "apporter",
+      "es": "traer",
+      "hi": "लाना",
+      "ko": "가져오다",
+      "icon": "to-bring"
+    },
+    {
+      "en": "to happen",
+      "de": "passieren",
+      "fr": "se passer",
+      "es": "pasar (ocurrir)",
+      "hi": "होना (घटना)",
+      "ko": "일어나다",
+      "icon": "to-happen"
+    },
+    {
+      "en": "to sit",
+      "de": "sitzen",
+      "fr": "être assis",
+      "es": "estar sentado",
+      "hi": "बैठना",
+      "ko": "앉다",
+      "icon": "to-sit"
+    },
+    {
+      "en": "to stand",
+      "de": "stehen",
+      "fr": "être debout",
+      "es": "estar de pie",
+      "hi": "खड़ा होना",
+      "ko": "서다",
+      "icon": "to-stand"
+    },
+    {
+      "en": "to lose",
+      "de": "verlieren",
+      "fr": "perdre",
+      "es": "perder",
+      "hi": "खोना",
+      "ko": "잃다",
+      "icon": "to-lose"
+    },
+    {
+      "en": "to pay",
+      "de": "bezahlen",
+      "fr": "payer",
+      "es": "pagar",
+      "hi": "भुगतान करना",
+      "ko": "지불하다",
+      "icon": "to-pay"
     },
     {
       "en": "to work",
@@ -134,7 +395,42 @@
     "to live",
     "to like",
     "to learn",
-    "to write"
+    "to write",
+    "to say",
+    "to get",
+    "to think",
+    "to look",
+    "to use",
+    "to find",
+    "to tell",
+    "to call",
+    "to try",
+    "to ask",
+    "to feel",
+    "to become",
+    "to leave",
+    "to put",
+    "to mean",
+    "to keep",
+    "to let",
+    "to begin",
+    "to seem",
+    "to help",
+    "to talk",
+    "to turn",
+    "to start",
+    "to show",
+    "to hear",
+    "to play",
+    "to run",
+    "to move",
+    "to believe",
+    "to bring",
+    "to happen",
+    "to sit",
+    "to stand",
+    "to lose",
+    "to pay"
   ],
   "grammar": "present-tense"
 }

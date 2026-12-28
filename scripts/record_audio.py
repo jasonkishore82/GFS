@@ -1,4 +1,4 @@
-"""Record every word and number in src/data/days with Edge TTS.
+"""Record every word and number in src/data/days, sections and grammar with Edge TTS.
 
 Only text that has no recording with the current voice is recorded, so running this again after
 adding a day records just the new words. It writes:
@@ -23,6 +23,7 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 DAYS_DIR = ROOT / "src" / "data" / "days"
 SECTIONS_DIR = DAYS_DIR.parent / "sections"
+GRAMMAR_DIR = DAYS_DIR.parent / "grammar"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST = ROOT / "src" / "data" / "audio-manifest.json"
 
@@ -58,7 +59,12 @@ def slug(lang: str, text: str) -> str:
 
 def collect() -> set[tuple[str, str]]:
     items = set()
-    paths = sorted(DAYS_DIR.glob("day-*.json")) + sorted(SECTIONS_DIR.glob("*.json")) + [DAYS_DIR.parent / "assets.json"]
+    paths = (
+        sorted(DAYS_DIR.glob("day-*.json"))
+        + sorted(SECTIONS_DIR.glob("*.json"))
+        + sorted(GRAMMAR_DIR.glob("*.json"))
+        + [DAYS_DIR.parent / "assets.json"]
+    )
     for path in paths:
         if not path.exists():
             continue

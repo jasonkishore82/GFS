@@ -2430,3 +2430,221 @@ ol {
     background: #fff !important;
   }
 }
+
+/* ---------- Grammar (Words > Interactive learning > Grammar) ---------- */
+
+.gtabs {
+  display: inline-flex;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+  padding: var(--s1);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.gtab {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.gtab.is-on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--line-strong);
+}
+
+.gnote {
+  margin: 0 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-s);
+  background: var(--gold-soft);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+[data-theme='dark'] .gnote {
+  background: var(--surface-2);
+}
+
+.gcover {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gcover input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.gtable__group + .gtable__group {
+  margin-top: var(--s5);
+}
+
+.gtable__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.gtable__hint {
+  margin: 2px 0 var(--s3);
+}
+
+.gtable__rows {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grow {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.2fr) 28px;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s2) var(--s3);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.08s ease;
+}
+
+.grow:active {
+  transform: translateY(2px);
+}
+
+.grow.is-playing {
+  border-color: var(--gold);
+}
+
+.grow__art {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-s);
+  background: var(--art);
+}
+
+.grow__en {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.grow__word {
+  font-weight: 800;
+  font-size: 1.15rem;
+  animation: word-in 0.25s ease;
+}
+
+.grow.is-hidden .grow__word {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.grow__play {
+  color: var(--muted);
+}
+
+.grow.is-playing .grow__play {
+  color: var(--navy);
+}
+
+.gquiz {
+  display: grid;
+  gap: var(--s4);
+  max-width: 520px;
+}
+
+.gquiz--done {
+  justify-items: start;
+}
+
+.gquiz__count {
+  margin: 0;
+}
+
+.gquiz__score {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.gquiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+.gquiz--done .gquiz__actions {
+  margin-top: 0;
+}
+
+.gquiz__verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-s);
+  font-weight: 700;
+}
+
+.gquiz__verdict p {
+  margin: 0;
+}
+
+.gquiz__verdict.is-correct {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.gquiz__verdict.is-wrong {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+@media (max-width: 560px) {
+  .grow {
+    grid-template-columns: 56px minmax(0, 1fr) 24px;
+    grid-template-areas: 'art word play' 'art en play';
+    row-gap: 0;
+  }
+  .grow__art {
+    grid-area: art;
+    width: 56px;
+    height: 56px;
+  }
+  .grow__word {
+    grid-area: word;
+  }
+  .grow__en {
+    grid-area: en;
+    font-size: 0.85rem;
+  }
+  .grow__play {
+    grid-area: play;
+  }
+}

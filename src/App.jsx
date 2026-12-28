@@ -9,6 +9,7 @@ import Words from './pages/Words.jsx';
 import Section from './pages/Section.jsx';
 import Body from './pages/Body.jsx';
 import FamilyPortrait from './pages/FamilyPortrait.jsx';
+import { Grammar, GrammarTopic } from './pages/Grammar.jsx';
 import Images from './pages/Images.jsx';
 import Routine from './pages/Routine.jsx';
 import Progress from './pages/Progress.jsx';
@@ -26,6 +27,10 @@ function Page({ route }) {
       return <Body />;
     case 'family':
       return <FamilyPortrait />;
+    case 'grammar':
+      return <Grammar />;
+    case 'grammar-topic':
+      return <GrammarTopic id={route.topic} />;
     case 'images':
       return <Images />;
     case 'routine':

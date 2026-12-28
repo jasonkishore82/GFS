@@ -5,7 +5,7 @@ import { assessmentHref, homeHref, progressHref, routineHref, wordsHref } from '
 
 const NAV = [
   { id: 'learn', label: 'Learn', href: homeHref, Icon: PathIcon, match: ['learn'] },
-  { id: 'words', label: 'Words', href: wordsHref, Icon: CardsIcon, match: ['words', 'section', 'body'] },
+  { id: 'words', label: 'Words', href: wordsHref, Icon: CardsIcon, match: ['words', 'section', 'body', 'family', 'grammar', 'grammar-topic'] },
   { id: 'routine', label: 'Routine', href: routineHref, Icon: CalendarIcon, match: ['routine', 'day'] },
   { id: 'assessment', label: 'Assessment', href: assessmentHref, Icon: TestIcon, match: ['assessment'] },
   { id: 'progress', label: 'Progress', href: progressHref, Icon: ChartIcon, match: ['progress'] },

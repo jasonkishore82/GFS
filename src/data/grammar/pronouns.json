@@ -1,0 +1,164 @@
+{
+  "title": "Pronouns",
+  "order": 1,
+  "blurb": "I, you, he, she: words that stand for people.",
+  "cover": "pronoun-we",
+  "words": [
+    {
+      "en": "I",
+      "de": "ich",
+      "fr": "je",
+      "es": "yo",
+      "hi": "मैं",
+      "ko": "나",
+      "icon": "pronoun-i"
+    },
+    {
+      "en": "you (one friend)",
+      "de": "du",
+      "fr": "tu",
+      "es": "tú",
+      "hi": "तुम",
+      "ko": "너",
+      "icon": "pronoun-you"
+    },
+    {
+      "en": "he",
+      "de": "er",
+      "fr": "il",
+      "es": "él",
+      "hi": "वह",
+      "ko": "그",
+      "icon": "pronoun-he"
+    },
+    {
+      "en": "she",
+      "de": "sie",
+      "fr": "elle",
+      "es": "ella",
+      "hi": "वह",
+      "ko": "그녀",
+      "icon": "pronoun-she"
+    },
+    {
+      "en": "it",
+      "de": "es",
+      "fr": "il / elle",
+      "es": "ello",
+      "hi": "यह",
+      "ko": "그것",
+      "icon": "pronoun-it"
+    },
+    {
+      "en": "we",
+      "de": "wir",
+      "fr": "nous",
+      "es": "nosotros / nosotras",
+      "hi": "हम",
+      "ko": "우리",
+      "icon": "pronoun-we"
+    },
+    {
+      "en": "you (all of you)",
+      "de": "ihr",
+      "fr": "vous",
+      "es": "vosotros / vosotras",
+      "hi": "तुम लोग",
+      "ko": "너희",
+      "icon": "pronoun-you-plural"
+    },
+    {
+      "en": "they",
+      "de": "sie",
+      "fr": "ils / elles",
+      "es": "ellos / ellas",
+      "hi": "वे",
+      "ko": "그들",
+      "icon": "pronoun-they"
+    },
+    {
+      "en": "you (polite)",
+      "de": "Sie",
+      "fr": "vous",
+      "es": "usted",
+      "hi": "आप",
+      "ko": "당신",
+      "icon": "pronoun-you-polite"
+    },
+    {
+      "en": "me",
+      "de": "mich",
+      "fr": "me",
+      "es": "me",
+      "hi": "मुझे",
+      "ko": "나를",
+      "icon": "pronoun-me"
+    },
+    {
+      "en": "you (object, one friend)",
+      "de": "dich",
+      "fr": "te",
+      "es": "te",
+      "hi": "तुम्हें",
+      "ko": "너를",
+      "icon": "pronoun-you-object"
+    },
+    {
+      "en": "him",
+      "de": "ihn",
+      "fr": "le",
+      "es": "lo",
+      "hi": "उसे",
+      "ko": "그를",
+      "icon": "pronoun-him"
+    },
+    {
+      "en": "her",
+      "de": "sie",
+      "fr": "la",
+      "es": "la",
+      "hi": "उसे",
+      "ko": "그녀를",
+      "icon": "pronoun-her"
+    },
+    {
+      "en": "us",
+      "de": "uns",
+      "fr": "nous",
+      "es": "nos",
+      "hi": "हमें",
+      "ko": "우리를",
+      "icon": "pronoun-us"
+    },
+    {
+      "en": "them",
+      "de": "sie",
+      "fr": "les",
+      "es": "los / las",
+      "hi": "उन्हें",
+      "ko": "그들을",
+      "icon": "pronoun-them"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Subject pronouns",
+      "hint": "Who does it: I eat, she reads.",
+      "from": 0,
+      "to": 9
+    },
+    {
+      "title": "Object pronouns",
+      "hint": "Who it happens to: she sees me, I help him.",
+      "from": 9,
+      "to": 15
+    }
+  ],
+  "notes": {
+    "de": "sie can mean she, her or they; Sie with a capital S is the polite you. du is for one friend, ihr for several.",
+    "fr": "vous is both you (all of you) and the polite you. Object pronouns go before the verb: je te vois.",
+    "es": "Spanish often leaves the subject pronoun out, because the verb shows who it is: (yo) hablo.",
+    "hi": "वह means both he and she; आप is the polite you, तुम is for friends.",
+    "ko": "Koreans often leave pronouns out or use the person's name or title instead of 너 or 당신."
+  }
+}

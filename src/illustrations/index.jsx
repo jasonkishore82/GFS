@@ -33,8 +33,9 @@ import schoollife from './flat/schoollife.jsx';
 import collegelife from './flat/collegelife.jsx';
 import worklife from './flat/worklife.jsx';
 import romance from './flat/romance.jsx';
+import pronouns from './flat/pronouns.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9, ...workplaces, ...schoollife, ...collegelife, ...worklife, ...romance };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9, ...workplaces, ...schoollife, ...collegelife, ...worklife, ...romance, ...pronouns };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

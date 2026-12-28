@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 //   #/words/birds    one topic's word cards
 //   #/body           Parts of the body (a topic under Words)
 //   #/interactive/family  Family portrait (Interactive learning, under Words)
+//   #/grammar        Grammar topics (Interactive learning, under Words)
+//   #/grammar/pronouns  one grammar topic: its table and a short quiz
 //   #/images         Game assets: drawings for the interactive learning games (also /images/)
 //   #/routine        the days
 //   #/progress       Progress
@@ -35,6 +37,9 @@ function parse(hash) {
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
   if (/^\/interactive\/family\/?$/.test(path)) return { name: 'family' };
+  m = path.match(/^\/grammar\/([a-z-]+)\/?$/);
+  if (m) return { name: 'grammar-topic', topic: m[1] };
+  if (/^\/grammar\/?$/.test(path)) return { name: 'grammar' };
   if (/^\/images\/?$/.test(path)) return { name: 'images' };
   if (/^\/routine\/?$/.test(path)) return { name: 'routine' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
@@ -63,6 +68,8 @@ export const cardsHref = wordsHref;
 export const sectionHref = (id) => (id === 'body' ? '#/body' : `#/words/${id}`);
 export const bodyHref = '#/body';
 export const familyPortraitHref = '#/interactive/family';
+export const grammarHref = '#/grammar';
+export const grammarTopicHref = (id) => `#/grammar/${id}`;
 export const imagesHref = '#/images';
 export const routineHref = '#/routine';
 export const progressHref = '#/progress';

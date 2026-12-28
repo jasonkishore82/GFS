@@ -1,0 +1,113 @@
+{
+  "title": "Possessive adjectives",
+  "order": 2,
+  "blurb": "My, your, his, her: words that say whose it is.",
+  "cover": "possessive-my",
+  "words": [
+    {
+      "en": "my",
+      "de": "mein / meine",
+      "fr": "mon / ma / mes",
+      "es": "mi / mis",
+      "hi": "मेरा",
+      "ko": "나의",
+      "icon": "possessive-my"
+    },
+    {
+      "en": "your (one friend)",
+      "de": "dein / deine",
+      "fr": "ton / ta / tes",
+      "es": "tu / tus",
+      "hi": "तुम्हारा",
+      "ko": "너의",
+      "icon": "possessive-your"
+    },
+    {
+      "en": "his",
+      "de": "sein / seine",
+      "fr": "son / sa / ses",
+      "es": "su / sus",
+      "hi": "उसका",
+      "ko": "그의",
+      "icon": "possessive-his"
+    },
+    {
+      "en": "her",
+      "de": "ihr / ihre",
+      "fr": "son / sa / ses",
+      "es": "su / sus",
+      "hi": "उसका",
+      "ko": "그녀의",
+      "icon": "possessive-her"
+    },
+    {
+      "en": "its",
+      "de": "sein / seine",
+      "fr": "son / sa / ses",
+      "es": "su / sus",
+      "hi": "इसका",
+      "ko": "그것의",
+      "icon": "possessive-its"
+    },
+    {
+      "en": "our",
+      "de": "unser / unsere",
+      "fr": "notre / nos",
+      "es": "nuestro / nuestra",
+      "hi": "हमारा",
+      "ko": "우리의",
+      "icon": "possessive-our"
+    },
+    {
+      "en": "your (all of you)",
+      "de": "euer / eure",
+      "fr": "votre / vos",
+      "es": "vuestro / vuestra",
+      "hi": "तुम लोगों का",
+      "ko": "너희의",
+      "icon": "possessive-your-plural"
+    },
+    {
+      "en": "their",
+      "de": "ihr / ihre",
+      "fr": "leur / leurs",
+      "es": "su / sus",
+      "hi": "उनका",
+      "ko": "그들의",
+      "icon": "possessive-their"
+    },
+    {
+      "en": "your (polite)",
+      "de": "Ihr / Ihre",
+      "fr": "votre / vos",
+      "es": "su / sus",
+      "hi": "आपका",
+      "ko": "당신의",
+      "icon": "possessive-your-polite"
+    },
+    {
+      "en": "whose?",
+      "de": "wessen?",
+      "fr": "à qui ?",
+      "es": "¿de quién?",
+      "hi": "किसका?",
+      "ko": "누구의?",
+      "icon": "whose"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Whose is it?",
+      "hint": "The word goes before the thing: my bag, our house.",
+      "from": 0,
+      "to": 10
+    }
+  ],
+  "notes": {
+    "de": "Add -e for die words and plurals: mein Bruder, meine Schwester, meine Freunde.",
+    "fr": "The word matches the thing, not the owner: sa mère is his mother or her mother. Use mon before a vowel: mon amie.",
+    "es": "su can mean his, her, its, their or your (polite). Add -s for plurals: mis libros.",
+    "hi": "मेरा changes to मेरी or मेरे to match the thing owned: मेरी किताब, मेरे दोस्त.",
+    "ko": "나의 is often shortened to 내 and 너의 to 네: 내 가방."
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "title": "Work life",
+  "order": 33,
+  "blurb": "Jobs, meetings, colleagues and payday.",
+  "cover": "job",
+  "fromDays": [
+    "work"
+  ],
+  "words": [
+    {
+      "en": "job",
+      "de": "die Stelle",
+      "fr": "l'emploi (m)",
+      "es": "el empleo",
+      "hi": "नौकरी",
+      "ko": "직업",
+      "icon": "job"
+    },
+    {
+      "en": "colleague",
+      "de": "der Kollege / die Kollegin",
+      "fr": "le collègue / la collègue",
+      "es": "el compañero / la compañera de trabajo",
+      "hi": "सहकर्मी",
+      "ko": "동료",
+      "icon": "colleague"
+    },
+    {
+      "en": "boss",
+      "de": "der Chef / die Chefin",
+      "fr": "le patron / la patronne",
+      "es": "el jefe / la jefa",
+      "hi": "बॉस",
+      "ko": "상사",
+      "icon": "boss"
+    },
+    {
+      "en": "team",
+      "de": "das Team",
+      "fr": "l'équipe (f)",
+      "es": "el equipo",
+      "hi": "टीम",
+      "ko": "팀",
+      "icon": "team"
+    },
+    {
+      "en": "meeting",
+      "de": "die Besprechung",
+      "fr": "la réunion",
+      "es": "la reunión",
+      "hi": "बैठक",
+      "ko": "회의",
+      "icon": "meeting"
+    },
+    {
+      "en": "email",
+      "de": "die E-Mail",
+      "fr": "l'e-mail (m)",
+      "es": "el correo electrónico",
+      "hi": "ईमेल",
+      "ko": "이메일",
+      "icon": "email"
+    },
+    {
+      "en": "project",
+      "de": "das Projekt",
+      "fr": "le projet",
+      "es": "el proyecto",
+      "hi": "परियोजना",
+      "ko": "프로젝트",
+      "icon": "project"
+    },
+    {
+      "en": "deadline",
+      "de": "die Frist",
+      "fr": "la date limite",
+      "es": "la fecha límite",
+      "hi": "समय सीमा",
+      "ko": "마감일",
+      "icon": "deadline"
+    },
+    {
+      "en": "presentation",
+      "de": "die Präsentation",
+      "fr": "la présentation",
+      "es": "la presentación",
+      "hi": "प्रस्तुति",
+      "ko": "발표",
+      "icon": "presentation"
+    },
+    {
+      "en": "salary",
+      "de": "das Gehalt",
+      "fr": "le salaire",
+      "es": "el sueldo",
+      "hi": "वेतन",
+      "ko": "월급",
+      "icon": "salary"
+    },
+    {
+      "en": "contract",
+      "de": "der Vertrag",
+      "fr": "le contrat",
+      "es": "el contrato",
+      "hi": "अनुबंध",
+      "ko": "계약서",
+      "icon": "contract"
+    },
+    {
+      "en": "job interview",
+      "de": "das Vorstellungsgespräch",
+      "fr": "l'entretien d'embauche (m)",
+      "es": "la entrevista de trabajo",
+      "hi": "नौकरी का इंटरव्यू",
+      "ko": "면접",
+      "icon": "job-interview"
+    },
+    {
+      "en": "CV",
+      "de": "der Lebenslauf",
+      "fr": "le CV",
+      "es": "el currículum",
+      "hi": "बायोडाटा",
+      "ko": "이력서",
+      "icon": "cv"
+    },
+    {
+      "en": "promotion",
+      "de": "die Beförderung",
+      "fr": "la promotion",
+      "es": "el ascenso",
+      "hi": "पदोन्नति",
+      "ko": "승진",
+      "icon": "promotion"
+    },
+    {
+      "en": "lunch break",
+      "de": "die Mittagspause",
+      "fr": "la pause déjeuner",
+      "es": "la pausa para comer",
+      "hi": "लंच ब्रेक",
+      "ko": "점심시간",
+      "icon": "lunch-break"
+    },
+    {
+      "en": "business trip",
+      "de": "die Geschäftsreise",
+      "fr": "le voyage d'affaires",
+      "es": "el viaje de negocios",
+      "hi": "व्यापार यात्रा",
+      "ko": "출장",
+      "icon": "business-trip"
+    },
+    {
+      "en": "holiday",
+      "de": "der Urlaub",
+      "fr": "les vacances",
+      "es": "las vacaciones",
+      "hi": "छुट्टी",
+      "ko": "휴가",
+      "icon": "holiday"
+    },
+    {
+      "en": "overtime",
+      "de": "die Überstunden",
+      "fr": "les heures supplémentaires",
+      "es": "las horas extra",
+      "hi": "ओवरटाइम",
+      "ko": "초과 근무",
+      "icon": "overtime"
+    },
+    {
+      "en": "retirement",
+      "de": "der Ruhestand",
+      "fr": "la retraite",
+      "es": "la jubilación",
+      "hi": "सेवानिवृत्ति",
+      "ko": "은퇴",
+      "icon": "retirement"
+    },
+    {
+      "en": "to apply",
+      "de": "sich bewerben",
+      "fr": "postuler",
+      "es": "solicitar un empleo",
+      "hi": "आवेदन करना",
+      "ko": "지원하다",
+      "icon": "to-apply"
+    }
+  ]
+}

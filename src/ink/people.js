@@ -130,6 +130,19 @@ export const PEOPLE = {
   'feel-embarrassed': { hair: 'bob', top: 'stripes', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.light, topColor: '#f2736d', patternColor: '#ffffff', mood: 'embarrassed' },
   'feel-disappointed': { hair: 'crop', top: 'plain', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#8a8fa3', mood: 'disappointed' },
   'feel-sick': { hair: 'tuft', top: 'stripes', neck: 'crew', young: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: '#d9d9a8', topColor: '#b6a6ea', patternColor: '#ffffff', mood: 'sick' },
+
+  // School life, College life, Work life and Romance people.
+  pupil: { young: true, hair: 'bob', top: 'plain', neck: 'collar', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.light, topColor: '#262b63', innerColor: '#ffffff', badge: 'pupil' },
+  classmate: { young: true, hair: 'quiff', top: 'stripes', neck: 'crew', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.deep, topColor: '#f39a3c', patternColor: '#ffffff', mood: 'happy', badge: 'classmate' },
+  'head-teacher': { hair: 'parted', beard: 'moustache', glasses: true, glassesShape: 'square', wrinkles: 'some', top: 'plain', neck: 'collar', hairColor: '#8f898d', shineColor: '#c9c4c7', skinColor: SKIN.amber, topColor: '#7a2e3a', innerColor: '#ffffff', badge: 'head-teacher' },
+  professor: { hair: 'swept', beard: 'full', glasses: true, wrinkles: 'some', top: 'knit', neck: 'cardigan', hairColor: '#8f898d', shineColor: '#c9c4c7', beardColor: '#9a9599', skinColor: SKIN.deep, topColor: '#a0694f', patternColor: '#e8d2b8', innerColor: '#f1eeec', badge: 'professor' },
+  roommate: { hair: 'curls', freckles: true, top: 'stripes', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.amber, topColor: '#7fc6a4', patternColor: '#ffffff', mood: 'happy', badge: 'roommate' },
+  colleague: { hair: 'bob', top: 'pocket', neck: 'collar', lashes: true, nose: 'small', earrings: true, earringColor: '#f8c249', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.brown, topColor: '#7fc6a4', patternColor: '#5fa686', badge: 'colleague' },
+  boss: { hair: 'thinning', beard: 'moustache', glasses: true, glassesShape: 'square', wrinkles: 'some', boldBrows: true, top: 'plain', neck: 'collar', hairColor: '#6e6a70', shineColor: '#b3aeb2', beardColor: '#6e6a70', skinColor: SKIN.light, topColor: '#2f3550', innerColor: '#ffffff', badge: 'boss' },
+  boyfriend: { hair: 'swept', top: 'stripes', neck: 'crew', nose: 'small', hairColor: '#c8622e', shineColor: '#f2a66e', skinColor: SKIN.fair, topColor: '#4a90e2', patternColor: '#ffffff', mood: 'love', badge: 'boyfriend' },
+  girlfriend: { hair: 'curls', top: 'dots', neck: 'scoop', lashes: true, earrings: true, hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.amber, topColor: '#f5a7b8', patternColor: '#ffffff', mood: 'love', badge: 'girlfriend' },
+  bride: { hair: 'bun', top: 'plain', neck: 'scoop', lashes: true, earrings: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#f6f3ee', mood: 'happy', badge: 'bride' },
+  groom: { hair: 'crop', top: 'plain', neck: 'collar', nose: 'straight', hairColor: '#1d1a1f', shineColor: '#8a7d80', skinColor: SKIN.deep, topColor: '#2b2d3a', mood: 'happy', badge: 'groom' },
 };
 
 // The family on the Family portrait page, posed like a photograph: adults at the back,

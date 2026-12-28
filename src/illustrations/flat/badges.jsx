@@ -1,9 +1,13 @@
 import { K, P, C, E, R, L, B } from './kit.jsx';
+import { badges as schoolBadges } from './schoollife.jsx';
+import { badges as collegeBadges } from './collegelife.jsx';
+import { badges as workBadges } from './worklife.jsx';
+import { badges as romanceBadges } from './romance.jsx';
 
 // Small flat badges that sit on the corner of a profession's ink portrait, so the job reads
 // at a glance: a cross for the nurse, a chef's hat for the cook. Same 96 x 96 grid and
 // palette as the word drawings; drawn on a white disc.
-export default {
+const base = {
   doctor: (
     <>
       <B d="M30 22 V44 C30 58 52 58 52 44 V22" c={K.greyD} w={5} />
@@ -267,3 +271,6 @@ export default {
     </>
   ),
 };
+
+// Badges for the people words of the School life, College life, Work life and Romance sections.
+export default { ...base, ...schoolBadges, ...collegeBadges, ...workBadges, ...romanceBadges };

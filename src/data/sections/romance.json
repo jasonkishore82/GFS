@@ -1,0 +1,227 @@
+{
+  "title": "Romance",
+  "order": 34,
+  "blurb": "Love, dates and weddings.",
+  "cover": "heart",
+  "fromDays": [
+    "to love"
+  ],
+  "words": [
+    {
+      "en": "love",
+      "de": "die Liebe",
+      "fr": "l'amour (m)",
+      "es": "el amor",
+      "hi": "प्यार",
+      "ko": "사랑",
+      "icon": "love"
+    },
+    {
+      "en": "heart",
+      "de": "das Herz",
+      "fr": "le cœur",
+      "es": "el corazón",
+      "hi": "दिल",
+      "ko": "하트",
+      "icon": "heart"
+    },
+    {
+      "en": "boyfriend",
+      "de": "der feste Freund",
+      "fr": "le petit ami",
+      "es": "el novio",
+      "hi": "बॉयफ़्रेंड",
+      "ko": "남자 친구",
+      "icon": "boyfriend"
+    },
+    {
+      "en": "girlfriend",
+      "de": "die feste Freundin",
+      "fr": "la petite amie",
+      "es": "la novia",
+      "hi": "गर्लफ़्रेंड",
+      "ko": "여자 친구",
+      "icon": "girlfriend"
+    },
+    {
+      "en": "partner",
+      "de": "der Partner / die Partnerin",
+      "fr": "le partenaire / la partenaire",
+      "es": "el compañero / la compañera",
+      "hi": "साथी",
+      "ko": "동반자",
+      "icon": "partner"
+    },
+    {
+      "en": "date",
+      "de": "das Date",
+      "fr": "le rendez-vous",
+      "es": "la cita",
+      "hi": "डेट",
+      "ko": "데이트",
+      "icon": "date"
+    },
+    {
+      "en": "hug",
+      "de": "die Umarmung",
+      "fr": "le câlin",
+      "es": "el abrazo",
+      "hi": "आलिंगन",
+      "ko": "포옹",
+      "icon": "hug"
+    },
+    {
+      "en": "kiss",
+      "de": "der Kuss",
+      "fr": "le bisou",
+      "es": "el beso",
+      "hi": "चुंबन",
+      "ko": "뽀뽀",
+      "icon": "kiss"
+    },
+    {
+      "en": "bouquet",
+      "de": "der Blumenstrauß",
+      "fr": "le bouquet de fleurs",
+      "es": "el ramo de flores",
+      "hi": "गुलदस्ता",
+      "ko": "꽃다발",
+      "icon": "bouquet"
+    },
+    {
+      "en": "rose",
+      "de": "die Rose",
+      "fr": "la rose",
+      "es": "la rosa",
+      "hi": "गुलाब",
+      "ko": "장미",
+      "icon": "rose"
+    },
+    {
+      "en": "love letter",
+      "de": "der Liebesbrief",
+      "fr": "la lettre d'amour",
+      "es": "la carta de amor",
+      "hi": "प्रेम पत्र",
+      "ko": "연애편지",
+      "icon": "love-letter"
+    },
+    {
+      "en": "gift",
+      "de": "das Geschenk",
+      "fr": "le cadeau",
+      "es": "el regalo",
+      "hi": "तोहफ़ा",
+      "ko": "선물",
+      "icon": "gift"
+    },
+    {
+      "en": "ring",
+      "de": "der Ring",
+      "fr": "la bague",
+      "es": "el anillo",
+      "hi": "अंगूठी",
+      "ko": "반지",
+      "icon": "ring"
+    },
+    {
+      "en": "engagement",
+      "de": "die Verlobung",
+      "fr": "les fiançailles",
+      "es": "el compromiso",
+      "hi": "सगाई",
+      "ko": "약혼",
+      "icon": "engagement"
+    },
+    {
+      "en": "wedding",
+      "de": "die Hochzeit",
+      "fr": "le mariage",
+      "es": "la boda",
+      "hi": "शादी",
+      "ko": "결혼식",
+      "icon": "wedding"
+    },
+    {
+      "en": "bride",
+      "de": "die Braut",
+      "fr": "la mariée",
+      "es": "la novia",
+      "hi": "दुल्हन",
+      "ko": "신부",
+      "icon": "bride"
+    },
+    {
+      "en": "groom",
+      "de": "der Bräutigam",
+      "fr": "le marié",
+      "es": "el novio",
+      "hi": "दूल्हा",
+      "ko": "신랑",
+      "icon": "groom"
+    },
+    {
+      "en": "husband",
+      "de": "der Ehemann",
+      "fr": "le mari",
+      "es": "el esposo",
+      "hi": "पति",
+      "ko": "남편",
+      "icon": "husband"
+    },
+    {
+      "en": "wife",
+      "de": "die Ehefrau",
+      "fr": "la femme",
+      "es": "la esposa",
+      "hi": "पत्नी",
+      "ko": "아내",
+      "icon": "wife"
+    },
+    {
+      "en": "honeymoon",
+      "de": "die Flitterwochen",
+      "fr": "la lune de miel",
+      "es": "la luna de miel",
+      "hi": "हनीमून",
+      "ko": "신혼여행",
+      "icon": "honeymoon"
+    },
+    {
+      "en": "wedding anniversary",
+      "de": "der Hochzeitstag",
+      "fr": "l'anniversaire de mariage (m)",
+      "es": "el aniversario de boda",
+      "hi": "शादी की सालगिरह",
+      "ko": "결혼기념일",
+      "icon": "anniversary"
+    },
+    {
+      "en": "to fall in love",
+      "de": "sich verlieben",
+      "fr": "tomber amoureux",
+      "es": "enamorarse",
+      "hi": "प्यार हो जाना",
+      "ko": "사랑에 빠지다",
+      "icon": "to-fall-in-love"
+    },
+    {
+      "en": "to get married",
+      "de": "heiraten",
+      "fr": "se marier",
+      "es": "casarse",
+      "hi": "शादी करना",
+      "ko": "결혼하다",
+      "icon": "to-get-married"
+    },
+    {
+      "en": "Valentine's Day",
+      "de": "der Valentinstag",
+      "fr": "la Saint-Valentin",
+      "es": "el Día de San Valentín",
+      "hi": "वैलेंटाइन डे",
+      "ko": "밸런타인데이",
+      "icon": "valentines-day"
+    }
+  ]
+}

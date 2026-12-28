@@ -28,8 +28,13 @@ import tech2 from './flat/tech2.jsx';
 import flags2 from './flat/flags2.jsx';
 import adj2 from './flat/adj2.jsx';
 import days7to9 from './flat/days7to9.jsx';
+import workplaces from './flat/workplaces.jsx';
+import schoollife from './flat/schoollife.jsx';
+import collegelife from './flat/collegelife.jsx';
+import worklife from './flat/worklife.jsx';
+import romance from './flat/romance.jsx';
 
-const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9 };
+const drawings = { ...animals, ...day1, ...day2, ...day3, ...day4, ...day5, ...day6, ...extra, ...family2, ...topics1, ...topics2, ...topics3, ...topics4, ...topics5, ...colours2, ...more1, ...more2, ...more3, ...more4, ...more5, ...tech2, ...flags2, ...adj2, ...days7to9, ...workplaces, ...schoollife, ...collegelife, ...worklife, ...romance };
 
 export function getIllustration(id) {
   return drawings[id] ? { art: drawings[id], flat: true } : undefined;

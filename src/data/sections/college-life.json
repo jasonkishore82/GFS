@@ -1,0 +1,209 @@
+{
+  "title": "College life",
+  "order": 32,
+  "blurb": "University days, from lectures to graduation.",
+  "cover": "graduation",
+  "fromDays": [
+    "to learn"
+  ],
+  "words": [
+    {
+      "en": "university",
+      "de": "die Universität",
+      "fr": "l'université (f)",
+      "es": "la universidad",
+      "hi": "विश्वविद्यालय",
+      "ko": "대학교",
+      "icon": "university"
+    },
+    {
+      "en": "campus",
+      "de": "der Campus",
+      "fr": "le campus",
+      "es": "el campus",
+      "hi": "परिसर",
+      "ko": "캠퍼스",
+      "icon": "campus"
+    },
+    {
+      "en": "student",
+      "de": "der Student / die Studentin",
+      "fr": "l'étudiant / l'étudiante",
+      "es": "el estudiante / la estudiante",
+      "hi": "छात्र",
+      "ko": "학생",
+      "icon": "student"
+    },
+    {
+      "en": "professor",
+      "de": "der Professor / die Professorin",
+      "fr": "le professeur d'université / la professeure d'université",
+      "es": "el profesor universitario / la profesora universitaria",
+      "hi": "प्रोफ़ेसर",
+      "ko": "교수",
+      "icon": "professor"
+    },
+    {
+      "en": "roommate",
+      "de": "der Mitbewohner / die Mitbewohnerin",
+      "fr": "le colocataire / la colocataire",
+      "es": "el compañero de cuarto / la compañera de cuarto",
+      "hi": "रूममेट",
+      "ko": "룸메이트",
+      "icon": "roommate"
+    },
+    {
+      "en": "lecture hall",
+      "de": "der Hörsaal",
+      "fr": "l'amphithéâtre (m)",
+      "es": "el anfiteatro",
+      "hi": "व्याख्यान कक्ष",
+      "ko": "강의실",
+      "icon": "lecture-hall"
+    },
+    {
+      "en": "lecture",
+      "de": "die Vorlesung",
+      "fr": "le cours magistral",
+      "es": "la clase magistral",
+      "hi": "व्याख्यान",
+      "ko": "강의",
+      "icon": "lecture"
+    },
+    {
+      "en": "seminar",
+      "de": "das Seminar",
+      "fr": "le séminaire",
+      "es": "el seminario",
+      "hi": "संगोष्ठी",
+      "ko": "세미나",
+      "icon": "seminar"
+    },
+    {
+      "en": "library",
+      "de": "die Bibliothek",
+      "fr": "la bibliothèque",
+      "es": "la biblioteca",
+      "hi": "पुस्तकालय",
+      "ko": "도서관",
+      "icon": "library"
+    },
+    {
+      "en": "semester",
+      "de": "das Semester",
+      "fr": "le semestre",
+      "es": "el semestre",
+      "hi": "सेमेस्टर",
+      "ko": "학기",
+      "icon": "semester"
+    },
+    {
+      "en": "exam",
+      "de": "die Prüfung",
+      "fr": "l'examen (m)",
+      "es": "el examen",
+      "hi": "परीक्षा",
+      "ko": "시험",
+      "icon": "exam"
+    },
+    {
+      "en": "essay",
+      "de": "der Aufsatz",
+      "fr": "la dissertation",
+      "es": "el ensayo",
+      "hi": "निबंध",
+      "ko": "에세이",
+      "icon": "essay"
+    },
+    {
+      "en": "thesis",
+      "de": "die Abschlussarbeit",
+      "fr": "le mémoire",
+      "es": "la tesis",
+      "hi": "शोध प्रबंध",
+      "ko": "논문",
+      "icon": "thesis"
+    },
+    {
+      "en": "research",
+      "de": "die Forschung",
+      "fr": "la recherche",
+      "es": "la investigación",
+      "hi": "शोध",
+      "ko": "연구",
+      "icon": "research"
+    },
+    {
+      "en": "degree",
+      "de": "der Studienabschluss",
+      "fr": "le diplôme",
+      "es": "el título",
+      "hi": "डिग्री",
+      "ko": "학위",
+      "icon": "degree"
+    },
+    {
+      "en": "hall of residence",
+      "de": "das Studentenwohnheim",
+      "fr": "la résidence universitaire",
+      "es": "la residencia de estudiantes",
+      "hi": "छात्रावास",
+      "ko": "기숙사",
+      "icon": "hall-of-residence"
+    },
+    {
+      "en": "canteen",
+      "de": "die Mensa",
+      "fr": "le restaurant universitaire",
+      "es": "el comedor universitario",
+      "hi": "कैंटीन",
+      "ko": "학생 식당",
+      "icon": "canteen"
+    },
+    {
+      "en": "student card",
+      "de": "der Studentenausweis",
+      "fr": "la carte d'étudiant",
+      "es": "el carné de estudiante",
+      "hi": "छात्र पहचान पत्र",
+      "ko": "학생증",
+      "icon": "student-card"
+    },
+    {
+      "en": "scholarship",
+      "de": "das Stipendium",
+      "fr": "la bourse",
+      "es": "la beca",
+      "hi": "छात्रवृत्ति",
+      "ko": "장학금",
+      "icon": "scholarship"
+    },
+    {
+      "en": "tuition fees",
+      "de": "die Studiengebühren",
+      "fr": "les frais de scolarité",
+      "es": "la matrícula",
+      "hi": "शिक्षा शुल्क",
+      "ko": "등록금",
+      "icon": "tuition-fees"
+    },
+    {
+      "en": "internship",
+      "de": "das Praktikum",
+      "fr": "le stage",
+      "es": "las prácticas",
+      "hi": "इंटर्नशिप",
+      "ko": "인턴십",
+      "icon": "internship"
+    },
+    {
+      "en": "graduation",
+      "de": "die Abschlussfeier",
+      "fr": "la remise des diplômes",
+      "es": "la graduación",
+      "hi": "दीक्षांत समारोह",
+      "ko": "졸업식",
+      "icon": "graduation"
+    }
+  ]
+}

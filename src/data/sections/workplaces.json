@@ -1,0 +1,185 @@
+{
+  "title": "Places of work",
+  "order": 30,
+  "blurb": "Where people go to work, from office to farm.",
+  "cover": "office",
+  "fromDays": [
+    "school",
+    "shop",
+    "hotel",
+    "airport"
+  ],
+  "words": [
+    {
+      "en": "office",
+      "de": "das Büro",
+      "fr": "le bureau",
+      "es": "la oficina",
+      "hi": "दफ़्तर",
+      "ko": "사무실",
+      "icon": "office"
+    },
+    {
+      "en": "farm",
+      "de": "der Bauernhof",
+      "fr": "la ferme",
+      "es": "la granja",
+      "hi": "खेत",
+      "ko": "농장",
+      "icon": "farm"
+    },
+    {
+      "en": "factory",
+      "de": "die Fabrik",
+      "fr": "l'usine (f)",
+      "es": "la fábrica",
+      "hi": "कारख़ाना",
+      "ko": "공장",
+      "icon": "factory"
+    },
+    {
+      "en": "hospital",
+      "de": "das Krankenhaus",
+      "fr": "l'hôpital (m)",
+      "es": "el hospital",
+      "hi": "अस्पताल",
+      "ko": "병원",
+      "icon": "hospital"
+    },
+    {
+      "en": "laboratory",
+      "de": "das Labor",
+      "fr": "le laboratoire",
+      "es": "el laboratorio",
+      "hi": "प्रयोगशाला",
+      "ko": "실험실",
+      "icon": "laboratory"
+    },
+    {
+      "en": "building site",
+      "de": "die Baustelle",
+      "fr": "le chantier",
+      "es": "la obra",
+      "hi": "निर्माण स्थल",
+      "ko": "공사 현장",
+      "icon": "building-site"
+    },
+    {
+      "en": "bank",
+      "de": "die Bank",
+      "fr": "la banque",
+      "es": "el banco",
+      "hi": "बैंक",
+      "ko": "은행",
+      "icon": "bank"
+    },
+    {
+      "en": "warehouse",
+      "de": "das Lager",
+      "fr": "l'entrepôt (m)",
+      "es": "el almacén",
+      "hi": "गोदाम",
+      "ko": "창고",
+      "icon": "warehouse"
+    },
+    {
+      "en": "restaurant",
+      "de": "das Restaurant",
+      "fr": "le restaurant",
+      "es": "el restaurante",
+      "hi": "रेस्टोरेंट",
+      "ko": "식당",
+      "icon": "restaurant"
+    },
+    {
+      "en": "fire station",
+      "de": "die Feuerwache",
+      "fr": "la caserne de pompiers",
+      "es": "el parque de bomberos",
+      "hi": "फ़ायर स्टेशन",
+      "ko": "소방서",
+      "icon": "fire-station"
+    },
+    {
+      "en": "police station",
+      "de": "die Polizeiwache",
+      "fr": "le commissariat",
+      "es": "la comisaría",
+      "hi": "थाना",
+      "ko": "경찰서",
+      "icon": "police-station"
+    },
+    {
+      "en": "court",
+      "de": "das Gericht",
+      "fr": "le tribunal",
+      "es": "el tribunal",
+      "hi": "अदालत",
+      "ko": "법원",
+      "icon": "court"
+    },
+    {
+      "en": "post office",
+      "de": "die Post",
+      "fr": "la poste",
+      "es": "la oficina de correos",
+      "hi": "डाकघर",
+      "ko": "우체국",
+      "icon": "post-office"
+    },
+    {
+      "en": "garage",
+      "de": "die Autowerkstatt",
+      "fr": "le garage",
+      "es": "el taller",
+      "hi": "गैराज",
+      "ko": "정비소",
+      "icon": "garage"
+    },
+    {
+      "en": "bakery",
+      "de": "die Bäckerei",
+      "fr": "la boulangerie",
+      "es": "la panadería",
+      "hi": "बेकरी",
+      "ko": "빵집",
+      "icon": "bakery"
+    },
+    {
+      "en": "studio",
+      "de": "das Studio",
+      "fr": "le studio",
+      "es": "el estudio",
+      "hi": "स्टूडियो",
+      "ko": "스튜디오",
+      "icon": "studio"
+    },
+    {
+      "en": "pharmacy",
+      "de": "die Apotheke",
+      "fr": "la pharmacie",
+      "es": "la farmacia",
+      "hi": "दवाख़ाना",
+      "ko": "약국",
+      "icon": "pharmacy"
+    },
+    {
+      "en": "hair salon",
+      "de": "der Friseursalon",
+      "fr": "le salon de coiffure",
+      "es": "la peluquería",
+      "hi": "सैलून",
+      "ko": "미용실",
+      "icon": "hair-salon"
+    },
+    {
+      "en": "port",
+      "de": "der Hafen",
+      "fr": "le port",
+      "es": "el puerto",
+      "hi": "बंदरगाह",
+      "ko": "항구",
+      "icon": "port"
+    }
+  ]
+}

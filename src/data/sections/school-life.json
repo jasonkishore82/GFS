@@ -1,0 +1,202 @@
+{
+  "title": "School life",
+  "order": 31,
+  "blurb": "A day at school, from lessons to homework.",
+  "cover": "classroom",
+  "fromDays": [
+    "school",
+    "teacher",
+    "to learn"
+  ],
+  "words": [
+    {
+      "en": "pupil",
+      "de": "der Schüler / die Schülerin",
+      "fr": "l'élève (m/f)",
+      "es": "el alumno / la alumna",
+      "hi": "छात्र",
+      "ko": "학생",
+      "icon": "pupil"
+    },
+    {
+      "en": "classmate",
+      "de": "der Mitschüler / die Mitschülerin",
+      "fr": "le camarade de classe / la camarade de classe",
+      "es": "el compañero de clase / la compañera de clase",
+      "hi": "सहपाठी",
+      "ko": "반 친구",
+      "icon": "classmate"
+    },
+    {
+      "en": "head teacher",
+      "de": "der Schulleiter / die Schulleiterin",
+      "fr": "le directeur / la directrice",
+      "es": "el director / la directora",
+      "hi": "प्रधानाचार्य",
+      "ko": "교장 선생님",
+      "icon": "head-teacher"
+    },
+    {
+      "en": "classroom",
+      "de": "das Klassenzimmer",
+      "fr": "la salle de classe",
+      "es": "el aula",
+      "hi": "कक्षा",
+      "ko": "교실",
+      "icon": "classroom"
+    },
+    {
+      "en": "playground",
+      "de": "der Schulhof",
+      "fr": "la cour de récréation",
+      "es": "el patio",
+      "hi": "खेल का मैदान",
+      "ko": "운동장",
+      "icon": "playground"
+    },
+    {
+      "en": "lesson",
+      "de": "die Unterrichtsstunde",
+      "fr": "le cours",
+      "es": "la clase",
+      "hi": "पाठ",
+      "ko": "수업",
+      "icon": "lesson"
+    },
+    {
+      "en": "subject",
+      "de": "das Schulfach",
+      "fr": "la matière",
+      "es": "la asignatura",
+      "hi": "विषय",
+      "ko": "과목",
+      "icon": "subject"
+    },
+    {
+      "en": "homework",
+      "de": "die Hausaufgaben",
+      "fr": "les devoirs",
+      "es": "los deberes",
+      "hi": "गृहकार्य",
+      "ko": "숙제",
+      "icon": "homework"
+    },
+    {
+      "en": "test",
+      "de": "die Klassenarbeit",
+      "fr": "le contrôle",
+      "es": "la prueba",
+      "hi": "टेस्ट",
+      "ko": "시험",
+      "icon": "test"
+    },
+    {
+      "en": "mark",
+      "de": "die Note",
+      "fr": "la note",
+      "es": "la nota",
+      "hi": "अंक",
+      "ko": "점수",
+      "icon": "mark"
+    },
+    {
+      "en": "timetable",
+      "de": "der Stundenplan",
+      "fr": "l'emploi du temps (m)",
+      "es": "el horario",
+      "hi": "समय सारणी",
+      "ko": "시간표",
+      "icon": "timetable"
+    },
+    {
+      "en": "break",
+      "de": "die Pause",
+      "fr": "la récréation",
+      "es": "el recreo",
+      "hi": "अवकाश",
+      "ko": "쉬는 시간",
+      "icon": "break"
+    },
+    {
+      "en": "school uniform",
+      "de": "die Schuluniform",
+      "fr": "l'uniforme scolaire (m)",
+      "es": "el uniforme escolar",
+      "hi": "स्कूल की वर्दी",
+      "ko": "교복",
+      "icon": "school-uniform"
+    },
+    {
+      "en": "school bag",
+      "de": "der Schulranzen",
+      "fr": "le cartable",
+      "es": "la mochila",
+      "hi": "बस्ता",
+      "ko": "책가방",
+      "icon": "school-bag"
+    },
+    {
+      "en": "blackboard",
+      "de": "die Tafel",
+      "fr": "le tableau noir",
+      "es": "la pizarra",
+      "hi": "ब्लैकबोर्ड",
+      "ko": "칠판",
+      "icon": "blackboard"
+    },
+    {
+      "en": "school bus",
+      "de": "der Schulbus",
+      "fr": "le bus scolaire",
+      "es": "el autobús escolar",
+      "hi": "स्कूल बस",
+      "ko": "스쿨버스",
+      "icon": "school-bus"
+    },
+    {
+      "en": "maths",
+      "de": "die Mathematik",
+      "fr": "les mathématiques",
+      "es": "las matemáticas",
+      "hi": "गणित",
+      "ko": "수학",
+      "icon": "maths"
+    },
+    {
+      "en": "science",
+      "de": "die Naturwissenschaften",
+      "fr": "les sciences",
+      "es": "las ciencias",
+      "hi": "विज्ञान",
+      "ko": "과학",
+      "icon": "science"
+    },
+    {
+      "en": "history",
+      "de": "die Geschichte",
+      "fr": "l'histoire (f)",
+      "es": "la historia",
+      "hi": "इतिहास",
+      "ko": "역사",
+      "icon": "history"
+    },
+    {
+      "en": "art",
+      "de": "die Kunst",
+      "fr": "les arts plastiques",
+      "es": "la educación plástica",
+      "hi": "कला",
+      "ko": "미술",
+      "icon": "art"
+    },
+    {
+      "en": "PE",
+      "de": "der Sportunterricht",
+      "fr": "l'éducation physique (f)",
+      "es": "la educación física",
+      "hi": "शारीरिक शिक्षा",
+      "ko": "체육",
+      "icon": "pe"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "day": 8,
+  "date": "2026-12-27",
+  "words": [
+    { "en": "river", "de": "der Fluss", "fr": "la rivière", "es": "el río", "hi": "नदी", "ko": "강", "icon": "river" },
+    { "en": "mountain", "de": "der Berg", "fr": "la montagne", "es": "la montaña", "hi": "पहाड़", "ko": "산", "icon": "mountain" },
+    { "en": "cheap", "de": "billig", "fr": "bon marché", "es": "barato", "hi": "सस्ता", "ko": "싸다", "icon": "cheap" },
+    { "en": "expensive", "de": "teuer", "fr": "cher", "es": "caro", "hi": "महँगा", "ko": "비싸다", "icon": "expensive" },
+    { "en": "to sing", "de": "singen", "fr": "chanter", "es": "cantar", "hi": "गाना गाना", "ko": "노래하다", "icon": "to-sing" },
+    { "en": "sea", "de": "das Meer", "fr": "la mer", "es": "el mar", "hi": "समुद्र", "ko": "바다", "icon": "sea" },
+    { "en": "beach", "de": "der Strand", "fr": "la plage", "es": "la playa", "hi": "समुद्र तट", "ko": "해변", "icon": "beach" },
+    { "en": "to dance", "de": "tanzen", "fr": "danser", "es": "bailar", "hi": "नाचना", "ko": "춤추다", "icon": "to-dance" },
+    { "en": "hungry", "de": "hungrig", "fr": "affamé", "es": "hambriento", "hi": "भूखा", "ko": "배고프다", "icon": "hungry" },
+    { "en": "thirsty", "de": "durstig", "fr": "assoiffé", "es": "sediento", "hi": "प्यासा", "ko": "목마르다", "icon": "thirsty" },
+    { "en": "to close", "de": "schließen", "fr": "fermer", "es": "cerrar", "hi": "बंद करना", "ko": "닫다", "icon": "to-close" },
+    { "en": "forest", "de": "der Wald", "fr": "la forêt", "es": "el bosque", "hi": "जंगल", "ko": "숲", "icon": "forest" },
+    { "en": "sky", "de": "der Himmel", "fr": "le ciel", "es": "el cielo", "hi": "आसमान", "ko": "하늘", "icon": "sky" },
+    { "en": "easy", "de": "einfach", "fr": "facile", "es": "fácil", "hi": "आसान", "ko": "쉽다", "icon": "easy" },
+    { "en": "difficult", "de": "schwierig", "fr": "difficile", "es": "difícil", "hi": "कठिन", "ko": "어렵다", "icon": "difficult" },
+    { "en": "cloud", "de": "die Wolke", "fr": "le nuage", "es": "la nube", "hi": "बादल", "ko": "구름", "icon": "cloud" },
+    { "en": "wind", "de": "der Wind", "fr": "le vent", "es": "el viento", "hi": "हवा", "ko": "바람", "icon": "wind" },
+    { "en": "to laugh", "de": "lachen", "fr": "rire", "es": "reír", "hi": "हँसना", "ko": "웃다", "icon": "to-laugh" },
+    { "en": "strong", "de": "stark", "fr": "fort", "es": "fuerte", "hi": "मज़बूत", "ko": "강하다", "icon": "strong" },
+    { "en": "island", "de": "die Insel", "fr": "l'île (f)", "es": "la isla", "hi": "द्वीप", "ko": "섬", "icon": "island" }
+  ],
+  "numbers": [
+    { "value": 71, "roman": "LXXI", "en": "seventy-one", "de": "einundsiebzig", "fr": "soixante et onze", "es": "setenta y uno", "hi": "इकहत्तर", "ko": "칠십일" },
+    { "value": 72, "roman": "LXXII", "en": "seventy-two", "de": "zweiundsiebzig", "fr": "soixante-douze", "es": "setenta y dos", "hi": "बहत्तर", "ko": "칠십이" },
+    { "value": 73, "roman": "LXXIII", "en": "seventy-three", "de": "dreiundsiebzig", "fr": "soixante-treize", "es": "setenta y tres", "hi": "तिहत्तर", "ko": "칠십삼" },
+    { "value": 74, "roman": "LXXIV", "en": "seventy-four", "de": "vierundsiebzig", "fr": "soixante-quatorze", "es": "setenta y cuatro", "hi": "चौहत्तर", "ko": "칠십사" },
+    { "value": 75, "roman": "LXXV", "en": "seventy-five", "de": "fünfundsiebzig", "fr": "soixante-quinze", "es": "setenta y cinco", "hi": "पचहत्तर", "ko": "칠십오" },
+    { "value": 76, "roman": "LXXVI", "en": "seventy-six", "de": "sechsundsiebzig", "fr": "soixante-seize", "es": "setenta y seis", "hi": "छिहत्तर", "ko": "칠십육" },
+    { "value": 77, "roman": "LXXVII", "en": "seventy-seven", "de": "siebenundsiebzig", "fr": "soixante-dix-sept", "es": "setenta y siete", "hi": "सतहत्तर", "ko": "칠십칠" },
+    { "value": 78, "roman": "LXXVIII", "en": "seventy-eight", "de": "achtundsiebzig", "fr": "soixante-dix-huit", "es": "setenta y ocho", "hi": "अठहत्तर", "ko": "칠십팔" },
+    { "value": 79, "roman": "LXXIX", "en": "seventy-nine", "de": "neunundsiebzig", "fr": "soixante-dix-neuf", "es": "setenta y nueve", "hi": "उन्यासी", "ko": "칠십구" },
+    { "value": 80, "roman": "LXXX", "en": "eighty", "de": "achtzig", "fr": "quatre-vingts", "es": "ochenta", "hi": "अस्सी", "ko": "팔십" }
+  ]
+}

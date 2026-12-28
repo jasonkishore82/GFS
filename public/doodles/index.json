@@ -659,5 +659,17 @@
   "open",
   "closed",
   "safe",
-  "dangerous"
+  "dangerous",
+  "room",
+  "to-find",
+  "garden",
+  "lunch",
+  "dinner",
+  "to-drive",
+  "to-close",
+  "to-laugh",
+  "question",
+  "answer",
+  "to-think",
+  "to-learn"
 ]

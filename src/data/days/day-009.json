@@ -1,0 +1,13 @@
+{
+  "day": 9,
+  "date": "2026-12-28",
+  "words": [
+    { "en": "question", "de": "die Frage", "fr": "la question", "es": "la pregunta", "hi": "सवाल", "ko": "질문", "icon": "question" },
+    { "en": "answer", "de": "die Antwort", "fr": "la réponse", "es": "la respuesta", "hi": "जवाब", "ko": "대답", "icon": "answer" },
+    { "en": "to think", "de": "denken", "fr": "penser", "es": "pensar", "hi": "सोचना", "ko": "생각하다", "icon": "to-think" },
+    { "en": "clean", "de": "sauber", "fr": "propre", "es": "limpio", "hi": "साफ़", "ko": "깨끗하다", "icon": "clean" },
+    { "en": "dirty", "de": "schmutzig", "fr": "sale", "es": "sucio", "hi": "गंदा", "ko": "더럽다", "icon": "dirty" }
+  ],
+  "numbers": [
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "day": 7,
+  "date": "2026-12-26",
+  "words": [
+    { "en": "room", "de": "das Zimmer", "fr": "la chambre", "es": "la habitación", "hi": "कमरा", "ko": "방", "icon": "room" },
+    { "en": "to find", "de": "finden", "fr": "trouver", "es": "encontrar", "hi": "ढूँढना", "ko": "찾다", "icon": "to-find" },
+    { "en": "beautiful", "de": "schön", "fr": "beau", "es": "hermoso", "hi": "सुंदर", "ko": "아름답다", "icon": "beautiful" },
+    { "en": "garden", "de": "der Garten", "fr": "le jardin", "es": "el jardín", "hi": "बगीचा", "ko": "정원", "icon": "garden" },
+    { "en": "to wait", "de": "warten", "fr": "attendre", "es": "esperar", "hi": "इंतज़ार करना", "ko": "기다리다", "icon": "to-wait" },
+    { "en": "breakfast", "de": "das Frühstück", "fr": "le petit-déjeuner", "es": "el desayuno", "hi": "नाश्ता", "ko": "아침 식사", "icon": "to-have-breakfast" },
+    { "en": "to cook", "de": "kochen", "fr": "cuisiner", "es": "cocinar", "hi": "खाना पकाना", "ko": "요리하다", "icon": "to-cook" },
+    { "en": "to learn", "de": "lernen", "fr": "apprendre", "es": "aprender", "hi": "सीखना", "ko": "배우다", "icon": "to-learn" },
+    { "en": "fast", "de": "schnell", "fr": "rapide", "es": "rápido", "hi": "तेज़", "ko": "빠르다", "icon": "fast" },
+    { "en": "shirt", "de": "das Hemd", "fr": "la chemise", "es": "la camisa", "hi": "कमीज़", "ko": "셔츠", "icon": "shirt" },
+    { "en": "lunch", "de": "das Mittagessen", "fr": "le déjeuner", "es": "el almuerzo", "hi": "दोपहर का खाना", "ko": "점심", "icon": "lunch" },
+    { "en": "dinner", "de": "das Abendessen", "fr": "le dîner", "es": "la cena", "hi": "रात का खाना", "ko": "저녁 식사", "icon": "dinner" },
+    { "en": "to drive", "de": "fahren", "fr": "conduire", "es": "conducir", "hi": "गाड़ी चलाना", "ko": "운전하다", "icon": "to-drive" },
+    { "en": "slow", "de": "langsam", "fr": "lent", "es": "lento", "hi": "धीमा", "ko": "느리다", "icon": "slow" },
+    { "en": "shoe", "de": "der Schuh", "fr": "la chaussure", "es": "el zapato", "hi": "जूता", "ko": "신발", "icon": "shoes" },
+    { "en": "to play", "de": "spielen", "fr": "jouer", "es": "jugar", "hi": "खेलना", "ko": "놀다", "icon": "to-play" },
+    { "en": "dress", "de": "das Kleid", "fr": "la robe", "es": "el vestido", "hi": "पोशाक", "ko": "원피스", "icon": "dress" },
+    { "en": "rice", "de": "der Reis", "fr": "le riz", "es": "el arroz", "hi": "चावल", "ko": "밥", "icon": "rice" },
+    { "en": "tired", "de": "müde", "fr": "fatigué", "es": "cansado", "hi": "थका हुआ", "ko": "피곤하다", "icon": "feel-tired" },
+    { "en": "to swim", "de": "schwimmen", "fr": "nager", "es": "nadar", "hi": "तैरना", "ko": "수영하다", "icon": "to-swim" }
+  ],
+  "numbers": [
+    { "value": 61, "roman": "LXI", "en": "sixty-one", "de": "einundsechzig", "fr": "soixante et un", "es": "sesenta y uno", "hi": "इकसठ", "ko": "육십일" },
+    { "value": 62, "roman": "LXII", "en": "sixty-two", "de": "zweiundsechzig", "fr": "soixante-deux", "es": "sesenta y dos", "hi": "बासठ", "ko": "육십이" },
+    { "value": 63, "roman": "LXIII", "en": "sixty-three", "de": "dreiundsechzig", "fr": "soixante-trois", "es": "sesenta y tres", "hi": "तिरसठ", "ko": "육십삼" },
+    { "value": 64, "roman": "LXIV", "en": "sixty-four", "de": "vierundsechzig", "fr": "soixante-quatre", "es": "sesenta y cuatro", "hi": "चौंसठ", "ko": "육십사" },
+    { "value": 65, "roman": "LXV", "en": "sixty-five", "de": "fünfundsechzig", "fr": "soixante-cinq", "es": "sesenta y cinco", "hi": "पैंसठ", "ko": "육십오" },
+    { "value": 66, "roman": "LXVI", "en": "sixty-six", "de": "sechsundsechzig", "fr": "soixante-six", "es": "sesenta y seis", "hi": "छियासठ", "ko": "육십육" },
+    { "value": 67, "roman": "LXVII", "en": "sixty-seven", "de": "siebenundsechzig", "fr": "soixante-sept", "es": "sesenta y siete", "hi": "सड़सठ", "ko": "육십칠" },
+    { "value": 68, "roman": "LXVIII", "en": "sixty-eight", "de": "achtundsechzig", "fr": "soixante-huit", "es": "sesenta y ocho", "hi": "अड़सठ", "ko": "육십팔" },
+    { "value": 69, "roman": "LXIX", "en": "sixty-nine", "de": "neunundsechzig", "fr": "soixante-neuf", "es": "sesenta y nueve", "hi": "उनहत्तर", "ko": "육십구" },
+    { "value": 70, "roman": "LXX", "en": "seventy", "de": "siebzig", "fr": "soixante-dix", "es": "setenta", "hi": "सत्तर", "ko": "칠십" }
+  ]
+}

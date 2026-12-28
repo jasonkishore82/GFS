@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LANGUAGES } from '../lib/languages.js';
+import { SHOWN_LANGUAGES as LANGUAGES } from '../lib/languages.js';
 import { speak, speechSupported } from '../lib/speech.js';
 import { SpeakerIcon } from './Icons.jsx';
 

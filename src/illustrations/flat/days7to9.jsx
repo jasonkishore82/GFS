@@ -196,4 +196,35 @@ export default {
       </g>
     </>
   ),
+  'to-understand': (
+    <>
+      <Bust x={48} y={60} s={0.75} hair={K.navy} shirt={K.sage} />
+      <g className="a-pulse">
+        <C f={K.mustard} x={48} y={20} r={11} />
+        <R f={K.greyD} x="43" y="30" w="10" h="7" r="2" />
+        <R f={K.navy} x="44" y="37" w="8" h="2.5" r="1" />
+        <P f={K.white} o={0.6} d="M42 16 C43 12 46 11 48 11 C45 13 44 15 44 19 Z" />
+      </g>
+      <g className="a-twinkle">
+        <B c={K.mustardD} w={3} d="M28 10 L33 13 M68 10 L63 13 M24 22 H30 M72 22 H66 M28 33 L33 30 M68 33 L63 30" />
+      </g>
+    </>
+  ),
+  kind: (
+    <>
+      <Shadow y={90} rx={30} />
+      <g className="a-bob">
+        <P f={K.coral} d="M48 54 C32 44 24 34 28 25 C32 16 44 16 48 27 C52 16 64 16 68 25 C72 34 64 44 48 54 Z" />
+        <P f={K.white} o={0.5} d="M34 26 C36 21 40 20 42 23 C38 23 37 25 36 29 Z" />
+      </g>
+      <R f={K.purple} x="8" y="58" w="14" h="12" r="3" />
+      <R f={K.purple} x="74" y="58" w="14" h="12" r="3" />
+      <P f={K.skin} d="M18 62 C18 80 32 88 48 88 C64 88 78 80 78 62 C70 68 58 70 48 70 C38 70 26 68 18 62 Z" />
+      <B c={K.skinD} w={2} d="M48 72 V86 M28 74 C30 78 33 80 36 81 M68 74 C66 78 63 80 60 81" />
+      <g className="a-twinkle">
+        <P f={K.mustard} d="M80 12 L81.5 16 L85 17 L81.5 18 L80 22 L78.5 18 L75 17 L78.5 16 Z" />
+        <P f={K.mustardD} d="M14 34 L15 37 L18 38 L15 39 L14 42 L13 39 L10 38 L13 37 Z" />
+      </g>
+    </>
+  ),
 };

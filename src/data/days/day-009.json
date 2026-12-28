@@ -6,8 +6,23 @@
     { "en": "answer", "de": "die Antwort", "fr": "la réponse", "es": "la respuesta", "hi": "जवाब", "ko": "대답", "icon": "answer" },
     { "en": "to think", "de": "denken", "fr": "penser", "es": "pensar", "hi": "सोचना", "ko": "생각하다", "icon": "to-think" },
     { "en": "clean", "de": "sauber", "fr": "propre", "es": "limpio", "hi": "साफ़", "ko": "깨끗하다", "icon": "clean" },
-    { "en": "dirty", "de": "schmutzig", "fr": "sale", "es": "sucio", "hi": "गंदा", "ko": "더럽다", "icon": "dirty" }
+    { "en": "dirty", "de": "schmutzig", "fr": "sale", "es": "sucio", "hi": "गंदा", "ko": "더럽다", "icon": "dirty" },
+    { "en": "to walk", "de": "zu Fuß gehen", "fr": "marcher", "es": "caminar", "hi": "चलना", "ko": "걷다", "icon": "to-walk" },
+    { "en": "orange", "de": "orange", "fr": "orange", "es": "naranja", "hi": "नारंगी", "ko": "주황색", "icon": "orange" },
+    { "en": "grandmother", "de": "die Großmutter", "fr": "la grand-mère", "es": "la abuela", "hi": "दादी", "ko": "할머니", "icon": "grandmother" },
+    { "en": "to understand", "de": "verstehen", "fr": "comprendre", "es": "entender", "hi": "समझना", "ko": "이해하다", "icon": "to-understand" },
+    { "en": "kind", "de": "freundlich", "fr": "gentil", "es": "amable", "hi": "दयालु", "ko": "친절하다", "icon": "kind" }
   ],
   "numbers": [
+    { "value": 81, "roman": "LXXXI", "en": "eighty-one", "de": "einundachtzig", "fr": "quatre-vingt-un", "es": "ochenta y uno", "hi": "इक्यासी", "ko": "팔십일" },
+    { "value": 82, "roman": "LXXXII", "en": "eighty-two", "de": "zweiundachtzig", "fr": "quatre-vingt-deux", "es": "ochenta y dos", "hi": "बयासी", "ko": "팔십이" },
+    { "value": 83, "roman": "LXXXIII", "en": "eighty-three", "de": "dreiundachtzig", "fr": "quatre-vingt-trois", "es": "ochenta y tres", "hi": "तिरासी", "ko": "팔십삼" },
+    { "value": 84, "roman": "LXXXIV", "en": "eighty-four", "de": "vierundachtzig", "fr": "quatre-vingt-quatre", "es": "ochenta y cuatro", "hi": "चौरासी", "ko": "팔십사" },
+    { "value": 85, "roman": "LXXXV", "en": "eighty-five", "de": "fünfundachtzig", "fr": "quatre-vingt-cinq", "es": "ochenta y cinco", "hi": "पचासी", "ko": "팔십오" },
+    { "value": 86, "roman": "LXXXVI", "en": "eighty-six", "de": "sechsundachtzig", "fr": "quatre-vingt-six", "es": "ochenta y seis", "hi": "छियासी", "ko": "팔십육" },
+    { "value": 87, "roman": "LXXXVII", "en": "eighty-seven", "de": "siebenundachtzig", "fr": "quatre-vingt-sept", "es": "ochenta y siete", "hi": "सत्तासी", "ko": "팔십칠" },
+    { "value": 88, "roman": "LXXXVIII", "en": "eighty-eight", "de": "achtundachtzig", "fr": "quatre-vingt-huit", "es": "ochenta y ocho", "hi": "अट्ठासी", "ko": "팔십팔" },
+    { "value": 89, "roman": "LXXXIX", "en": "eighty-nine", "de": "neunundachtzig", "fr": "quatre-vingt-neuf", "es": "ochenta y nueve", "hi": "नवासी", "ko": "팔십구" },
+    { "value": 90, "roman": "XC", "en": "ninety", "de": "neunzig", "fr": "quatre-vingt-dix", "es": "noventa", "hi": "नब्बे", "ko": "구십" }
   ]
 }

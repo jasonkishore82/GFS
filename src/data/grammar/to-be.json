@@ -1,0 +1,79 @@
+{
+  "title": "Ser vs. estar",
+  "order": 6,
+  "blurb": "Spanish has two verbs for to be; German and French have one.",
+  "cover": "to-be",
+  "quiz": "meaning",
+  "notes": {
+    "de": "German uses one verb, sein, where Spanish uses two (ser and estar): Ich bin Ana. Ich bin müde. Its forms are bin, bist, ist, sind, seid, sind.",
+    "fr": "French uses one verb, être, where Spanish uses two (ser and estar): Je suis Ana. Je suis fatigué. For the time, French says il est: Il est une heure.",
+    "es": "Spanish has two verbs for to be. ser is for who or what someone is: name, job, origin, the time and what something is like (Soy de Madrid). estar is for where something is and how it is right now (Estoy cansado, Estamos en casa)."
+  },
+  "groups": [
+    {
+      "title": "ser: who and what",
+      "hint": "Name, job, where you are from, the time, what something is like.",
+      "rows": [
+        { "en": "I am Ana.", "de": "Ich bin Ana.", "fr": "Je suis Ana.", "es": "Soy Ana.", "icon": "pronoun-i" },
+        { "en": "She is a teacher.", "de": "Sie ist Lehrerin.", "fr": "Elle est professeure.", "es": "Ella es profesora.", "icon": "teacher" },
+        { "en": "I am from Madrid.", "de": "Ich bin aus Madrid.", "fr": "Je suis de Madrid.", "es": "Soy de Madrid." },
+        { "en": "We are Spanish.", "de": "Wir sind Spanier.", "fr": "Nous sommes espagnols.", "es": "Somos españoles.", "icon": "country-spain" },
+        { "en": "It is one o'clock.", "de": "Es ist ein Uhr.", "fr": "Il est une heure.", "es": "Es la una.", "icon": "clock" },
+        { "en": "Today is Monday.", "de": "Heute ist Montag.", "fr": "Aujourd'hui, c'est lundi.", "es": "Hoy es lunes.", "icon": "monday" },
+        { "en": "The house is big.", "de": "Das Haus ist groß.", "fr": "La maison est grande.", "es": "La casa es grande.", "icon": "house" }
+      ]
+    },
+    {
+      "title": "estar: where and how",
+      "hint": "Where something is, and how it is right now.",
+      "rows": [
+        { "en": "I am tired.", "de": "Ich bin müde.", "fr": "Je suis fatigué(e).", "es": "Estoy cansado (cansada).", "icon": "feel-tired" },
+        { "en": "She is happy.", "de": "Sie ist froh.", "fr": "Elle est contente.", "es": "Ella está contenta.", "icon": "feel-happy" },
+        { "en": "The book is on the table.", "de": "Das Buch ist auf dem Tisch.", "fr": "Le livre est sur la table.", "es": "El libro está en la mesa.", "icon": "book" },
+        { "en": "We are at home.", "de": "Wir sind zu Hause.", "fr": "Nous sommes à la maison.", "es": "Estamos en casa." },
+        { "en": "Madrid is in Spain.", "de": "Madrid ist in Spanien.", "fr": "Madrid est en Espagne.", "es": "Madrid está en España." },
+        { "en": "The soup is hot.", "de": "Die Suppe ist heiß.", "fr": "La soupe est chaude.", "es": "La sopa está caliente.", "icon": "soup" },
+        { "en": "The door is open.", "de": "Die Tür ist offen.", "fr": "La porte est ouverte.", "es": "La puerta está abierta.", "icon": "door" }
+      ]
+    },
+    {
+      "title": "The forms of to be",
+      "hint": "I am, you are, he is... (for Spanish, these are the forms of ser).",
+      "rows": [
+        { "en": "I am", "de": "ich bin", "fr": "je suis", "es": "yo soy" },
+        { "en": "you are (one friend)", "de": "du bist", "fr": "tu es", "es": "tú eres" },
+        { "en": "he is", "de": "er ist", "fr": "il est", "es": "él es" },
+        { "en": "she is", "de": "sie ist", "fr": "elle est", "es": "ella es" },
+        { "en": "we are", "de": "wir sind", "fr": "nous sommes", "es": "nosotros somos" },
+        { "en": "you are (all of you)", "de": "ihr seid", "fr": "vous êtes", "es": "vosotros sois" },
+        { "en": "they are", "de": "sie sind", "fr": "ils sont", "es": "ellos son" }
+      ]
+    },
+    {
+      "title": "The forms of estar",
+      "hint": "estar has its own forms: estoy, estás, está...",
+      "langs": ["es"],
+      "rows": [
+        { "en": "I am (estar)", "es": "yo estoy" },
+        { "en": "you are (estar, one friend)", "es": "tú estás" },
+        { "en": "he or she is (estar)", "es": "él / ella está" },
+        { "en": "we are (estar)", "es": "nosotros estamos" },
+        { "en": "you are (estar, all of you)", "es": "vosotros estáis" },
+        { "en": "they are (estar)", "es": "ellos están" }
+      ]
+    },
+    {
+      "title": "Same word, new meaning",
+      "hint": "With ser it is what someone is like; with estar it is how they are now.",
+      "langs": ["es"],
+      "rows": [
+        { "en": "He is boring.", "es": "Es aburrido." },
+        { "en": "He is bored.", "es": "Está aburrido.", "icon": "feel-bored" },
+        { "en": "He is clever.", "es": "Es listo." },
+        { "en": "He is ready.", "es": "Está listo." },
+        { "en": "He is rich.", "es": "Es rico." },
+        { "en": "It is tasty.", "es": "Está rico." }
+      ]
+    }
+  ]
+}

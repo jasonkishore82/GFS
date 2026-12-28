@@ -1,0 +1,108 @@
+{
+  "title": "Articles",
+  "order": 3,
+  "blurb": "The little words the and a, and how they change.",
+  "cover": "book",
+  "quiz": "meaning",
+  "notes": {
+    "de": "German has three words for the: der, die, das, and in the plural it is always die. a is ein or eine, and there is no plural a: just Bücher. The article also changes with its job in the sentence: Der Hund schläft, but Ich sehe den Hund.",
+    "fr": "le and la become l' before a vowel: l'homme. The plural is always les, and some is des: des livres. de + le makes du, which also means some: du pain. à + le makes au, à + les makes aux.",
+    "es": "the is el or la, and los or las in the plural. a is un or una; unos and unas mean some. a + el makes al and de + el makes del: al parque, del mercado."
+  },
+  "groups": [
+    {
+      "title": "the",
+      "hint": "The definite article: a word for the that matches the noun.",
+      "rows": [
+        { "en": "the man", "de": "der Mann", "fr": "l'homme (m)", "es": "el hombre", "icon": "man" },
+        { "en": "the woman", "de": "die Frau", "fr": "la femme", "es": "la mujer", "icon": "woman" },
+        { "en": "the child", "de": "das Kind", "fr": "l'enfant (m/f)", "es": "el niño", "icon": "child" },
+        { "en": "the book", "de": "das Buch", "fr": "le livre", "es": "el libro", "icon": "book" },
+        { "en": "the house", "de": "das Haus", "fr": "la maison", "es": "la casa", "icon": "house" },
+        { "en": "the table", "de": "der Tisch", "fr": "la table", "es": "la mesa", "icon": "table" }
+      ]
+    },
+    {
+      "title": "a / an",
+      "hint": "The indefinite article: a word for a or an.",
+      "rows": [
+        { "en": "a dog", "de": "ein Hund", "fr": "un chien", "es": "un perro", "icon": "dog" },
+        { "en": "a cat", "de": "eine Katze", "fr": "un chat", "es": "un gato", "icon": "cat" },
+        { "en": "a car", "de": "ein Auto", "fr": "une voiture", "es": "un coche", "icon": "car" },
+        { "en": "an apple", "de": "ein Apfel", "fr": "une pomme", "es": "una manzana", "icon": "apple" },
+        { "en": "a flower", "de": "eine Blume", "fr": "une fleur", "es": "una flor", "icon": "flower" }
+      ]
+    },
+    {
+      "title": "More than one",
+      "hint": "the books and some books. German has no word for some here.",
+      "rows": [
+        { "en": "the books", "de": "die Bücher", "fr": "les livres", "es": "los libros" },
+        { "en": "some books", "de": "Bücher", "fr": "des livres", "es": "unos libros" },
+        { "en": "the houses", "de": "die Häuser", "fr": "les maisons", "es": "las casas" },
+        { "en": "some apples", "de": "Äpfel", "fr": "des pommes", "es": "unas manzanas" }
+      ]
+    },
+    {
+      "title": "Short forms",
+      "hint": "to or from joins with the: zum, au, al; vom, du, del.",
+      "rows": [
+        { "en": "to the park", "de": "zum Park", "fr": "au parc", "es": "al parque", "icon": "park" },
+        { "en": "to the zoo", "de": "zum Zoo", "fr": "au zoo", "es": "al zoo", "icon": "zoo" },
+        { "en": "from the market", "de": "vom Markt", "fr": "du marché", "es": "del mercado", "icon": "market" }
+      ]
+    },
+    {
+      "title": "im, am, zur",
+      "hint": "in dem is im, an dem is am, zu der is zur.",
+      "langs": ["de"],
+      "rows": [
+        { "en": "in the house", "de": "im Haus" },
+        { "en": "at the table", "de": "am Tisch" },
+        { "en": "to school", "de": "zur Schule", "icon": "school" }
+      ]
+    },
+    {
+      "title": "der, den, dem",
+      "hint": "der changes to den when something is done to it, and to dem after mit (with).",
+      "langs": ["de"],
+      "rows": [
+        { "en": "The dog is sleeping.", "de": "Der Hund schläft." },
+        { "en": "I see the dog.", "de": "Ich sehe den Hund." },
+        { "en": "I play with the dog.", "de": "Ich spiele mit dem Hund." },
+        { "en": "I see a dog.", "de": "Ich sehe einen Hund." }
+      ]
+    },
+    {
+      "title": "au, aux, du, des",
+      "hint": "à and de join le and les: à + les = aux, de + le = du, de + les = des.",
+      "langs": ["fr"],
+      "rows": [
+        { "en": "to the shops", "fr": "aux magasins", "icon": "shop" },
+        { "en": "the boy's book", "fr": "le livre du garçon" },
+        { "en": "the children's toys", "fr": "les jouets des enfants" }
+      ]
+    },
+    {
+      "title": "du pain: some bread",
+      "hint": "du, de la and de l' mean some, for things you don't count.",
+      "langs": ["fr"],
+      "rows": [
+        { "en": "some bread", "fr": "du pain", "icon": "bread" },
+        { "en": "some soup", "fr": "de la soupe", "icon": "soup" },
+        { "en": "some water", "fr": "de l'eau", "icon": "water" },
+        { "en": "some cheese", "fr": "du fromage", "icon": "cheese" }
+      ]
+    },
+    {
+      "title": "al, del",
+      "hint": "a + el = al (to the), de + el = del (of or from the).",
+      "langs": ["es"],
+      "rows": [
+        { "en": "the teacher's house", "es": "la casa del profesor", "icon": "teacher" },
+        { "en": "I'm going to the cinema.", "es": "Voy al cine.", "icon": "cinema" },
+        { "en": "I'm coming from the park.", "es": "Vengo del parque." }
+      ]
+    }
+  ]
+}

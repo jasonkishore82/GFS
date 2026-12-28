@@ -69,7 +69,8 @@ def collect() -> set[tuple[str, str]]:
         if not path.exists():
             continue
         day = json.loads(path.read_text(encoding="utf-8"))
-        for entry in day.get("words", []) + day.get("numbers", []):
+        rows = [r for g in day.get("groups", []) for r in g.get("rows", [])]  # grammar subsections
+        for entry in day.get("words", []) + day.get("numbers", []) + rows:
             for lang in VOICES:
                 value = entry.get(lang)
                 if isinstance(value, str) and spoken(value):

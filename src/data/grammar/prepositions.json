@@ -1,0 +1,177 @@
+{
+  "title": "Prepositions",
+  "order": 9,
+  "blurb": "Where things are, and small linking words like with and for.",
+  "cover": "prep-on",
+  "notes": {
+    "de": "To say where something is, in, auf, unter, über, neben, hinter, vor and zwischen take the dative: auf dem Tisch, in der Kiste. in dem is usually shortened to im.",
+    "fr": "de joins le and les: à côté du lit, près des arbres. à joins them too: au parc, aux magasins.",
+    "es": "de joins el to make del (al lado del coche), and a joins el to make al (voy al parque).",
+    "hi": "Hindi puts these words after the noun, so they are postpositions: मेज़ के नीचे (under the table), घर में (in the house).",
+    "ko": "Korean puts these words after the noun: 책상 위에 (on the desk), 집 안에 (in the house)."
+  },
+  "groups": [
+    {
+      "title": "Where is the ball?",
+      "hint": "Place words, each with a box or a table.",
+      "rows": [
+        {
+          "en": "in the box",
+          "de": "in der Kiste",
+          "fr": "dans la boîte",
+          "es": "en la caja",
+          "hi": "डिब्बे में",
+          "ko": "상자 안에",
+          "icon": "prep-in"
+        },
+        {
+          "en": "on the box",
+          "de": "auf der Kiste",
+          "fr": "sur la boîte",
+          "es": "sobre la caja",
+          "hi": "डिब्बे पर",
+          "ko": "상자 위에",
+          "icon": "prep-on"
+        },
+        {
+          "en": "under the table",
+          "de": "unter dem Tisch",
+          "fr": "sous la table",
+          "es": "debajo de la mesa",
+          "hi": "मेज़ के नीचे",
+          "ko": "탁자 아래에",
+          "icon": "prep-under"
+        },
+        {
+          "en": "above the box",
+          "de": "über der Kiste",
+          "fr": "au-dessus de la boîte",
+          "es": "por encima de la caja",
+          "hi": "डिब्बे के ऊपर",
+          "ko": "상자 위쪽에",
+          "icon": "prep-above"
+        },
+        {
+          "en": "next to the box",
+          "de": "neben der Kiste",
+          "fr": "à côté de la boîte",
+          "es": "al lado de la caja",
+          "hi": "डिब्बे के बगल में",
+          "ko": "상자 옆에",
+          "icon": "prep-next-to"
+        },
+        {
+          "en": "between the boxes",
+          "de": "zwischen den Kisten",
+          "fr": "entre les boîtes",
+          "es": "entre las cajas",
+          "hi": "डिब्बों के बीच में",
+          "ko": "상자들 사이에",
+          "icon": "prep-between"
+        },
+        {
+          "en": "behind the box",
+          "de": "hinter der Kiste",
+          "fr": "derrière la boîte",
+          "es": "detrás de la caja",
+          "hi": "डिब्बे के पीछे",
+          "ko": "상자 뒤에",
+          "icon": "prep-behind"
+        },
+        {
+          "en": "in front of the box",
+          "de": "vor der Kiste",
+          "fr": "devant la boîte",
+          "es": "delante de la caja",
+          "hi": "डिब्बे के सामने",
+          "ko": "상자 앞에",
+          "icon": "prep-in-front-of"
+        },
+        {
+          "en": "near the box",
+          "de": "in der Nähe der Kiste",
+          "fr": "près de la boîte",
+          "es": "cerca de la caja",
+          "hi": "डिब्बे के पास",
+          "ko": "상자 근처에",
+          "icon": "prep-near"
+        },
+        {
+          "en": "far from the box",
+          "de": "weit weg von der Kiste",
+          "fr": "loin de la boîte",
+          "es": "lejos de la caja",
+          "hi": "डिब्बे से दूर",
+          "ko": "상자에서 멀리",
+          "icon": "prep-far"
+        },
+        {
+          "en": "around the box",
+          "de": "um die Kiste herum",
+          "fr": "autour de la boîte",
+          "es": "alrededor de la caja",
+          "hi": "डिब्बे के चारों ओर",
+          "ko": "상자 주위에",
+          "icon": "prep-around"
+        }
+      ]
+    },
+    {
+      "title": "Small linking words",
+      "hint": "With, without, for, from and to.",
+      "rows": [
+        {
+          "en": "with my friend",
+          "de": "mit meinem Freund",
+          "fr": "avec mon ami",
+          "es": "con mi amigo",
+          "hi": "मेरे दोस्त के साथ",
+          "ko": "내 친구와",
+          "icon": "friend"
+        },
+        {
+          "en": "without sugar",
+          "de": "ohne Zucker",
+          "fr": "sans sucre",
+          "es": "sin azúcar",
+          "hi": "चीनी के बिना",
+          "ko": "설탕 없이"
+        },
+        {
+          "en": "for you",
+          "de": "für dich",
+          "fr": "pour toi",
+          "es": "para ti",
+          "hi": "तुम्हारे लिए",
+          "ko": "너를 위해"
+        },
+        {
+          "en": "from Germany",
+          "de": "aus Deutschland",
+          "fr": "d'Allemagne",
+          "es": "de Alemania",
+          "hi": "जर्मनी से",
+          "ko": "독일에서"
+        },
+        {
+          "en": "to the station",
+          "de": "zum Bahnhof",
+          "fr": "à la gare",
+          "es": "a la estación",
+          "hi": "स्टेशन को",
+          "ko": "역으로",
+          "icon": "station"
+        },
+        {
+          "en": "at eight o'clock",
+          "de": "um acht Uhr",
+          "fr": "à huit heures",
+          "es": "a las ocho",
+          "hi": "आठ बजे",
+          "ko": "여덟 시에",
+          "icon": "clock"
+        }
+      ]
+    }
+  ]
+}

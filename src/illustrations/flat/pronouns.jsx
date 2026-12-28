@@ -19,7 +19,7 @@ const LOOKS = {
 const S = 0.62; // bust scale
 const HEAD_Y = 55;
 
-function Person({ x, look, s = S, y = HEAD_Y }) {
+export function Person({ x, look, s = S, y = HEAD_Y }) {
   const l = LOOKS[look];
   return <Bust x={x} y={y} s={s} shirt={l.shirt} hair={l.hair} style={l.style} skin={l.skin || K.skin} />;
 }
@@ -32,7 +32,7 @@ function Glow({ from, to, s = S, y = HEAD_Y }) {
 }
 
 // The speaker's speech bubble, up and to the side of the head.
-function Bubble({ x, s = S, y = HEAD_Y, side = 1 }) {
+export function Bubble({ x, s = S, y = HEAD_Y, side = 1 }) {
   const bx = x + side * 16 * s + (side > 0 ? 0 : -18);
   const by = y - 30 * s - 4;
   return (

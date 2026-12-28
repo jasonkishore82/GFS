@@ -2650,3 +2650,23 @@ ol {
     grid-area: play;
   }
 }
+
+.grow--plain {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 28px;
+  padding-top: var(--s3);
+  padding-bottom: var(--s3);
+}
+
+.ask__en--big {
+  padding: 0 var(--s3);
+  color: var(--text);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .grow--plain {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    grid-template-areas: 'word play' 'en play';
+  }
+}

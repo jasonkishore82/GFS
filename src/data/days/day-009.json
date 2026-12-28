@@ -11,7 +11,12 @@
     { "en": "orange", "de": "orange", "fr": "orange", "es": "naranja", "hi": "नारंगी", "ko": "주황색", "icon": "orange" },
     { "en": "grandmother", "de": "die Großmutter", "fr": "la grand-mère", "es": "la abuela", "hi": "दादी", "ko": "할머니", "icon": "grandmother" },
     { "en": "to understand", "de": "verstehen", "fr": "comprendre", "es": "entender", "hi": "समझना", "ko": "이해하다", "icon": "to-understand" },
-    { "en": "kind", "de": "freundlich", "fr": "gentil", "es": "amable", "hi": "दयालु", "ko": "친절하다", "icon": "kind" }
+    { "en": "kind", "de": "freundlich", "fr": "gentil", "es": "amable", "hi": "दयालु", "ko": "친절하다", "icon": "kind" },
+    { "en": "grandfather", "de": "der Großvater", "fr": "le grand-père", "es": "el abuelo", "hi": "दादा", "ko": "할아버지", "icon": "grandfather" },
+    { "en": "to ask", "de": "fragen", "fr": "demander", "es": "preguntar", "hi": "पूछना", "ko": "묻다", "icon": "to-ask" },
+    { "en": "umbrella", "de": "der Regenschirm", "fr": "le parapluie", "es": "el paraguas", "hi": "छाता", "ko": "우산", "icon": "umbrella" },
+    { "en": "bridge", "de": "die Brücke", "fr": "le pont", "es": "el puente", "hi": "पुल", "ko": "다리 (교량)", "icon": "bridge" },
+    { "en": "angry", "de": "wütend", "fr": "en colère", "es": "enojado", "hi": "गुस्सा", "ko": "화나다", "icon": "feel-angry" }
   ],
   "numbers": [
     { "value": 81, "roman": "LXXXI", "en": "eighty-one", "de": "einundachtzig", "fr": "quatre-vingt-un", "es": "ochenta y uno", "hi": "इक्यासी", "ko": "팔십일" },

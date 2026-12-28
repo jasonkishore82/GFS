@@ -1,0 +1,62 @@
+{
+  "title": "Questions and negatives",
+  "order": 8,
+  "blurb": "Ask what, where and why, and say no, not and never.",
+  "cover": "question",
+  "quiz": "meaning",
+  "notes": {
+    "de": "In a yes/no question the verb comes first: Sprichst du Deutsch? Use kein (no, not a) before a noun that would have ein or no article: Ich habe kein Auto. Use nicht for everything else, usually near the end: Er arbeitet heute nicht.",
+    "fr": "ne … pas goes round the verb: Je ne parle pas français. After it, un, une and du become de: Je n'ai pas de voiture. To ask a yes/no question, raise your voice at the end (Tu as faim ?) or start with est-ce que.",
+    "es": "Put no before the verb: No hablo francés. Spanish uses double negatives: No como nada. Questions have ¿ at the start, and question words always carry an accent: ¿Dónde?"
+  },
+  "groups": [
+    {
+      "title": "Question words",
+      "hint": "The words that start a question.",
+      "rows": [
+        { "en": "what", "de": "was", "fr": "que / qu'est-ce que", "es": "qué", "icon": "what" },
+        { "en": "who", "de": "wer", "fr": "qui", "es": "quién", "icon": "who" },
+        { "en": "where", "de": "wo", "fr": "où", "es": "dónde", "icon": "where" },
+        { "en": "when", "de": "wann", "fr": "quand", "es": "cuándo", "icon": "when" },
+        { "en": "why", "de": "warum", "fr": "pourquoi", "es": "por qué", "icon": "why" },
+        { "en": "how", "de": "wie", "fr": "comment", "es": "cómo", "icon": "how" },
+        { "en": "how much", "de": "wie viel", "fr": "combien", "es": "cuánto", "icon": "how-much" },
+        { "en": "which", "de": "welcher / welche / welches", "fr": "quel / quelle", "es": "cuál", "icon": "which" }
+      ]
+    },
+    {
+      "title": "Asking with a question word",
+      "hint": "The question word usually comes first.",
+      "rows": [
+        { "en": "What is that?", "de": "Was ist das?", "fr": "Qu'est-ce que c'est ?", "es": "¿Qué es eso?" },
+        { "en": "Where do you live? (one friend)", "de": "Wo wohnst du?", "fr": "Tu habites où ?", "es": "¿Dónde vives?", "icon": "house" },
+        { "en": "Why are you sad? (one friend)", "de": "Warum bist du traurig?", "fr": "Pourquoi tu es triste ?", "es": "¿Por qué estás triste?", "icon": "sad" },
+        { "en": "How much is it?", "de": "Wie viel kostet das?", "fr": "Ça coûte combien ?", "es": "¿Cuánto cuesta?", "icon": "money" }
+      ]
+    },
+    {
+      "title": "Yes/no questions",
+      "hint": "Questions you answer with yes or no.",
+      "rows": [
+        { "en": "Do you speak German? (one friend)", "de": "Sprichst du Deutsch?", "fr": "Tu parles allemand ?", "es": "¿Hablas alemán?", "icon": "lang-german" },
+        { "en": "Do you have a dog? (one friend)", "de": "Hast du einen Hund?", "fr": "Est-ce que tu as un chien ?", "es": "¿Tienes perro?", "icon": "dog" },
+        { "en": "Are you hungry? (one friend)", "de": "Hast du Hunger?", "fr": "Tu as faim ?", "es": "¿Tienes hambre?", "icon": "hungry" },
+        { "en": "Is it far?", "de": "Ist es weit?", "fr": "C'est loin ?", "es": "¿Está lejos?" }
+      ]
+    },
+    {
+      "title": "Saying no",
+      "hint": "No, not, nothing, never and nobody.",
+      "rows": [
+        { "en": "No, thank you.", "de": "Nein, danke.", "fr": "Non, merci.", "es": "No, gracias.", "icon": "no" },
+        { "en": "I don't speak French.", "de": "Ich spreche kein Französisch.", "fr": "Je ne parle pas français.", "es": "No hablo francés.", "icon": "lang-french" },
+        { "en": "I don't have a car.", "de": "Ich habe kein Auto.", "fr": "Je n'ai pas de voiture.", "es": "No tengo coche.", "icon": "car" },
+        { "en": "It isn't far.", "de": "Es ist nicht weit.", "fr": "Ce n'est pas loin.", "es": "No está lejos." },
+        { "en": "He isn't working today.", "de": "Er arbeitet heute nicht.", "fr": "Il ne travaille pas aujourd'hui.", "es": "Hoy no trabaja.", "icon": "to-work" },
+        { "en": "I'm not eating anything.", "de": "Ich esse nichts.", "fr": "Je ne mange rien.", "es": "No como nada.", "icon": "to-eat" },
+        { "en": "I never drink coffee.", "de": "Ich trinke nie Kaffee.", "fr": "Je ne bois jamais de café.", "es": "Nunca bebo café.", "icon": "to-drink" },
+        { "en": "Nobody is here.", "de": "Niemand ist hier.", "fr": "Personne n'est là.", "es": "Aquí no hay nadie." }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,12 @@ function buildSection([path, data]) {
     seen.add(key);
     return true;
   });
+  // first: English words to show at the top, in that order (the Verbs section's 20 key verbs).
+  if (data.first) {
+    const rank = new Map(data.first.map((en, i) => [en.toLowerCase(), i]));
+    const at = (w) => rank.get(w.en.toLowerCase()) ?? Infinity;
+    words.sort((a, b) => at(a) - at(b));
+  }
   return { id, ...data, kind: data.page || 'words', words, count: words.length };
 }
 
@@ -67,12 +73,18 @@ export function getSection(id) {
 export const totalWords = dayWords.size;
 
 // Grammar: a section under Words; each file in ./grammar is one of its interactive subsections.
-// A topic is like a section (title, blurb, cover, words) plus groups (rows of its table)
-// and notes (one short tip per language). Its words are not word sections.
+// A subsection has a title, blurb, cover, notes (one tip per language), optional quiz
+// ("meaning": picture or English, pick the word; "listen": hear it, pick what you heard),
+// and groups. A group has a title, a hint, rows ({ en, de, fr, es, ..., icon? }) and, when it
+// only applies to some languages, langs: ["de"]. Rows are not word sections.
 const grammarModules = import.meta.glob('./grammar/*.json', { eager: true, import: 'default' });
 
 export const grammarTopics = Object.entries(grammarModules)
-  .map(([path, data]) => ({ id: path.match(/([a-z-]+)\.json$/)[1], ...data }))
+  .map(([path, data]) => ({
+    id: path.match(/([a-z-]+)\.json$/)[1],
+    ...data,
+    words: data.groups.flatMap((g) => g.rows.map((r) => ({ ...r, langs: g.langs }))),
+  }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export function getGrammarTopic(id) {

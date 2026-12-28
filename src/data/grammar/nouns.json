@@ -1,0 +1,294 @@
+{
+  "title": "Nouns, gender and plurals",
+  "order": 2,
+  "blurb": "Every noun has a gender: learn each word with its little word for 'the'.",
+  "cover": "book",
+  "quiz": "meaning",
+  "notes": {
+    "de": "Every German noun starts with a capital letter and is der, die or das, so learn each word with its article. In the plural all three become die, and the ending varies (-e, -er, -en, -s, an umlaut or no change): der Apfel, die Äpfel.",
+    "fr": "Every noun is masculine (le, un) or feminine (la, une); before a vowel both become l'. Most plurals add an -s you don't hear, so listen for les. Words in -eau and -al usually take -x: les gâteaux, les animaux.",
+    "es": "Nouns are masculine (el, un) or feminine (la, una). Most -o words are masculine and most -a words feminine, but not all: el día, la mano. Add -s after a vowel and -es after a consonant: los libros, las mujeres."
+  },
+  "groups": [
+    {
+      "title": "Masculine, feminine, neuter",
+      "hint": "German has three genders (der, die, das); French and Spanish have two.",
+      "rows": [
+        {
+          "en": "the man",
+          "de": "der Mann",
+          "fr": "l'homme (m)",
+          "es": "el hombre",
+          "icon": "man"
+        },
+        {
+          "en": "the woman",
+          "de": "die Frau",
+          "fr": "la femme",
+          "es": "la mujer",
+          "icon": "woman"
+        },
+        {
+          "en": "the child",
+          "de": "das Kind",
+          "fr": "l'enfant (m)",
+          "es": "el niño",
+          "icon": "child"
+        },
+        {
+          "en": "the girl",
+          "de": "das Mädchen",
+          "fr": "la fille",
+          "es": "la niña"
+        },
+        {
+          "en": "the house",
+          "de": "das Haus",
+          "fr": "la maison",
+          "es": "la casa",
+          "icon": "house"
+        },
+        {
+          "en": "the table",
+          "de": "der Tisch",
+          "fr": "la table",
+          "es": "la mesa",
+          "icon": "table"
+        },
+        {
+          "en": "the sun",
+          "de": "die Sonne",
+          "fr": "le soleil",
+          "es": "el sol",
+          "icon": "sun"
+        },
+        {
+          "en": "the dog",
+          "de": "der Hund",
+          "fr": "le chien",
+          "es": "el perro",
+          "icon": "dog"
+        }
+      ]
+    },
+    {
+      "title": "One and many",
+      "hint": "German plurals change in many ways; French and Spanish mostly add -s.",
+      "rows": [
+        {
+          "en": "the books",
+          "de": "die Bücher",
+          "fr": "les livres",
+          "es": "los libros",
+          "icon": "book"
+        },
+        {
+          "en": "the houses",
+          "de": "die Häuser",
+          "fr": "les maisons",
+          "es": "las casas",
+          "icon": "house"
+        },
+        {
+          "en": "the cars",
+          "de": "die Autos",
+          "fr": "les voitures",
+          "es": "los coches",
+          "icon": "car"
+        },
+        {
+          "en": "the women",
+          "de": "die Frauen",
+          "fr": "les femmes",
+          "es": "las mujeres",
+          "icon": "woman"
+        },
+        {
+          "en": "the apples",
+          "de": "die Äpfel",
+          "fr": "les pommes",
+          "es": "las manzanas",
+          "icon": "apple"
+        },
+        {
+          "en": "the cakes",
+          "de": "die Kuchen",
+          "fr": "les gâteaux",
+          "es": "los pasteles",
+          "icon": "cake"
+        },
+        {
+          "en": "the eyes",
+          "de": "die Augen",
+          "fr": "les yeux",
+          "es": "los ojos",
+          "icon": "eye"
+        },
+        {
+          "en": "the animals",
+          "de": "die Tiere",
+          "fr": "les animaux",
+          "es": "los animales"
+        }
+      ]
+    },
+    {
+      "title": "People: a man or a woman",
+      "hint": "Many words for people change for a woman: -in in German, -e in French, -a in Spanish.",
+      "rows": [
+        {
+          "en": "the friend (a man)",
+          "de": "der Freund",
+          "fr": "l'ami (m)",
+          "es": "el amigo",
+          "icon": "friend"
+        },
+        {
+          "en": "the friend (a woman)",
+          "de": "die Freundin",
+          "fr": "l'amie (f)",
+          "es": "la amiga",
+          "icon": "friend"
+        },
+        {
+          "en": "the student (a man)",
+          "de": "der Student",
+          "fr": "l'étudiant (m)",
+          "es": "el estudiante"
+        },
+        {
+          "en": "the student (a woman)",
+          "de": "die Studentin",
+          "fr": "l'étudiante (f)",
+          "es": "la estudiante"
+        }
+      ]
+    },
+    {
+      "title": "Clues to der, die or das",
+      "hint": "-chen is das; -ung and -schaft are die; days and seasons are der; the last word decides.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "the bread roll",
+          "de": "das Brötchen (-chen)"
+        },
+        {
+          "en": "the newspaper",
+          "de": "die Zeitung (-ung)"
+        },
+        {
+          "en": "the friendship",
+          "de": "die Freundschaft (-schaft)"
+        },
+        {
+          "en": "Monday (days are der)",
+          "de": "der Montag",
+          "icon": "monday"
+        },
+        {
+          "en": "winter (seasons are der)",
+          "de": "der Winter",
+          "icon": "winter"
+        },
+        {
+          "en": "the front door (Haus + Tür)",
+          "de": "die Haustür",
+          "icon": "door"
+        }
+      ]
+    },
+    {
+      "title": "Endings that give the gender away",
+      "hint": "-tion and -té are feminine; -age, -ment and -eau are usually masculine.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "the question",
+          "fr": "la question (-tion)",
+          "icon": "question"
+        },
+        {
+          "en": "the university",
+          "fr": "l'université (f, -té)",
+          "icon": "university"
+        },
+        {
+          "en": "the cheese",
+          "fr": "le fromage (-age)",
+          "icon": "cheese"
+        },
+        {
+          "en": "the moment",
+          "fr": "le moment (-ment)"
+        },
+        {
+          "en": "the boat",
+          "fr": "le bateau (-eau)",
+          "icon": "boat"
+        },
+        {
+          "en": "the beach (-age but la)",
+          "fr": "la plage",
+          "icon": "beach"
+        },
+        {
+          "en": "the water (-eau but la)",
+          "fr": "l'eau (f)",
+          "icon": "water"
+        }
+      ]
+    },
+    {
+      "title": "-o, -a and the exceptions",
+      "hint": "-ción and -dad are feminine. Some -a words are masculine, some -o words feminine; agua is feminine but takes el.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "the day",
+          "es": "el día",
+          "icon": "day"
+        },
+        {
+          "en": "the map",
+          "es": "el mapa",
+          "icon": "map"
+        },
+        {
+          "en": "the problem",
+          "es": "el problema"
+        },
+        {
+          "en": "the hand",
+          "es": "la mano",
+          "icon": "hand"
+        },
+        {
+          "en": "the photo (short for fotografía)",
+          "es": "la foto",
+          "icon": "photo"
+        },
+        {
+          "en": "the cold water (el agua, but fría)",
+          "es": "el agua fría",
+          "icon": "water"
+        },
+        {
+          "en": "the song",
+          "es": "la canción (-ción)"
+        },
+        {
+          "en": "the city",
+          "es": "la ciudad (-dad)",
+          "icon": "city"
+        }
+      ]
+    }
+  ]
+}

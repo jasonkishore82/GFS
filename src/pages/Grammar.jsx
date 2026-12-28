@@ -10,7 +10,13 @@ import { ArrowLeft, SpeakerIcon } from '../components/Icons.jsx';
 // Grammar: a section under Words whose subsections are interactive. Each subsection has three parts:
 //   1. a table in the language chosen in the pill: tap a row to hear it;
 //   2. "Cover the words": hide the column and tap each row to check yourself;
-//   3. a short quiz: see the picture and the English, pick the word.
+//   3. a short quiz: see the picture or the English and pick the word, or (quiz: "listen")
+//      hear it and pick what you heard.
+// Groups with langs: [...] only show for those languages, and rows without the chosen
+// language's text are skipped.
+
+const shownIn = (lang) => (g) => (!g.langs || g.langs.includes(lang)) && g.rows.some((r) => r[lang]);
+export const wordsFor = (topic, lang) => topic.groups.filter(shownIn(lang)).flatMap((g) => g.rows.filter((r) => r[lang]));
 
 export function Grammar() {
   useEffect(() => {
@@ -33,7 +39,7 @@ export function Grammar() {
             <a className="tile" href={grammarTopicHref(t.id)}>
               <Doodle id={t.cover} size={64} />
               <strong>{t.title}</strong>
-              <span className="muted">{t.words.length} words · table and quiz</span>
+              <span className="muted">Table and quiz</span>
             </a>
           </li>
         ))}
@@ -76,24 +82,26 @@ function makeQuiz(words, lang) {
 function Table({ topic, lang, covered, revealed, onRow, playing }) {
   return (
     <div className="gtable">
-      {topic.groups.map((g) => (
+      {topic.groups.filter(shownIn(lang)).map((g) => (
         <section key={g.title} className="gtable__group">
           <h2 className="gtable__title">{g.title}</h2>
           <p className="muted gtable__hint">{g.hint}</p>
           <ul className="gtable__rows">
-            {topic.words.slice(g.from, g.to).map((w, i) => {
+            {g.rows.filter((r) => r[lang]).map((w, i) => {
               const hidden = covered && !revealed.has(w.en);
               return (
                 <li key={w.en}>
                   <button
                     type="button"
-                    className={`grow${playing === w.en ? ' is-playing' : ''}${hidden ? ' is-hidden' : ''}`}
+                    className={`grow${w.icon ? '' : ' grow--plain'}${playing === w.en ? ' is-playing' : ''}${hidden ? ' is-hidden' : ''}`}
                     onClick={() => onRow(w)}
                     aria-label={hidden ? `${w.en}: tap to show the word` : `${w[lang]}, ${w.en}. Play`}
                   >
-                    <span className="grow__art">
-                      <Doodle id={w.icon} index={i} size={62} />
-                    </span>
+                    {w.icon && (
+                      <span className="grow__art">
+                        <Doodle id={w.icon} index={i} size={62} />
+                      </span>
+                    )}
                     <span className="grow__en">{w.en}</span>
                     <span className="grow__word" lang={lang}>
                       {hidden ? 'Tap to show' : w[lang]}
@@ -113,12 +121,19 @@ function Table({ topic, lang, covered, revealed, onRow, playing }) {
 }
 
 function Quiz({ topic, lang, onDone }) {
-  const [questions, setQuestions] = useState(() => makeQuiz(topic.words, lang));
+  const words = wordsFor(topic, lang);
+  const listen = topic.quiz === 'listen';
+  const [questions, setQuestions] = useState(() => makeQuiz(words, lang));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
   useEffect(() => {
-    setQuestions(makeQuiz(topic.words, lang));
+    if (!listen || index >= questions.length) return undefined;
+    const timer = window.setTimeout(() => speak(questions[index].item[lang], lang), 300);
+    return () => window.clearTimeout(timer);
+  }, [listen, index, questions, lang]);
+  useEffect(() => {
+    setQuestions(makeQuiz(wordsFor(topic, lang), lang));
     setIndex(0);
     setPicked(null);
     setScore(0);
@@ -127,7 +142,7 @@ function Quiz({ topic, lang, onDone }) {
   if (index >= questions.length) {
     return (
       <div className="gquiz gquiz--done">
-        <p className="gquiz__score">
+        <p className="gquiz__score" aria-live="polite">
           {score} out of {questions.length}
         </p>
         <p className="muted">{score === questions.length ? 'All right. Well done!' : 'Have another go to get them all.'}</p>
@@ -136,7 +151,7 @@ function Quiz({ topic, lang, onDone }) {
             type="button"
             className="btn btn--go"
             onClick={() => {
-              setQuestions(makeQuiz(topic.words, lang));
+              setQuestions(makeQuiz(words, lang));
               setIndex(0);
               setPicked(null);
               setScore(0);
@@ -166,10 +181,19 @@ function Quiz({ topic, lang, onDone }) {
       <p className="muted gquiz__count">
         Question {index + 1} of {questions.length}
       </p>
-      <div className="ask">
-        <Doodle id={q.item.icon} size={120} />
-        <span className="ask__en">{q.item.en}</span>
-      </div>
+      {listen ? (
+        <div className="ask">
+          <button type="button" className="listen" onClick={() => speak(q.item[lang], lang)} aria-label="Play again">
+            <SpeakerIcon active />
+          </button>
+          <span className="ask__en">Listen, then pick what you hear</span>
+        </div>
+      ) : (
+        <div className="ask">
+          {q.item.icon && <Doodle id={q.item.icon} size={120} />}
+          <span className={`ask__en${q.item.icon ? '' : ' ask__en--big'}`}>{q.item.en}</span>
+        </div>
+      )}
       <div className="options">
         {q.options.map((w, i) => (
           <button
@@ -192,6 +216,7 @@ function Quiz({ topic, lang, onDone }) {
             ) : (
               <>
                 Correct answer: <strong lang={lang}>{q.item[lang]}</strong>
+                {listen && <span> ({q.item.en})</span>}
               </>
             )}
           </p>

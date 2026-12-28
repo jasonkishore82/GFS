@@ -1,0 +1,218 @@
+{
+  "title": "Adverbs and conjunctions",
+  "order": 10,
+  "blurb": "How, when and how much, and little words that join ideas.",
+  "cover": "fast",
+  "quiz": "meaning",
+  "notes": {
+    "de": "German uses the adjective unchanged as an adverb: schnell means quick and quickly, gut means good and well. After weil (because) the verb goes to the end: weil ich müde bin. wenn means both when and if.",
+    "fr": "Many adverbs add -ment to the feminine adjective: lente → lentement. Some are short words of their own: bien, mal, vite. jamais needs ne before the verb: Je ne mange jamais de viande.",
+    "es": "Many adverbs add -mente to the feminine adjective: lenta → lentamente, rápida → rápidamente. bien (well) and mal (badly) are short words of their own. nunca goes before the verb: Nunca como carne."
+  },
+  "groups": [
+    {
+      "title": "How?",
+      "hint": "Words that say how something is done.",
+      "rows": [
+        {
+          "en": "slowly",
+          "de": "langsam",
+          "fr": "lentement",
+          "es": "lentamente",
+          "icon": "slow"
+        },
+        {
+          "en": "quickly",
+          "de": "schnell",
+          "fr": "rapidement",
+          "es": "rápidamente",
+          "icon": "fast"
+        },
+        {
+          "en": "well",
+          "de": "gut",
+          "fr": "bien",
+          "es": "bien"
+        },
+        {
+          "en": "badly",
+          "de": "schlecht",
+          "fr": "mal",
+          "es": "mal"
+        },
+        {
+          "en": "He speaks slowly.",
+          "de": "Er spricht langsam.",
+          "fr": "Il parle lentement.",
+          "es": "Él habla lentamente."
+        },
+        {
+          "en": "She runs fast.",
+          "de": "Sie läuft schnell.",
+          "fr": "Elle court vite.",
+          "es": "Ella corre rápido.",
+          "icon": "to-run"
+        },
+        {
+          "en": "I sing well.",
+          "de": "Ich singe gut.",
+          "fr": "Je chante bien.",
+          "es": "Canto bien.",
+          "icon": "to-sing"
+        }
+      ]
+    },
+    {
+      "title": "When and how often?",
+      "hint": "Words for time: always, never, today, now.",
+      "rows": [
+        {
+          "en": "I always drink coffee.",
+          "de": "Ich trinke immer Kaffee.",
+          "fr": "Je bois toujours du café.",
+          "es": "Siempre bebo café.",
+          "icon": "coffee"
+        },
+        {
+          "en": "We often play football.",
+          "de": "Wir spielen oft Fußball.",
+          "fr": "Nous jouons souvent au foot.",
+          "es": "A menudo jugamos al fútbol.",
+          "icon": "football"
+        },
+        {
+          "en": "Sometimes I'm sad.",
+          "de": "Manchmal bin ich traurig.",
+          "fr": "Parfois, je suis triste.",
+          "es": "A veces estoy triste.",
+          "icon": "sad"
+        },
+        {
+          "en": "I never eat meat.",
+          "de": "Ich esse nie Fleisch.",
+          "fr": "Je ne mange jamais de viande.",
+          "es": "Nunca como carne.",
+          "icon": "meat"
+        },
+        {
+          "en": "I'm working today.",
+          "de": "Heute arbeite ich.",
+          "fr": "Aujourd'hui, je travaille.",
+          "es": "Hoy trabajo.",
+          "icon": "today"
+        },
+        {
+          "en": "Not now.",
+          "de": "Nicht jetzt.",
+          "fr": "Pas maintenant.",
+          "es": "Ahora no.",
+          "icon": "now"
+        },
+        {
+          "en": "It's already late.",
+          "de": "Es ist schon spät.",
+          "fr": "Il est déjà tard.",
+          "es": "Ya es tarde.",
+          "icon": "clock"
+        },
+        {
+          "en": "I'm still here.",
+          "de": "Ich bin noch da.",
+          "fr": "Je suis encore là.",
+          "es": "Todavía estoy aquí."
+        }
+      ]
+    },
+    {
+      "title": "How much?",
+      "hint": "Very, a lot, a little, too much.",
+      "rows": [
+        {
+          "en": "It's very big.",
+          "de": "Es ist sehr groß.",
+          "fr": "C'est très grand.",
+          "es": "Es muy grande."
+        },
+        {
+          "en": "I read a lot.",
+          "de": "Ich lese viel.",
+          "fr": "Je lis beaucoup.",
+          "es": "Leo mucho.",
+          "icon": "to-read"
+        },
+        {
+          "en": "I'm a little tired.",
+          "de": "Ich bin ein bisschen müde.",
+          "fr": "Je suis un peu fatigué.",
+          "es": "Estoy un poco cansado."
+        },
+        {
+          "en": "It's too hot.",
+          "de": "Es ist zu heiß.",
+          "fr": "Il fait trop chaud.",
+          "es": "Hace demasiado calor.",
+          "icon": "sun"
+        },
+        {
+          "en": "That's too much.",
+          "de": "Das ist zu viel.",
+          "fr": "C'est trop.",
+          "es": "Es demasiado."
+        }
+      ]
+    },
+    {
+      "title": "Joining words",
+      "hint": "And, or, but, because, when, if, so.",
+      "rows": [
+        {
+          "en": "a cat and a dog",
+          "de": "eine Katze und ein Hund",
+          "fr": "un chat et un chien",
+          "es": "un gato y un perro",
+          "icon": "dog"
+        },
+        {
+          "en": "Tea or coffee?",
+          "de": "Tee oder Kaffee?",
+          "fr": "Thé ou café ?",
+          "es": "¿Té o café?",
+          "icon": "tea"
+        },
+        {
+          "en": "It's small but nice.",
+          "de": "Es ist klein, aber schön.",
+          "fr": "C'est petit mais joli.",
+          "es": "Es pequeño pero bonito."
+        },
+        {
+          "en": "I'm sleeping because I'm tired.",
+          "de": "Ich schlafe, weil ich müde bin.",
+          "fr": "Je dors parce que je suis fatigué.",
+          "es": "Duermo porque estoy cansado.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "When it rains, I read.",
+          "de": "Wenn es regnet, lese ich.",
+          "fr": "Quand il pleut, je lis.",
+          "es": "Cuando llueve, leo.",
+          "icon": "rain"
+        },
+        {
+          "en": "Come if you want.",
+          "de": "Komm, wenn du willst.",
+          "fr": "Viens si tu veux.",
+          "es": "Ven si quieres."
+        },
+        {
+          "en": "I'm hungry, so I'm eating.",
+          "de": "Ich habe Hunger, also esse ich.",
+          "fr": "J'ai faim, donc je mange.",
+          "es": "Tengo hambre, así que como.",
+          "icon": "to-eat"
+        }
+      ]
+    }
+  ]
+}

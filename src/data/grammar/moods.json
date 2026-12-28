@@ -1,0 +1,257 @@
+{
+  "title": "Imperative, conditional and subjunctive",
+  "order": 13,
+  "blurb": "Telling people what to do, saying what you would do, and wishes.",
+  "cover": "please",
+  "quiz": "meaning",
+  "notes": {
+    "de": "Commands: Komm! for one friend, Kommen Sie! for the polite you. German's Konjunktiv (a special verb form) is mostly used for polite requests and wishes (hätte, wäre, würde, könnte: Ich hätte gern einen Kaffee) and for reported speech (Er sagte, er sei krank). After dass, German just uses the normal present, unlike French and Spanish: Ich will, dass du kommst.",
+    "fr": "Commands drop the subject: Viens ! (tu), Venez ! (vous). The conditional ends in -ais or -ait (je voudrais, je voyagerais) and goes with si + imparfait. After wishes, feelings and il faut que, French uses the subjunctive (a special verb form): que tu viennes; but after espérer it uses the normal present: J'espère que tu vas bien.",
+    "es": "Commands: ¡Escucha! for one friend, ¡Escuche! for usted; don't-commands use the subjunctive (a special verb form): ¡No corras! The conditional ends in -ía (viajaría); with si it goes with the past subjunctive: si tuviera. After wishes, feelings, para que and antes de que, Spanish uses the subjunctive: Quiero que vengas."
+  },
+  "groups": [
+    {
+      "title": "Commands",
+      "hint": "Telling someone to do something.",
+      "rows": [
+        {
+          "en": "Come here!",
+          "de": "Komm her!",
+          "fr": "Viens ici !",
+          "es": "¡Ven aquí!",
+          "icon": "to-come"
+        },
+        {
+          "en": "Listen! (one friend)",
+          "de": "Hör zu!",
+          "fr": "Écoute !",
+          "es": "¡Escucha!",
+          "icon": "to-listen"
+        },
+        {
+          "en": "Listen! (polite)",
+          "de": "Hören Sie zu!",
+          "fr": "Écoutez !",
+          "es": "¡Escuche!",
+          "icon": "to-listen"
+        },
+        {
+          "en": "Sit down, please. (one friend)",
+          "de": "Setz dich bitte.",
+          "fr": "Assieds-toi, s'il te plaît.",
+          "es": "Siéntate, por favor.",
+          "icon": "please"
+        },
+        {
+          "en": "Sit down, please. (polite)",
+          "de": "Setzen Sie sich bitte.",
+          "fr": "Asseyez-vous, s'il vous plaît.",
+          "es": "Siéntese, por favor.",
+          "icon": "please"
+        },
+        {
+          "en": "Help me, please! (one friend)",
+          "de": "Hilf mir bitte!",
+          "fr": "Aide-moi, s'il te plaît !",
+          "es": "¡Ayúdame, por favor!",
+          "icon": "to-help"
+        },
+        {
+          "en": "Don't run! (one friend)",
+          "de": "Renn nicht!",
+          "fr": "Ne cours pas !",
+          "es": "¡No corras!",
+          "icon": "to-run"
+        }
+      ]
+    },
+    {
+      "title": "Would: polite wishes",
+      "hint": "Asking nicely and saying what you'd like.",
+      "rows": [
+        {
+          "en": "I would like a coffee.",
+          "de": "Ich hätte gern einen Kaffee.",
+          "fr": "Je voudrais un café.",
+          "es": "Quisiera un café.",
+          "icon": "coffee"
+        },
+        {
+          "en": "I would like to travel.",
+          "de": "Ich würde gern reisen.",
+          "fr": "J'aimerais voyager.",
+          "es": "Me gustaría viajar.",
+          "icon": "plane"
+        },
+        {
+          "en": "Could you help me? (polite)",
+          "de": "Könnten Sie mir helfen?",
+          "fr": "Pourriez-vous m'aider ?",
+          "es": "¿Podría ayudarme?",
+          "icon": "to-help"
+        },
+        {
+          "en": "That would be great.",
+          "de": "Das wäre toll.",
+          "fr": "Ce serait super.",
+          "es": "Sería genial."
+        },
+        {
+          "en": "What would you do?",
+          "de": "Was würdest du machen?",
+          "fr": "Qu'est-ce que tu ferais ?",
+          "es": "¿Qué harías?"
+        }
+      ]
+    },
+    {
+      "title": "If ..., I would ...",
+      "hint": "Imagining something that isn't true now.",
+      "rows": [
+        {
+          "en": "If I had time, I would travel.",
+          "de": "Wenn ich Zeit hätte, würde ich reisen.",
+          "fr": "Si j'avais le temps, je voyagerais.",
+          "es": "Si tuviera tiempo, viajaría.",
+          "icon": "time"
+        },
+        {
+          "en": "If I could, I would come.",
+          "de": "Wenn ich könnte, würde ich kommen.",
+          "fr": "Si je pouvais, je viendrais.",
+          "es": "Si pudiera, vendría.",
+          "icon": "to-come"
+        },
+        {
+          "en": "I would sleep more.",
+          "de": "Ich würde mehr schlafen.",
+          "fr": "Je dormirais plus.",
+          "es": "Dormiría más.",
+          "icon": "to-sleep"
+        }
+      ]
+    },
+    {
+      "title": "Wishes and feelings: that you...",
+      "hint": "French and Spanish usually change the verb after que; German keeps the normal present.",
+      "rows": [
+        {
+          "en": "I want you to come.",
+          "de": "Ich will, dass du kommst.",
+          "fr": "Je veux que tu viennes.",
+          "es": "Quiero que vengas.",
+          "icon": "to-come"
+        },
+        {
+          "en": "I hope that you are well.",
+          "de": "Ich hoffe, dass es dir gut geht.",
+          "fr": "J'espère que tu vas bien.",
+          "es": "Espero que estés bien."
+        },
+        {
+          "en": "It is important that you sleep.",
+          "de": "Es ist wichtig, dass du schläfst.",
+          "fr": "Il est important que tu dormes.",
+          "es": "Es importante que duermas.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "I'm glad that you're here.",
+          "de": "Ich freue mich, dass du da bist.",
+          "fr": "Je suis content que tu sois là.",
+          "es": "Me alegra que estés aquí.",
+          "icon": "happy"
+        },
+        {
+          "en": "I'll call you before you leave.",
+          "de": "Ich rufe dich an, bevor du gehst.",
+          "fr": "Je t'appellerai avant que tu partes.",
+          "es": "Te llamaré antes de que te vayas.",
+          "icon": "phone"
+        },
+        {
+          "en": "I'm speaking slowly so that you understand.",
+          "de": "Ich spreche langsam, damit du verstehst.",
+          "fr": "Je parle lentement pour que tu comprennes.",
+          "es": "Hablo despacio para que entiendas."
+        }
+      ]
+    },
+    {
+      "title": "German: hätte, wäre, würde",
+      "hint": "The Konjunktiv for polite wishes and reported speech.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "Would you have a moment? (polite)",
+          "de": "Hätten Sie kurz Zeit?",
+          "icon": "time"
+        },
+        {
+          "en": "I wish I had more time.",
+          "de": "Ich wünschte, ich hätte mehr Zeit."
+        },
+        {
+          "en": "It would be nice if you came.",
+          "de": "Es wäre schön, wenn du kommen würdest."
+        },
+        {
+          "en": "He said he was ill. (reported)",
+          "de": "Er sagte, er sei krank."
+        }
+      ]
+    },
+    {
+      "title": "French: il faut que",
+      "hint": "\"I have to\" with the subjunctive.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "I have to go now.",
+          "fr": "Il faut que j'y aille."
+        },
+        {
+          "en": "You have to come.",
+          "fr": "Il faut que tu viennes.",
+          "icon": "to-come"
+        },
+        {
+          "en": "We have to do it.",
+          "fr": "Il faut qu'on le fasse."
+        }
+      ]
+    },
+    {
+      "title": "Spanish: ojalá and que",
+      "hint": "Short wishes with the subjunctive.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "Hopefully it won't rain!",
+          "es": "¡Ojalá no llueva!",
+          "icon": "rain"
+        },
+        {
+          "en": "Have a good trip!",
+          "es": "¡Que tengas buen viaje!",
+          "icon": "plane"
+        },
+        {
+          "en": "Get well soon!",
+          "es": "¡Que te mejores!"
+        },
+        {
+          "en": "Sleep well!",
+          "es": "¡Que duermas bien!",
+          "icon": "to-sleep"
+        }
+      ]
+    }
+  ]
+}

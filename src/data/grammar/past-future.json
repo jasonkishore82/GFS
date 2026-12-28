@@ -1,0 +1,302 @@
+{
+  "title": "Past and future tenses",
+  "order": 12,
+  "blurb": "What you did yesterday and what you will do tomorrow.",
+  "cover": "tomorrow",
+  "quiz": "meaning",
+  "notes": {
+    "de": "For the everyday spoken past, German uses haben or sein + a past form at the end: Ich habe gegessen, Ich bin gegangen (sein for going, coming and arriving). For was and had, people say war and hatte. For the future, German usually just uses the present with a time word (Ich komme morgen); werden is for predictions and promises: Es wird regnen.",
+    "fr": "The passé composé (avoir or être + a past form) is the everyday past: j'ai mangé, je suis rentré. With être the past form agrees, so a woman writes je suis rentrée (it sounds the same). The imparfait (j'étais, il faisait) describes how things were; aller + verb is the near future: je vais manger.",
+    "es": "The preterite is for finished actions: comí, fui. The imperfect (era, estaba, tenía) describes how things were or used to be. ir a + verb is the near future (voy a comer); the future tense just adds an ending: viajaré."
+  },
+  "groups": [
+    {
+      "title": "The everyday past",
+      "hint": "What you did: I ate, I went.",
+      "rows": [
+        {
+          "en": "I ate an apple.",
+          "de": "Ich habe einen Apfel gegessen.",
+          "fr": "J'ai mangé une pomme.",
+          "es": "Comí una manzana.",
+          "icon": "apple"
+        },
+        {
+          "en": "I went home.",
+          "de": "Ich bin nach Hause gegangen.",
+          "fr": "Je suis rentré chez moi.",
+          "es": "Fui a casa.",
+          "icon": "house"
+        },
+        {
+          "en": "I drank a coffee.",
+          "de": "Ich habe einen Kaffee getrunken.",
+          "fr": "J'ai bu un café.",
+          "es": "Tomé un café.",
+          "icon": "coffee"
+        },
+        {
+          "en": "I slept well.",
+          "de": "Ich habe gut geschlafen.",
+          "fr": "J'ai bien dormi.",
+          "es": "Dormí bien.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "We watched a film.",
+          "de": "Wir haben einen Film gesehen.",
+          "fr": "Nous avons regardé un film.",
+          "es": "Vimos una película."
+        },
+        {
+          "en": "She arrived.",
+          "de": "Sie ist angekommen.",
+          "fr": "Elle est arrivée.",
+          "es": "Llegó."
+        }
+      ]
+    },
+    {
+      "title": "was, were and had",
+      "hint": "Describing how things were.",
+      "rows": [
+        {
+          "en": "I was tired.",
+          "de": "Ich war müde.",
+          "fr": "J'étais fatigué.",
+          "es": "Estaba cansado."
+        },
+        {
+          "en": "We were at home.",
+          "de": "Wir waren zu Hause.",
+          "fr": "Nous étions à la maison.",
+          "es": "Estábamos en casa.",
+          "icon": "house"
+        },
+        {
+          "en": "They were happy.",
+          "de": "Sie waren glücklich.",
+          "fr": "Ils étaient contents.",
+          "es": "Estaban contentos.",
+          "icon": "happy"
+        },
+        {
+          "en": "The weather was nice.",
+          "de": "Das Wetter war schön.",
+          "fr": "Il faisait beau.",
+          "es": "Hacía buen tiempo.",
+          "icon": "sun"
+        },
+        {
+          "en": "I had a dog.",
+          "de": "Ich hatte einen Hund.",
+          "fr": "J'avais un chien.",
+          "es": "Tenía un perro.",
+          "icon": "dog"
+        }
+      ]
+    },
+    {
+      "title": "The near future",
+      "hint": "What is about to happen: I'm going to...",
+      "rows": [
+        {
+          "en": "I'm going to eat (soon).",
+          "de": "Ich esse gleich.",
+          "fr": "Je vais manger.",
+          "es": "Voy a comer.",
+          "icon": "to-eat"
+        },
+        {
+          "en": "I'm going to sleep.",
+          "de": "Ich gehe jetzt schlafen.",
+          "fr": "Je vais dormir.",
+          "es": "Voy a dormir.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "It's going to rain.",
+          "de": "Es wird regnen.",
+          "fr": "Il va pleuvoir.",
+          "es": "Va a llover.",
+          "icon": "rain"
+        },
+        {
+          "en": "She's going to call later.",
+          "de": "Sie ruft später an.",
+          "fr": "Elle va appeler plus tard.",
+          "es": "Va a llamar más tarde.",
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "title": "The future tense",
+      "hint": "I will: plans, promises and predictions.",
+      "rows": [
+        {
+          "en": "I will travel.",
+          "de": "Ich werde reisen.",
+          "fr": "Je voyagerai.",
+          "es": "Viajaré.",
+          "icon": "plane"
+        },
+        {
+          "en": "He will come tomorrow.",
+          "de": "Er kommt morgen.",
+          "fr": "Il viendra demain.",
+          "es": "Vendrá mañana.",
+          "icon": "to-come"
+        },
+        {
+          "en": "You will like it.",
+          "de": "Es wird dir gefallen.",
+          "fr": "Ça te plaira.",
+          "es": "Te gustará."
+        },
+        {
+          "en": "Everything will be fine.",
+          "de": "Alles wird gut.",
+          "fr": "Tout ira bien.",
+          "es": "Todo saldrá bien."
+        }
+      ]
+    },
+    {
+      "title": "Time words",
+      "hint": "When it happened, or when it will happen.",
+      "rows": [
+        {
+          "en": "yesterday",
+          "de": "gestern",
+          "fr": "hier",
+          "es": "ayer",
+          "icon": "yesterday"
+        },
+        {
+          "en": "today",
+          "de": "heute",
+          "fr": "aujourd'hui",
+          "es": "hoy",
+          "icon": "today"
+        },
+        {
+          "en": "tomorrow",
+          "de": "morgen",
+          "fr": "demain",
+          "es": "mañana",
+          "icon": "tomorrow"
+        },
+        {
+          "en": "last week",
+          "de": "letzte Woche",
+          "fr": "la semaine dernière",
+          "es": "la semana pasada",
+          "icon": "week"
+        },
+        {
+          "en": "next week",
+          "de": "nächste Woche",
+          "fr": "la semaine prochaine",
+          "es": "la semana que viene"
+        },
+        {
+          "en": "last year",
+          "de": "letztes Jahr",
+          "fr": "l'année dernière",
+          "es": "el año pasado",
+          "icon": "year"
+        },
+        {
+          "en": "next year",
+          "de": "nächstes Jahr",
+          "fr": "l'année prochaine",
+          "es": "el año que viene"
+        }
+      ]
+    },
+    {
+      "title": "German: war, hatte, konnte",
+      "hint": "A few common verbs use the simple past, even in speech.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "I had to work.",
+          "de": "Ich musste arbeiten.",
+          "icon": "to-work"
+        },
+        {
+          "en": "I couldn't come.",
+          "de": "Ich konnte nicht kommen."
+        },
+        {
+          "en": "I wanted to sleep.",
+          "de": "Ich wollte schlafen.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "Once upon a time there was...",
+          "de": "Es war einmal ..."
+        }
+      ]
+    },
+    {
+      "title": "French: the imparfait",
+      "hint": "How things were, or used to be.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "When I was little, I had a cat.",
+          "fr": "Quand j'étais petit, j'avais un chat.",
+          "icon": "cat"
+        },
+        {
+          "en": "I used to play football.",
+          "fr": "Je jouais au foot."
+        },
+        {
+          "en": "It was raining.",
+          "fr": "Il pleuvait.",
+          "icon": "rain"
+        },
+        {
+          "en": "I was reading when he called.",
+          "fr": "Je lisais quand il a appelé.",
+          "icon": "to-read"
+        }
+      ]
+    },
+    {
+      "title": "Spanish: imperfect or preterite?",
+      "hint": "Imperfect for the background, preterite for one finished event.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "When I was a child, I lived in Madrid.",
+          "es": "Cuando era niño, vivía en Madrid.",
+          "icon": "child"
+        },
+        {
+          "en": "Every summer we went to the beach.",
+          "es": "Todos los veranos íbamos a la playa.",
+          "icon": "beach"
+        },
+        {
+          "en": "I was sleeping when the phone rang.",
+          "es": "Dormía cuando sonó el teléfono.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "The party was fun.",
+          "es": "La fiesta fue divertida."
+        }
+      ]
+    }
+  ]
+}

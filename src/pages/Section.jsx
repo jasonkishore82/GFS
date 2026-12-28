@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 // Topic pages show ten cards per page; Previous and Next swap the page in place.
 const PAGE = 10;
 import { getSection } from '../data/index.js';
-import { cardsHref } from '../lib/router.js';
+import { cardsHref, grammarTopicHref } from '../lib/router.js';
+import { getGrammarTopic } from '../data/index.js';
 import LanguagePill from '../components/LanguagePill.jsx';
 import WordCard from '../components/WordCard.jsx';
 import { ArrowLeft } from '../components/Icons.jsx';
@@ -49,6 +50,15 @@ export default function Section({ id }) {
         </div>
         <LanguagePill />
       </header>
+      {section.grammar && getGrammarTopic(section.grammar) && (
+        <p className="gnote">
+          See how these verbs change for I, you, he and she in{' '}
+          <a className="link" href={grammarTopicHref(section.grammar)}>
+            Grammar: {getGrammarTopic(section.grammar).title}
+          </a>
+          .
+        </p>
+      )}
       <ul className="cardgrid">
         {items.slice(start, end).map((word, i) => (
           <li key={`${word.en}-${start + i}`}>

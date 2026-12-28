@@ -1,0 +1,291 @@
+{
+  "title": "Adjectives, possessives and demonstratives",
+  "order": 5,
+  "blurb": "Describing words, whose it is, and this or that.",
+  "cover": "possessive-my",
+  "notes": {
+    "de": "Adjectives before a noun take an ending (ein großer Hund, das große Haus); after ist they don't: Das Haus ist groß. Possessives add -e for die words and plurals: meine Schwester. dieser, diese, dieses follow der, die, das; for that, people usually say der da or das da.",
+    "fr": "Most adjectives go after the noun and agree with it: une voiture rouge. A few short ones go before: un petit chien. Possessives match the thing owned, not the owner: sa mère is his or her mother. ce, cet, cette, ces: add -ci or -là for this one or that one.",
+    "es": "Adjectives usually go after the noun and agree with it: la casa blanca, los coches rojos. su can mean his, her, its, their or your (polite). Spanish has three demonstratives: este (near me), ese (near you), aquel (far away).",
+    "hi": "Adjectives ending in -आ change to match the noun: बड़ा घर, बड़ी गाड़ी, बड़े घर. Possessives do the same: मेरा, मेरी, मेरे. यह and वह mean this and that; ये and वे are these and those.",
+    "ko": "Korean adjectives work like verbs: 크다 (to be big) becomes 큰 before a noun: 큰 집. 나의 is often shortened to 내 and 너의 to 네. Korean has three demonstratives: 이 (near me), 그 (near you), 저 (far from us both)."
+  },
+  "groups": [
+    {
+      "title": "Describing words",
+      "hint": "Where the adjective goes, and how it changes to match the noun.",
+      "rows": [
+        {
+          "en": "the big house",
+          "de": "das große Haus",
+          "fr": "la grande maison",
+          "es": "la casa grande",
+          "hi": "बड़ा घर",
+          "ko": "큰 집",
+          "icon": "house"
+        },
+        {
+          "en": "a red car",
+          "de": "ein rotes Auto",
+          "fr": "une voiture rouge",
+          "es": "un coche rojo",
+          "hi": "लाल गाड़ी",
+          "ko": "빨간 자동차",
+          "icon": "car"
+        },
+        {
+          "en": "a small dog",
+          "de": "ein kleiner Hund",
+          "fr": "un petit chien",
+          "es": "un perro pequeño",
+          "hi": "छोटा कुत्ता",
+          "ko": "작은 개",
+          "icon": "dog"
+        },
+        {
+          "en": "a beautiful garden",
+          "de": "ein schöner Garten",
+          "fr": "un beau jardin",
+          "es": "un jardín bonito",
+          "hi": "सुंदर बगीचा",
+          "ko": "아름다운 정원",
+          "icon": "garden"
+        },
+        {
+          "en": "the new shoes",
+          "de": "die neuen Schuhe",
+          "fr": "les nouvelles chaussures",
+          "es": "los zapatos nuevos",
+          "hi": "नए जूते",
+          "ko": "새 신발",
+          "icon": "shoes"
+        },
+        {
+          "en": "The house is big.",
+          "de": "Das Haus ist groß.",
+          "fr": "La maison est grande.",
+          "es": "La casa es grande.",
+          "hi": "घर बड़ा है।",
+          "ko": "집이 커요.",
+          "icon": "big"
+        }
+      ]
+    },
+    {
+      "title": "Possessives: whose is it?",
+      "hint": "The word goes before the thing: my bag, our house.",
+      "rows": [
+        {
+          "en": "my",
+          "de": "mein / meine",
+          "fr": "mon / ma / mes",
+          "es": "mi / mis",
+          "hi": "मेरा",
+          "ko": "나의",
+          "icon": "possessive-my"
+        },
+        {
+          "en": "your (one friend)",
+          "de": "dein / deine",
+          "fr": "ton / ta / tes",
+          "es": "tu / tus",
+          "hi": "तुम्हारा",
+          "ko": "너의",
+          "icon": "possessive-your"
+        },
+        {
+          "en": "his",
+          "de": "sein / seine",
+          "fr": "son / sa / ses",
+          "es": "su / sus",
+          "hi": "उसका",
+          "ko": "그의",
+          "icon": "possessive-his"
+        },
+        {
+          "en": "her",
+          "de": "ihr / ihre",
+          "fr": "son / sa / ses",
+          "es": "su / sus",
+          "hi": "उसका",
+          "ko": "그녀의",
+          "icon": "possessive-her"
+        },
+        {
+          "en": "its",
+          "de": "sein / seine",
+          "fr": "son / sa / ses",
+          "es": "su / sus",
+          "hi": "इसका",
+          "ko": "그것의",
+          "icon": "possessive-its"
+        },
+        {
+          "en": "our",
+          "de": "unser / unsere",
+          "fr": "notre / nos",
+          "es": "nuestro / nuestra",
+          "hi": "हमारा",
+          "ko": "우리의",
+          "icon": "possessive-our"
+        },
+        {
+          "en": "your (all of you)",
+          "de": "euer / eure",
+          "fr": "votre / vos",
+          "es": "vuestro / vuestra",
+          "hi": "तुम लोगों का",
+          "ko": "너희의",
+          "icon": "possessive-your-plural"
+        },
+        {
+          "en": "their",
+          "de": "ihr / ihre",
+          "fr": "leur / leurs",
+          "es": "su / sus",
+          "hi": "उनका",
+          "ko": "그들의",
+          "icon": "possessive-their"
+        },
+        {
+          "en": "your (polite)",
+          "de": "Ihr / Ihre",
+          "fr": "votre / vos",
+          "es": "su / sus",
+          "hi": "आपका",
+          "ko": "당신의",
+          "icon": "possessive-your-polite"
+        },
+        {
+          "en": "whose?",
+          "de": "wessen?",
+          "fr": "à qui ?",
+          "es": "¿de quién?",
+          "hi": "किसका?",
+          "ko": "누구의?",
+          "icon": "whose"
+        }
+      ]
+    },
+    {
+      "title": "Demonstratives: this and these",
+      "hint": "Something near me.",
+      "rows": [
+        {
+          "en": "this book",
+          "de": "dieses Buch",
+          "fr": "ce livre",
+          "es": "este libro",
+          "hi": "यह किताब",
+          "ko": "이 책",
+          "icon": "demo-this-book"
+        },
+        {
+          "en": "this lamp",
+          "de": "diese Lampe",
+          "fr": "cette lampe",
+          "es": "esta lámpara",
+          "hi": "यह लैंप",
+          "ko": "이 램프",
+          "icon": "demo-this-lamp"
+        },
+        {
+          "en": "this tree",
+          "de": "dieser Baum",
+          "fr": "cet arbre",
+          "es": "este árbol",
+          "hi": "यह पेड़",
+          "ko": "이 나무",
+          "icon": "demo-this-tree"
+        },
+        {
+          "en": "these books",
+          "de": "diese Bücher",
+          "fr": "ces livres",
+          "es": "estos libros",
+          "hi": "ये किताबें",
+          "ko": "이 책들",
+          "icon": "demo-these-books"
+        },
+        {
+          "en": "here",
+          "de": "hier",
+          "fr": "ici",
+          "es": "aquí",
+          "hi": "यहाँ",
+          "ko": "여기",
+          "icon": "demo-here"
+        }
+      ]
+    },
+    {
+      "title": "Demonstratives: that and those",
+      "hint": "Something further away, or near the person I'm talking to.",
+      "rows": [
+        {
+          "en": "that book",
+          "de": "das Buch da",
+          "fr": "ce livre-là",
+          "es": "ese libro",
+          "hi": "वह किताब",
+          "ko": "그 책",
+          "icon": "demo-that-book"
+        },
+        {
+          "en": "that lamp",
+          "de": "die Lampe da",
+          "fr": "cette lampe-là",
+          "es": "esa lámpara",
+          "hi": "वह लैंप",
+          "ko": "그 램프",
+          "icon": "demo-that-lamp"
+        },
+        {
+          "en": "that tree",
+          "de": "der Baum da",
+          "fr": "cet arbre-là",
+          "es": "ese árbol",
+          "hi": "वह पेड़",
+          "ko": "그 나무",
+          "icon": "demo-that-tree"
+        },
+        {
+          "en": "those books",
+          "de": "die Bücher da",
+          "fr": "ces livres-là",
+          "es": "esos libros",
+          "hi": "वे किताबें",
+          "ko": "그 책들",
+          "icon": "demo-those-books"
+        },
+        {
+          "en": "there",
+          "de": "da",
+          "fr": "là",
+          "es": "ahí",
+          "hi": "वहाँ",
+          "ko": "거기",
+          "icon": "demo-there"
+        },
+        {
+          "en": "that book over there",
+          "de": "das Buch dort drüben",
+          "fr": "ce livre là-bas",
+          "es": "aquel libro",
+          "hi": "वह किताब (दूर)",
+          "ko": "저 책",
+          "icon": "demo-far-book"
+        },
+        {
+          "en": "over there",
+          "de": "dort drüben",
+          "fr": "là-bas",
+          "es": "allí",
+          "hi": "वहाँ (दूर)",
+          "ko": "저기",
+          "icon": "demo-over-there"
+        }
+      ]
+    }
+  ]
+}

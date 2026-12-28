@@ -1,10 +1,46 @@
 {
   "title": "Verbs",
   "order": 4,
-  "blurb": "Doing words: to eat, to drink, to go and more.",
+  "blurb": "Doing words: the 20 most useful first, then every verb from the days.",
   "cover": "to-run",
   "auto": "verbs",
   "words": [
+    {
+      "en": "to need",
+      "de": "brauchen",
+      "fr": "avoir besoin de",
+      "es": "necesitar",
+      "hi": "ज़रूरत होना",
+      "ko": "필요하다",
+      "icon": "to-need"
+    },
+    {
+      "en": "to make",
+      "de": "machen (herstellen)",
+      "fr": "faire (fabriquer)",
+      "es": "hacer (fabricar)",
+      "hi": "बनाना",
+      "ko": "만들다",
+      "icon": "to-make"
+    },
+    {
+      "en": "to live",
+      "de": "wohnen (leben)",
+      "fr": "habiter (vivre)",
+      "es": "vivir",
+      "hi": "रहना",
+      "ko": "살다",
+      "icon": "to-live"
+    },
+    {
+      "en": "to like",
+      "de": "mögen",
+      "fr": "aimer bien",
+      "es": "gustar (me gusta)",
+      "hi": "पसंद करना",
+      "ko": "좋아하다",
+      "icon": "to-like"
+    },
     {
       "en": "to work",
       "de": "arbeiten",
@@ -77,5 +113,28 @@
       "ko": "걷다",
       "icon": "to-walk"
     }
-  ]
+  ],
+  "first": [
+    "to be",
+    "to have",
+    "to do",
+    "to go",
+    "to come",
+    "to eat",
+    "to drink",
+    "to speak",
+    "to see",
+    "to know",
+    "to want",
+    "to need",
+    "to make",
+    "to give",
+    "to take",
+    "to work",
+    "to live",
+    "to like",
+    "to learn",
+    "to write"
+  ],
+  "grammar": "present-tense"
 }

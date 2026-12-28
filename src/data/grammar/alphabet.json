@@ -1,0 +1,392 @@
+{
+  "title": "Alphabet, pronunciation and accents",
+  "order": 1,
+  "blurb": "The letters and sounds that work differently from English.",
+  "cover": "to-speak",
+  "quiz": "listen",
+  "notes": {
+    "de": "German is mostly spelt as it sounds. w sounds like an English v, v usually like f, z like ts and j like y: ja. ß sounds like ss: Straße.",
+    "fr": "Final consonants are usually silent: petit, Paris. é sounds like 'ay', while è and ê sound like the e in 'bed'. ç is always an s sound: garçon.",
+    "es": "Spanish is spelt as it sounds. h is always silent and ñ sounds like 'ny': mañana. A written accent shows which part of the word is stressed (teléfono), and questions start with ¿."
+  },
+  "groups": [
+    {
+      "title": "Umlauts and ß",
+      "hint": "The two dots change the vowel: round your lips for ö and ü. ß sounds like ss.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "ä as in Mädchen (girl)",
+          "de": "Mädchen (ä)"
+        },
+        {
+          "en": "ö as in schön (beautiful)",
+          "de": "schön (ö)",
+          "icon": "beautiful"
+        },
+        {
+          "en": "ü as in Tür (door)",
+          "de": "Tür (ü)",
+          "icon": "door"
+        },
+        {
+          "en": "ß as in Straße (street)",
+          "de": "Straße (ß)",
+          "icon": "street"
+        }
+      ]
+    },
+    {
+      "title": "Vowel pairs",
+      "hint": "ei sounds like 'eye', ie like 'ee', eu like 'oy' and au like 'ow'.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "ei as in drei (three)",
+          "de": "drei (ei)"
+        },
+        {
+          "en": "ie as in vier (four)",
+          "de": "vier (ie)"
+        },
+        {
+          "en": "eu as in neu (new)",
+          "de": "neu (eu)",
+          "icon": "new"
+        },
+        {
+          "en": "au as in Haus (house)",
+          "de": "Haus (au)",
+          "icon": "house"
+        }
+      ]
+    },
+    {
+      "title": "Consonants that differ",
+      "hint": "ch is soft after e and i, throaty after a, o and u. sp and st at the start sound like shp and sht.",
+      "langs": [
+        "de"
+      ],
+      "rows": [
+        {
+          "en": "ch as in ich (I)",
+          "de": "ich (ch)"
+        },
+        {
+          "en": "ch as in Buch (book)",
+          "de": "Buch (ch)",
+          "icon": "book"
+        },
+        {
+          "en": "sch as in Schule (school)",
+          "de": "Schule (sch)",
+          "icon": "school"
+        },
+        {
+          "en": "sp as in spielen (to play)",
+          "de": "spielen (sp)",
+          "icon": "to-play"
+        },
+        {
+          "en": "w as in Wasser (water)",
+          "de": "Wasser (w)",
+          "icon": "water"
+        },
+        {
+          "en": "v as in Vater (father)",
+          "de": "Vater (v)",
+          "icon": "father"
+        },
+        {
+          "en": "z as in Zug (train)",
+          "de": "Zug (z)",
+          "icon": "train"
+        },
+        {
+          "en": "j as in ja (yes)",
+          "de": "ja (j)",
+          "icon": "yes"
+        }
+      ]
+    },
+    {
+      "title": "Accents and ç",
+      "hint": "é sounds like 'ay'; è and ê like the e in 'bed'; à just like a. ç sounds like s.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "é as in café (coffee)",
+          "fr": "café (é)",
+          "icon": "coffee"
+        },
+        {
+          "en": "è as in mère (mother)",
+          "fr": "mère (è)",
+          "icon": "mother"
+        },
+        {
+          "en": "ê as in forêt (forest)",
+          "fr": "forêt (ê)",
+          "icon": "forest"
+        },
+        {
+          "en": "à as in voilà (there you go)",
+          "fr": "voilà (à)"
+        },
+        {
+          "en": "ç as in garçon (boy)",
+          "fr": "garçon (ç)"
+        }
+      ]
+    },
+    {
+      "title": "Vowel sounds",
+      "hint": "Some letter pairs make one sound. In nasal sounds the n is not said: the air goes through your nose.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "ou as in rouge (red)",
+          "fr": "rouge (ou)",
+          "icon": "red"
+        },
+        {
+          "en": "oi as in poisson (fish)",
+          "fr": "poisson (oi)",
+          "icon": "fish"
+        },
+        {
+          "en": "eu as in deux (two)",
+          "fr": "deux (eu)"
+        },
+        {
+          "en": "u as in lune (moon)",
+          "fr": "lune (u)",
+          "icon": "moon"
+        },
+        {
+          "en": "nasal an as in enfant (child)",
+          "fr": "enfant (an, en)",
+          "icon": "child"
+        },
+        {
+          "en": "nasal on as in maison (house)",
+          "fr": "maison (on)"
+        },
+        {
+          "en": "nasal in as in matin (morning)",
+          "fr": "matin (in)",
+          "icon": "morning"
+        }
+      ]
+    },
+    {
+      "title": "Silent endings",
+      "hint": "Most final consonants are not said, and neither is -ent at the end of a verb.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "silent t as in petit (small)",
+          "fr": "petit (silent t)",
+          "icon": "small"
+        },
+        {
+          "en": "silent s as in Paris",
+          "fr": "Paris (silent s)"
+        },
+        {
+          "en": "silent -ent as in ils parlent (they speak)",
+          "fr": "ils parlent (silent -ent)"
+        }
+      ]
+    },
+    {
+      "title": "Consonants that differ",
+      "hint": "The French r is made at the back of the throat. ch sounds like sh, gn like 'ny'.",
+      "langs": [
+        "fr"
+      ],
+      "rows": [
+        {
+          "en": "r as in rue (street)",
+          "fr": "rue (r)"
+        },
+        {
+          "en": "ch as in chat (cat)",
+          "fr": "chat (ch)",
+          "icon": "cat"
+        },
+        {
+          "en": "gn as in montagne (mountain)",
+          "fr": "montagne (gn)",
+          "icon": "mountain"
+        }
+      ]
+    },
+    {
+      "title": "Special letters",
+      "hint": "ñ sounds like 'ny', ll like y, rr is a rolled r. b and v sound the same.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "ñ as in mañana (tomorrow)",
+          "es": "mañana (ñ)",
+          "icon": "tomorrow"
+        },
+        {
+          "en": "ll as in llave (key)",
+          "es": "llave (ll)",
+          "icon": "key"
+        },
+        {
+          "en": "r as in pero (but)",
+          "es": "pero (r)"
+        },
+        {
+          "en": "rr as in perro (dog)",
+          "es": "perro (rr)",
+          "icon": "dog"
+        },
+        {
+          "en": "silent h as in hola (hello)",
+          "es": "hola (h)",
+          "icon": "hello"
+        },
+        {
+          "en": "v as in vaso (glass)",
+          "es": "vaso (v)",
+          "icon": "glass"
+        },
+        {
+          "en": "qu as in queso (cheese)",
+          "es": "queso (qu)",
+          "icon": "cheese"
+        }
+      ]
+    },
+    {
+      "title": "g, j, c and z",
+      "hint": "j, and g before e or i, sound like a throaty h. In Spain z, and c before e or i, sound like th; in Latin America like s.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "g as in gato (cat)",
+          "es": "gato (g)",
+          "icon": "animal-cat"
+        },
+        {
+          "en": "g before e as in gente (people)",
+          "es": "gente (g)"
+        },
+        {
+          "en": "j as in ojo (eye)",
+          "es": "ojo (j)",
+          "icon": "eye"
+        },
+        {
+          "en": "c as in casa (house)",
+          "es": "casa (c)"
+        },
+        {
+          "en": "c before i as in cine (cinema)",
+          "es": "cine (c)",
+          "icon": "cinema"
+        },
+        {
+          "en": "z as in zapato (shoe)",
+          "es": "zapato (z)",
+          "icon": "shoes"
+        }
+      ]
+    },
+    {
+      "title": "Accents and question marks",
+      "hint": "An accent shows the stressed part, or tells two words apart (sí, si). ¿ and ¡ open a sentence.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "á as in árbol (tree)",
+          "es": "árbol (á)",
+          "icon": "tree"
+        },
+        {
+          "en": "é as in teléfono (phone)",
+          "es": "teléfono (é)",
+          "icon": "phone"
+        },
+        {
+          "en": "ó as in canción (song)",
+          "es": "canción (ó)"
+        },
+        {
+          "en": "í as in sí (yes, not si = if)",
+          "es": "sí (í)"
+        },
+        {
+          "en": "¿ as in ¿Qué tal? (How are you?)",
+          "es": "¿Qué tal? (¿ ?)",
+          "icon": "how-are-you"
+        },
+        {
+          "en": "¡ as in ¡Qué bien! (How great!)",
+          "es": "¡Qué bien! (¡ !)"
+        }
+      ]
+    },
+    {
+      "title": "Saying your name",
+      "hint": "Handy lines for when you spell a word or don't catch it.",
+      "rows": [
+        {
+          "en": "My name is Anna.",
+          "de": "Ich heiße Anna.",
+          "fr": "Je m'appelle Anna.",
+          "es": "Me llamo Anna.",
+          "icon": "my-name-is"
+        },
+        {
+          "en": "How do you spell that?",
+          "de": "Wie schreibt man das?",
+          "fr": "Comment ça s'écrit ?",
+          "es": "¿Cómo se escribe?",
+          "icon": "to-write"
+        },
+        {
+          "en": "Once more, please.",
+          "de": "Noch einmal, bitte.",
+          "fr": "Encore une fois, s'il vous plaît.",
+          "es": "Otra vez, por favor."
+        },
+        {
+          "en": "More slowly, please.",
+          "de": "Langsamer, bitte.",
+          "fr": "Plus lentement, s'il vous plaît.",
+          "es": "Más despacio, por favor.",
+          "icon": "slow"
+        },
+        {
+          "en": "I don't understand.",
+          "de": "Ich verstehe nicht.",
+          "fr": "Je ne comprends pas.",
+          "es": "No entiendo.",
+          "icon": "to-understand"
+        }
+      ]
+    }
+  ]
+}

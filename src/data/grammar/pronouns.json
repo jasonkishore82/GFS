@@ -1,164 +1,554 @@
 {
   "title": "Pronouns",
-  "order": 1,
-  "blurb": "I, you, he, she: words that stand for people.",
+  "order": 4,
+  "blurb": "Every kind of pronoun: personal, possessive, reflexive, demonstrative, question, relative and more.",
   "cover": "pronoun-we",
-  "words": [
-    {
-      "en": "I",
-      "de": "ich",
-      "fr": "je",
-      "es": "yo",
-      "hi": "मैं",
-      "ko": "나",
-      "icon": "pronoun-i"
-    },
-    {
-      "en": "you (one friend)",
-      "de": "du",
-      "fr": "tu",
-      "es": "tú",
-      "hi": "तुम",
-      "ko": "너",
-      "icon": "pronoun-you"
-    },
-    {
-      "en": "he",
-      "de": "er",
-      "fr": "il",
-      "es": "él",
-      "hi": "वह",
-      "ko": "그",
-      "icon": "pronoun-he"
-    },
-    {
-      "en": "she",
-      "de": "sie",
-      "fr": "elle",
-      "es": "ella",
-      "hi": "वह",
-      "ko": "그녀",
-      "icon": "pronoun-she"
-    },
-    {
-      "en": "it",
-      "de": "es",
-      "fr": "il / elle",
-      "es": "ello",
-      "hi": "यह",
-      "ko": "그것",
-      "icon": "pronoun-it"
-    },
-    {
-      "en": "we",
-      "de": "wir",
-      "fr": "nous",
-      "es": "nosotros / nosotras",
-      "hi": "हम",
-      "ko": "우리",
-      "icon": "pronoun-we"
-    },
-    {
-      "en": "you (all of you)",
-      "de": "ihr",
-      "fr": "vous",
-      "es": "vosotros / vosotras",
-      "hi": "तुम लोग",
-      "ko": "너희",
-      "icon": "pronoun-you-plural"
-    },
-    {
-      "en": "they",
-      "de": "sie",
-      "fr": "ils / elles",
-      "es": "ellos / ellas",
-      "hi": "वे",
-      "ko": "그들",
-      "icon": "pronoun-they"
-    },
-    {
-      "en": "you (polite)",
-      "de": "Sie",
-      "fr": "vous",
-      "es": "usted",
-      "hi": "आप",
-      "ko": "당신",
-      "icon": "pronoun-you-polite"
-    },
-    {
-      "en": "me",
-      "de": "mich",
-      "fr": "me",
-      "es": "me",
-      "hi": "मुझे",
-      "ko": "나를",
-      "icon": "pronoun-me"
-    },
-    {
-      "en": "you (object, one friend)",
-      "de": "dich",
-      "fr": "te",
-      "es": "te",
-      "hi": "तुम्हें",
-      "ko": "너를",
-      "icon": "pronoun-you-object"
-    },
-    {
-      "en": "him",
-      "de": "ihn",
-      "fr": "le",
-      "es": "lo",
-      "hi": "उसे",
-      "ko": "그를",
-      "icon": "pronoun-him"
-    },
-    {
-      "en": "her",
-      "de": "sie",
-      "fr": "la",
-      "es": "la",
-      "hi": "उसे",
-      "ko": "그녀를",
-      "icon": "pronoun-her"
-    },
-    {
-      "en": "us",
-      "de": "uns",
-      "fr": "nous",
-      "es": "nos",
-      "hi": "हमें",
-      "ko": "우리를",
-      "icon": "pronoun-us"
-    },
-    {
-      "en": "them",
-      "de": "sie",
-      "fr": "les",
-      "es": "los / las",
-      "hi": "उन्हें",
-      "ko": "그들을",
-      "icon": "pronoun-them"
-    }
-  ],
+  "notes": {
+    "de": "sie can mean she, her or they; Sie with a capital S is the polite you. Possessive pronouns end like dieser: meiner (der), meine (die), meins (das). The relative pronoun is der, die or das, and it sends the verb to the end: der Mann, der hier arbeitet.",
+    "fr": "vous is both you (all of you) and the polite you, and on often means we or people. Possessive pronouns take le or la to match the thing: le mien, la mienne; for 'it's mine', say c'est à moi. qui is the subject (who), que the object (whom, which), dont means whose.",
+    "es": "Spanish often leaves the subject pronoun out: (yo) hablo. su, suyo and se can mean his, her, their or your (polite), so the context shows who. que is the everyday relative word (who, which, that); cuyo means whose and matches the thing owned.",
+    "hi": "वह means both he and she; आप is the polite you, तुम is for friends.",
+    "ko": "Koreans often leave pronouns out or use the person's name or title instead of 너 or 당신."
+  },
   "groups": [
     {
-      "title": "Subject pronouns",
-      "hint": "Who does it: I eat, she reads.",
-      "from": 0,
-      "to": 9
+      "title": "Personal pronouns",
+      "hint": "Who does it: I eat, she reads. German and Spanish have a separate polite you.",
+      "rows": [
+        {
+          "en": "I",
+          "de": "ich",
+          "fr": "je",
+          "es": "yo",
+          "hi": "मैं",
+          "ko": "나",
+          "icon": "pronoun-i"
+        },
+        {
+          "en": "you (one friend)",
+          "de": "du",
+          "fr": "tu",
+          "es": "tú",
+          "hi": "तुम",
+          "ko": "너",
+          "icon": "pronoun-you"
+        },
+        {
+          "en": "he",
+          "de": "er",
+          "fr": "il",
+          "es": "él",
+          "hi": "वह",
+          "ko": "그",
+          "icon": "pronoun-he"
+        },
+        {
+          "en": "she",
+          "de": "sie",
+          "fr": "elle",
+          "es": "ella",
+          "hi": "वह",
+          "ko": "그녀",
+          "icon": "pronoun-she"
+        },
+        {
+          "en": "it",
+          "de": "es",
+          "fr": "il / elle",
+          "es": "ello",
+          "hi": "यह",
+          "ko": "그것",
+          "icon": "pronoun-it"
+        },
+        {
+          "en": "we",
+          "de": "wir",
+          "fr": "nous",
+          "es": "nosotros / nosotras",
+          "hi": "हम",
+          "ko": "우리",
+          "icon": "pronoun-we"
+        },
+        {
+          "en": "you (all of you)",
+          "de": "ihr",
+          "fr": "vous",
+          "es": "vosotros / vosotras",
+          "hi": "तुम लोग",
+          "ko": "너희",
+          "icon": "pronoun-you-plural"
+        },
+        {
+          "en": "they",
+          "de": "sie",
+          "fr": "ils / elles",
+          "es": "ellos / ellas",
+          "hi": "वे",
+          "ko": "그들",
+          "icon": "pronoun-they"
+        },
+        {
+          "en": "you (polite)",
+          "de": "Sie",
+          "fr": "vous",
+          "es": "usted",
+          "hi": "आप",
+          "ko": "당신",
+          "icon": "pronoun-you-polite"
+        }
+      ]
     },
     {
       "title": "Object pronouns",
       "hint": "Who it happens to: she sees me, I help him.",
-      "from": 9,
-      "to": 15
+      "rows": [
+        {
+          "en": "me",
+          "de": "mich",
+          "fr": "me",
+          "es": "me",
+          "hi": "मुझे",
+          "ko": "나를",
+          "icon": "pronoun-me"
+        },
+        {
+          "en": "you (object, one friend)",
+          "de": "dich",
+          "fr": "te",
+          "es": "te",
+          "hi": "तुम्हें",
+          "ko": "너를",
+          "icon": "pronoun-you-object"
+        },
+        {
+          "en": "him",
+          "de": "ihn",
+          "fr": "le",
+          "es": "lo",
+          "hi": "उसे",
+          "ko": "그를",
+          "icon": "pronoun-him"
+        },
+        {
+          "en": "her",
+          "de": "sie",
+          "fr": "la",
+          "es": "la",
+          "hi": "उसे",
+          "ko": "그녀를",
+          "icon": "pronoun-her"
+        },
+        {
+          "en": "us",
+          "de": "uns",
+          "fr": "nous",
+          "es": "nos",
+          "hi": "हमें",
+          "ko": "우리를",
+          "icon": "pronoun-us"
+        },
+        {
+          "en": "them",
+          "de": "sie",
+          "fr": "les",
+          "es": "los / las",
+          "hi": "उन्हें",
+          "ko": "그들을",
+          "icon": "pronoun-them"
+        }
+      ]
+    },
+    {
+      "title": "Possessive pronouns",
+      "hint": "Standing alone for 'my bag', 'your bag': it's mine, it's yours.",
+      "rows": [
+        {
+          "en": "mine",
+          "de": "meiner / meine / meins",
+          "fr": "le mien / la mienne",
+          "es": "el mío / la mía",
+          "icon": "possessive-my"
+        },
+        {
+          "en": "yours (one friend)",
+          "de": "deiner / deine / deins",
+          "fr": "le tien / la tienne",
+          "es": "el tuyo / la tuya",
+          "icon": "possessive-your"
+        },
+        {
+          "en": "his (it's his)",
+          "de": "seiner / seine / seins",
+          "fr": "le sien / la sienne",
+          "es": "el suyo / la suya",
+          "icon": "possessive-his"
+        },
+        {
+          "en": "hers",
+          "de": "ihrer / ihre / ihrs",
+          "fr": "le sien / la sienne (= hers)",
+          "es": "el suyo / la suya (= hers)",
+          "icon": "possessive-her"
+        },
+        {
+          "en": "ours",
+          "de": "unserer / unsere / unseres",
+          "fr": "le nôtre / la nôtre",
+          "es": "el nuestro / la nuestra",
+          "icon": "possessive-our"
+        },
+        {
+          "en": "yours (all of you)",
+          "de": "eurer / eure / eures",
+          "fr": "le vôtre / la vôtre",
+          "es": "el vuestro / la vuestra",
+          "icon": "possessive-your-plural"
+        },
+        {
+          "en": "theirs",
+          "de": "ihrer / ihre / ihrs (= theirs)",
+          "fr": "le leur / la leur",
+          "es": "el suyo / la suya (= theirs)",
+          "icon": "possessive-their"
+        },
+        {
+          "en": "yours (polite)",
+          "de": "Ihrer / Ihre / Ihrs",
+          "fr": "le vôtre / la vôtre (polite)",
+          "es": "el suyo / la suya (polite)",
+          "icon": "possessive-your-polite"
+        },
+        {
+          "en": "It's mine.",
+          "de": "Das ist meins.",
+          "fr": "C'est à moi.",
+          "es": "Es mío.",
+          "icon": "possessive-my"
+        }
+      ]
+    },
+    {
+      "title": "Reflexive pronouns",
+      "hint": "The same person does it and gets it: I wash myself.",
+      "rows": [
+        {
+          "en": "myself",
+          "de": "mich",
+          "fr": "me",
+          "es": "me"
+        },
+        {
+          "en": "yourself (one friend)",
+          "de": "dich",
+          "fr": "te",
+          "es": "te"
+        },
+        {
+          "en": "himself",
+          "de": "sich (= himself)",
+          "fr": "se (= himself)",
+          "es": "se (= himself)"
+        },
+        {
+          "en": "herself",
+          "de": "sich (= herself)",
+          "fr": "se (= herself)",
+          "es": "se (= herself)"
+        },
+        {
+          "en": "itself",
+          "de": "sich (= itself)",
+          "fr": "se (= itself)",
+          "es": "se (= itself)"
+        },
+        {
+          "en": "ourselves",
+          "de": "uns",
+          "fr": "nous",
+          "es": "nos"
+        },
+        {
+          "en": "yourselves",
+          "de": "euch",
+          "fr": "vous",
+          "es": "os"
+        },
+        {
+          "en": "themselves",
+          "de": "sich (= themselves)",
+          "fr": "se (= themselves)",
+          "es": "se (= themselves)"
+        },
+        {
+          "en": "yourself (polite)",
+          "de": "sich (polite)",
+          "fr": "vous (polite)",
+          "es": "se (polite)"
+        },
+        {
+          "en": "I wash myself.",
+          "de": "Ich wasche mich.",
+          "fr": "Je me lave.",
+          "es": "Me lavo.",
+          "icon": "to-shower"
+        }
+      ]
+    },
+    {
+      "title": "Demonstrative pronouns",
+      "hint": "Pointing at things without naming them: this one, those.",
+      "rows": [
+        {
+          "en": "this one",
+          "de": "dieser / diese / dieses",
+          "fr": "celui-ci / celle-ci",
+          "es": "este / esta",
+          "icon": "demo-this-book"
+        },
+        {
+          "en": "that one",
+          "de": "der da / die da / das da",
+          "fr": "celui-là / celle-là",
+          "es": "ese / esa",
+          "icon": "demo-that-book"
+        },
+        {
+          "en": "these ones",
+          "de": "diese",
+          "fr": "ceux-ci / celles-ci",
+          "es": "estos / estas",
+          "icon": "demo-these-books"
+        },
+        {
+          "en": "those ones",
+          "de": "die da",
+          "fr": "ceux-là / celles-là",
+          "es": "esos / esas",
+          "icon": "demo-those-books"
+        },
+        {
+          "en": "this (thing, idea)",
+          "de": "das hier",
+          "fr": "ceci",
+          "es": "esto"
+        },
+        {
+          "en": "that (thing, idea)",
+          "de": "das",
+          "fr": "cela / ça",
+          "es": "eso"
+        },
+        {
+          "en": "What is that?",
+          "de": "Was ist das?",
+          "fr": "Qu'est-ce que c'est ?",
+          "es": "¿Qué es eso?",
+          "icon": "question"
+        }
+      ]
+    },
+    {
+      "title": "Interrogative pronouns",
+      "hint": "Question words that stand for a person or thing.",
+      "rows": [
+        {
+          "en": "who",
+          "de": "wer",
+          "fr": "qui",
+          "es": "quién",
+          "icon": "question"
+        },
+        {
+          "en": "whom",
+          "de": "wen / wem",
+          "fr": "qui (= whom)",
+          "es": "a quién"
+        },
+        {
+          "en": "what",
+          "de": "was",
+          "fr": "que / quoi",
+          "es": "qué"
+        },
+        {
+          "en": "which one",
+          "de": "welcher / welche / welches",
+          "fr": "lequel / laquelle",
+          "es": "cuál"
+        },
+        {
+          "en": "Who is that?",
+          "de": "Wer ist das?",
+          "fr": "Qui est-ce ?",
+          "es": "¿Quién es?"
+        },
+        {
+          "en": "Whom do you see?",
+          "de": "Wen siehst du?",
+          "fr": "Qui vois-tu ?",
+          "es": "¿A quién ves?"
+        },
+        {
+          "en": "Which one do you want?",
+          "de": "Welchen willst du?",
+          "fr": "Lequel veux-tu ?",
+          "es": "¿Cuál quieres?"
+        },
+        {
+          "en": "Whose is this?",
+          "de": "Wem gehört das?",
+          "fr": "C'est à qui ?",
+          "es": "¿De quién es esto?",
+          "icon": "whose"
+        }
+      ]
+    },
+    {
+      "title": "Relative pronouns",
+      "hint": "Joining two ideas: the man who works here.",
+      "rows": [
+        {
+          "en": "the man who works here",
+          "de": "der Mann, der hier arbeitet",
+          "fr": "l'homme qui travaille ici",
+          "es": "el hombre que trabaja aquí",
+          "icon": "man"
+        },
+        {
+          "en": "the woman whom I know",
+          "de": "die Frau, die ich kenne",
+          "fr": "la femme que je connais",
+          "es": "la mujer que conozco",
+          "icon": "woman"
+        },
+        {
+          "en": "the boy whose dog is small",
+          "de": "der Junge, dessen Hund klein ist",
+          "fr": "le garçon dont le chien est petit",
+          "es": "el chico cuyo perro es pequeño",
+          "icon": "dog"
+        },
+        {
+          "en": "the book which I'm reading",
+          "de": "das Buch, das ich lese",
+          "fr": "le livre que je lis",
+          "es": "el libro que leo",
+          "icon": "book"
+        },
+        {
+          "en": "the house that is big",
+          "de": "das Haus, das groß ist",
+          "fr": "la maison qui est grande",
+          "es": "la casa que es grande",
+          "icon": "house"
+        },
+        {
+          "en": "the city where I live",
+          "de": "die Stadt, in der ich wohne",
+          "fr": "la ville où j'habite",
+          "es": "la ciudad donde vivo",
+          "icon": "city"
+        }
+      ]
+    },
+    {
+      "title": "Indefinite pronouns",
+      "hint": "People and things you don't name exactly.",
+      "rows": [
+        {
+          "en": "someone",
+          "de": "jemand",
+          "fr": "quelqu'un",
+          "es": "alguien"
+        },
+        {
+          "en": "anyone (it doesn't matter who)",
+          "de": "irgendjemand",
+          "fr": "n'importe qui",
+          "es": "cualquiera"
+        },
+        {
+          "en": "everybody",
+          "de": "alle",
+          "fr": "tout le monde",
+          "es": "todo el mundo"
+        },
+        {
+          "en": "nobody",
+          "de": "niemand",
+          "fr": "personne",
+          "es": "nadie"
+        },
+        {
+          "en": "something",
+          "de": "etwas",
+          "fr": "quelque chose",
+          "es": "algo"
+        },
+        {
+          "en": "anything (it doesn't matter what)",
+          "de": "irgendetwas",
+          "fr": "n'importe quoi",
+          "es": "cualquier cosa"
+        },
+        {
+          "en": "everything",
+          "de": "alles",
+          "fr": "tout",
+          "es": "todo"
+        },
+        {
+          "en": "nothing",
+          "de": "nichts",
+          "fr": "rien",
+          "es": "nada"
+        },
+        {
+          "en": "Is anyone there?",
+          "de": "Ist jemand da?",
+          "fr": "Il y a quelqu'un ?",
+          "es": "¿Hay alguien?"
+        }
+      ]
+    },
+    {
+      "title": "One, people, you in general",
+      "hint": "Talking about people in general.",
+      "rows": [
+        {
+          "en": "People say that ...",
+          "de": "Man sagt, dass ...",
+          "fr": "On dit que ...",
+          "es": "Se dice que ..."
+        },
+        {
+          "en": "You can pay here.",
+          "de": "Hier kann man bezahlen.",
+          "fr": "On peut payer ici.",
+          "es": "Se puede pagar aquí."
+        }
+      ]
+    },
+    {
+      "title": "French: y and en",
+      "hint": "Two little French words that replace a place or an amount.",
+      "rows": [
+        {
+          "en": "I'm going there.",
+          "de": "J'y vais.",
+          "fr": "J'y vais.",
+          "es": "Voy allí."
+        },
+        {
+          "en": "I have some.",
+          "de": "Ich habe welche.",
+          "fr": "J'en ai.",
+          "es": "Tengo algunos."
+        }
+      ],
+      "langs": [
+        "fr"
+      ]
     }
-  ],
-  "notes": {
-    "de": "sie can mean she, her or they; Sie with a capital S is the polite you. du is for one friend, ihr for several.",
-    "fr": "vous is both you (all of you) and the polite you. Object pronouns go before the verb: je te vois.",
-    "es": "Spanish often leaves the subject pronoun out, because the verb shows who it is: (yo) hablo.",
-    "hi": "वह means both he and she; आप is the polite you, तुम is for friends.",
-    "ko": "Koreans often leave pronouns out or use the person's name or title instead of 너 or 당신."
-  }
+  ]
 }

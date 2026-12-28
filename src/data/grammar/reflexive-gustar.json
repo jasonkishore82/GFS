@@ -1,0 +1,214 @@
+{
+  "title": "Reflexive verbs and gustar",
+  "order": 11,
+  "blurb": "Doing things to yourself, and how to say you like something.",
+  "cover": "to-love",
+  "quiz": "meaning",
+  "notes": {
+    "de": "Reflexive verbs use mich, dich, sich: Ich wasche mich. Some verbs that are reflexive in French and Spanish are not in German: Ich heiße Ana, Ich stehe auf. German has no verb like Spanish gustar: say Ich mag Kaffee, or add gern to a verb: Ich lese gern.",
+    "fr": "Reflexive verbs use me, te, se, nous, vous, se, and me, te, se become m', t', s' before a vowel: je m'appelle. French has no verb like Spanish gustar: you simply say J'aime le café, and J'adore for things you love.",
+    "es": "Reflexive verbs put me, te, se, nos, os, se before the verb: Me llamo Ana. gustar works backwards: Me gusta el café means coffee pleases me, so use gustan for more than one thing: Me gustan los perros. encantar (to love) works the same way."
+  },
+  "groups": [
+    {
+      "title": "Reflexive verbs",
+      "hint": "Verbs where you do something to yourself.",
+      "rows": [
+        {
+          "en": "I wash myself.",
+          "de": "Ich wasche mich.",
+          "fr": "Je me lave.",
+          "es": "Me lavo.",
+          "icon": "to-shower"
+        },
+        {
+          "en": "I get up.",
+          "de": "Ich stehe auf.",
+          "fr": "Je me lève.",
+          "es": "Me levanto.",
+          "icon": "to-get-up"
+        },
+        {
+          "en": "We get up early.",
+          "de": "Wir stehen früh auf.",
+          "fr": "Nous nous levons tôt.",
+          "es": "Nos levantamos temprano."
+        },
+        {
+          "en": "I get dressed.",
+          "de": "Ich ziehe mich an.",
+          "fr": "Je m'habille.",
+          "es": "Me visto.",
+          "icon": "to-get-dressed"
+        },
+        {
+          "en": "My name is Ana.",
+          "de": "Ich heiße Ana.",
+          "fr": "Je m'appelle Ana.",
+          "es": "Me llamo Ana.",
+          "icon": "my-name-is"
+        },
+        {
+          "en": "What's your name?",
+          "de": "Wie heißt du?",
+          "fr": "Comment tu t'appelles ?",
+          "es": "¿Cómo te llamas?"
+        },
+        {
+          "en": "I sit down.",
+          "de": "Ich setze mich.",
+          "fr": "Je m'assois.",
+          "es": "Me siento.",
+          "icon": "chair"
+        },
+        {
+          "en": "I remember.",
+          "de": "Ich erinnere mich.",
+          "fr": "Je me souviens.",
+          "es": "Me acuerdo."
+        }
+      ]
+    },
+    {
+      "title": "The reflexive words",
+      "hint": "Myself, yourself, himself and the rest.",
+      "rows": [
+        {
+          "en": "myself",
+          "de": "mich",
+          "fr": "me",
+          "es": "me"
+        },
+        {
+          "en": "yourself (one friend)",
+          "de": "dich",
+          "fr": "te",
+          "es": "te"
+        },
+        {
+          "en": "himself, herself",
+          "de": "sich",
+          "fr": "se",
+          "es": "se"
+        },
+        {
+          "en": "ourselves",
+          "de": "uns",
+          "fr": "nous",
+          "es": "nos"
+        },
+        {
+          "en": "yourselves (friends)",
+          "de": "euch",
+          "fr": "vous",
+          "es": "os (Spain)"
+        },
+        {
+          "en": "themselves",
+          "de": "sich (= they)",
+          "fr": "se (= they)",
+          "es": "se (= they)"
+        }
+      ]
+    },
+    {
+      "title": "How to say I like",
+      "hint": "Spanish uses gustar; German and French have no such verb.",
+      "rows": [
+        {
+          "en": "I like coffee.",
+          "de": "Ich mag Kaffee.",
+          "fr": "J'aime le café.",
+          "es": "Me gusta el café.",
+          "icon": "coffee"
+        },
+        {
+          "en": "I like dogs.",
+          "de": "Ich mag Hunde.",
+          "fr": "J'aime les chiens.",
+          "es": "Me gustan los perros.",
+          "icon": "dog"
+        },
+        {
+          "en": "Do you like music?",
+          "de": "Magst du Musik?",
+          "fr": "Tu aimes la musique ?",
+          "es": "¿Te gusta la música?",
+          "icon": "music"
+        },
+        {
+          "en": "I don't like rain.",
+          "de": "Ich mag keinen Regen.",
+          "fr": "Je n'aime pas la pluie.",
+          "es": "No me gusta la lluvia.",
+          "icon": "rain"
+        },
+        {
+          "en": "She likes to read.",
+          "de": "Sie liest gern.",
+          "fr": "Elle aime lire.",
+          "es": "A ella le gusta leer.",
+          "icon": "to-read"
+        },
+        {
+          "en": "I like drinking coffee.",
+          "de": "Ich trinke gern Kaffee.",
+          "fr": "J'aime boire du café.",
+          "es": "Me gusta tomar café."
+        },
+        {
+          "en": "We like swimming.",
+          "de": "Wir schwimmen gern.",
+          "fr": "Nous aimons nager.",
+          "es": "Nos gusta nadar.",
+          "icon": "to-swim"
+        },
+        {
+          "en": "I love chocolate.",
+          "de": "Ich liebe Schokolade.",
+          "fr": "J'adore le chocolat.",
+          "es": "Me encanta el chocolate.",
+          "icon": "chocolate"
+        }
+      ]
+    },
+    {
+      "title": "gustar step by step",
+      "hint": "The thing liked is the subject: gusta for one, gustan for more.",
+      "langs": [
+        "es"
+      ],
+      "rows": [
+        {
+          "en": "I like it.",
+          "es": "Me gusta."
+        },
+        {
+          "en": "you like it (one friend)",
+          "es": "Te gusta."
+        },
+        {
+          "en": "he or she likes it",
+          "es": "Le gusta."
+        },
+        {
+          "en": "we like it",
+          "es": "Nos gusta."
+        },
+        {
+          "en": "they like it",
+          "es": "Les gusta."
+        },
+        {
+          "en": "I like them.",
+          "es": "Me gustan."
+        },
+        {
+          "en": "I love it.",
+          "es": "Me encanta.",
+          "icon": "to-love"
+        }
+      ]
+    }
+  ]
+}

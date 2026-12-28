@@ -227,4 +227,71 @@ export default {
       </g>
     </>
   ),
+  early: (
+    <>
+      <R f={K.skyL} x="0" y="0" w="96" h="64" />
+      <C f={K.mustard} x={30} y={64} r={16} className="a-pulse" />
+      <B c={K.mustardD} w={3} d="M30 40 V34 M14 48 L10 44 M46 48 L50 44" />
+      <R f={K.green} x="0" y="64" w="96" h="32" />
+      <Shadow x={66} y={88} rx={18} />
+      <g className="a-bounce">
+        <C f={K.coral} x={56} y={38} r={5} />
+        <C f={K.coral} x={78} y={38} r={5} />
+        <C f={K.coral} x={67} y={58} r={20} />
+        <C f={K.white} x={67} y={58} r={15} />
+        <B c={K.navy} w={3} d="M67 58 V47 M67 58 L59 62" />
+        <C f={K.navy} x={67} y={58} r={2} />
+        <B c={K.coral} w={3} d="M56 76 L52 82 M78 76 L82 82" />
+      </g>
+    </>
+  ),
+  late: (
+    <>
+      <R f={K.navy} x="0" y="0" w="96" h="96" r="4" />
+      <P f={K.mustard} d="M28 12 C18 14 14 26 18 34 C22 42 34 44 40 38 C30 40 22 32 24 22 C25 17 27 14 28 12 Z" />
+      <g className="a-twinkle">
+        <C f={K.white} x={52} y={14} r={1.6} />
+        <C f={K.white} x={82} y={22} r={1.4} />
+        <C f={K.white} x={12} y={58} r={1.2} />
+        <C f={K.white} x={86} y={60} r={1.6} />
+      </g>
+      <g className="a-sway">
+        <C f={K.purple} x={56} y={58} r={24} />
+        <C f={K.white} x={56} y={58} r={19} />
+        <B c={K.navy} w={3} d="M56 58 V44 M56 58 L46 55" />
+        <C f={K.navy} x={56} y={58} r={2.2} />
+        <C f={K.greyD} x={56} y={42} r={1.4} />
+        <C f={K.greyD} x={72} y={58} r={1.4} />
+        <C f={K.greyD} x={56} y={74} r={1.4} />
+        <C f={K.greyD} x={40} y={58} r={1.4} />
+      </g>
+    </>
+  ),
+  'to-sell': (
+    <>
+      <Shadow y={90} rx={38} />
+      <R f={K.tan} x="12" y="50" w="72" h="38" r="2" />
+      <R f={K.brown} x="12" y="50" w="72" h="6" r="2" />
+      <R f={K.brownD} x="14" y="20" w="4" h="32" />
+      <R f={K.brownD} x="78" y="20" w="4" h="32" />
+      <P f={K.coral} d="M8 14 H88 L84 28 H12 Z" />
+      {[20, 36, 52, 68].map((x) => (
+        <P key={x} f={K.white} d={`M${x} 14 H${x + 8} L${x + 7} 28 H${x - 1} Z`} />
+      ))}
+      <C f={K.orange} x={28} y={44} r={6} />
+      <C f={K.red} x={40} y={45} r={5} />
+      <C f={K.lime} x={34} y={38} r={5} />
+      <g className="a-sway">
+        <B c={K.navy} w={1.5} d="M62 30 L66 38" />
+        <P f={K.mustard} d="M58 38 H76 L80 44 L76 50 H58 Z" />
+        <C f={K.white} x={62} y={44} r={1.6} />
+      </g>
+      <g className="a-bounce">
+        <C f={K.mustard} x={70} y={70} r={7} />
+        <C f={K.mustardD} x={70} y={70} r={4} />
+        <C f={K.mustard} x={54} y={74} r={6} />
+        <C f={K.mustardD} x={54} y={74} r={3.4} />
+      </g>
+    </>
+  ),
 };

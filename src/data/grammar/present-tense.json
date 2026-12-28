@@ -14,74 +14,251 @@
       "title": "A regular verb: to live",
       "hint": "The ending changes for each person.",
       "rows": [
-        { "en": "I live here.", "de": "Ich wohne hier.", "fr": "J'habite ici.", "es": "Vivo aquí.", "icon": "house" },
-        { "en": "You live here. (one friend)", "de": "Du wohnst hier.", "fr": "Tu habites ici.", "es": "Vives aquí." },
-        { "en": "She lives here.", "de": "Sie wohnt hier.", "fr": "Elle habite ici.", "es": "Ella vive aquí." },
-        { "en": "We live here.", "de": "Wir wohnen hier.", "fr": "Nous habitons ici.", "es": "Vivimos aquí." },
-        { "en": "You live here. (all of you)", "de": "Ihr wohnt hier.", "fr": "Vous habitez ici.", "es": "Vivís aquí." },
-        { "en": "They live here.", "de": "Sie wohnen hier.", "fr": "Ils habitent ici.", "es": "Viven aquí." }
+        {
+          "en": "I live here.",
+          "de": "Ich wohne hier.",
+          "fr": "J'habite ici.",
+          "es": "Vivo aquí.",
+          "icon": "house"
+        },
+        {
+          "en": "You live here. (one friend)",
+          "de": "Du wohnst hier.",
+          "fr": "Tu habites ici.",
+          "es": "Vives aquí."
+        },
+        {
+          "en": "She lives here.",
+          "de": "Sie wohnt hier.",
+          "fr": "Elle habite ici.",
+          "es": "Ella vive aquí."
+        },
+        {
+          "en": "We live here.",
+          "de": "Wir wohnen hier.",
+          "fr": "Nous habitons ici.",
+          "es": "Vivimos aquí."
+        },
+        {
+          "en": "You live here. (all of you)",
+          "de": "Ihr wohnt hier.",
+          "fr": "Vous habitez ici.",
+          "es": "Vivís aquí."
+        },
+        {
+          "en": "They live here.",
+          "de": "Sie wohnen hier.",
+          "fr": "Ils habitent ici.",
+          "es": "Viven aquí."
+        }
       ]
     },
     {
       "title": "Common irregular verbs",
       "hint": "To have, to go, to do, can and to want: learn these by heart.",
       "rows": [
-        { "en": "I have a dog.", "de": "Ich habe einen Hund.", "fr": "J'ai un chien.", "es": "Tengo un perro.", "icon": "dog" },
-        { "en": "She has a cat.", "de": "Sie hat eine Katze.", "fr": "Elle a un chat.", "es": "Ella tiene un gato.", "icon": "cat" },
-        { "en": "I go to school.", "de": "Ich gehe zur Schule.", "fr": "Je vais à l'école.", "es": "Voy a la escuela.", "icon": "school" },
-        { "en": "We go to the park.", "de": "Wir gehen in den Park.", "fr": "Nous allons au parc.", "es": "Vamos al parque.", "icon": "park" },
-        { "en": "I do my homework.", "de": "Ich mache meine Hausaufgaben.", "fr": "Je fais mes devoirs.", "es": "Hago los deberes.", "icon": "homework" },
-        { "en": "They do sport.", "de": "Sie machen Sport.", "fr": "Ils font du sport.", "es": "Hacen deporte." },
-        { "en": "We can play.", "de": "Wir können spielen.", "fr": "Nous pouvons jouer.", "es": "Podemos jugar.", "icon": "to-play" },
-        { "en": "You can come. (one friend)", "de": "Du kannst kommen.", "fr": "Tu peux venir.", "es": "Puedes venir.", "icon": "to-come" },
-        { "en": "I want to sleep.", "de": "Ich will schlafen.", "fr": "Je veux dormir.", "es": "Quiero dormir.", "icon": "to-sleep" },
-        { "en": "They want a dog.", "de": "Sie wollen einen Hund.", "fr": "Ils veulent un chien.", "es": "Quieren un perro." }
+        {
+          "en": "I have a dog.",
+          "de": "Ich habe einen Hund.",
+          "fr": "J'ai un chien.",
+          "es": "Tengo un perro.",
+          "icon": "dog"
+        },
+        {
+          "en": "She has a cat.",
+          "de": "Sie hat eine Katze.",
+          "fr": "Elle a un chat.",
+          "es": "Ella tiene un gato.",
+          "icon": "cat"
+        },
+        {
+          "en": "I go to school.",
+          "de": "Ich gehe zur Schule.",
+          "fr": "Je vais à l'école.",
+          "es": "Voy a la escuela.",
+          "icon": "school"
+        },
+        {
+          "en": "We go to the park.",
+          "de": "Wir gehen in den Park.",
+          "fr": "Nous allons au parc.",
+          "es": "Vamos al parque.",
+          "icon": "park"
+        },
+        {
+          "en": "I do my homework.",
+          "de": "Ich mache meine Hausaufgaben.",
+          "fr": "Je fais mes devoirs.",
+          "es": "Hago los deberes.",
+          "icon": "homework"
+        },
+        {
+          "en": "They do sport.",
+          "de": "Sie machen Sport.",
+          "fr": "Ils font du sport.",
+          "es": "Hacen deporte."
+        },
+        {
+          "en": "We can play.",
+          "de": "Wir können spielen.",
+          "fr": "Nous pouvons jouer.",
+          "es": "Podemos jugar.",
+          "icon": "to-play"
+        },
+        {
+          "en": "You can come. (one friend)",
+          "de": "Du kannst kommen.",
+          "fr": "Tu peux venir.",
+          "es": "Puedes venir.",
+          "icon": "to-come"
+        },
+        {
+          "en": "I want to sleep.",
+          "de": "Ich will schlafen.",
+          "fr": "Je veux dormir.",
+          "es": "Quiero dormir.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "They want a dog.",
+          "de": "Sie wollen einen Hund.",
+          "fr": "Ils veulent un chien.",
+          "es": "Quieren un perro."
+        }
       ]
     },
     {
       "title": "German: a vowel change for du and er/sie/es",
       "hint": "a → ä, e → i or ie, au → äu, but only in these two forms.",
-      "langs": ["de"],
+      "langs": [
+        "de"
+      ],
       "rows": [
-        { "en": "I eat an apple.", "de": "Ich esse einen Apfel.", "icon": "to-eat" },
-        { "en": "He eats an apple.", "de": "Er isst einen Apfel." },
-        { "en": "I read a book.", "de": "Ich lese ein Buch.", "icon": "to-read" },
-        { "en": "She reads a book.", "de": "Sie liest ein Buch." },
-        { "en": "I go by bus.", "de": "Ich fahre mit dem Bus.", "icon": "bus" },
-        { "en": "You go by bus. (one friend)", "de": "Du fährst mit dem Bus." },
-        { "en": "I run fast.", "de": "Ich laufe schnell.", "icon": "to-run" },
-        { "en": "He runs fast.", "de": "Er läuft schnell." }
+        {
+          "en": "I eat an apple.",
+          "de": "Ich esse einen Apfel.",
+          "icon": "to-eat"
+        },
+        {
+          "en": "He eats an apple.",
+          "de": "Er isst einen Apfel."
+        },
+        {
+          "en": "I read a book.",
+          "de": "Ich lese ein Buch.",
+          "icon": "to-read"
+        },
+        {
+          "en": "She reads a book.",
+          "de": "Sie liest ein Buch."
+        },
+        {
+          "en": "I go by bus.",
+          "de": "Ich fahre mit dem Bus.",
+          "icon": "bus"
+        },
+        {
+          "en": "You go by bus. (one friend)",
+          "de": "Du fährst mit dem Bus."
+        },
+        {
+          "en": "I run fast.",
+          "de": "Ich laufe schnell.",
+          "icon": "to-run"
+        },
+        {
+          "en": "He runs fast.",
+          "de": "Er läuft schnell."
+        }
       ]
     },
     {
       "title": "French: spelling changes in -er verbs",
       "hint": "Add e or ç to keep the soft sound for nous, or add an accent: j'achète.",
-      "langs": ["fr"],
+      "langs": [
+        "fr"
+      ],
       "rows": [
-        { "en": "I eat bread.", "fr": "Je mange du pain.", "icon": "bread" },
-        { "en": "We eat bread.", "fr": "Nous mangeons du pain." },
-        { "en": "I start at eight.", "fr": "Je commence à huit heures." },
-        { "en": "We start at eight.", "fr": "Nous commençons à huit heures." },
-        { "en": "I buy milk.", "fr": "J'achète du lait.", "icon": "milk" },
-        { "en": "We buy milk.", "fr": "Nous achetons du lait." },
-        { "en": "I call my mother.", "fr": "J'appelle ma mère.", "icon": "mother" },
-        { "en": "We call our mother.", "fr": "Nous appelons notre mère." }
+        {
+          "en": "I eat bread.",
+          "fr": "Je mange du pain.",
+          "icon": "bread"
+        },
+        {
+          "en": "We eat bread.",
+          "fr": "Nous mangeons du pain."
+        },
+        {
+          "en": "I start at eight.",
+          "fr": "Je commence à huit heures."
+        },
+        {
+          "en": "We start at eight.",
+          "fr": "Nous commençons à huit heures."
+        },
+        {
+          "en": "I buy milk.",
+          "fr": "J'achète du lait.",
+          "icon": "milk"
+        },
+        {
+          "en": "We buy milk.",
+          "fr": "Nous achetons du lait."
+        },
+        {
+          "en": "I call my mother.",
+          "fr": "J'appelle ma mère.",
+          "icon": "mother"
+        },
+        {
+          "en": "We call our mother.",
+          "fr": "Nous appelons notre mère."
+        }
       ]
     },
     {
       "title": "Spanish: stem-changing verbs",
       "hint": "e → ie, o → ue, u → ue, but not for nosotros (we).",
-      "langs": ["es"],
+      "langs": [
+        "es"
+      ],
       "rows": [
-        { "en": "I want to play.", "es": "Quiero jugar." },
-        { "en": "We want to play.", "es": "Queremos jugar." },
-        { "en": "I can go.", "es": "Puedo ir." },
-        { "en": "We can go.", "es": "Podemos ir." },
-        { "en": "I sleep a lot.", "es": "Duermo mucho.", "icon": "to-sleep" },
-        { "en": "We sleep a lot.", "es": "Dormimos mucho." },
-        { "en": "I play football.", "es": "Juego al fútbol.", "icon": "football" },
-        { "en": "We play football.", "es": "Jugamos al fútbol." }
+        {
+          "en": "I want to play.",
+          "es": "Quiero jugar."
+        },
+        {
+          "en": "We want to play.",
+          "es": "Queremos jugar."
+        },
+        {
+          "en": "I can go.",
+          "es": "Puedo ir."
+        },
+        {
+          "en": "We can go.",
+          "es": "Podemos ir."
+        },
+        {
+          "en": "I sleep a lot.",
+          "es": "Duermo mucho.",
+          "icon": "to-sleep"
+        },
+        {
+          "en": "We sleep a lot.",
+          "es": "Dormimos mucho."
+        },
+        {
+          "en": "I play football.",
+          "es": "Juego al fútbol.",
+          "icon": "football"
+        },
+        {
+          "en": "We play football.",
+          "es": "Jugamos al fútbol."
+        }
       ]
     }
-  ]
+  ],
+  "section": "verbs"
 }

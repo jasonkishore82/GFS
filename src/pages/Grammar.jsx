@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getGrammarTopic, grammarTopics } from '../data/index.js';
-import { grammarHref, grammarTopicHref, wordsHref } from '../lib/router.js';
+import { getGrammarTopic, getSection, grammarTopics } from '../data/index.js';
+import { grammarHref, grammarTopicHref, sectionHref, wordsHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -298,6 +298,15 @@ export function GrammarTopic({ id }) {
 
       {mode === 'table' ? (
         <>
+          {topic.section && getSection(topic.section) && (
+            <p className="gnote">
+              More words to practise in the{' '}
+              <a className="link" href={sectionHref(topic.section)}>
+                {getSection(topic.section).title} section
+              </a>{' '}
+              ({getSection(topic.section).count} words).
+            </p>
+          )}
           {note && (
             <p className="gnote">
               <strong>{target.english} tip:</strong> {note}

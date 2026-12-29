@@ -12,9 +12,11 @@ permissions:
   pages: write
   id-token: write
 
+# A run is never cut off halfway: recordings it has just made would be lost. Of the pushes that
+# arrive meanwhile, only the newest is published next.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -30,18 +32,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/requirements.txt
-      # Recordings are kept between runs, so only new words are recorded each day.
-      - uses: actions/cache@v4
+      # Recordings are kept between runs, so only new words are recorded each day. They are saved
+      # again whenever something was recorded, so a word that failed once is not left without one.
+      - uses: actions/cache/restore@v4
         with:
           path: |
             public/audio
             src/data/audio-manifest.json
-          key: audio-${{ hashFiles('src/data/days/*.json', 'src/data/sections/*.json', 'src/data/grammar/*.json', 'src/data/school/*.json', 'scripts/record_audio.py') }}
+          key: audio-${{ github.run_id }}
           restore-keys: audio-
       - name: Show multilingual voices
         run: edge-tts --list-voices | grep -i multilingual || true
       - name: Record words with Edge TTS
+        id: record
         run: python3 scripts/record_audio.py
+      - uses: actions/cache/save@v4
+        if: steps.record.outputs.recorded != '0'
+        with:
+          path: |
+            public/audio
+            src/data/audio-manifest.json
+          key: audio-${{ github.run_id }}-${{ github.run_attempt }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

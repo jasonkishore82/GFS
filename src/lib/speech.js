@@ -23,15 +23,19 @@ export function recordingFor(text, langCode) {
   return file ? `${import.meta.env.BASE_URL}${file}` : null;
 }
 
-let currentAudio = null;
+// One audio element plays everything: iPhones let an element that has played inside a tap play
+// again by itself, which the second word of a pair needs.
+let element = null;
+let current = null; // { onStart, onEnd } of the word being said
 
-function stopAll() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.dispatchEvent(new Event('ended'));
-    currentAudio = null;
-  }
+// Ends the word being said. Its button goes quiet (onEnd), unless a new word is about to start
+// the next step itself: a stopped word must not go on to the word after it.
+export function stopSpeech() {
+  const was = current;
+  current = null;
+  if (element) element.pause();
   if (browserSpeech) window.speechSynthesis.cancel();
+  was?.onEnd?.(true);
 }
 
 function pickVoice(tag) {
@@ -49,9 +53,15 @@ if (browserSpeech) {
   window.speechSynthesis.getVoices();
 }
 
-function speakWithBrowser(text, langCode, { onStart, onEnd }) {
+function finish(mine) {
+  if (current !== mine) return;
+  current = null;
+  mine.onEnd?.(false);
+}
+
+function speakWithBrowser(text, langCode, mine) {
   if (!browserSpeech) {
-    onEnd && onEnd();
+    finish(mine);
     return;
   }
   const utterance = new SpeechSynthesisUtterance(spokenForm(text));
@@ -59,44 +69,36 @@ function speakWithBrowser(text, langCode, { onStart, onEnd }) {
   const voice = pickVoice(utterance.lang);
   if (voice) utterance.voice = voice;
   utterance.rate = 0.85; // a little slower than normal, for beginners
-  utterance.onstart = () => onStart && onStart();
-  utterance.onend = () => onEnd && onEnd();
-  utterance.onerror = () => onEnd && onEnd();
+  utterance.onstart = () => current === mine && mine.onStart?.();
+  utterance.onend = () => finish(mine);
+  utterance.onerror = () => finish(mine);
   window.speechSynthesis.speak(utterance);
 }
 
-export function speak(text, langCode, callbacks = {}) {
-  const { onStart, onEnd } = callbacks;
-  stopAll();
+// Says one word. onStart runs as it is heard; onEnd(stopped) once it is over, with stopped true
+// when another word or another page cut it short.
+export function speak(text, langCode, { onStart, onEnd } = {}) {
+  stopSpeech();
+  const mine = { onStart, onEnd };
+  current = mine;
 
   const src = recordingFor(text, langCode);
   if (!src) {
-    speakWithBrowser(text, langCode, callbacks);
+    speakWithBrowser(text, langCode, mine);
     return;
   }
 
-  const audio = new Audio(src);
-  currentAudio = audio;
-  let finished = false;
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    if (currentAudio === audio) currentAudio = null;
-    onEnd && onEnd();
+  if (!element) element = new Audio();
+  let fellBack = false;
+  const fallBack = () => {
+    // The file could not be loaded or played: use the browser voice instead.
+    if (fellBack || current !== mine) return;
+    fellBack = true;
+    speakWithBrowser(text, langCode, mine);
   };
-  audio.addEventListener('playing', () => onStart && onStart());
-  audio.addEventListener('ended', finish);
-  audio.addEventListener('error', () => {
-    // The file could not be loaded: use the browser voice instead.
-    if (finished || currentAudio !== audio) return;
-    finished = true;
-    currentAudio = null;
-    speakWithBrowser(text, langCode, callbacks);
-  });
-  audio.play().catch(() => {
-    if (finished || currentAudio !== audio) return;
-    finished = true;
-    currentAudio = null;
-    speakWithBrowser(text, langCode, callbacks);
-  });
+  element.onplaying = () => current === mine && mine.onStart?.();
+  element.onended = () => finish(mine);
+  element.onerror = fallBack;
+  element.src = src;
+  element.play().catch(fallBack);
 }

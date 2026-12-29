@@ -13,6 +13,7 @@ to the browser's own voice. Needs: pip install -r scripts/requirements.txt
 import asyncio
 import hashlib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -151,6 +152,10 @@ async def main() -> int:
 
     total = sum(len(v) for v in cleaned.values())
     print(f"Manifest has {total} recordings.")
+    # Tells the publish workflow whether there is anything new to keep.
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"recorded={len(results) - len(failed)}\n")
     if failed:
         print(f"Could not record {len(failed)}; the site uses the browser voice for these:", file=sys.stderr)
         for item in failed:

@@ -55,8 +55,9 @@ export default function Body() {
   if (!section) return null;
 
   const play = (word) => {
-    setActive(word.en);
+    // First the sound: starting it ends the word before, which may be this same one.
     speak(word[language], language, { onEnd: () => setActive((a) => (a === word.en ? null : a)) });
+    setActive(word.en);
   };
 
   return (

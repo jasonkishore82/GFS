@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
+import { onArrows } from '../lib/arrows.js';
 
 // Pill-shaped switch for the languages shown on the site (see TARGETS). When the choice changes, the
 // highlight first stretches to cover both the old and the new option, then settles
@@ -41,7 +42,12 @@ export default function LanguagePill() {
   }, []);
 
   return (
-    <div className="pill" role="radiogroup" aria-label="Language">
+    <div
+      className="pill"
+      role="radiogroup"
+      aria-label="Language"
+      onKeyDown={(e) => onArrows(e, TARGETS.length, TARGETS.findIndex((t) => t.code === language), (n) => setLanguage(TARGETS[n].code))}
+    >
       {box && (
         <span
           className={`pill__thumb${box.stretch ? ' is-stretching' : ''}`}
@@ -58,6 +64,7 @@ export default function LanguagePill() {
           type="button"
           role="radio"
           aria-checked={language === t.code}
+          tabIndex={language === t.code ? 0 : -1}
           className={`pill__option${language === t.code ? ' is-active' : ''}`}
           onClick={() => setLanguage(t.code)}
           lang={t.code}

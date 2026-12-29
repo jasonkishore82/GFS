@@ -1,12 +1,14 @@
 // Checks every lesson file in src/data/days before a build.
 // Errors stop the build; warnings are printed and the build goes on.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const daysDir = join(root, 'src', 'data', 'days');
 const iconIds = new Set(JSON.parse(readFileSync(join(root, 'src', 'illustrations', 'ids.json'), 'utf8')));
+// Ink people and scenes are not in ids.json, but every picture has its rendered copy.
+const hasDrawing = (id) => iconIds.has(id) || existsSync(join(root, 'public', 'doodles', `${id}.png`));
 const LANGS = ['en', 'de', 'fr', 'es'];
 
 const errors = [];
@@ -55,7 +57,7 @@ for (const file of files) {
       for (const lang of LANGS) {
         if (!isText(w[lang])) errors.push(`${label}: "${lang}" is missing or empty`);
       }
-      if (w.icon !== undefined && !iconIds.has(w.icon)) {
+      if (w.icon !== undefined && !hasDrawing(w.icon)) {
         warnings.push(`${label}: icon "${w.icon}" has no drawing yet, so a letter tile is shown`);
       }
       const key = isText(w.en) ? w.en.trim().toLowerCase() : null;
@@ -111,7 +113,7 @@ for (const [file, data] of sectionData) {
   }
   (data.words || []).forEach((w, i) => {
     for (const lang of LANGS) if (!isText(w[lang])) errors.push(`${where} words[${i}]: "${lang}" is missing or empty`);
-    if (w.icon !== undefined && !iconIds.has(w.icon)) warnings.push(`${where} words[${i}]: icon "${w.icon}" has no drawing yet`);
+    if (w.icon !== undefined && !hasDrawing(w.icon)) warnings.push(`${where} words[${i}]: icon "${w.icon}" has no drawing yet`);
   });
   const seenPairs = new Set();
   data.pairs.forEach((p, i) => {

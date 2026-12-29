@@ -20,7 +20,8 @@ export function tidy(text) {
     .replace(/[.!?¡¿,;:]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .toLocaleLowerCase();
+    .normalize('NFC')
+    .toLowerCase();
 }
 
 function dropArticle(text, lang) {
@@ -31,22 +32,26 @@ function dropArticle(text, lang) {
   return text;
 }
 
-const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+// German without its keyboard: "schoen" for "schön".
+const spelledOut = (text) => text.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 
 // Every way the expected answer may be written: "der Cousin / die Cousine" accepts either.
-function forms(expected) {
-  return String(expected)
-    .split('/')
-    .map((part) => tidy(part))
-    .filter(Boolean);
-}
+// Notes in brackets go first, because one can hold a slash itself: "l'artiste (m/f)".
+const splitForms = (text) => String(text).replace(/\s*\([^)]*\)/g, '').split('/').map((part) => tidy(part)).filter(Boolean);
 
 // Returns 'right', 'article' (right word, article missing or wrong), 'accents'
 // (right but for accents) or 'wrong'.
 export function mark(typed, expected, lang) {
+  const options = splitForms(expected);
+  // Both forms typed out, "der Koch / die Köchin": as good as the weaker of the two.
+  const parts = splitForms(typed);
+  if (parts.length > 1 && options.length > 1) {
+    const marks = parts.map((part) => mark(part, expected, lang));
+    return ['wrong', 'accents', 'article', 'right'].find((m) => marks.includes(m));
+  }
   const given = tidy(typed);
   if (!given) return 'wrong';
-  const options = forms(expected);
   if (options.includes(given)) return 'right';
   if (lang === 'hi') {
     if (isDevanagari(given)) return options.some((o) => sameScript(o, given)) ? 'right' : 'wrong';
@@ -59,6 +64,7 @@ export function mark(typed, expected, lang) {
   const bare = dropArticle(given, lang);
   if (options.some((o) => dropArticle(o, lang) === bare)) return 'article';
   if (options.some((o) => plain(dropArticle(o, lang)) === plain(bare))) return 'accents';
+  if (lang === 'de' && options.some((o) => spelledOut(dropArticle(o, lang)) === bare)) return 'accents';
   return 'wrong';
 }
 

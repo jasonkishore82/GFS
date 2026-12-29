@@ -75,7 +75,7 @@ function PersonNode({ word, fills, setFill, language, onPlay }) {
                 lang={t.code}
                 onChange={(e) => setFill(`${word.en}:${t.code}`, e.target.value)}
                 placeholder={t.english}
-                aria-label={`${word.en} in ${t.english}`}
+                aria-label={`${word.en} in ${t.english}${verdict ? `: ${VERDICT[verdict]}` : ''}`}
                 title={verdict ? VERDICT[verdict] : ''}
               />
             </label>
@@ -122,7 +122,7 @@ function WordChart({ word, fills, setFill, language, onPlay }) {
           return (
             <label key={t.code} className={`dag__node dag__fill dag__fill--solo${verdict ? ` is-${verdict === 'right' ? 'right' : verdict === 'wrong' ? 'wrong' : 'almost'}` : ''}`}>
               <span className="dag__lang">{t.english}</span>
-              <input className="dag__input" value={value} lang={t.code} onChange={(e) => setFill(`${word.en}:${t.code}`, e.target.value)} aria-label={`${word.en} in ${t.english}`} />
+              <input className="dag__input" value={value} lang={t.code} onChange={(e) => setFill(`${word.en}:${t.code}`, e.target.value)} aria-label={`${word.en} in ${t.english}${verdict ? `: ${VERDICT[verdict]}` : ''}`} title={verdict ? VERDICT[verdict] : ''} />
             </label>
           );
         })}

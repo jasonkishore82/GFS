@@ -137,12 +137,6 @@ function Quiz({ topic, lang, onDone }) {
     const timer = window.setTimeout(() => speak(questions[index].item[lang], lang), 300);
     return () => window.clearTimeout(timer);
   }, [listen, index, questions, lang]);
-  useEffect(() => {
-    setQuestions(makeQuiz(wordsFor(topic, lang), lang));
-    setIndex(0);
-    setPicked(null);
-    setScore(0);
-  }, [topic, lang]);
 
   if (index >= questions.length) {
     return (
@@ -214,7 +208,7 @@ function Quiz({ topic, lang, onDone }) {
         ))}
       </div>
       {picked && (
-        <div className={`gquiz__verdict ${isRight(picked) ? 'is-correct' : 'is-wrong'}`}>
+        <div className={`gquiz__verdict ${isRight(picked) ? 'is-correct' : 'is-wrong'}`} role="status">
           <p>
             {isRight(picked) ? (
               'Correct'
@@ -252,7 +246,6 @@ export function GrammarTopic({ id }) {
 
   useEffect(() => {
     document.title = topic ? `${topic.title} · Grammar · GFS` : 'Not found · GFS';
-    setMode('table');
   }, [topic]);
   useEffect(() => setRevealed(new Set()), [language, covered]);
 
@@ -330,7 +323,7 @@ export function GrammarTopic({ id }) {
           </div>
         </>
       ) : (
-        <Quiz topic={topic} lang={language} onDone={() => setMode('table')} />
+        <Quiz key={language} topic={topic} lang={language} onDone={() => setMode('table')} />
       )}
     </main>
   );

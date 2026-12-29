@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getLesson, allLessons } from '../data/lessons.js';
+import { openTest, allLessons } from '../data/lessons.js';
 import { assessmentHref, homeHref, lessonHref } from '../lib/router.js';
 import { LEARN } from '../lib/features.js';
 import { speak, spokenForm } from '../lib/speech.js';
@@ -32,24 +32,28 @@ function Picture({ item, size = 120, animate = false }) {
   return <span className="pic-word">{item.en}</span>;
 }
 
-function buildSteps(lesson, pool, seed) {
+function buildSteps(lesson, pool, seed, language) {
   const items = lesson.items;
   const teach = lesson.test ? [] : items.map((item) => ({ type: 'teach', item }));
   const types = ['pick-picture', 'pick-word', 'listen'];
   const quiz = shuffle(items, seed).map((item, i) => {
     let type = types[i % types.length];
     if (type === 'pick-picture' && !item.icon && item.value === undefined) type = 'pick-meaning';
-    const others = shuffle(
-      pool.filter((p) => keyOf(p) !== keyOf(item) && (type !== 'pick-picture' || p.icon || p.value !== undefined)),
-      seed + i,
-    ).slice(0, 3);
+    // No two answers may read or look the same: "la cuisine" is both kitchen and cooking.
+    const same = (a, b) => spokenForm(a[language]).toLowerCase() === spokenForm(b[language]).toLowerCase() || (a.icon && a.icon === b.icon);
+    const others = [];
+    for (const p of shuffle(pool, seed + i)) {
+      if (others.length === 3) break;
+      if (type === 'pick-picture' && !p.icon && p.value === undefined) continue;
+      if (![item, ...others].some((o) => keyOf(o) === keyOf(p) || same(o, p))) others.push(p);
+    }
     return { type, item, options: shuffle([item, ...others], seed + 7 * i) };
   });
   return [...teach, ...quiz];
 }
 
 export default function Lesson({ id }) {
-  const lesson = getLesson(id);
+  const [lesson] = useState(() => openTest(id));
   const { language } = useLanguage();
   const target = TARGETS.find((t) => t.code === language);
   const pool = useMemo(() => {
@@ -66,7 +70,7 @@ export default function Lesson({ id }) {
   }, [lesson]);
 
   const [seed] = useState(() => Math.floor(Math.random() * 100000));
-  const [steps, setSteps] = useState(() => (lesson ? buildSteps(lesson, pool, seed) : []));
+  const [steps, setSteps] = useState(() => (lesson ? buildSteps(lesson, pool, seed, language) : []));
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState(null);
   const [status, setStatus] = useState('idle');
@@ -92,8 +96,8 @@ export default function Lesson({ id }) {
     setStatus(right ? 'correct' : 'wrong');
     if (right) say(step.item);
     if (!right) {
-      setMistakes((m) => m + 1);
-      setSteps((s) => [...s, { ...step, options: shuffle(step.options, seed + s.length) }]);
+      if (!step.again) setMistakes((m) => m + 1); // only the first try counts
+      setSteps((s) => [...s, { ...step, again: true, options: shuffle(step.options, seed + s.length) }]);
     }
   }, [step, choice, say, seed]);
 
@@ -111,9 +115,18 @@ export default function Lesson({ id }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (finished || !step) return;
+      if (finished || !step || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Enter') {
+        // On a link or button, Enter presses that one, but on the picked answer it checks it.
+        // A held key doesn't run ahead.
+        const on = e.target.closest?.('a, button');
+        const picked = on?.classList.contains('option') && (status !== 'idle' || on.getAttribute('aria-pressed') === 'true');
+        if (on && !picked) {
+          if (e.repeat) e.preventDefault();
+          return;
+        }
         e.preventDefault();
+        if (e.repeat) return;
         if (step.type === 'teach' || status !== 'idle') next();
         else check();
       }
@@ -244,7 +257,7 @@ export default function Lesson({ id }) {
                 className={`option option--pic${optionClass(opt)}`}
                 onClick={() => status === 'idle' && setChoice(opt)}
                 aria-pressed={choice ? keyOf(choice) === keyOf(opt) : false}
-                aria-label={`Option ${i + 1}`}
+                aria-label={`${i + 1}: ${opt.en}`}
               >
                 <Picture item={opt} size={96} />
                 <span className="option__key">{i + 1}</span>
@@ -287,9 +300,9 @@ export default function Lesson({ id }) {
 
       <footer className={`lesson__foot is-${status}`}>
         <div className="lesson__footin">
-          {status === 'correct' && <p className="verdict">Correct</p>}
+          {status === 'correct' && <p className="verdict" role="status">Correct</p>}
           {status === 'wrong' && (
-            <p className="verdict">
+            <p className="verdict" role="status">
               <span>Correct answer:</span> <strong lang={language}>{spokenForm(step.item[language])}</strong>
               {step.type !== 'pick-meaning' && <span className="verdict__en"> ({step.item.en})</span>}
             </p>

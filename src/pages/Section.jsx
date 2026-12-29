@@ -13,7 +13,6 @@ const PAGE = 10;
 export default function Section({ id }) {
   const section = getSection(id);
   const [page, setPage] = useState(0);
-  useEffect(() => setPage(0), [id]);
   const goTo = (n) => {
     setPage(n);
     window.scrollTo({ top: 0 });

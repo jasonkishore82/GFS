@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { useRoute } from './lib/router.js';
 import { LanguageProvider } from './lib/language.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { Footer, SchoolBar, SidePanel, TabBar } from './components/AppShell.jsx';
 import Learn from './pages/Learn.jsx';
 import Lesson from './pages/Lesson.jsx';
@@ -26,7 +28,7 @@ function Page({ route }) {
     case 'words':
       return <Words />;
     case 'section':
-      return <Section id={route.section} />;
+      return <Section key={route.section} id={route.section} />;
     case 'body':
       return <Body />;
     case 'family':
@@ -34,7 +36,7 @@ function Page({ route }) {
     case 'grammar':
       return <Grammar />;
     case 'grammar-topic':
-      return <GrammarTopic id={route.topic} />;
+      return <GrammarTopic key={route.topic} id={route.topic} />;
     case 'images':
       return <Images />;
     case 'routine':
@@ -54,28 +56,47 @@ function Page({ route }) {
   }
 }
 
+// After a link, keyboard and screen reader users start at the new page, not at the old link.
+// A page that has already put the focus somewhere itself keeps it there.
+function useFocusOnPage(route) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const main = document.querySelector('main');
+    if (!main || main.contains(document.activeElement)) return;
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+  }, [route]);
+}
+
 export default function App() {
   const route = useRoute();
+  useFocusOnPage(route);
   const school = ['school', 'schools'].includes(route.name) ? route.name : undefined;
   return (
     <LanguageProvider>
-      {route.name === 'welcome' ? (
-        <Welcome />
-      ) : route.name === 'grade1' ? (
-        <Grade1 lang={route.lang} unit={route.unit} act={route.act} />
-      ) : route.name === 'lesson' ? (
-        <Lesson key={route.lesson} id={route.lesson} />
-      ) : route.name === 'exam' ? (
-        <Exam key={route.test} id={route.test} />
-      ) : (
-        <div className={school ? 'app app--school' : 'app'}>
-          {/* GFS School has its own small menu in the side panel and tab bar. */}
-          <SidePanel route={route} school={school} lang={route.lang} />
-          <Page route={route} />
-          <Footer />
-          {school ? <SchoolBar here={school} lang={route.lang} /> : <TabBar route={route} />}
-        </div>
-      )}
+      <ErrorBoundary place={route}>
+        {route.name === 'welcome' ? (
+          <Welcome />
+        ) : route.name === 'grade1' ? (
+          <Grade1 lang={route.lang} unit={route.unit} act={route.act} />
+        ) : route.name === 'lesson' ? (
+          <Lesson key={route.lesson} id={route.lesson} />
+        ) : route.name === 'exam' ? (
+          <Exam key={route.test} id={route.test} />
+        ) : (
+          <div className={school ? 'app app--school' : 'app'}>
+            {/* GFS School has its own small menu in the side panel and tab bar. */}
+            <SidePanel route={route} school={school} lang={route.lang} />
+            <Page route={route} />
+            <Footer />
+            {school ? <SchoolBar here={school} lang={route.lang} /> : <TabBar route={route} />}
+          </div>
+        )}
+      </ErrorBoundary>
     </LanguageProvider>
   );
 }

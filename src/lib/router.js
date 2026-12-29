@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { LEARN } from './features.js';
 import { TARGETS, lastSchoolLanguage } from './language.jsx';
+import { stopSpeech } from './speech.js';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
 //   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
@@ -74,16 +75,45 @@ function current() {
   return parse(window.location.hash);
 }
 
+// How far down each address was scrolled, so Back returns to the same place in a long list.
+// A link always opens its page at the top.
+const places = new Map();
+let top = 0;
+
 export function useRoute() {
   const [route, setRoute] = useState(current);
   useEffect(() => {
-    const onChange = () => {
-      setRoute(current());
-      window.scrollTo(0, 0);
+    let here = window.location.hash;
+    let link = 0; // when a link was last pressed
+    const onClick = (e) => {
+      if (e.target.closest?.('a[href^="#"]')) link = Date.now();
+      places.set(here, window.scrollY);
     };
+    const onScroll = () => {
+      if (window.location.hash === here) places.set(here, window.scrollY);
+    };
+    const onChange = () => {
+      stopSpeech();
+      const next = current();
+      here = window.location.hash;
+      top = Date.now() - link < 1000 ? 0 : places.get(here) || 0;
+      link = 0;
+      setRoute(next);
+    };
+    window.addEventListener('click', onClick, true);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('hashchange', onChange);
-    return () => window.removeEventListener('hashchange', onChange);
+    return () => {
+      window.removeEventListener('click', onClick, true);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', onChange);
+    };
   }, []);
+  // Once the new page is drawn. The first page is left where the browser puts it.
+  const [first] = useState(route);
+  useLayoutEffect(() => {
+    if (route !== first) window.scrollTo(0, top);
+  }, [route, first]);
   return route;
 }
 

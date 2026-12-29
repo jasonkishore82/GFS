@@ -52,11 +52,16 @@ function pickPairs(pairs, lang, n) {
 function speakPair(first, second, lang, setPlaying) {
   speak(first[lang], lang, {
     onStart: () => setPlaying?.(first.en),
-    onEnd: () =>
+    onEnd: (stopped) => {
+      if (stopped) {
+        setPlaying?.(null);
+        return;
+      }
       speak(second[lang], lang, {
         onStart: () => setPlaying?.(second.en),
         onEnd: () => setPlaying?.(null),
-      }),
+      });
+    },
   });
 }
 
@@ -166,7 +171,6 @@ function Match({ section, lang, onDone }) {
     setWrong(null);
     setMistakes(0);
   };
-  useEffect(restart, [section, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const finished = done.size === board.round.length;
 
@@ -275,7 +279,6 @@ function Quiz({ section, lang, onDone }) {
     setPicked(null);
     setScore(0);
   };
-  useEffect(restart, [section, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (index >= questions.length) {
     return (
@@ -334,7 +337,7 @@ function Quiz({ section, lang, onDone }) {
         ))}
       </div>
       {picked && (
-        <div className={`gquiz__verdict ${isRight(picked) ? 'is-correct' : 'is-wrong'}`}>
+        <div className={`gquiz__verdict ${isRight(picked) ? 'is-correct' : 'is-wrong'}`} role="status">
           <p>
             {isRight(picked) ? 'Correct:' : 'The opposite is'}{' '}
             <strong lang={lang}>{q.answer[lang]}</strong> ({q.answer.en})
@@ -398,8 +401,9 @@ export default function Antonyms({ section }) {
           <PairList section={section} lang={language} onMatch={() => show('match')} onQuiz={() => show('quiz')} />
         </>
       )}
-      {mode === 'match' && <Match section={section} lang={language} onDone={() => show('pairs')} />}
-      {mode === 'quiz' && <Quiz section={section} lang={language} onDone={() => show('pairs')} />}
+      {/* The key starts a new board or quiz when the language changes. */}
+      {mode === 'match' && <Match key={language} section={section} lang={language} onDone={() => show('pairs')} />}
+      {mode === 'quiz' && <Quiz key={language} section={section} lang={language} onDone={() => show('pairs')} />}
     </main>
   );
 }

@@ -28,7 +28,7 @@ export function WordEntry({ word, index }) {
 export function NumberEntry({ number }) {
   return (
     <article className="entry">
-      <div className="entry__art entry__art--number" aria-label={`${number.value}, Roman numeral ${number.roman}`}>
+      <div className="entry__art entry__art--number" role="img" aria-label={`${number.value}, Roman numeral ${number.roman}`}>
         <span className="numeral">{number.value}</span>
         <span className="roman">{number.roman}</span>
       </div>

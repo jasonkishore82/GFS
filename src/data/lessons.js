@@ -71,7 +71,7 @@ export const assessments = days.map((day) => {
 assessments.forEach((a) => byId.set(a.id, a));
 
 // Topic assessments: one per Words topic. A topic with more than 20 words asks 20 of them,
-// picked afresh each time the site loads, so every try is a little different.
+// picked afresh each time a test is opened (openTest), so every try is a little different.
 const TEST_SIZE = 20;
 function sample(list, n) {
   const out = [...list];
@@ -83,7 +83,7 @@ function sample(list, n) {
 }
 export const topicTests = sections.map((section) => {
   const all = section.kind === 'numbers' ? section.numbers : section.words;
-  const items = all.length > TEST_SIZE ? sample(all, TEST_SIZE) : all;
+  const items = all.slice(0, TEST_SIZE);
   const unit = { id: `assessment-t-${section.id}`, title: section.title, topic: section.id, cover: section.cover, lessons: [] };
   const lesson = {
     id: `t-${section.id}`,
@@ -91,6 +91,7 @@ export const topicTests = sections.map((section) => {
     kind: section.kind === 'numbers' ? 'numbers' : 'words',
     test: true,
     items,
+    all,
     total: all.length,
     unit,
   };
@@ -104,6 +105,12 @@ export const examKey = (testId) => testId.replace(/^a-/, 'e-').replace(/^t-/, 'e
 
 export function getLesson(id) {
   return byId.get(id) || null;
+}
+
+// The test or lesson to show now. A topic with more words than fit gets a new mix.
+export function openTest(id) {
+  const lesson = getLesson(id);
+  return lesson?.all?.length > TEST_SIZE ? { ...lesson, items: sample(lesson.all, TEST_SIZE) } : lesson;
 }
 
 export const allLessons = [...byId.values()].filter((l) => !l.test);

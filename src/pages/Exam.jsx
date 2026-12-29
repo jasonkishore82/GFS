@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { examKey, getLesson } from '../data/lessons.js';
+import { examKey, openTest } from '../data/lessons.js';
 import { assessmentHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
@@ -26,7 +26,7 @@ function shuffle(list, seed) {
 }
 
 export default function Exam({ id }) {
-  const lesson = getLesson(id);
+  const [lesson] = useState(() => openTest(id));
   const day = lesson?.unit.day;
   const { language } = useLanguage();
   const target = TARGETS.find((t) => t.code === language);
@@ -208,14 +208,14 @@ export default function Exam({ id }) {
 
       <footer className={`lesson__foot is-${tone}`}>
         <div className="lesson__footin">
-          {result === 'right' && language !== 'hi' && language !== 'ko' && <p className="verdict">Correct</p>}
+          {result === 'right' && language !== 'hi' && language !== 'ko' && <p className="verdict" role="status">Correct</p>}
           {result === 'right' && (language === 'hi' || language === 'ko') && (
-            <p className="verdict">
+            <p className="verdict" role="status">
               <span>Correct:</span> <strong lang={language}>{answer}</strong>
             </p>
           )}
           {(result === 'article' || result === 'accents') && (
-            <p className="verdict">
+            <p className="verdict" role="status">
               <span>{result === 'article' ? 'Almost, check the article:' : 'Almost, check the accents:'}</span>{' '}
               <strong lang={language}>{answer}</strong>
               <button type="button" className="verdict__say" onClick={() => speak(item[language], language)} aria-label="Play">
@@ -224,7 +224,7 @@ export default function Exam({ id }) {
             </p>
           )}
           {result === 'wrong' && (
-            <p className="verdict">
+            <p className="verdict" role="status">
               <span>Correct answer:</span> <strong lang={language}>{answer}</strong>
               <button type="button" className="verdict__say" onClick={() => speak(item[language], language)} aria-label="Play">
                 <SpeakerIcon />

@@ -112,6 +112,10 @@ a {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* The page itself takes the focus after a link; there is nothing to press, so no ring. */
+main:focus {
+  outline: none;
+}
 
 ul,
 ol {

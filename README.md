@@ -350,5 +350,5 @@ Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Image
 - `src/data/school/grade-1-lessons.json`: the "How it works" pages, three for each unit and language.
 - Words shared with the rest of the site are looked up from the day files and sections by their English.
 - `scripts/record_audio.py` records everything in `src/data/school`.
-- `npm test` checks every answer, the marking, the numbered steps and saved progress (`tests/grade1.test.mjs`); it runs before each build, and a failure stops the build.
+- `npm test` checks every answer, the marking, the numbered steps and saved progress (`tests/grade1.test.mjs`), and marking, sound, results and topic tests in the Learning Lab (`tests/lab.test.mjs`); it runs before each build, and a failure stops the build.
 - Results are kept on the device per language under `gfs-school-g1-<language>`.

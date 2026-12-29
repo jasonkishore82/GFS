@@ -30,7 +30,7 @@ export default function Routine() {
         {[...days].reverse().map((d) => {
           const quiz = done[`a-${d.day}`];
           const exam = done[examKey(`a-${d.day}`)];
-          const best = Math.max(quiz?.score ?? -1, exam?.score ?? -1);
+          const best = Math.max(quiz?.best ?? quiz?.score ?? -1, exam?.best ?? exam?.score ?? -1);
           return (
             <li key={d.day} className="dayitem" data-plate={plateOfDay(d.day)}>
               <a className="dayitem__main" href={dayHref(d.day)}>

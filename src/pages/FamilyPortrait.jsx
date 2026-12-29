@@ -51,8 +51,9 @@ export default function FamilyPortrait() {
   }, [family]);
 
   const play = (word) => {
-    setActive(word.en);
+    // First the sound: starting it ends the word before, which may be this same one.
     speak(word[language], language, { onEnd: () => setActive((a) => (a === word.en ? null : a)) });
+    setActive(word.en);
   };
   const isOn = (p) => active === p.en || p.is.some((w) => w.en === active);
   const drawOrder = [...people.filter((p) => !p.front), ...people.filter((p) => p.front)];

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "node scripts/validate-days.mjs",
-    "test": "node --test tests/grade1.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "build": "node scripts/validate-days.mjs && npm test --silent && vite build",
     "preview": "vite preview",
     "audio": "python3 scripts/record_audio.py",

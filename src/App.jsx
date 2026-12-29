@@ -16,6 +16,7 @@ import Progress from './pages/Progress.jsx';
 import Assessment from './pages/Assessment.jsx';
 import Welcome from './pages/Welcome.jsx';
 import School from './pages/School.jsx';
+import Grade1 from './school/grade1/Pages.jsx';
 
 function Page({ route }) {
   switch (route.name) {
@@ -56,6 +57,8 @@ export default function App() {
     <LanguageProvider>
       {route.name === 'welcome' ? (
         <Welcome />
+      ) : route.name === 'grade1' ? (
+        <Grade1 unit={route.unit} act={route.act} />
       ) : route.name === 'lesson' ? (
         <Lesson key={route.lesson} id={route.lesson} />
       ) : route.name === 'exam' ? (

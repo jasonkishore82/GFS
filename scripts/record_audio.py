@@ -1,4 +1,4 @@
-"""Record every word and number in src/data/days, sections and grammar with Edge TTS.
+"""Record every word and number in src/data/days, sections, grammar and school with Edge TTS.
 
 Only text that has no recording with the current voice is recorded, so running this again after
 adding a day records just the new words. It writes:
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DAYS_DIR = ROOT / "src" / "data" / "days"
 SECTIONS_DIR = DAYS_DIR.parent / "sections"
 GRAMMAR_DIR = DAYS_DIR.parent / "grammar"
+SCHOOL_DIR = DAYS_DIR.parent / "school"
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST = ROOT / "src" / "data" / "audio-manifest.json"
 
@@ -63,13 +64,14 @@ def collect() -> set[tuple[str, str]]:
         sorted(DAYS_DIR.glob("day-*.json"))
         + sorted(SECTIONS_DIR.glob("*.json"))
         + sorted(GRAMMAR_DIR.glob("*.json"))
+        + sorted(SCHOOL_DIR.glob("*.json"))
         + [DAYS_DIR.parent / "assets.json"]
     )
     for path in paths:
         if not path.exists():
             continue
         day = json.loads(path.read_text(encoding="utf-8"))
-        rows = [r for g in day.get("groups", []) for r in g.get("rows", [])]  # grammar subsections
+        rows = [r for g in day.get("groups", []) for r in g.get("rows", [])]  # grammar subsections, school grades
         for entry in day.get("words", []) + day.get("numbers", []) + rows:
             for lang in VOICES:
                 value = entry.get(lang)

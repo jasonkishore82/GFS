@@ -3,7 +3,8 @@ import { LEARN } from './features.js';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
 //   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
-//   #/school         GFS School: the 12 grades (coming soon)
+//   #/school         GFS School: the 12 grades; a grade with an href in data/grades.js is open
+//   #/school/1       Grade 1; #/school/1/colours a unit, #/school/1/colours/paint an assignment, #/school/1/test
 //   #/learn          Learn: the lesson path (off, see features.js: opens Words)
 //   #/lesson/d3-2    a lesson on that path (off with it: opens Words)
 //   #/day/3          a day's full word list
@@ -25,6 +26,8 @@ function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   if (path === '/') return { name: 'welcome' };
   if (/^\/school\/?$/.test(path)) return { name: 'school' };
+  const g1 = path.match(/^\/school\/1(?:\/([a-z]+))?(?:\/([a-z0-9-]+))?\/?$/);
+  if (g1) return { name: 'grade1', unit: g1[1], act: g1[2] };
   if (/^\/learn\/?$/.test(path)) return { name: LEARN ? 'learn' : 'words' };
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
   if (m) return LEARN ? { name: 'lesson', lesson: m[1] } : { name: 'words' };
@@ -70,6 +73,7 @@ export function useRoute() {
 
 export const welcomeHref = '#/';
 export const schoolHref = '#/school';
+export const grade1Href = (unit, act) => ['#/school/1', unit, act].filter(Boolean).join('/');
 // Where Learning Lab starts.
 export const homeHref = LEARN ? '#/learn' : '#/words';
 export const lessonHref = (id) => `#/lesson/${id}`;

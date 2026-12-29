@@ -338,3 +338,14 @@ Hindi and Korean are in every data file, in the recordings and in the sheet, but
 Words also has an Interactive learning group: Family portrait (`#/interactive/family`, `src/pages/FamilyPortrait.jsx`) shows the family posed together in a framed photo (father, mother, brother, sister and baby, full-body ink portraits) with a label line to each, and lists what each person is (a man, a boy and a son, and so on), using the words from the Family members topic; its looks are `FAMILY_PORTRAIT` in `src/ink/people.js`. Parts of the body is listed there too.
 
 Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Images.jsx`) holds material for the interactive learning games and printed assessments. On top are ten charts from "my" point of view that together cover all 50 Family members words, set in `charts` in `src/data/assets.json` as `tiers` (rows of words, top to bottom, with `me` for the learner) and a `dir` for which way the arrows point; each chart prints on its own page. "Me" has a name box, and each person has boxes to fill in in German, French and Spanish, marked like the typed exam and saved in this browser. Below is a picture library: every picture on the site once, grouped by topic. The words in `assets.json` are recorded too.
+
+## GFS School, Grade 1
+
+Open at `#/school/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test.
+
+- `src/school/grade1/content.js`: the units, every question generator and how typed answers are judged.
+- `src/data/school/grade-1.json`: sentences, dialogues, letters and writing tasks that only Grade 1 uses.
+- `src/data/school/grade-1-lessons.json`: the "How it works" pages, three for each unit and language.
+- Words shared with the rest of the site are looked up from the day files and sections by their English.
+- `scripts/record_audio.py` records everything in `src/data/school`.
+- Results are kept on the device per language under `gfs-school-g1-<language>`.

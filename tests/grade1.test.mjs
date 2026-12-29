@@ -256,3 +256,16 @@ test('progress: what comes next is the part left halfway, then the first one not
   assert.equal(now.done, 1);
   assert.equal(standing('fr').done, 0);
 });
+
+// ---------- Pictures ----------
+
+test('every picture named in Grade 1 has a drawing', async () => {
+  const { isPerson } = await load('/src/ink/people.js');
+  const { isScene } = await load('/src/ink/scenes.jsx');
+  const { getIllustration } = await load('/src/illustrations/index.jsx');
+  const drawn = (id) => isPerson(id) || isScene(id) || Boolean(getIllustration(id));
+  for (const u of c.units) {
+    for (const lang of LANGS) for (const w of c.unitWords(u, lang)) if (w.icon) assert.ok(drawn(w.icon), `${w.key}: ${w.icon}`);
+    for (const a of u.acts) if (!a.icon.includes(':') && a.icon !== 'monster') assert.ok(drawn(a.icon), `${u.id}/${a.id}: ${a.icon}`);
+  }
+});

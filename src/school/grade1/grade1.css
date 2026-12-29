@@ -428,7 +428,12 @@
 }
 
 .g1-doodle--group {
-  transform: scale(0.72);
+  transform: scale(1.3);
+}
+
+.g1-acts__pic .g1-doodle--group,
+.g1-next__pic .g1-doodle--group {
+  transform: none;
 }
 
 /* ---------- The room: every lesson, assignment and the test ---------- */

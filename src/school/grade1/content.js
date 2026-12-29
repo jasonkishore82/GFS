@@ -47,6 +47,8 @@ export const words = {
   greetings: lookUp(
     ['hello', 'good morning', 'my name is anna', 'how are you?', "i'm fine", 'thank you', 'please', 'yes', 'no', 'good night', 'see you later', 'goodbye'],
     'phrase',
+    // The shared drawing for this phrase holds up a card that says Leo.
+    (en) => (en === 'my name is anna' ? { icon: 'woman' } : {}),
   ),
   colours: lookUp(Object.keys(HEX), 'colour', (en) => ({ hex: HEX[en] })),
   numbers: Array.from({ length: 20 }, (_, i) => numberByValue.get(i + 1))

@@ -8,6 +8,7 @@ import { getGrammarTopic } from '../data/index.js';
 import LanguagePill from '../components/LanguagePill.jsx';
 import WordCard from '../components/WordCard.jsx';
 import { ArrowLeft } from '../components/Icons.jsx';
+import Antonyms from './Antonyms.jsx';
 
 export default function Section({ id }) {
   const section = getSection(id);
@@ -20,6 +21,8 @@ export default function Section({ id }) {
   useEffect(() => {
     document.title = section ? `${section.title} · GFS` : 'Not found · GFS';
   }, [section]);
+
+  if (section?.kind === 'antonyms') return <Antonyms section={section} />;
 
   if (!section) {
     return (

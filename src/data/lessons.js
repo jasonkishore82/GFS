@@ -42,9 +42,9 @@ const topicUnits = sections
   .map((s) => ({
     id: `topic-${s.id}`,
     title: s.title,
-    subtitle: `${s.count} words`,
+    subtitle: s.pairs ? `${s.pairs.length} pairs` : `${s.count} words`,
     section: s.id,
-    lessons: chunk(s.words, SIZE).map((items, i) => ({
+    lessons: chunk(s.words, s.lessonSize || SIZE).map((items, i) => ({
       id: `t-${s.id}-${i + 1}`,
       title: `Part ${i + 1}`,
       kind: 'words',

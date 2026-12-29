@@ -37,8 +37,34 @@ const allNumbers = days
 
 const sectionModules = import.meta.glob('./sections/*.json', { eager: true, import: 'default' });
 
+// Every word that a section lists itself, so a section of pairs can borrow it by its English.
+const sectionWords = new Map();
+for (const data of Object.values(sectionModules)) {
+  for (const word of data.words || []) {
+    const key = word.en.trim().toLowerCase();
+    if (!sectionWords.has(key)) sectionWords.set(key, word);
+  }
+}
+
+// Antonyms: "pairs" lists opposite pairs by their English. Each word comes from the
+// section's own "words" first, then from the days, then from any other section, so a word
+// that is already on the site keeps one translation and one picture everywhere.
+function buildPairs(id, data) {
+  const own = new Map((data.words || []).map((w) => [w.en.trim().toLowerCase(), w]));
+  const find = (en) => {
+    const key = en.trim().toLowerCase();
+    return own.get(key) || dayWords.get(key) || sectionWords.get(key);
+  };
+  const pairs = data.pairs
+    .map(([a, b]) => ({ a: find(a), b: find(b) }))
+    .filter((p) => p.a && p.b);
+  const words = pairs.flatMap((p) => [p.a, p.b]);
+  return { id, ...data, kind: data.page || 'pairs', pairs, words, count: words.length };
+}
+
 function buildSection([path, data]) {
   const id = path.match(/([a-z-]+)\.json$/)[1];
+  if (data.pairs) return buildPairs(id, data);
   if (data.auto === 'numbers') {
     return { id, ...data, kind: 'numbers', words: [], numbers: allNumbers, count: allNumbers.length };
   }

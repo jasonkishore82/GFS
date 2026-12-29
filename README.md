@@ -141,7 +141,8 @@ rectangles, arcs and simple polygons) in the palette `K` from `src/illustrations
 There are **no outlines**, no sketchy or wobbly lines and no gradients. Shading is a hard-edged block of a darker
 colour or a see-through navy, and only a few small details (a whisker, a stitch) use a thin line. Every new drawing,
 including those for future words, keeps to this style. The drawings live in `src/illustrations/flat/`: `day1.jsx`
-to `day6.jsx` for the day words, `animals.jsx` for the Animals section and `extra.jsx` for other section words. Each
+to `day6.jsx` for the day words, `animals.jsx` for the Animals section, `antonyms.jsx` for words that came with
+Antonyms and `extra.jsx` for other section words. Each
 file exports an object of `id: <svg elements>`; `kit.jsx` has helpers (`C` circle, `R` rounded rectangle, `P` path,
 `E` ellipse, `Bust` for a person). Moving parts sit in a `<g>` with an `a-*` class (for example `a-wave`, `a-steam`,
 `a-tail`) defined in `src/styles/doodles.css`; animations run only while a drawing is on screen and are off for
@@ -174,6 +175,64 @@ has no drawing yet.
 4. Run `npm run validate`, then commit on `development_jason`.
 5. Merge into `development`, then `deploy`. The Pages build records the new words and publishes the site.
 
+## Antonyms
+
+Antonyms (`#/words/antonyms`, also `#/antonyms`) teaches words in opposite pairs. It sits at the top of the Words
+page as a wide card above the topic tiles, and it is the first topic unit on Learn after the days. The page
+(`src/pages/Antonyms.jsx`) has three tabs, all in the language chosen in the pill:
+
+- **Pairs**: every pair side by side with its pictures, ten pairs a page. Tap a word to hear it, or ⇄ to hear both.
+- **Match**: five pairs at a time. Tap a word, then its opposite; matched pairs turn green and play.
+- **Quiz**: ten questions. See a word and pick its opposite from four.
+
+The pairs are also lessons on Learn (five pairs a lesson, `lessonSize` 10) and a topic test under Assessment
+(`#/assessment/t/antonyms`, `#/exam/t/antonyms`), with no extra code.
+
+### The data file
+
+Everything is in `src/data/sections/antonyms.json`:
+
+```json
+{
+  "title": "Antonyms",
+  "order": 0,
+  "page": "antonyms",
+  "lessonSize": 10,
+  "pairs": [["big", "small"], ["to open", "to close"], ["high", "low"]],
+  "words": [{ "en": "low", "de": "niedrig", "fr": "bas", "es": "bajo", "hi": "नीचा", "ko": "낮다", "icon": "low" }]
+}
+```
+
+- `pairs` lists each pair as two English words, word first and opposite second, in the order they are shown.
+  Write them exactly as the site does: lower case, verbs with `to ` (`"to push"`).
+- Each word is looked up by its English: first in this file's `words`, then in the day files, then in the other
+  sections' `words`. So a word that is already on the site (big, small, to open) is **not** written again: it keeps
+  its one translation and picture.
+- `words` holds only the antonym words that are nowhere else on the site, with the same fields as a day word
+  (`en`, `de`, `fr`, `es`, `hi`, `ko`, optional `icon`). They are recorded like any other word.
+- `npm run validate` (and every build) stops when a pair has a word that isn't on the site, a pair is listed twice,
+  or a word in `words` is missing a language. It prints how many pairs it checked.
+
+### Adding antonyms, step by step
+
+This is what the daily antonyms routine does (usually five new pairs a day):
+
+1. Pick pairs that aren't in `pairs` yet (search the file for each English word).
+2. Add each pair to the **end** of `pairs` in `src/data/sections/antonyms.json`, as `["word", "opposite"]`.
+3. Run `npm run validate`. Every word it reports as "not on the site yet" needs an entry at the end of `words`
+   with `en`, `de`, `fr`, `es`, `hi`, `ko` (nouns with their article, as in day files). Words it doesn't report are
+   already on the site; leave them out of `words`.
+4. Pictures: give a new word an `icon` if a drawing with that id exists (see Drawings). For a new drawing, add it to
+   `src/illustrations/flat/antonyms.jsx`, add its id to the end of `src/illustrations/ids.json`, run
+   `npm run doodles` and commit the PNGs. A word without an `icon` shows a letter tile, so this can wait.
+5. Run `npm run validate` again until it passes, then commit on `development_jason`, and push the same commit to
+   `development` and `deploy`. The Pages build records the new words and publishes the site.
+6. In the Daily Vocabulary sheet, add one row per pair to the **Antonyms** tab, just above the green row (insert
+   rows there so the green row stays under the last pair). Columns: A `Pair` (the next number), B `English`,
+   C `German`, D `French`, E `Spanish`, F `Opposite`, G `Opposite German`, H `Opposite French`, I `Opposite Spanish`,
+   J `Added` (`YYYY-MM-DD`), K `Hindi`, L `Korean`, M `Opposite Hindi`, N `Opposite Korean`. Copy the translations
+   the site uses, including those of words that were already on the site.
+
 ## Finneas
 
 Finneas is the GFS owl. He is a flat 2D vector drawn in `src/components/Owl.jsx`, made of simple shapes in a small
@@ -198,7 +257,7 @@ code change. The site is white by default, with a dark mode switch in the header
 
 ## Sections
 
-The bottom bar has Learn (the lesson path), Words (topics, including Parts of the body), Routine (the days),
+The bottom bar has Learn (the lesson path), Words (Antonyms at the top, then topics, including Parts of the body), Routine (the days),
 Assessment and Progress. Topic pages show ten cards at a time. Each
 section is one file in `src/data/sections/`:
 
@@ -222,7 +281,7 @@ section is one file in `src/data/sections/`:
 
 To put a new day word into a topic section, add its English word to that section's `fromDays`.
 
-There are 29 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives, Numbers, Parts of the body,
+Antonyms is a section too (see Antonyms above). Besides it, there are 29 topics: Animals, Birds, Family members, Verbs, Colours, Adjectives, Numbers, Parts of the body,
 Professions, Food and drinks, Fruits and vegetables, Clothes, Weather and seasons, Days, months and time, Places in
 town, Transport and travel, Feelings and emotions, Sports and hobbies, School and office things, Home, kitchen and
 furniture, Nature, Greetings and phrases, Questions and directions, Shopping and money, Health and the doctor,
@@ -265,7 +324,7 @@ src/
   data/index.js      loads lessons and builds the sections
   illustrations/     the flat drawings (flat/*.jsx) and their ids
   components/        app shell, language pill, word card, body figure, Finneas
-  pages/             timeline, day, word cards, section, body, progress, play
+  pages/             timeline, day, word cards, section, antonyms, body, progress, play
   lib/               languages, speech, routing, progress
   styles/            app.css (layout and tokens), doodles.css (drawing animations)
 scripts/

@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 //   #/day/3          a day's full word list
 //   #/words          topics
 //   #/words/birds    one topic's word cards
+//   #/words/antonyms Antonyms: opposite pairs, a matching game and a quiz (also #/antonyms)
 //   #/body           Parts of the body (a topic under Words)
 //   #/interactive/family  Family portrait (Interactive learning, under Words)
 //   #/grammar        Grammar, a section under Words, with its interactive subsections
@@ -39,6 +40,7 @@ function parse(hash) {
   m = path.match(/^\/(?:words|cards)\/([a-z-]+)\/?$/);
   if (m) return m[1] === 'body' ? { name: 'body' } : { name: 'section', section: m[1] };
   if (/^\/animals\/?$/.test(path)) return { name: 'section', section: 'animals' };
+  if (/^\/antonyms\/?$/.test(path)) return { name: 'section', section: 'antonyms' };
   if (/^\/(?:words|cards)\/?$/.test(path)) return { name: 'words' };
   if (/^\/body\/?$/.test(path)) return { name: 'body' };
   if (/^\/interactive\/family\/?$/.test(path)) return { name: 'family' };

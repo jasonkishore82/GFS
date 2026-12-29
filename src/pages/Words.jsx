@@ -4,6 +4,7 @@ import { bodyHref, familyPortraitHref, grammarHref, sectionHref } from '../lib/r
 import Doodle from '../components/Doodle.jsx';
 
 export default function Words() {
+  const antonyms = getSection('antonyms');
   useEffect(() => {
     document.title = 'Words · GFS';
   }, []);
@@ -14,9 +15,26 @@ export default function Words() {
         <p className="muted">Every word, by topic.</p>
       </header>
 
+      {antonyms && (
+        <a className="antonyms-hero" href={sectionHref(antonyms.id)}>
+          <span className="antonyms-hero__art" aria-hidden="true">
+            <Doodle id="big" size={48} />
+            <span className="antonyms-hero__vs">⇄</span>
+            <Doodle id="small" size={48} />
+          </span>
+          <div>
+            <h2>{antonyms.title}</h2>
+            <p className="muted">
+              {antonyms.pairs.length} opposite pairs, with a matching game and a quiz.
+            </p>
+          </div>
+          <span className="antonyms-hero__go">Start →</span>
+        </a>
+      )}
+
       <section>
         <ul className="tiles">
-          {sections.map((s) => (
+          {sections.filter((s) => s.kind !== 'antonyms').map((s) => (
             <li key={s.id}>
               <a className="tile" href={sectionHref(s.id)}>
                 {s.cover ? (

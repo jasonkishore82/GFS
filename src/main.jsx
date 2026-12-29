@@ -2,9 +2,14 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { applyStoredTheme } from './lib/theme.jsx';
-import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/besley/index.css';
+import '@fontsource-variable/libre-franklin/index.css';
+import './styles/tokens.css';
+import './styles/base.css';
 import './styles/app.css';
 import './styles/doodles.css';
+import './styles/welcome.css';
+import './styles/school.css';
 
 applyStoredTheme();
 

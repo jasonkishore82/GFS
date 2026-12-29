@@ -13,7 +13,7 @@ export const OWL = {
   leaf: '#1f5c99',
 };
 
-export function OwlArt({ id = 'finneas' }) {
+export function OwlArt({ id = 'finneas', perch = true }) {
   const clip = `${id}-body`;
   const body =
     'M34 52 C34 36 46 26 60 26 C74 26 86 36 86 52 V97 C86 101 83 104 79 104 H41 C37 104 34 101 34 97 Z';
@@ -25,9 +25,13 @@ export function OwlArt({ id = 'finneas' }) {
         </clipPath>
       </defs>
 
-      <path fill={OWL.navy} d="M10 105 H106 a3.5 3.5 0 0 1 0 7 H10 a3.5 3.5 0 0 1 0 -7 Z" />
-      <path fill={OWL.leaf} d="M96 105 C96 96 104 90 112 90 C112 99 105 105 96 105 Z" />
-      <path stroke={OWL.belly} strokeWidth="1" fill="none" d="M99 102 L109 93" />
+      {perch && (
+        <>
+          <path fill={OWL.navy} d="M10 105 H106 a3.5 3.5 0 0 1 0 7 H10 a3.5 3.5 0 0 1 0 -7 Z" />
+          <path fill={OWL.leaf} d="M96 105 C96 96 104 90 112 90 C112 99 105 105 96 105 Z" />
+          <path stroke={OWL.belly} strokeWidth="1" fill="none" d="M99 102 L109 93" />
+        </>
+      )}
 
       <g className="a-tilt">
         <path fill={OWL.navy} d="M37 44 L33 18 L54 32 Z M83 44 L87 18 L66 32 Z" />
@@ -73,7 +77,8 @@ export function OwlArt({ id = 'finneas' }) {
   );
 }
 
-export default function Owl({ size = 120, label = 'Finneas the owl', className = '' }) {
+// perch={false} leaves out his own bar and leaf, for when he sits on something the page draws.
+export default function Owl({ size = 120, label = 'Finneas the owl', className = '', perch = true }) {
   const ref = useRef(null);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const [visible, setVisible] = useState(false);
@@ -100,7 +105,7 @@ export default function Owl({ size = 120, label = 'Finneas the owl', className =
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
     >
-      <OwlArt id={`finneas-${uid}`} />
+      <OwlArt id={`finneas-${uid}`} perch={perch} />
     </svg>
   );
 }

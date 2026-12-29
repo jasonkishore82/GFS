@@ -1,70 +1,89 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Owl from '../components/Owl.jsx';
+import { getDay } from '../data/index.js';
 import { ThemeToggle } from '../lib/theme.jsx';
+import { TARGETS } from '../lib/language.jsx';
+import { speak } from '../lib/speech.js';
 import { homeHref, schoolHref } from '../lib/router.js';
 
-// The landing page: Finneas says hello, and two doors lead on.
-// GFS School is the graded course (coming soon); Learning Lab is everything already on the site.
+// The landing page: Finneas on his branch says hello in the three languages, and two
+// signboards hang from the branch. GFS School is the graded course; Learning Lab is
+// everything else on the site.
+const FALLBACK = { de: 'Hallo', fr: 'bonjour', es: 'hola' };
+const hello = getDay(1)?.words.find((w) => w.en === 'hello') || FALLBACK;
+
 export default function Welcome() {
+  const [playing, setPlaying] = useState(null);
   useEffect(() => {
     document.title = 'Welcome to GFS · German, French, Spanish';
   }, []);
 
+  const say = (code) =>
+    speak(hello[code], code, {
+      onStart: () => setPlaying(code),
+      onEnd: () => setPlaying((p) => (p === code ? null : p)),
+    });
+
   return (
     <main className="welcome">
-      <div className="welcome__theme">
-        <ThemeToggle />
-      </div>
-      <div className="welcome__inner">
-        <div className="welcome__owl">
-          <Owl size={168} />
+      <div>
+        <div className="wrap welcome__bar">
+          <span className="welcome__name">GFS</span>
+          <ThemeToggle />
         </div>
-        <p className="welcome__kicker">German · French · Spanish</p>
-        <h1>Welcome to GFS</h1>
-        <p className="welcome__lead">
-          Hi, I'm Finneas. Pick where you'd like to start today.
-        </p>
+        <div className="wrap welcome__top">
+          <div className="welcome__say">
+            <h1 className="welcome__hello">
+              {TARGETS.map((t, i) => (
+                <button
+                  key={t.code}
+                  type="button"
+                  lang={t.code}
+                  className={playing === t.code ? 'is-playing' : undefined}
+                  onClick={() => say(t.code)}
+                  title={`Hear it in ${t.english}`}
+                >
+                  {hello[t.code]}
+                  {i < TARGETS.length - 1 ? ',' : '.'}
+                </button>
+              ))}
+            </h1>
+            <p className="welcome__lead">I'm Finneas. Tap a hello to hear it, then pick a sign.</p>
+          </div>
+          <div className="welcome__owl">
+            <Owl size={330} perch={false} />
+          </div>
+        </div>
+      </div>
 
-        <div className="welcome__doors">
-          <a className="door door--school" href={schoolHref}>
-            <span className="door__badge">Coming soon</span>
-            <span className="door__icon" aria-hidden="true">
-              <SchoolIcon />
-            </span>
-            <strong>GFS School</strong>
-            <span>12 grades, from first words to confident speaking</span>
-          </a>
-          <a className="door door--lab" href={homeHref}>
-            <span className="door__icon" aria-hidden="true">
-              <LabIcon />
-            </span>
-            <strong>Learning Lab</strong>
-            <span>Lessons, word cards, grammar, routine and tests</span>
-          </a>
-        </div>
+      <div className="welcome__branch" aria-hidden="true">
+        <svg viewBox="0 0 100 18" preserveAspectRatio="none">
+          <path d="M100 0 V18 C80 16.5 60 15.5 40 12.5 C24 10 12 8.5 3 6 Q1.5 3 3 0 Z" />
+        </svg>
+        <Leaf className="welcome__leaf welcome__leaf--a" />
+        <Leaf className="welcome__leaf welcome__leaf--b" />
       </div>
+
+      <nav className="wrap signs" aria-label="Where to start">
+        <a className="sign sign--school" href={schoolHref}>
+          <span className="sign__line" />
+          <strong>GFS School</strong>
+          <span>Grades 1 to 12, from first words to confident speaking</span>
+        </a>
+        <a className="sign sign--lab" href={homeHref}>
+          <span className="sign__line" />
+          <strong>Learning Lab</strong>
+          <span>Lessons, word cards, grammar, daily words and tests</span>
+        </a>
+      </nav>
     </main>
   );
 }
 
-function SchoolIcon() {
+function Leaf({ className }) {
   return (
-    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M4 18 L24 8 L44 18 L24 28 Z" />
-      <path d="M12 22 V32 C12 36 18 39 24 39 C30 39 36 36 36 32 V22" />
-      <path d="M44 18 V30" />
-    </svg>
-  );
-}
-
-function LabIcon() {
-  return (
-    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M18 6 H30" />
-      <path d="M20 6 V18 L9 37 C7.5 40 9.5 42 12.5 42 H35.5 C38.5 42 40.5 40 39 37 L28 18 V6" />
-      <path d="M14 30 H34" />
-      <circle cx="21" cy="35" r="1.5" fill="currentColor" />
-      <circle cx="28" cy="34" r="1.5" fill="currentColor" />
+    <svg className={className} viewBox="0 0 16 15">
+      <path d="M0 15 C0 6 8 0 16 0 C16 9 9 15 0 15 Z" />
     </svg>
   );
 }

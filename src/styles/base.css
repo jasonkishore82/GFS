@@ -1,0 +1,471 @@
+/* The shared parts: page ground, type, buttons, header, tab bar, language pill. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.6rem + 1.9vw, 2.75rem);
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: min(1080px, 100% - 2 * 20px);
+  margin-inline: auto;
+}
+
+.page {
+  display: grid;
+  gap: var(--s6);
+  padding-block: var(--s6) var(--s8);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: var(--s4);
+}
+
+.link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* A tinted square that holds a drawing. */
+.plate {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: #1a1f4b;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--bg));
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--stop {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--bg);
+}
+
+.btn--stop:hover {
+  background: var(--red-dark);
+}
+
+.btn--ghost {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--text);
+  background: transparent;
+}
+
+.btn:disabled {
+  border-color: var(--surface-2);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* The way back, above a page's title. */
+.back {
+  justify-self: start;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  margin-bottom: calc(-1 * var(--s4));
+  padding-block: 6px;
+}
+
+.back:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Header, tab bar, footer ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+/* Finneas in front of the sun, or the moon in dark mode. */
+.brand__owl {
+  display: grid;
+  place-items: end center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  overflow: hidden;
+}
+
+[data-theme='dark'] .brand__owl {
+  background: var(--art);
+}
+
+.topnav {
+  display: flex;
+  align-self: stretch;
+  gap: 28px;
+}
+
+.topnav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 0.97rem;
+  text-decoration: none;
+}
+
+.topnav a:hover {
+  color: var(--text);
+}
+
+.topnav a.is-active {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.topnav a.is-active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--gold);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.theme-toggle__track {
+  display: block;
+  width: 50px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+}
+
+.theme-toggle__thumb {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1a1f4b;
+  transition: transform 0.2s ease;
+}
+
+[data-theme='dark'] .theme-toggle__thumb {
+  transform: translateX(22px);
+}
+
+.tabbar {
+  display: none;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--s5);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 860px) {
+  .topbar__inner {
+    height: 58px;
+  }
+
+  .topnav {
+    display: none;
+  }
+
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--tab) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+
+  .tabbar a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .tabbar a svg {
+    stroke-width: 1.7;
+  }
+
+  .tabbar a.is-active {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .tabbar a.is-active::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    width: 36px;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .footer {
+    padding-bottom: calc(var(--tab) + var(--s5) + env(safe-area-inset-bottom));
+  }
+
+  /* GFS School has no tab bar, so its footer needs no room for one. */
+  .app--school .footer {
+    padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Page heads ---------- */
+
+.page-head {
+  display: grid;
+  gap: var(--s2);
+}
+
+.page-head .muted {
+  max-width: 56ch;
+}
+
+.page-head--bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4) var(--s6);
+}
+
+.page-head--bar > div:not(.pill) {
+  display: grid;
+  gap: var(--s2);
+  max-width: 620px;
+}
+
+/* ---------- Language pill ---------- */
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  isolation: isolate;
+}
+
+.pill__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.4, 1), width 0.18s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.pill__thumb.is-stretching {
+  transition-duration: 0.16s, 0.16s;
+}
+
+.pill__option {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.97rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.pill__option:hover {
+  color: var(--text);
+}
+
+.pill__option.is-active {
+  color: var(--on-ink);
+}
+
+@media (max-width: 380px) {
+  .pill__option {
+    padding-inline: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

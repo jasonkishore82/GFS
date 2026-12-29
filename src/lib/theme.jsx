@@ -11,14 +11,20 @@ function initial() {
   }
 }
 
+// Sets the theme, and matches the phone browser's own bars to the page.
+function apply(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
+}
+
 export function applyStoredTheme() {
-  document.documentElement.dataset.theme = initial();
+  apply(initial());
 }
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState(initial);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    apply(theme);
     try {
       window.localStorage.setItem(KEY, theme);
     } catch {

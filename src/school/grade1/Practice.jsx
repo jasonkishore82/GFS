@@ -36,6 +36,7 @@ export function Listen(props) {
 }
 function Heard({ round, result, answer, text, lang, index }) {
   const [picked, setPicked] = useState(null);
+  const [reading, setReading] = useState(false);
   const play = () => sayAll(text.map((l) => l[lang]), lang, { gap: 550 });
   // The text starts by itself only with the first question.
   useEffect(() => {
@@ -45,7 +46,22 @@ function Heard({ round, result, answer, text, lang, index }) {
   const line = text[round.line];
   return (
     <>
-      <BigSay onClick={play} label="Play the text" />
+      {reading ? (
+        <section className="g1-heard" aria-label="The text">
+          {text.map((l) => (
+            <p key={l.id} lang={lang}>
+              {l[lang]}
+            </p>
+          ))}
+        </section>
+      ) : (
+        <div className="g1-hearrow">
+          <BigSay onClick={play} label="Play the text" />
+          <button type="button" className="g1-quiet" onClick={() => setReading(true)}>
+            I can't listen now, show the text
+          </button>
+        </div>
+      )}
       <h2 className="g1-ask">{round.ask}</h2>
       <Choice
         options={round.options.map((t) => ({ key: t, text: t }))}

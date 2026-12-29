@@ -341,7 +341,7 @@ export function Shell({ back, backTo, title, progress, note, lang, steps, childr
 // The numbered steps. items: { label, state, name }; state is open, right, wrong or, in the test,
 // answered. A tick or a cross goes with the colour. Only the long Grade 1 test folds away on a small screen:
 // the numbers of a lesson always show.
-const SAYS = { open: 'not done yet', right: 'done', wrong: 'to put right', answered: 'answered' };
+const SAYS = { open: 'not done yet', right: 'done', seen: 'seen, not checked yet', wrong: 'to put right', answered: 'answered' };
 export function Steps({ items, at, onGo, label = 'Steps' }) {
   const many = items.length > 26;
   const [unfolded, setUnfolded] = useState(false);

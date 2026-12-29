@@ -3362,3 +3362,18 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   outline: 2px solid var(--g-ink);
   outline-offset: 2px;
 }
+
+.g1-step.is-seen {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 14%, var(--surface));
+}
+
+[data-theme='dark'] .g1-step.is-seen {
+  border-color: #6cc48a;
+}
+
+.g1-hearrow {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}

@@ -8,11 +8,12 @@ import { VERSION, groupsOf, markStep } from './steps.js';
 
 // Words come in small groups. After each group its pictures are laid out together and one word
 // after another is said aloud: tap what you hear. Every word and every check is a numbered step
-// that can be opened at any time. A word turns green once it was opened; a wrong pick in the check
+// that can be opened at any time. A word turns pale green once it was opened and full green with
+// its group's check; a wrong pick in the check
 // turns it red until it is picked right on a clean try.
 const learnSteps = (items) =>
   groupsOf(items.length).flatMap(([a, b], g) => [
-    ...items.slice(a, b).map((word, i) => ({ word, n: a + i })),
+    ...items.slice(a, b).map((word, i) => ({ word, n: a + i, g })),
     { check: items.slice(a, b), from: a, to: b, g },
   ]);
 const upgradeLearn = (run, steps) => {
@@ -24,7 +25,7 @@ const upgradeLearn = (run, steps) => {
   return { v: VERSION, seed: run.seed, at: run.at || 0, seen, checked, marks: {}, finished: false };
 };
 const stepState = (run, x) => {
-  if (x.word) return run.marks[x.n]?.now === 'wrong' ? 'wrong' : run.seen[x.n] ? 'right' : 'open';
+  if (x.word) return run.marks[x.n]?.now === 'wrong' ? 'wrong' : run.checked[x.g] ? 'right' : run.seen[x.n] ? 'seen' : 'open';
   if (x.check.some((_, i) => run.marks[x.from + i]?.now === 'wrong')) return 'wrong';
   return run.checked[x.g] ? 'right' : 'open';
 };
@@ -61,7 +62,7 @@ export default function Learn({ unit, act, lang }) {
       go(at + 1);
       return;
     }
-    const undone = steps.findIndex((x) => stepState(run, x) !== 'right');
+    const undone = steps.findIndex((x) => !['right', 'seen'].includes(stepState(run, x)));
     if (undone >= 0) {
       go(undone);
       return;

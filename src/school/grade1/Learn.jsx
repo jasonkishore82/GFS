@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
-import { actKey, learnItems, letterRounds, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
+import { actKey, learnItems, letterRounds, letterWord, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
 import { BigSay, Choice, Finish, Foot, Pic, Quiet, Rounds, Say, Shell, Steps } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
 import { hush, say } from './voice.js';
@@ -330,6 +330,12 @@ export function Letters({ unit, act, lang }) {
             <span>
               is called <i lang={lang}>{on.name}</i>
             </span>
+            {letterWord(on.letter, lang) && (
+              <span className="g1-abc__word">
+                <Pic word={letterWord(on.letter, lang)} size={64} />
+                <small lang={lang}>{show(letterWord(on.letter, lang), lang)}</small>
+              </span>
+            )}
           </>
         ) : (
           <span>Tap a letter to hear its name.</span>

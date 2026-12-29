@@ -174,7 +174,7 @@ export function Order(props) {
 function OrderRound({ round, result, answer, lang, foot }) {
   const [placed, setPlaced] = useState([]);
   const check = () => {
-    const given = placed.map((t) => round.tiles[t]).join(' ');
+    const given = placed.map((t) => round.all[t]).join(' ');
     const ok = given === round.parts.join(' ');
     say(round.row[lang], lang);
     answer(ok, ok ? 'In order' : round.row[lang], ok ? null : 'Listen to it now. Then try it once more later.');
@@ -182,9 +182,10 @@ function OrderRound({ round, result, answer, lang, foot }) {
   return (
     <>
       <h2 className="g1-ask">{round.row.en}</h2>
-      <Tiles tiles={round.tiles} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
+      <p className="g1-small">One word is left over.</p>
+      <Tiles tiles={round.all} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
       {foot(
-        <button type="button" className="btn g1-btn" disabled={placed.length < round.tiles.length} onClick={check}>
+        <button type="button" className="btn g1-btn" disabled={placed.length < round.parts.length} onClick={check}>
           Check
         </button>,
       )}
@@ -624,7 +625,7 @@ function TreeRound({ round, rounds, isGreen, result, answer, lang, slot }) {
       </h2>
       <div className="g1-tree__stage">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M28 15 H54 M41 15 V37 M14 48 V37 H50 V48 M50 48 H84 M67 48 V71 M26 82 V71 H82 V82 M54 71 V82" />
+          <path d="M28 15 H54 M41 15 V37 M12 48 V37 H62 V48 M36 37 V48 M62 48 H87 M75 48 V71 M26 82 V71 H82 V82 M54 71 V82" />
         </svg>
         {TREE.map((p) => {
           const w = words.family.find((x) => x.en === p.en);
@@ -1164,10 +1165,31 @@ function Board({ round: board, index, result, answer, draft, setDraft, lang, foo
   );
 }
 
+// At the end the learner's own name, spelled aloud letter by letter.
+function OwnName({ lang }) {
+  const [name, setName] = useState('');
+  const known = [...name.toUpperCase()].map((ch) => lettersOf(lang).find((l) => l.letter === ch) || lettersOf(lang).find((l) => l.letter === ch.normalize('NFD')[0])).filter(Boolean);
+  return (
+    <section className="g1-heard" aria-label="Your own name">
+      <label className="g1-ownname">
+        <span>Now spell your own name</span>
+        <input type="text" value={name} maxLength={20} autoComplete="off" spellCheck={false} onChange={(e) => setName(e.target.value)} />
+      </label>
+      {known.length > 0 && (
+        <>
+          <BigSay onClick={() => sayAll(known.map((l) => l[lang]), lang, { gap: 420 })} label="Hear it spelled" />
+          <p lang={lang}>{known.map((l) => l.name).join(', ')}</p>
+        </>
+      )}
+      <p className="g1-small">Listen, then spell it aloud yourself.</p>
+    </section>
+  );
+}
+
 export function Names(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={nameRounds}>
+    <Rounds {...props} build={nameRounds} finale={<OwnName lang={lang} />}>
       {(r) => <NameRound key={r.slot} {...r} lang={lang} />}
     </Rounds>
   );

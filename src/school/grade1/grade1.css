@@ -3525,3 +3525,32 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   width: min(720px, 100%);
   margin-inline: auto;
 }
+
+.g1-abc__word {
+  display: grid;
+  justify-items: center;
+}
+
+.g1-abc__word small {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.g1-ownname {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  font-weight: 650;
+}
+
+.g1-ownname input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+}

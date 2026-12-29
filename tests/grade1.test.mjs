@@ -456,3 +456,14 @@ test('reasons for a wrong line', () => {
   assert.match(w('Je suis le Anna', ['Je suis Anna.'], 'fr'), /too many: le/);
   assert.equal(w('xyz', ['Soy Anna.'], 'es'), null);
 });
+
+test('put it in order: one spare word that the sentence does not have', () => {
+  each((lang, seed) => {
+    for (const u of c.units) {
+      for (const r of c.orderRounds(u.id)(lang, seed)) {
+        assert.ok(r.extra && r.all.length === r.parts.length + 1, `${lang} ${r.parts}`);
+        assert.ok(!r.parts.some((p) => p.toLowerCase().replace(/[^\p{L}]/gu, '') === r.extra), `${lang} ${r.parts} ${r.extra}`);
+      }
+    }
+  });
+});

@@ -475,6 +475,7 @@ export const chatRounds = (ids) => (lang, seed) => {
   );
 };
 
+const SPARE = { de: ['sind', 'hat', 'der'], fr: ['es', 'suis', 'le'], es: ['eres', 'está', 'los'] };
 export const orderRounds = (unitId) => (lang, seed) => {
   const rand = rng(seed);
   return shuffled(group(`order-${unitId}`), rand).map((row) => {
@@ -482,7 +483,10 @@ export const orderRounds = (unitId) => (lang, seed) => {
     const parts = row[lang].replace(/ ([?!])/g, '\u00a0$1').split(' ');
     let tiles = shuffled(parts, rand);
     if (tiles.join(' ') === parts.join(' ')) tiles = [...tiles.slice(1), tiles[0]];
-    return { row, parts, tiles, review: review(row, lang) };
+    // In the game one word more lies among the tiles than the sentence needs.
+    const has = parts.map(bareText);
+    const extra = shuffled(SPARE[lang], rand).find((w) => !has.includes(w));
+    return { row, parts, tiles, extra, all: shuffled([...tiles, extra], rand), review: review(row, lang) };
   });
 };
 
@@ -573,9 +577,10 @@ const F = (en) => wordOf('family', en);
 export const TREE = [
   { en: 'grandfather', x: 28, y: 0 },
   { en: 'grandmother', x: 54, y: 0 },
-  { en: 'uncle', x: 14, y: 1 },
-  { en: 'mother', x: 50, y: 1 },
-  { en: 'father', x: 84, y: 1 },
+  { en: 'uncle', x: 12, y: 1 },
+  { en: 'aunt', x: 36, y: 1 },
+  { en: 'mother', x: 62, y: 1 },
+  { en: 'father', x: 87, y: 1 },
   { en: 'brother', x: 26, y: 2 },
   { en: 'sister', x: 82, y: 2 },
 ];
@@ -686,6 +691,14 @@ export const letterRounds = (lang, seed, n = 8) => {
       review: { text: l[lang], en: `the letter ${l.letter}` },
     }));
 };
+
+// A picture for a letter, from the words of Grade 1 that start with it.
+export function letterWord(letter, lang) {
+  const l = letter.toLowerCase();
+  const list = [...words.class, ...words.family, ...sounds(lang), ...words.body, ...words.colours, ...words.numbers, ...Object.values(words).flat()].filter((w) => w?.icon && w[lang]);
+  return list.find((w) => nounOnly(w[lang], lang).toLowerCase().startsWith(l)) || null;
+}
+const nounOnly = (t, lang) => t.replace({ de: /^(der|die|das) /, fr: /^(le |la |les |l['’])/, es: /^(el|la|los|las) / }[lang], '');
 
 export const nameRounds = (lang, seed) =>
   shuffled(names(lang), rng(seed)).slice(0, 6).map((name) => ({

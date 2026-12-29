@@ -241,6 +241,11 @@
   padding-block: 10px;
 }
 
+.side .brand:has(.brand__lang) {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
 .brand__lang {
   padding-left: 10px;
   border-left: 1.5px solid var(--line-strong);

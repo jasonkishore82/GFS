@@ -54,7 +54,7 @@
 }
 
 .g1-btn {
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .g1-quiet {
@@ -350,13 +350,14 @@
 
 .g1-words {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(150px, 8.5rem)), 1fr));
   gap: var(--s5) var(--s4);
   margin-top: var(--s4);
 }
 
 .g1-wordtile {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   padding: 0;
   border: 0;
@@ -388,6 +389,12 @@
   font-family: var(--g-display);
   font-size: 1.05rem;
   line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.g1-wordtile > *,
+.g1-wordtile small {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
@@ -1467,7 +1474,7 @@
 
 .g1-panel {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(max(38px, 2.6rem, 25% - 6px), 1fr));
   gap: 8px;
 }
 
@@ -2339,7 +2346,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 
   .g1-words {
-    grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(102px, 6.2rem)), 1fr));
     gap: var(--s4) var(--s3);
   }
 
@@ -2854,7 +2861,6 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 
   .g1-panel {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
   }
 }

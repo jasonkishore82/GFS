@@ -354,3 +354,14 @@
     height: calc(var(--drop) + 25px);
   }
 }
+
+/* Wide screens: the signs take the full width under Finneas. */
+@media (min-width: 100em) {
+  .signs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sign {
+    min-height: 178px;
+  }
+}

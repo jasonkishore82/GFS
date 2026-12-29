@@ -716,6 +716,11 @@
 
 /* Ten words are two rows of five on a wide screen, with larger pictures. */
 @media (min-width: 100em) {
+  /* Four rows: two by two. */
+  .words .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cardgrid,
   .topics {
     grid-template-columns: repeat(5, minmax(0, 1fr));

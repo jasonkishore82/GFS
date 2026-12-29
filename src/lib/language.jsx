@@ -39,6 +39,25 @@ export function LanguageProvider({ children }) {
   return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>;
 }
 
+// GFS School keeps its own language, one school for each: the Learning Lab's switch leaves it alone.
+const SCHOOL_KEY = 'gfs-school-language';
+export function saveSchoolLanguage(code) {
+  try {
+    window.localStorage.setItem(SCHOOL_KEY, code);
+  } catch {
+    // Not saved: old addresses then open the choice of language.
+  }
+}
+// The school opened last. Before the schools were separate, the language switch decided.
+export function lastSchoolLanguage() {
+  try {
+    const saved = window.localStorage.getItem(SCHOOL_KEY) || window.localStorage.getItem(KEY);
+    return TARGETS.some((t) => t.code === saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useLanguage() {
   return useContext(LanguageContext);
 }

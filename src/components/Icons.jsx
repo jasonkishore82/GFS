@@ -184,3 +184,11 @@ export function SchoolIcon() {
     </svg>
   );
 }
+
+export function SpeechIcon() {
+  return (
+    <svg {...base}>
+      <path d="M4 4.5h16a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1h-8l-4.5 4V16H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1zM7.5 8.5h9M7.5 12h5.5" />
+    </svg>
+  );
+}

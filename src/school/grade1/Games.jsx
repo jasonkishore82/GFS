@@ -272,7 +272,7 @@ export function Memory({ unit, act, lang }) {
   };
   return (
     <Shell
-      back={grade1Href(unit.id)}
+      back={grade1Href(lang, unit.id)}
       backTo={unit.title}
       title={act.title}
       lang={lang}

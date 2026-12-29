@@ -22,11 +22,12 @@ export default function Test({ lang }) {
   if (!run.seed) {
     return (
       <Room
+      lang={lang}
         className="g1-end"
         footer={
           <footer className="g1-foot">
             <div className="g1-foot__in">
-              <a className="btn btn--ghost g1-btn" href={grade1Href()}>
+              <a className="btn btn--ghost g1-btn" href={grade1Href(lang)}>
                 Back to Grade 1
               </a>
               <button type="button" className="btn g1-btn" onClick={() => setRun({ seed: newSeed(), at: 0, answers: {} })}>
@@ -92,7 +93,7 @@ function Paper({ lang, run, setRun, onFinish }) {
   const list = empty.slice(0, 6).map((i) => i + 1);
   return (
     <Shell
-      back={grade1Href()}
+      back={grade1Href(lang)}
       backTo="Grade 1"
       title="Grade 1 test"
       lang={lang}
@@ -173,6 +174,7 @@ function Result({ lang, target, grade, onAgain }) {
   const wrong = marked.filter((m) => !m.ok);
   return (
     <Room
+      lang={lang}
       className="g1-end g1-result"
       footer={
         <footer className="g1-foot">
@@ -180,7 +182,7 @@ function Result({ lang, target, grade, onAgain }) {
             <button type="button" className="btn btn--ghost g1-btn" onClick={onAgain}>
               Take a new test
             </button>
-            <a className="btn g1-btn" href={grade1Href()}>
+            <a className="btn g1-btn" href={grade1Href(lang)}>
               Back to Grade 1
             </a>
           </div>
@@ -206,7 +208,7 @@ function Result({ lang, target, grade, onAgain }) {
               const n = mine.filter((m) => m.ok).length;
               return (
                 <li key={u.id}>
-                  <a href={grade1Href(u.id)}>{u.title}</a>
+                  <a href={grade1Href(lang, u.id)}>{u.title}</a>
                   <span className="g1-scores__dots" aria-hidden="true">
                     {mine.map((m, i) => (
                       <i key={i} className={i < n ? 'is-on' : ''} />

@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
 import { Footer, SchoolBar, SidePanel } from '../../components/AppShell.jsx';
-import LanguagePill from '../../components/LanguagePill.jsx';
 import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
-import { TARGETS, useLanguage } from '../../lib/language.jsx';
-import { grade1Href, schoolHref } from '../../lib/router.js';
+import { TARGETS, saveSchoolLanguage } from '../../lib/language.jsx';
+import { grade1Href, gradesHref } from '../../lib/router.js';
 import { HEX, PARTS, PASS, TEST_SIZE, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
 import { NamedPic, Pic, Pot, Say } from './ui.jsx';
 import Learn, { Letters } from './Learn.jsx';
 import { Explain, Read, UnitCheck, Write } from './Study.jsx';
 import * as Games from './Games.jsx';
 import Test from './Test.jsx';
+import { standing } from './standing.js';
 import { hasRun, useGrade } from './store.js';
 import { hush } from './voice.js';
 import './grade1.css';
@@ -43,19 +43,20 @@ const TYPES = {
   names: Games.Names,
 };
 
-//   #/school/1                Grade 1: its eight units and the test
-//   #/school/1/colours        one unit: its lessons, assignments and words
-//   #/school/1/colours/paint  one lesson or assignment
-//   #/school/1/test           the Grade 1 test
-export default function Grade1({ unit: unitId, act: actId }) {
-  const { language } = useLanguage();
+//   #/school/de/1                Grade 1: its eight units and the test
+//   #/school/de/1/colours        one unit: its lessons, assignments and words
+//   #/school/de/1/colours/paint  one lesson or assignment
+//   #/school/de/1/test           the Grade 1 test
+export default function Grade1({ lang: language, unit: unitId, act: actId }) {
+  const { english } = TARGETS.find((t) => t.code === language);
   const unit = getUnit(unitId);
   const act = unit?.acts.find((a) => a.id === actId);
   const page = unitId === 'test' ? 'Grade 1 test' : act ? pickText(act.title, language) : unit ? unit.title : 'Grade 1';
   useEffect(() => {
-    document.title = `${page} · GFS School`;
+    document.title = `${page} · ${english} · GFS School`;
+    saveSchoolLanguage(language);
     return hush;
-  }, [page, language]);
+  }, [page, english, language]);
 
   if (unitId === 'test') return <Test key={language} lang={language} />;
   if (act) {
@@ -64,10 +65,10 @@ export default function Grade1({ unit: unitId, act: actId }) {
   }
   return (
     <div className="app app--school">
-      <SidePanel school="grade1" />
+      <SidePanel school="grade1" lang={language} />
       {unit ? <Unit unit={unit} lang={language} /> : <Home lang={language} />}
       <Footer />
-      <SchoolBar here="grade1" />
+      <SchoolBar here="grade1" lang={language} />
     </div>
   );
 }
@@ -79,31 +80,26 @@ const doneIn = (unit, grade) => unit.acts.filter((a) => grade.done[actKey(unit, 
 function Home({ lang }) {
   const grade = useGrade(lang);
   const target = TARGETS.find((t) => t.code === lang);
-  const all = units.flatMap((u) => u.acts.map((a) => ({ unit: u, act: a, key: actKey(u, a) })));
-  const done = all.filter((x) => grade.done[x.key]).length;
-  // First whatever was left halfway, then the first one not done.
-  const next = all.find((x) => hasRun(lang, x.key) && !grade.done[x.key]) || all.find((x) => !grade.done[x.key]);
-  const half = next && hasRun(lang, next.key);
+  const { all, done, next, half } = standing(lang, grade);
   const testHalf = hasRun(lang, 'test');
   const test = grade.test;
   return (
     <main className="wrap page g1 g1-home">
-      <a className="back g1-back" href={schoolHref}>
-        All grades
+      <a className="back g1-back" href={gradesHref(lang)}>
+        All {target.english} grades
       </a>
       <header className="g1-head">
         <div>
-          <h1>Grade 1</h1>
+          <h1>{target.english}, Grade 1</h1>
           <p>
-            Your first words in {target.english}: eight units, then a test.{' '}
+            Your first school year: eight units, then a test.{' '}
             {done > 0 && `${done} of ${all.length} parts done.`}
           </p>
         </div>
-        <LanguagePill />
       </header>
 
       {next && (
-        <a className="g1-next" href={grade1Href(next.unit.id, next.act.id)} data-plate={next.unit.plate}>
+        <a className="g1-next" href={grade1Href(lang, next.unit.id, next.act.id)} data-plate={next.unit.plate}>
           <span className="g1-next__pic">
             <NamedPic name={next.act.icon} lang={lang} size={92} />
           </span>
@@ -122,7 +118,7 @@ function Home({ lang }) {
             const n = doneIn(u, grade);
             return (
               <li key={u.id}>
-                <a href={grade1Href(u.id)} className="g1-unit" data-plate={u.plate}>
+                <a href={grade1Href(lang, u.id)} className="g1-unit" data-plate={u.plate}>
                   <span className="g1-unit__plate">
                     <Cover unit={u} lang={lang} />
                   </span>
@@ -146,11 +142,11 @@ function Home({ lang }) {
               : `${TEST_SIZE} questions, four from each unit. ${PASS} right is a pass.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
           </p>
         </div>
-        <a className={`btn g1-btn${done < all.length && !testHalf ? ' btn--ghost' : ''}`} href={grade1Href('test')}>
+        <a className={`btn g1-btn${done < all.length && !testHalf ? ' btn--ghost' : ''}`} href={grade1Href(lang, 'test')}>
           {testHalf ? 'Continue the test' : test ? 'See the result' : 'Take the test'}
         </a>
       </section>
-      <p className="g1-small">Progress is kept on this device, separately for each language.</p>
+      <p className="g1-small">Progress in {target.english} is kept on this device.</p>
     </main>
   );
 }
@@ -229,15 +225,14 @@ function Unit({ unit, lang }) {
   const first = unit.acts.find((a) => !grade.done[actKey(unit, a)]);
   return (
     <main className="wrap page g1 g1-unitpage" data-plate={unit.plate}>
-      <a className="back g1-back" href={grade1Href()}>
-        Back to Grade 1
+      <a className="back g1-back" href={grade1Href(lang)}>
+        Back to {TARGETS.find((t) => t.code === lang).english}, Grade 1
       </a>
       <header className="g1-head">
         <div>
           <h1>{unit.title}</h1>
           <p>{unit.about}</p>
         </div>
-        <LanguagePill />
       </header>
 
       {PARTS.map(([part, title]) => (
@@ -255,7 +250,7 @@ function Unit({ unit, lang }) {
                 const plain = ['learn', 'memory', 'explain'].includes(a.type);
                 return (
                   <li key={a.id}>
-                    <a href={grade1Href(unit.id, a.id)}>
+                    <a href={grade1Href(lang, unit.id, a.id)}>
                       <span className="g1-acts__pic">
                         <NamedPic name={a.icon} lang={lang} size={58} />
                       </span>

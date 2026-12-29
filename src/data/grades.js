@@ -1,6 +1,6 @@
 // The GFS School plan: 12 grades that follow the language levels, A1 to B2.
 // Each grade ends with an assessment to move up. pictures: three drawings from its topics.
-// Give a grade an href (for example '#/school/1') once it is built, and the School page opens it.
+// Mark a grade open: true once it is built, and every language's School page opens it.
 export const stages = [
   {
     id: 'primary',
@@ -8,7 +8,7 @@ export const stages = [
     level: 'Beginner, A1',
     colour: 'green',
     grades: [
-      { n: 1, href: '#/school/1', pictures: ['hello', 'red', 'hand'], topics: ['Greetings', 'Letters and sounds', 'Numbers 1 to 20', 'About me', 'In class', 'Colours', 'Family', 'Body parts'] },
+      { n: 1, open: true, pictures: ['hello', 'red', 'hand'], topics: ['Greetings', 'Letters and sounds', 'Numbers 1 to 20', 'About me', 'In class', 'Colours', 'Family', 'Body parts'] },
       { n: 2, pictures: ['bread', 'animal-cat', 'house'], topics: ['Food', 'Animals', 'Clothes', 'Home', 'Numbers to 100', '"I am / I have"'] },
       { n: 3, pictures: ['to-wake-up', 'clock', 'sunny'], topics: ['Daily routine', 'Time and days', 'Weather', 'Likes and dislikes', 'Simple antonyms'] },
       { n: 4, pictures: ['school-bag', 'city', 'to-ask'], topics: ['School life', 'Places in town', 'Present tense of common verbs', 'Asking questions'] },

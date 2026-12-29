@@ -16,6 +16,7 @@ import Progress from './pages/Progress.jsx';
 import Assessment from './pages/Assessment.jsx';
 import Welcome from './pages/Welcome.jsx';
 import School from './pages/School.jsx';
+import Schools from './pages/Schools.jsx';
 import Grade1 from './school/grade1/Pages.jsx';
 
 function Page({ route }) {
@@ -43,7 +44,9 @@ function Page({ route }) {
     case 'assessment':
       return <Assessment />;
     case 'school':
-      return <School />;
+      return <School lang={route.lang} />;
+    case 'schools':
+      return <Schools />;
     case 'learn':
       return <Learn />;
     default:
@@ -53,23 +56,24 @@ function Page({ route }) {
 
 export default function App() {
   const route = useRoute();
+  const school = ['school', 'schools'].includes(route.name) ? route.name : undefined;
   return (
     <LanguageProvider>
       {route.name === 'welcome' ? (
         <Welcome />
       ) : route.name === 'grade1' ? (
-        <Grade1 unit={route.unit} act={route.act} />
+        <Grade1 lang={route.lang} unit={route.unit} act={route.act} />
       ) : route.name === 'lesson' ? (
         <Lesson key={route.lesson} id={route.lesson} />
       ) : route.name === 'exam' ? (
         <Exam key={route.test} id={route.test} />
       ) : (
-        <div className={route.name === 'school' ? 'app app--school' : 'app'}>
+        <div className={school ? 'app app--school' : 'app'}>
           {/* GFS School has its own small menu in the side panel and tab bar. */}
-          <SidePanel route={route} school={route.name === 'school' ? 'school' : undefined} />
+          <SidePanel route={route} school={school} lang={route.lang} />
           <Page route={route} />
           <Footer />
-          {route.name === 'school' ? <SchoolBar here="school" /> : <TabBar route={route} />}
+          {school ? <SchoolBar here={school} lang={route.lang} /> : <TabBar route={route} />}
         </div>
       )}
     </LanguageProvider>

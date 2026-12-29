@@ -272,7 +272,7 @@ export function Memory({ unit, act, lang }) {
   };
   return (
     <Shell
-      back={grade1Href(unit.id)}
+      back={grade1Href(lang, unit.id)}
       backTo={unit.title}
       title={act.title}
       lang={lang}
@@ -428,7 +428,7 @@ function CountRound({ round, result, answer, lang }) {
 export function Lift(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={liftRounds}>
+    <Rounds {...props} build={liftRounds} prompt="Tap the floor you hear">
       {(r) => <LiftRound {...r} lang={lang} />}
     </Rounds>
   );

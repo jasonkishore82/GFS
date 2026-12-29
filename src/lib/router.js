@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { LEARN } from './features.js';
+import { TARGETS, lastSchoolLanguage } from './language.jsx';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
 //   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
-//   #/school         GFS School: the 12 grades; a grade with an href in data/grades.js is open
-//   #/school/1       Grade 1; #/school/1/colours a unit, #/school/1/colours/paint an assignment, #/school/1/test
+//   #/school         GFS School: pick German, French or Spanish. Each is a school of its own
+//   #/school/de      the German school: the 12 grades; a grade marked open in data/grades.js can be opened
+//   #/school/de/1    Grade 1; #/school/de/1/colours a unit, #/school/de/1/colours/paint an assignment, #/school/de/1/test
+//   #/school/1/...   the old addresses, sent on to the school opened last
 //   #/learn          Learn: the lesson path (off, see features.js: opens Words)
 //   #/lesson/d3-2    a lesson on that path (off with it: opens Words)
 //   #/day/3          a day's full word list
@@ -25,9 +28,12 @@ import { LEARN } from './features.js';
 function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   if (path === '/') return { name: 'welcome' };
-  if (/^\/school\/?$/.test(path)) return { name: 'school' };
-  const g1 = path.match(/^\/school\/1(?:\/([a-z]+))?(?:\/([a-z0-9-]+))?\/?$/);
-  if (g1) return { name: 'grade1', unit: g1[1], act: g1[2] };
+  const school = path.match(/^\/school(?:\/([a-z]+))?(?:\/(\d+))?(?:\/([a-z]+))?(?:\/([a-z0-9-]+))?\/?$/);
+  if (school) {
+    const [, lang, grade, unit, act] = school;
+    if (!TARGETS.some((t) => t.code === lang)) return { name: 'schools' };
+    return grade === '1' ? { name: 'grade1', lang, unit, act } : { name: 'school', lang };
+  }
   if (/^\/learn\/?$/.test(path)) return { name: LEARN ? 'learn' : 'words' };
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
   if (m) return LEARN ? { name: 'lesson', lesson: m[1] } : { name: 'words' };
@@ -58,11 +64,21 @@ function parse(hash) {
   return { name: LEARN ? 'learn' : 'words' };
 }
 
+// Old School addresses had no language in them.
+function current() {
+  const old = window.location.hash.match(/^#\/school\/1(\/.*)?$/);
+  if (old) {
+    const lang = lastSchoolLanguage();
+    window.history.replaceState(null, '', lang ? `#/school/${lang}/1${old[1] || ''}` : '#/school');
+  }
+  return parse(window.location.hash);
+}
+
 export function useRoute() {
-  const [route, setRoute] = useState(() => parse(window.location.hash));
+  const [route, setRoute] = useState(current);
   useEffect(() => {
     const onChange = () => {
-      setRoute(parse(window.location.hash));
+      setRoute(current());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onChange);
@@ -73,7 +89,9 @@ export function useRoute() {
 
 export const welcomeHref = '#/';
 export const schoolHref = '#/school';
-export const grade1Href = (unit, act) => ['#/school/1', unit, act].filter(Boolean).join('/');
+export const gradesHref = (lang) => `#/school/${lang}`;
+export const gradeHref = (lang, n) => `#/school/${lang}/${n}`;
+export const grade1Href = (lang, unit, act) => [gradeHref(lang, 1), unit, act].filter(Boolean).join('/');
 // Where Learning Lab starts.
 export const homeHref = LEARN ? '#/learn' : '#/words';
 export const lessonHref = (id) => `#/lesson/${id}`;

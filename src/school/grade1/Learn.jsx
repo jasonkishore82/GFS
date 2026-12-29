@@ -79,7 +79,7 @@ export default function Learn({ unit, act, lang }) {
   );
   if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={items.length} total={items.length} steps={bar(-1)} />;
 
-  const common = { back: grade1Href(unit.id), backTo: unit.title, title: act.title, lang, progress: at / steps.length, steps: bar(at) };
+  const common = { back: grade1Href(lang, unit.id), backTo: unit.title, title: act.title, lang, progress: at / steps.length, steps: bar(at) };
   if (step.check) {
     return (
       <Check
@@ -300,7 +300,7 @@ export function Letters({ unit, act, lang }) {
   };
   return (
     <Shell
-      back={grade1Href(unit.id)}
+      back={grade1Href(lang, unit.id)}
       backTo={unit.title}
       title={act.title}
       lang={lang}

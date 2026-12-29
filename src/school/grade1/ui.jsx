@@ -240,11 +240,11 @@ export function Pad({ value, onChange, disabled = false }) {
 // ---------- The frame around every assignment ----------
 
 // The top line leads out of the room to every main place; the line under it back to the unit.
-export function Room({ className = '', children, footer }) {
+export function Room({ lang, className = '', children, footer }) {
   return (
     <div className={`g1-room ${className}`}>
       <header className="g1-room__nav">
-        <SchoolLinks />
+        <SchoolLinks lang={lang} room />
       </header>
       {children}
       {footer}
@@ -260,7 +260,7 @@ export function Shell({ back, backTo, title, progress, note, lang, steps, childr
     if (document.activeElement === document.body) body.current?.focus({ preventScroll: true });
   }, [note, progress]);
   return (
-    <Room footer={footer}>
+    <Room lang={lang} footer={footer}>
       <main className="g1-room__main">
         <div className="g1-room__head">
           <a className="back g1-room__back" href={back}>
@@ -443,7 +443,7 @@ export function Rounds({ unit, act, lang, build, children, prompt, names, extra 
   const complete = allAnswered(marks, n);
   return (
     <Shell
-      back={grade1Href(unit.id)}
+      back={grade1Href(lang, unit.id)}
       backTo={unit.title}
       title={pickText(act.title, lang)}
       lang={lang}
@@ -519,19 +519,20 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
   }, []);
   return (
     <Room
+      lang={lang}
       className="g1-end"
       footer={
         <footer className="g1-foot">
           <div className="g1-foot__in">
-            <a className="btn btn--ghost g1-btn" href={grade1Href(unit.id)}>
+            <a className="btn btn--ghost g1-btn" href={grade1Href(lang, unit.id)}>
               Back to {unit.title}
             </a>
             {next ? (
-              <a className="btn g1-btn" href={grade1Href(unit.id, next.id)}>
+              <a className="btn g1-btn" href={grade1Href(lang, unit.id, next.id)}>
                 Next: {pickText(next.title, lang)}
               </a>
             ) : (
-              <a className="btn g1-btn" href={grade1Href()}>
+              <a className="btn g1-btn" href={grade1Href(lang)}>
                 Back to Grade 1
               </a>
             )}

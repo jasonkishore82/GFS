@@ -343,11 +343,12 @@ Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Image
 
 ## GFS School, Grade 1
 
-Open at `#/school/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test.
+`#/school` asks for a language; each language is a school of its own at `#/school/de`, `#/school/fr` and `#/school/es` (old addresses without a language are sent on). Grade 1 is at `#/school/de/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test.
 
 - `src/school/grade1/content.js`: the units, every question generator and how typed answers are judged.
 - `src/data/school/grade-1.json`: sentences, dialogues, letters and writing tasks that only Grade 1 uses.
 - `src/data/school/grade-1-lessons.json`: the "How it works" pages, three for each unit and language.
 - Words shared with the rest of the site are looked up from the day files and sections by their English.
 - `scripts/record_audio.py` records everything in `src/data/school`.
+- `npm test` checks every answer, the marking, the numbered steps and saved progress (`tests/grade1.test.mjs`); it runs before each build, and a failure stops the build.
 - Results are kept on the device per language under `gfs-school-g1-<language>`.

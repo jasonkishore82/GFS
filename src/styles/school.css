@@ -161,3 +161,127 @@
     font-size: 2.9rem;
   }
 }
+
+/* ---------- The entrance: one school for each language ---------- */
+
+.schools__head {
+  display: grid;
+  gap: var(--s3);
+}
+
+.schools__head p {
+  max-width: 48ch;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s5);
+}
+
+.doors li {
+  display: grid;
+  align-content: start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.door {
+  display: grid;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.door:hover {
+  transform: translateY(-3px);
+}
+
+.door__plate {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: end;
+  height: clamp(210px, 34vh, 300px);
+  padding-top: var(--s4);
+  background: var(--plate, var(--art));
+  color: #262b63;
+  overflow: hidden;
+}
+
+.door__plate b {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.door__text {
+  display: grid;
+  gap: 2px;
+  padding: var(--s4);
+}
+
+.door__text strong {
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.door__text small {
+  margin-top: var(--s2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.door__next {
+  justify-self: start;
+  padding-block: 10px;
+}
+
+.side .brand:has(.brand__lang) {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.brand__lang {
+  padding-left: 10px;
+  border-left: 1.5px solid var(--line-strong);
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* On a phone the three buttons are rows, so all of them are seen at once. */
+@media (max-width: 44em) {
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+
+  .door {
+    grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .door__plate {
+    height: 132px;
+    padding-top: var(--s2);
+  }
+
+  .door__plate b {
+    font-size: 1.2rem;
+  }
+
+  .door__plate > :last-child {
+    zoom: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+}

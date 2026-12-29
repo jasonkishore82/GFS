@@ -608,6 +608,11 @@
 
 /* The picture stands beside the answers, so both are in view above the bar. */
 @media (min-width: 35em) and (max-height: 520px) {
+  .lesson__head,
+  .lesson__footin {
+    width: min(860px, 100% - 2 * 20px);
+  }
+
   .lesson__head {
     padding-block: 4px;
   }
@@ -658,5 +663,12 @@
 
   .end-owl {
     zoom: 0.6;
+  }
+}
+
+/* On a tall screen the question sits lower than the very top. */
+@media (min-width: 53.75em) and (min-height: 960px) {
+  .lesson__body {
+    padding-top: calc(9vh / var(--z));
   }
 }

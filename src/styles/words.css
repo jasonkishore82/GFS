@@ -65,13 +65,20 @@
   flex: none;
   grid-auto-flow: column;
   gap: 6px;
-  width: 112px;
+  width: clamp(76px, 28vw, 112px);
   height: 84px;
   overflow: hidden;
 }
 
+.row__art > svg {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .row__text {
   display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: 3px;
 }
 
@@ -106,8 +113,17 @@
   gap: var(--s5) var(--s4);
 }
 
+.topics > li,
+.cardgrid > li {
+  min-width: 0;
+}
+
 .topic {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   gap: 1px;
   text-decoration: none;
 }
@@ -128,7 +144,7 @@
 
 .topic__numeral {
   font-family: var(--display);
-  font-size: 3.2rem;
+  font-size: min(3.2rem, 64px);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
@@ -194,7 +210,7 @@
 .wordcard__numeral {
   color: #1a1f4b;
   font-family: var(--display);
-  font-size: 3.6rem;
+  font-size: min(3.6rem, 76px);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
@@ -213,6 +229,7 @@
 }
 
 .wordcard__en {
+  overflow-wrap: break-word;
   display: block;
   margin-top: 2px;
   color: var(--muted);
@@ -582,6 +599,8 @@
 
 .chip {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: baseline;
   gap: var(--s2);
   min-height: 44px;
@@ -697,6 +716,11 @@
 
 /* Ten words are two rows of five on a wide screen, with larger pictures. */
 @media (min-width: 100em) {
+  /* Four rows: two by two. */
+  .words .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cardgrid,
   .topics {
     grid-template-columns: repeat(5, minmax(0, 1fr));

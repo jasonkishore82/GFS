@@ -1,9 +1,10 @@
 # Ink portraits in GFS
 
 GFS draws every word with a person in it as an **ink portrait**: a flat colour figure with a dark
-ink outline, the style of `InkPortrait` in the Sketchlab repository
-(`src/characters/InkPortrait.jsx` and `InkPeople.jsx` on its Development branch). Everything else
-on the site keeps the flat 2D drawings with no outlines.
+ink outline, in the style of `InkPortrait` in the Sketchlab repository
+(`src/characters/InkPortrait.jsx` and `InkPeople.jsx` on its Development branch). Verbs, feelings,
+opposites and other action words are **ink scenes**: the same people as whole figures, with props, that
+move. Plain objects, animals, places and flags mostly keep the flat 2D drawings with no outlines.
 
 ## Where people are drawn this way
 
@@ -11,9 +12,8 @@ on the site keeps the flat 2D drawings with no outlines.
   doctor. The word cards, the day pages, the lesson screens and the Learn path all show them.
 - **Parts of the body:** the labelled figure is a full-body ink portrait of a man in shorts, so the
   knees and legs can be pointed at.
-- **Later:** any new people word (police officer, colleague, waiter, nurse, neighbour and so on) gets
-  a look in `src/ink/people.js` instead of a flat drawing. The game in `GAME.md` can use the same
-  people as its characters.
+- **Verbs, feelings, opposites and other action words:** ink scenes, see below.
+- **Later:** any new word with a person in it is drawn in ink too. The game in `GAME.md` can use the same people.
 
 ## How an ink portrait is built
 
@@ -61,23 +61,67 @@ on the site keeps the flat 2D drawings with no outlines.
   lesson's new-word screen and on the body page they move.
 - `src/components/Doodle.jsx` checks `isPerson(id)` first: a people word gets `InkPerson`, any other
   word gets its flat drawing.
-- The PNG pictures for the daily assessment docs (`npm run doodles`) still come from the flat
-  drawings, because the ink portraits are drawn by the browser.
+- The PNG pictures for the daily assessment docs (`npm run doodles`) show the same ink people and scenes, each
+  at its clearest moment.
 
-## Adding a new person
+## Ink scenes
 
-1. Add the word to a day file or a section file as usual, with its `icon` id, for example
-   `"icon": "police-officer"`.
-2. Add a look for that id to `PEOPLE` in `src/ink/people.js`, picking hair, clothes, extras and
-   colours from the options above. Vary skin, hair and clothes so the people don't look alike.
-3. Also add a flat drawing for the id in `src/illustrations/flat/` and the id to
-   `src/illustrations/ids.json`, so the assessment docs have a picture too.
-4. Build. The validation step checks the day files, and the word shows as an ink portrait.
+A scene is a picture drawn as a pure function of time:
+
+```jsx
+'to-wave': { loop: 2.4, still: 0.3, art: (u) => <Fig look={CAST.sam} s={0.21} at={[48, 91]} ... /> }
+```
+
+- `u` runs from 0 to 1 over `loop` seconds. `still` is the moment that shows the word best: it is what lists,
+  the assessment pictures and people who ask for reduced motion see. Use `loop: 0` for a picture that doesn't move.
+- `src/ink/figure.jsx` has `Fig`, the whole person. Arms and legs are placed by where the hand or foot goes
+  (`armR={{ to: [x, y], bend, hand, held }}`, `legL={{ to: [x, y] }}`), and the elbow or knee follows. `at` is the
+  ground point, or the chest when `bust` is set. It also has small helpers: `I` (inked path), `Ic`, `Ie`, `Ir`
+  (circle, ellipse, rectangle), `Ground`, `Bubble`, `Cloud`, `Bulb`, `Heart`, `Star`, `Mark` (question mark), and
+  `keys`, `wave`, `swell` for timing.
+- `src/ink/cast.js` holds the twelve people who come back in the scenes.
+- `src/ink/scenes/*.jsx` hold the pictures, and `src/ink/scenes.jsx` lists those files. Props to reuse: `Table`, `Mug`,
+  `Book` (verbs1), `Door`, `Box`, `Gift`, `Ball`, `Phone` (verbs2), `Seat` (verbs4), `Clock` (routine), `Puppy` (grammar).
+- `to-walk` is the walking stick figure from Sketchlab, in `src/ink/StickWalk.jsx`. Keep it as it is.
+- `src/ink/InkScene.jsx` plays a scene. At most two pictures move at a time: the one nearest the middle of the
+  screen, and the one being pointed at or tapped (`src/lib/stage.js`).
+
+## Adding a picture for a new word
+
+1. Choose the kind. A person who only needs a face and clothes (a job, a relative) gets a look in `PEOPLE` in
+   `src/ink/people.js`. An action, a feeling, an opposite, or a person with a prop gets a scene in
+   `src/ink/scenes/daily.jsx`. A plain object gets a flat drawing.
+2. Add the id to `src/illustrations/ids.json`, and use it as the word's `icon`. Never rename an id.
+3. Check it against the list below.
+4. Run `npm run doodles`, look at the PNG it made, and commit it with the drawing.
+
+## Quality checklist
+
+A picture is ready only when every line is true.
+
+**Meaning**
+- Cover the word. Someone can still name it from the picture at card size (about 96 px) and in a small list (48 px).
+- It can't be mistaken for its opposite or a neighbour on the same page. Opposites share the same things and
+  differ in one.
+- One idea, one or two figures, at most one symbol (an arrow, a heart, a question mark). No written words.
+
+**Drawing**
+- Nothing important is cut off at the edge, and hands don't cover the face unless the word needs it.
+- Heads, arms and legs keep their proportions, feet stand on the ground, and hands touch what they hold.
+- It reads on the light, cream and dark backgrounds. Pale things have an ink outline or a coloured backing.
+- People vary in age, skin, hair and clothes, and no word mocks anyone.
+
+**Movement**
+- It moves only if the movement explains the word. Objects that gain nothing stay still.
+- Weight and timing: a wind-up, the action, a follow-through and a rest. Not a constant wobble.
+- The end of the loop meets the beginning with no jump, and nothing slides under a standing foot.
+- `still` shows the peak of the action and works on its own.
+
+**Speed**
+- Plain paths only: no filters, blurs, masks or bitmaps inside a scene, so it stays smooth on an older phone.
 
 ## Things to keep in mind
 
-- The ink outline is the one place where GFS drawings have outlines. That is on purpose, so people
-  stand out from objects.
-- Keep portraits still wherever many show at once, and let only one or two move at a time.
-- A uniform or tool for a job (a police cap, a stethoscope) isn't one of the portrait's options yet.
-  It can be added as a new `top` or as an extra path drawn over the bust, in the same ink style.
+- A picture with a person, or a person's hand, in it is always an ink picture, never a flat one.
+- A uniform or tool for a job (a police cap, a stethoscope) is a small `badge`, drawn in
+  `src/illustrations/flat/badges.jsx`.

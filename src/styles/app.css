@@ -95,7 +95,7 @@
 
 .dag__fill {
   display: grid;
-  grid-template-columns: 26px 1fr;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
   align-items: center;
   gap: 4px;
 }
@@ -145,7 +145,7 @@
 
 .library__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
   gap: var(--s2);
   margin: 0;
   padding: 0;
@@ -153,6 +153,10 @@
 }
 
 .library__item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   display: grid;
   justify-items: center;
   gap: 2px;

@@ -3520,3 +3520,8 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
     -webkit-print-color-adjust: exact;
   }
 }
+
+.g1-phone__zero {
+  width: min(720px, 100%);
+  margin-inline: auto;
+}

@@ -65,7 +65,7 @@ function Situation({ round, result, answer, lang }) {
         <span className="g1-moment__pic">
           <Pic word={{ icon: round.icon }} size={104} />
         </span>
-        <InLanguage said={round.said} en={round.text} lang={lang} open={Boolean(result)} />
+        <h2>{round.text}</h2>
       </div>
       <Choice
         options={round.options}
@@ -572,7 +572,7 @@ function PhoneRound({ round, result, answer, lang, foot }) {
   return (
     <>
       <h2 className="g1-ask">Write down the phone number</h2>
-      <p className="g1-small">
+      <p className="g1-small g1-phone__zero">
         {round.number.length} digits. Zero is <Say text={digitWord(0, lang)} lang={lang} className="g1-tag"><span lang={lang}>{digitWord(0, lang)}</span></Say>
       </p>
       <div className="g1-hearrow">
@@ -680,7 +680,7 @@ function Riddle({ round, result, answer, lang }) {
     <>
       <div className="g1-riddle">
         <div className={`g1-riddle__frame${result ? ' is-open' : ''}`}>{result ? <Pic word={round.word} size={132} /> : <b aria-hidden="true">?</b>}</div>
-        <h2>{round.text}</h2>
+        <InLanguage said={round.said} en={round.text} lang={lang} open={Boolean(result)} />
       </div>
       <Choice
         options={round.options}

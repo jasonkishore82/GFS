@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 
 // Pill-shaped switch for the languages shown on the site (see TARGETS). When the choice changes, the
@@ -27,10 +27,18 @@ export default function LanguagePill() {
     }
     current.current = language;
     measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
+
+  // The options change size with the window and with the reader's text size.
+  useEffect(() => {
+    const watch = new ResizeObserver(() => {
+      const el = refs.current[current.current];
+      if (el) setBox((b) => (b?.stretch ? b : { left: el.offsetLeft, width: el.offsetWidth, stretch: false }));
+    });
+    Object.values(refs.current).forEach((el) => el && watch.observe(el));
+    return () => watch.disconnect();
+  }, []);
 
   return (
     <div className="pill" role="radiogroup" aria-label="Language">

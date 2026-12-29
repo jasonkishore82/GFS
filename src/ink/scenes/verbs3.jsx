@@ -216,7 +216,7 @@ export default {
       return (
         <>
           <Fig look={{ ...CAST.leo, topColor: '#f2736d' }} bust s={0.31} at={[34, 97]} turn={0.4} mood={{ smile: 5, w: 12, open: 3, brow: 3, blush: 0.8 }} talk={u < 0.5 ? Math.abs(wave(u, 3)) : 0.1} tilt={2 * wave(u)} blink={blinkAt(u, 0.75)}
-            armL={{ to: [64, 176], bend: -1, hand: 'flat', r: -168, back: false }} />
+            armR={{ to: [74, 172], bend: 1, hand: 'flat', r: 164, back: false }} />
           <Go x={74} y={24} s={0.5 + 0.5 * p} o={p || 0.001}><Bubble x={0} y={0} w={38} h={27} tail={[-16, 24]} f="#ffd23f">
             {[-7.500, 5].map((x) => <path key={x} d={`M ${x + 4.500},-7 C ${x - 1},-6 ${x - 2.500},-1 ${x - 2},3 C ${x - 1.500},7 ${x + 4.500},6.500 ${x + 4.500},2.500 C ${x + 4.500},-0.500 ${x + 2},-1.500 ${x + 0.500},-1 C ${x + 1},-3.500 ${x + 2.500},-5 ${x + 5},-5.500 Z`} fill={INK} />)}
           </Bubble></Go>
@@ -230,7 +230,7 @@ export default {
       const p = span(u, 0.06, 0.18, 0.9, 0.98);
       return (
         <>
-          <Fig look={CAST.gran} bust s={0.235} at={[23, 97]} turn={0.5} mood={{ smile: 5, w: 11, brow: 4, blush: 0.8 }} talk={Math.abs(wave(u, 5)) * 0.9} tilt={3 * wave(u, 2)} armL={{ to: [68, 214 + 8 * wave(u, 2)], bend: -1, hand: 'open', r: -140, back: false }} />
+          <Fig look={CAST.gran} bust s={0.235} at={[23, 97]} turn={0.5} mood={{ smile: 5, w: 11, brow: 4, blush: 0.8 }} talk={Math.abs(wave(u, 5)) * 0.9} tilt={3 * wave(u, 2)} armR={{ to: [84, 196 + 8 * wave(u, 2)], bend: 1, hand: 'open', r: -150, back: false }} />
           <Fig look={CAST.max} bust s={0.22} at={[74, 98]} turn={-0.5} mood={{ smile: 7, w: 12, open: 6 + 3 * wave(u), brow: 7, lidL: 1.1, lidR: 1.1, blush: 1 }} tilt={-3 * wave(u)} />
           <Go x={52} y={19} s={0.7 + 0.3 * p} o={p || 0.001}><Bubble x={0} y={0} w={52} h={33} tail={[-20, 29]}>
             <I f="#8a94ab" d="M -13,12 V -5 H -9 V -8 H -6 V -5 H 6 V -8 H 9 V -5 H 13 V 12 Z" /><I f="#5a6480" d="M -4,12 V 5 Q -4,1 0,1 Q 4,1 4,5 V 12 Z" /><I d="M 0,-5 V -12" /><I f="#e8584d" d={`M 0,-12 l ${8 + wave(u, 3)},2.500 l -8,2.500 Z`} /><Star x={-19} y={-6} r={3.4} /><Star x={19} y={2} r={2.8} />

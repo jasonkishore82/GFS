@@ -75,7 +75,7 @@ A scene is a picture drawn as a pure function of time:
 - `u` runs from 0 to 1 over `loop` seconds. `still` is the moment that shows the word best: it is what lists,
   the assessment pictures and people who ask for reduced motion see. Use `loop: 0` for a picture that doesn't move.
 - `src/ink/figure.jsx` has `Fig`, the whole person. Arms and legs are placed by where the hand or foot goes
-  (`armR={{ to: [x, y], bend, hand, held }}`, `legL={{ to: [x, y] }}`), and the elbow or knee follows. `at` is the
+  (`armR={{ to: [x, y], bend, hand, held }}`, with `hand` one of rest, open, flat, fist, point, thumb, none; `legL={{ to: [x, y] }}`), and the elbow or knee follows. `at` is the
   ground point, or the chest when `bust` is set. It also has small helpers: `I` (inked path), `Ic`, `Ie`, `Ir`
   (circle, ellipse, rectangle), `Ground`, `Bubble`, `Cloud`, `Bulb`, `Heart`, `Star`, `Mark` (question mark), and
   `keys`, `wave`, `swell` for timing.
@@ -106,6 +106,10 @@ A picture is ready only when every line is true.
 - One idea, one or two figures, at most one symbol (an arrow, a heart, a question mark). No written words.
 
 **Drawing**
+- Look at it at three sizes: 48 px, 96 px and **full lesson size, about 670 px wide**. Faults in arms and hands only
+  show at the largest.
+- An arm starts at the shoulder and bends at an elbow, with a clean cuff and wrist. A raised hand hangs from a low
+  elbow. No join, gap or patch shows, and an open hand is about half as tall as the face.
 - Nothing important is cut off at the edge, and hands don't cover the face unless the word needs it.
 - Heads, arms and legs keep their proportions, feet stand on the ground, and hands touch what they hold.
 - It reads on the light, cream and dark backgrounds. Pale things have an ink outline or a coloured backing.

@@ -49,7 +49,7 @@ if (browserSpeech) {
   window.speechSynthesis.getVoices();
 }
 
-function speakWithBrowser(text, langCode, { onStart, onEnd }) {
+function speakWithBrowser(text, langCode, { onStart, onEnd, slow }) {
   if (!browserSpeech) {
     onEnd && onEnd();
     return;
@@ -58,7 +58,7 @@ function speakWithBrowser(text, langCode, { onStart, onEnd }) {
   utterance.lang = speechTag[langCode] || langCode;
   const voice = pickVoice(utterance.lang);
   if (voice) utterance.voice = voice;
-  utterance.rate = 0.85; // a little slower than normal, for beginners
+  utterance.rate = slow ? 0.55 : 0.85; // a little slower than normal, for beginners
   utterance.onstart = () => onStart && onStart();
   utterance.onend = () => onEnd && onEnd();
   utterance.onerror = () => onEnd && onEnd();

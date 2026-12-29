@@ -38,6 +38,7 @@ import {
   touchRounds,
   treeRounds,
   words,
+  group,
 } from './content.js';
 import { BigSay, BodyPic, Choice, Finish, Foot, Pad, Pic, Pot, Rounds, Say, Shell, Tiles, means } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
@@ -515,8 +516,11 @@ function SumRound({ round, result, answer, lang, foot }) {
   const { a, b, minus, word } = round;
   const check = () => {
     const ok = Number(value) === word.value;
-    say(show(word, lang), lang);
-    answer(ok, ok ? show(word, lang) : `${word.value}, ${show(word, lang)}`, `${a.value} ${minus ? 'minus' : 'plus'} ${b.value} is ${word.value}.`);
+    // The whole sum, aloud: drei plus vier ist sieben.
+    const [plus, less, is] = ['plus', 'minus', 'is'].map((k) => group('sum-words').find((x) => x.id === `sum-${k}`)[lang]);
+    const whole = [show(a, lang), minus ? less : plus, show(b, lang), is, show(word, lang)];
+    sayAll(whole, lang, { gap: 60 });
+    answer(ok, ok ? whole.join(' ') : `${word.value}, ${show(word, lang)}`, `${ok ? '' : `${whole.join(' ')}. `}${a.value} ${minus ? 'minus' : 'plus'} ${b.value} is ${word.value}.`);
   };
   return (
     <>
@@ -979,7 +983,7 @@ function PackRound({ round, result, answer, lang, foot }) {
 export function GapWord({ sound, lang, filled, state = '' }) {
   const g = soundGap(sound, lang);
   return (
-    <p className="g1-gap" lang={lang}>
+    <p className="g1-gap" lang={lang} role="group" aria-label={filled ? `${g.before}${g.part}${g.after}` : `A word with a gap: ${g.before} blank ${g.after}`}>
       {g.before}
       <span className={`g1-gap__hole ${state}`}>{filled ? g.part : ''}</span>
       {g.after}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Footer, SchoolBar, SidePanel } from '../../components/AppShell.jsx';
 import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
@@ -12,7 +12,7 @@ import * as Games from './Games.jsx';
 import { Letter, Listen, Mine, Review, Speak, begunUnits, reviewedToday } from './Practice.jsx';
 import Test from './Test.jsx';
 import { standing } from './standing.js';
-import { hasRun, isDone, saveLast, useGrade } from './store.js';
+import { copyProgress, hasRun, isDone, restoreProgress, saveLast, useGrade } from './store.js';
 import { hush } from './voice.js';
 import './grade1.css';
 
@@ -177,8 +177,48 @@ function Home({ lang }) {
           {testHalf ? 'Continue the test' : test ? 'See the result' : 'Take the test'}
         </a>
       </section>
-      <p className="g1-small">Progress in {target.english} is kept on this device.</p>
+      {lang === 'es' && <p className="g1-small">This is the Spanish of Spain. In Latin America some words and sounds differ, such as carro for coche, and it is understood everywhere.</p>}
+      <Keep english={target.english} />
     </main>
+  );
+}
+
+// Progress stays in this browser. A copy can be saved as a file and loaded on another device.
+function Keep({ english }) {
+  const [says, setSays] = useState('');
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([copyProgress()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'gfs-school-progress.json';
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSays('Saved as gfs-school-progress.json.');
+  };
+  const open = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!window.confirm('Load this copy? It replaces the marks of the same parts on this device.')) return;
+    if (restoreProgress(await file.text())) window.location.reload();
+    else setSays('That file is not a copy of your progress. Nothing was changed.');
+  };
+  return (
+    <div className="g1-keep">
+      <p className="g1-small">Progress in {english} is kept in this browser only. Save a copy to use it on another device.</p>
+      <div>
+        <button type="button" className="g1-quiet" onClick={save}>
+          Save a copy
+        </button>
+        <label className="g1-quiet">
+          Load a copy
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={open} />
+        </label>
+      </div>
+      <p className="g1-small" role="status">
+        {says}
+      </p>
+    </div>
   );
 }
 

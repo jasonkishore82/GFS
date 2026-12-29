@@ -14,7 +14,7 @@ for (const d of days) for (const w of d.words) bySource.set(w.en.toLowerCase(), 
 const numberByValue = new Map(days.flatMap((d) => d.numbers || []).map((n) => [n.value, n]));
 const bodySection = sections.find((s) => s.id === 'body');
 
-const group = (id) => own.groups.find((g) => g.id === id)?.rows || [];
+export const group = (id) => own.groups.find((g) => g.id === id)?.rows || [];
 const lines = (id) => Object.fromEntries(group(id).map((r) => [r.id, r]));
 
 const lookUp = (list, kind, extra = () => ({})) =>

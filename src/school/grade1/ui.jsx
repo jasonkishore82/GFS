@@ -8,7 +8,7 @@ import { isPerson, BODY_MAN } from '../../ink/people.js';
 import InkPortrait, { FigurePaused } from '../../ink/InkPortrait.jsx';
 import { grade1Href } from '../../lib/router.js';
 import { CHECK_PASS, HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
-import { hush, say } from './voice.js';
+import { hush, say, slowNext } from './voice.js';
 import { isDone, newSeed, noteAnswer, readGrade, saveDone, useSaved } from './store.js';
 import { allAnswered, firstTries, markStep, newRun, nextStep, stateOf, upgrade } from './steps.js';
 import { SchoolLinks } from '../../components/AppShell.jsx';
@@ -74,6 +74,20 @@ export function BodyPic({ word, size = 120 }) {
   );
 }
 
+// A moving person rests after nine seconds.
+function useRest(animate) {
+  const [on, setOn] = useState(animate);
+  useEffect(() => {
+    if (!animate) return undefined;
+    const id = window.setTimeout(() => setOn(false), 9000);
+    return () => window.clearTimeout(id);
+  }, [animate]);
+  return on;
+}
+function Moving({ id, size, animate }) {
+  return <Doodle id={id} size={size} animate={useRest(animate)} plays={3} />;
+}
+
 export function Pic({ word, size = 120, animate = false }) {
   if (word.hex) return <Pot hex={word.hex} size={size} />;
   if (word.value !== undefined) return <span className="g1-numeral" style={{ fontSize: size * 0.62 }}>{word.value}</span>;
@@ -84,7 +98,7 @@ export function Pic({ word, size = 120, animate = false }) {
     const group = isPerson(word.icon) && ['family', 'parents'].includes(word.icon);
     return (
       <span className={`g1-doodle${group ? ' g1-doodle--group' : ''}`}>
-        <Doodle id={word.icon} size={size} animate={animate} />
+        <Moving key={word.icon} id={word.icon} size={size} animate={animate} />
       </span>
     );
   }
@@ -125,11 +139,12 @@ function MiniMonster({ size }) {
 
 export function Say({ text, lang, children, className = 'g1-say', label, autoFocus }) {
   const [on, setOn] = useState(false);
+  const taps = useRef(0);
   return (
     <button
       type="button"
       className={`${className}${on ? ' is-playing' : ''}`}
-      onClick={() => say(text, lang, { onStep: (i) => setOn(i === 0) })}
+      onClick={() => say(text, lang, { slow: taps.current++ % 2 === 1, onStep: (i) => setOn(i === 0) })}
       aria-label={label}
       autoFocus={autoFocus}
     >
@@ -139,11 +154,22 @@ export function Say({ text, lang, children, className = 'g1-say', label, autoFoc
   );
 }
 
+// The second tap in a row says it slowly, the next at full speed again.
 export function BigSay({ onClick, label = 'Hear it again' }) {
+  const [taps, setTaps] = useState(0);
+  const slow = taps % 2 === 1;
   return (
-    <button type="button" className="g1-bigsay" onClick={onClick}>
+    <button
+      type="button"
+      className="g1-bigsay"
+      onClick={() => {
+        if (slow) slowNext();
+        setTaps(taps + 1);
+        onClick();
+      }}
+    >
       <SpeakerIcon active />
-      <span>{label}</span>
+      <span>{slow ? 'Hear it slowly' : label}</span>
     </button>
   );
 }

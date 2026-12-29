@@ -17,7 +17,13 @@ function unlock() {
 }
 if (typeof window !== 'undefined') window.addEventListener('click', unlock, true);
 
-function play(src, onEnd, onFail) {
+// Asked for by a second tap: the next thing said is slower.
+let slowly = false;
+export const slowNext = () => {
+  slowly = true;
+};
+
+function play(src, onEnd, onFail, slow) {
   if (!element) element = new Audio();
   // Each word ends once, whichever of these comes first.
   let over = false;
@@ -29,6 +35,7 @@ function play(src, onEnd, onFail) {
   element.onended = once(onEnd);
   element.onerror = once(onFail);
   element.src = src;
+  element.playbackRate = slow ? 0.7 : 1;
   element.play().catch((e) => {
     // Not allowed to play before the first tap: go on. A file that didn't load comes through
     // onerror as well, and an interrupted one belongs to the next word.
@@ -51,7 +58,8 @@ export function hush() {
 }
 
 // Says each text in turn. onStep(i) runs as text i starts, onStep(-1) at the end.
-export function sayAll(texts, lang, { onStep, gap = 260 } = {}) {
+export function sayAll(texts, lang, { onStep, gap = 260, slow = slowly } = {}) {
+  slowly = false;
   hush();
   const mine = turn;
   stopped = onStep || null;
@@ -67,8 +75,8 @@ export function sayAll(texts, lang, { onStep, gap = 260 } = {}) {
       if (mine === turn) window.setTimeout(() => step(i + 1), i + 1 < texts.length ? gap : 0);
     };
     const src = recordingFor(texts[i], lang);
-    if (src) play(src, next, () => mine === turn && speak(texts[i], lang, { onEnd: next, browser: true }));
-    else speak(texts[i], lang, { onEnd: next });
+    if (src) play(src, next, () => mine === turn && speak(texts[i], lang, { onEnd: next, browser: true, slow }), slow);
+    else speak(texts[i], lang, { onEnd: next, slow });
   };
   step(0);
 }

@@ -4,7 +4,7 @@ import { lessMotion, useStage } from '../lib/stage.js';
 
 // An action picture (see scenes.jsx). It rests on its clearest moment; when its turn to move
 // comes it plays on from there, and it always finishes the loop before it rests again.
-export default function InkScene({ id, label, size = 96, animate = false, className = '' }) {
+export default function InkScene({ id, label, size = 96, animate = false, plays = Infinity, className = '' }) {
   const ref = useRef(null);
   const staged = useStage(ref);
   const { still = 0, loop } = SCENES[id];
@@ -12,6 +12,7 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
   const wanted = useRef(false);
   wanted.current = Boolean(loop) && (staged || animate) && !lessMotion();
   const go = useRef(null);
+  const played = useRef(0);
 
   useEffect(() => {
     let raf = 0;
@@ -22,7 +23,8 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
       const t = (now - from) / 1000 / loop;
       if (t >= 1) {
         from += Math.floor(t) * loop * 1000;
-        if (!wanted.current) {
+        played.current += 1;
+        if (!wanted.current || played.current >= plays) {
           raf = 0;
           setU(still);
           return;
@@ -36,6 +38,7 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
       raf = requestAnimationFrame(frame);
     };
     go.current = () => {
+      played.current = 0;
       if (raf || !wanted.current) return;
       from = 0;
       raf = requestAnimationFrame(frame);
@@ -45,13 +48,16 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
       cancelAnimationFrame(raf);
       raf = 0;
     };
-  }, [loop, still]);
+  }, [loop, still, plays]);
 
-  useEffect(() => { go.current?.(); }, [staged, animate]);
+  // Starts when its turn comes, not when one of two reasons to move falls away.
+  const move = staged || animate;
+  useEffect(() => { if (move) go.current?.(); }, [move]);
 
   return (
     <svg
       ref={ref}
+      onPointerEnter={plays === Infinity ? undefined : () => go.current?.()}
       className={`doodle doodle--ink ${className}`.trim()}
       viewBox="0 0 96 96"
       width={size}

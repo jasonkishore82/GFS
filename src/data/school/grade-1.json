@@ -2664,6 +2664,32 @@
           "icon": "goodbye"
         }
       ]
+    },
+    {
+      "id": "sum-words",
+      "rows": [
+        {
+          "id": "sum-plus",
+          "en": "plus",
+          "de": "plus",
+          "fr": "plus",
+          "es": "más"
+        },
+        {
+          "id": "sum-minus",
+          "en": "minus",
+          "de": "minus",
+          "fr": "moins",
+          "es": "menos"
+        },
+        {
+          "id": "sum-is",
+          "en": "is",
+          "de": "ist",
+          "fr": "égale",
+          "es": "es igual a"
+        }
+      ]
     }
   ]
 }

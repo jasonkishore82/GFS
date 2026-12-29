@@ -94,6 +94,29 @@ export function noteAnswer(lang, text, ok) {
   save(weakKey(lang), Object.fromEntries(Object.entries(w).slice(-60)));
 }
 
+// A copy of everything kept for the school, to save as a file or carry to another device.
+export const copyProgress = () => {
+  const items = {};
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const k = localStorage.key(i);
+    if (k.startsWith('gfs-school-')) items[k] = localStorage.getItem(k);
+  }
+  return JSON.stringify({ gfs: 'school-progress', v: 1, items });
+};
+// Puts a saved copy back. Only what such a copy can hold is taken; says whether it was one.
+export function restoreProgress(text) {
+  try {
+    const { gfs, v, items } = JSON.parse(text);
+    const list = Object.entries(items);
+    const fine = ([k, val]) => /^gfs-school-(g1-[\w/-]+|language)$/.test(k) && typeof val === 'string' && (k === 'gfs-school-language' ? /^(de|fr|es)$/.test(val) : (JSON.parse(val), true));
+    if (gfs !== 'school-progress' || v !== 1 || !list.length || !list.every(fine)) return false;
+    list.forEach(([k, val]) => localStorage.setItem(k, val));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Throws away what was left halfway.
 export const forget = (lang, act) => save(runKey(lang, act), null);
 

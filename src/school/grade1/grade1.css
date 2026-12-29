@@ -3158,6 +3158,8 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 }
 
 .g1-form {
+  width: min(720px, 100%);
+  margin-inline: auto;
   display: grid;
   gap: var(--s4);
 }
@@ -3332,4 +3334,31 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+}
+
+/* Pictures in a lesson play a few times, then rest. */
+.g1-room .doodle.is-live * {
+  animation-iteration-count: 3 !important;
+}
+
+.g1-keep {
+  display: grid;
+  gap: 6px;
+}
+
+.g1-keep > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+.g1-keep label.g1-quiet {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.g1-keep label:focus-within {
+  outline: 2px solid var(--g-ink);
+  outline-offset: 2px;
 }

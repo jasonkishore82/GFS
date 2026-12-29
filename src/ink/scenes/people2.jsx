@@ -14,6 +14,8 @@ const face = (look, mood, more = {}, over) => ({
   art: (u) => (<>{more.under?.(u)}<Fig look={look} bust s={0.35} at={[48, 97]} blink={blinkAt(u, 0.72)} {...(more.fig?.(u) || {})} mood={typeof mood === 'function' ? mood(u) : mood} />{over?.(u)}</>),
 });
 
+const Smiley = ({ x, y }) => <Go x={x} y={y}><circle r="7.800" fill="#ffd23f" stroke={INK} strokeWidth="1" /><path d="M -2.800,-1.500 v 0.100 M 2.800,-1.500 v 0.100" stroke={INK} strokeWidth="2" strokeLinecap="round" /><path d="M -3.500,2 Q 0,5.500 3.500,2" stroke={INK} strokeWidth="1.300" fill="none" strokeLinecap="round" /></Go>;
+
 export default {
   goodbye: {
     loop: 1.600, still: 0.100,
@@ -160,12 +162,14 @@ export default {
     ),
   },
   sour: face(CAST.max, (u) => ({ smile: -2, w: 5, open: 3, lidL: 0, lidR: u > 0.5 && u < 0.75 ? 0.6 : 0, brow: -3, worry: -3, blush: 1 }), { loop: 2, still: 0.100, fig: (u) => ({ s: 0.33, at: [40, 97], tilt: 7 * wave(u, 2) * (u < 0.5 ? 1 : 0.2) }) }, () => <Go x={79} y={62} r={12}><Ic x={0} y={0} r={13} f="#ffd23f" /><Ic x={0} y={0} r={10} f="#fff6c9" w={0.8} /><path d="M 0,-9 V 9 M -7.800,-4.500 L 7.800,4.500 M -7.800,4.500 L 7.800,-4.500" stroke="#f0b51f" strokeWidth="1.500" /></Go>),
+  // The question and its answer: the same two friends, and the bubble changes sides.
   'how-are-you': {
     loop: 3, still: 0.300,
     art: (u) => (
       <>
-        <Fig look={CAST.mia} bust s={0.3} at={[34, 97]} turn={0.3} mood={{ smile: 7, w: 14, brow: 5, blush: 1 }} talk={u < 0.5 ? Math.abs(wave(u, 4)) * 0.8 : 0.2} tilt={5 * wave(u)} blink={blinkAt(u, 0.7)} armL={{ to: [-80 + 4 * wave(u, 2), 146], bend: -1, hand: 'open', r: 176 + 10 * wave(u, 2) }} />
-        <Bubble x={73} y={23} w={38} h={30} tail={[58, 48]}><Go x={66} y={22}><circle r="7.500" fill="#ffd23f" stroke={INK} strokeWidth="1" /><path d="M -2.800,-1.500 v 0.100 M 2.800,-1.500 v 0.100" stroke={INK} strokeWidth="2" strokeLinecap="round" /><path d="M -3.500,2 Q 0,5.500 3.500,2" stroke={INK} strokeWidth="1.300" fill="none" strokeLinecap="round" /></Go><Mark x={82} y={21} s={0.720} /></Bubble>
+        <Fig look={CAST.sam} bust s={0.245} at={[73, 97]} turn={-0.45} mood={{ smile: 3, w: 10, brow: 4, blush: 0.7 }} tilt={-4 + 2 * wave(u)} blink={blinkAt(u, 0.55)} />
+        <Fig look={CAST.mia} bust s={0.265} at={[27, 97]} turn={0.4} mood={{ smile: 7, w: 13, brow: 5, blush: 1 }} talk={u < 0.5 ? Math.abs(wave(u, 4)) * 0.8 : 0.2} tilt={6 + 3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [92, 218 + 5 * wave(u)], bend: 1, hand: 'open', r: -100, back: false }} />
+        <Bubble x={40} y={18} w={44} h={29} tail={[33, 44]}><Smiley x={31} y={18} /><Mark x={50} y={17} s={0.78} /></Bubble>
       </>
     ),
   },
@@ -173,9 +177,9 @@ export default {
     loop: 2.400, still: 0.250,
     art: (u) => (
       <>
-        <Fig look={CAST.sam} bust s={0.33} at={[40, 97]} mood={{ smile: 9, w: 16, open: 5, brow: 3, blush: 1 }} tilt={-4 + 2 * wave(u)} blink={blinkAt(u, 0.7)} />
-        <Go x={74} y={64 - 2.500 * Math.max(0, wave(u, 2))} s={0.95}><I f="#3fa66a" d="M -9,12 L 8,12 L 11,36 H -14 Z" /><I f={CAST.sam.skinColor} d="M -9,12 V -1 C -9,-4 -5,-6 -3,-11 C -1.500,-16 -2,-20 1.500,-21 C 6,-21.500 6,-14 4,-7 H 12 C 16,-7 16,-2 13,-1.500 C 16,-0.500 15.500,4 12.500,4 C 15,5 14,9 11,9 C 13,10 11.500,13.500 8,13.500 H -4 Z" /><I w={0.9} d="M 6,-1.500 H 13 M 6,4 H 12.500 M 6,9 H 11" /></Go>
-        <Rays x={76} y={52} r={20} n={3} from={-125} to={-55} u={u * 2} />
+        <Fig look={CAST.mia} bust s={0.215} at={[18, 97]} turn={0.45} mood={{ smile: 7, w: 13, brow: 3, blush: 1 }} tilt={4 + 2 * wave(u)} blink={blinkAt(u, 0.5)} />
+        <Fig look={CAST.sam} bust s={0.270} at={[59, 97]} mood={{ smile: 9, w: 16, open: 6, brow: 4, blush: 1.1 }} tilt={-4 + 3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [92, 196 + 4 * wave(u, 2)], bend: 1, hand: 'thumb', mirror: true, r: -92 + 4 * wave(u, 2) }} />
+        <Bubble x={37} y={17} w={42} h={27} tail={[47, 42]} f="#d6f1de"><Smiley x={27} y={17} /><path d="M 40,17 l 4,4.500 l 7.500,-9" stroke="#3fa66a" strokeWidth="3.600" fill="none" strokeLinecap="round" strokeLinejoin="round" /></Bubble>
       </>
     ),
   },

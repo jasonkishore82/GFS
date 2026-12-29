@@ -1,5 +1,7 @@
 import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
 import { CAST } from '../cast.js';
+import { PEOPLE } from '../people.js';
+import { Gift } from './verbs2.jsx';
 import { blinkAt, part, span, spot } from './moves.js';
 
 const SKIN = '#f3c39c';
@@ -14,7 +16,53 @@ export const Palm = ({ x, y, s = 1, r = 0, f = SKIN, cuff = '#4a90e2', spread = 
   </Go>
 );
 
+const Cookies = ({ x, y }) => <g>{[[-7, -4.500], [7, -4.500], [0, -8]].map(([a, b]) => <g key={a}><Ic x={x + a} y={y + b} r={5} f="#d99a55" /><path d={`M ${x + a - 2},${y + b - 1.500} h 0.100 M ${x + a + 1.500},${y + b - 2} h 0.100 M ${x + a},${y + b + 1.500} h 0.100`} stroke="#5b3320" strokeWidth="1.900" strokeLinecap="round" /></g>)}<I f="#fff" d={`M ${x - 15},${y - 1.500} H ${x + 15} Q ${x + 10},${y + 4} ${x},${y + 4} Q ${x - 10},${y + 4} ${x - 15},${y - 1.500} Z`} /></g>;
+
 export default {
+  baby: {
+    loop: 4, still: 0.150,
+    art: (u) => (
+      <>
+        <Ground x={48} y={92} rx={42} />
+        <I w={1.600} d="M 48,2 V 9" />
+        <Go x={48} y={9} r={5 * wave(u)}><I w={1.800} d="M -20,0 H 20" /><I w={0.900} d="M -20,0 V 9 M 0,0 V 12 M 20,0 V 9" /><Star x={-20} y={13} r={5} /><Heart x={0} y={16} s={0.550} /><Ic x={20} y={13} r={4.200} f="#7dc4f5" /></Go>
+        {[14, 26, 38, 50, 62, 74, 86].map((x) => <Ir key={x} x={x - 1.300} y={36} w={2.600} h={36} r={0.800} f="#e2b98a" p={0.900} />)}
+        <Ir x={6} y={33} w={84} h={4.500} r={2} f="#c98d55" />
+        <I f="#fff" d="M 11,66 Q 10,58 18,58 L 40,60 Q 44,61 43,72 H 11 Z" />
+        <Go x={32} y={55} r={-62}><Fig look={PEOPLE.baby} bust bare s={0.420} at={[0, 29]} mood={{ smile: 8, w: 11, open: 4 + 3 * swell(u), brow: 4, blush: 1.200 }} blink={blinkAt(u, 0.55, 0.62)} /></Go>
+        <I w={1.300} f="#a9d8fb" d={`M 45,74 C 42,62 46,${53 - swell(u)} 55,${52 - 1.500 * swell(u)} C 68,51 80,55 86,60 V 74 Z`} /><I w={1} d={`M 50,58 Q 60,${55 - swell(u)} 70,57`} />
+        <Star x={62} y={65} r={3.400} f="#fff" /><Star x={76} y={67} r={3} f="#fff" />
+        <Ir x={6} y={72} w={84} h={9} r={2} f="#c98d55" /><Ir x={5} y={30} w={5.500} h={60} r={2} f="#a0694f" /><Ir x={85.500} y={30} w={5.500} h={60} r={2} f="#a0694f" />
+      </>
+    ),
+  },
+  chair: {
+    loop: 0, still: 0,
+    art: () => (
+      <>
+        <Ground x={49} y={91} rx={32} />
+        {['M 30,10 L 27,89', 'M 62,8 V 80', 'M 74,54 L 80,87', 'M 40,58 L 43,92'].map((d, i) => <g key={d}><I w={i < 3 ? 5.600 : 5.600} d={d} /><I w={3.200} c="#8a94ab" d={d} /></g>)}
+        <I w={1.400} f="#d9a066" d="M 27,14 Q 26,10 30,9.500 Q 46,11 62,7 Q 66,7 66,11 L 65,32 Q 65,35 61,35.500 Q 46,39 31,37.500 Q 27,37 27,33 Z" /><path d="M 32,17 Q 46,18.500 60,15 M 32,25 Q 40,26 48,25" stroke="#b97f45" strokeWidth="1.300" fill="none" strokeLinecap="round" />
+        <I w={1.400} f="#d9a066" d="M 27,54 Q 26,50 31,49.500 L 61,47 Q 66,47 69,50 L 79,57 Q 82,60 77,61.500 L 43,65 Q 38,65.500 35,62 Z" /><I w={1.200} f="#b97f45" d="M 27,54 L 35,62 Q 38,65.500 43,65 L 77,61.500 Q 80,60.500 80,58.500 V 62 Q 80,64.500 77,65 L 43,68.500 Q 38,69 35,66 L 28,58.500 Q 26.500,57 27,54 Z" />
+      </>
+    ),
+  },
+  pen: {
+    loop: 0, still: 0,
+    art: () => (
+      <>
+        <path d="M 8,86 C 14,74 19,92 25,82 C 29,76 31,90 37,84.500" stroke="#1f5c99" strokeWidth="2.600" fill="none" strokeLinecap="round" />
+        <Go x={38.500} y={83.500} r={38} s={0.900}>
+          <I f="#b9bcc9" d="M -1.200,-3 L 0,0 L 1.200,-3 Z" /><I w={1.300} f="#d5d9e4" d="M -1.800,-3 H 1.800 L 5.500,-14 H -5.500 Z" />
+          <Ir x={-6.500} y={-32} w={13} h={18.500} r={1.500} f="#262b63" /><path d="M -3.500,-28 H 3.500 M -3.500,-24 H 3.500 M -3.500,-20 H 3.500" stroke="#6d7fae" strokeWidth="1.500" strokeLinecap="round" />
+          <Ir x={-6.500} y={-76} w={13} h={44} r={1.500} f="#2f78c4" /><path d="M -3.500,-70 V -37" stroke="#8fc1f0" strokeWidth="2" strokeLinecap="round" />
+          <Ir x={-6.500} y={-79} w={13} h={5} r={1} f="#d5d9e4" /><Ir x={-3} y={-88} w={6} h={9.500} r={2} f="#d5d9e4" />
+          <I f="#d5d9e4" d="M 4,-77 H 10.500 V -50 Q 10.500,-47.500 8.700,-47.500 Q 7,-47.500 7,-50 V -73 H 4 Z" />
+        </Go>
+      </>
+    ),
+  },
+
   hello: {
     loop: 1.600, still: 0.120,
     art: (u) => (
@@ -25,13 +73,18 @@ export default {
       </>
     ),
   },
+  // A child asks for a cookie, and thanks for a present: two people and one thing each.
   please: {
     loop: 2.800, still: 0.200,
     art: (u) => (
       <>
-        <Fig look={{ ...CAST.max, topColor: '#7d62c9' }} bust s={0.34} at={[48, 97]} mood={{ smile: 7, w: 12, brow: 5, worry: 6, lidL: 1.200, lidR: 1.200, blush: 1.200 }} tilt={-7 + 2 * wave(u)} blink={blinkAt(u, 0.6)}
-          armL={{ to: [-6, 232 - 3 * swell(u * 2)], bend: -1, hand: 'flat', r: -174 }} armR={{ to: [8, 232 - 3 * swell(u * 2)], bend: 1, hand: 'flat', r: 174 }} />
-        <Star x={13} y={28} r={4.500 + swell(u)} /><Star x={84} y={22} r={5.500 - swell(u)} />
+        <Fig look={{ ...CAST.eva, bottomColor: '#3a4a7a' }} s={0.205} at={[74, 92]} turn={-0.5} mood={{ smile: 6, w: 12, look: -1, lookY: 1, brow: 3, blush: 0.9 }} tilt={-5 + 2 * wave(u)} blink={blinkAt(u, 0.75)}
+          armL={{ to: [-84, 258], bend: -1, hand: 'flat', r: 80, back: false }} armR={{ to: [-66, 262], bend: 1, hand: 'flat', r: 80, back: true }} />
+        <Cookies x={52} y={61} />
+        <Fig look={{ ...CAST.max, topColor: '#7d62c9' }} s={0.195} at={[21, 92]} turn={0.25} mood={{ smile: 7, w: 12, open: 4, look: 1, brow: 6, worry: 6, lidL: 1.200, lidR: 1.200, blush: 1.300 }} nod={-5} tilt={5 + 3 * wave(u)} blink={blinkAt(u, 0.6)}
+          armL={{ to: [16, 254 - 4 * swell(u * 2)], bend: -1, hand: 'flat', r: -168, back: false }} armR={{ to: [30, 254 - 4 * swell(u * 2)], bend: 1, hand: 'flat', r: 176, back: false }} />
+        <Star x={8} y={17} r={3 + swell(u)} /><Star x={42} y={16} r={4 - swell(u)} />
+        <Ground x={48} rx={42} o={0.1} />
       </>
     ),
   },
@@ -39,8 +92,11 @@ export default {
     loop: 2.800, still: 0.300,
     art: (u) => (
       <>
-        <Fig look={CAST.sam} bust s={0.33} at={[48, 97]} nod={5 * swell(u)} mood={{ smile: 8, w: 14, lidL: 0, lidR: 0, arc: 1, brow: 3, blush: 1.200 }} tilt={4 * swell(u)} armL={{ to: [16, 262], bend: -1, hand: 'flat', r: -100 }} armR={{ to: [-14, 252], bend: 1, hand: 'flat', r: 100 }} />
-        <Heart x={80} y={28 - 3 * swell(u)} s={1.050 + 0.1 * Math.max(0, wave(u, 2))} /><Heart x={16} y={34 + 2 * swell(u)} s={0.600} f="#f5a7b8" />
+        <Ground x={48} rx={42} />
+        <Fig look={CAST.gran} s={0.200} at={[76, 92]} turn={-0.45} mood={{ smile: 8, w: 13, look: -1, brow: 3, blush: 1 }} tilt={-3 + 2 * wave(u)} blink={blinkAt(u, 0.75)} />
+        <Fig look={{ ...CAST.sam, young: true }} s={0.225} at={[28, 92]} turn={0.2} nod={4 * swell(u)} mood={{ smile: 9, w: 15, open: 5, lidL: 0, lidR: 0, arc: 1, brow: 3, blush: 1.300 }} tilt={5 * swell(u)}
+          mid={<Gift x={29.500} y={70.500 - swell(u)} s={1.080} />} armL={{ to: [-44, 268 - 4 * swell(u)], bend: -1, hand: 'fist', r: -70 }} armR={{ to: [52, 268 - 4 * swell(u)], bend: 1, hand: 'fist', r: 70 }} />
+        <Heart x={55} y={15 - 2 * swell(u)} s={0.780 + 0.1 * Math.max(0, wave(u, 2))} />
       </>
     ),
   },

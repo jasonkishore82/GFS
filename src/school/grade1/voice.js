@@ -5,6 +5,17 @@ import { recordingFor, speak } from '../../lib/speech.js';
 let element = null;
 let turn = 0;
 
+// iPhones let an audio element play by itself only after it has played inside a tap. The first
+// tap anywhere on the site plays a moment of silence, so the first word of a lesson is heard.
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function unlock() {
+  window.removeEventListener('click', unlock, true);
+  if (element) return;
+  element = new Audio(SILENCE);
+  element.play().catch(() => {});
+}
+if (typeof window !== 'undefined') window.addEventListener('click', unlock, true);
+
 function play(src, onEnd) {
   if (!element) element = new Audio();
   element.onended = onEnd;

@@ -239,6 +239,11 @@ export function Pad({ value, onChange, disabled = false }) {
 
 export function Shell({ back, title, progress, note, lang, children, footer }) {
   const target = TARGETS.find((t) => t.code === lang);
+  const body = useRef(null);
+  // The button that led here is gone, so keyboard and screen reader go on at the new question.
+  useEffect(() => {
+    if (document.activeElement === document.body) body.current?.focus({ preventScroll: true });
+  }, [note, progress]);
   return (
     <main className="g1-room">
       <header className="g1-room__head">
@@ -260,7 +265,9 @@ export function Shell({ back, title, progress, note, lang, children, footer }) {
           <span style={{ width: `${progress * 100}%` }} />
         </div>
       </header>
-      <div className="g1-room__body">{children}</div>
+      <div ref={body} className="g1-room__body" tabIndex={-1}>
+        {children}
+      </div>
       {footer}
     </main>
   );
@@ -378,8 +385,10 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
   const next = unit.acts.slice(i + 1).find((a) => !done[actKey(unit, a)]) || unit.acts.find((a) => !done[actKey(unit, a)]);
   const learn = act.type === 'learn';
   const isCheck = act.type === 'check';
+  const heading = useRef(null);
   useEffect(() => {
     window.scrollTo(0, 0);
+    heading.current?.focus({ preventScroll: true });
   }, []);
   return (
     <main className="g1-room g1-end">
@@ -388,7 +397,9 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
           <Owl size={112} label="" />
           {!learn && total !== null && <Mark right={right} total={total} />}
         </div>
-        <h1>{pickText(act.title, lang)}: finished</h1>
+        <h1 ref={heading} tabIndex={-1}>
+          {pickText(act.title, lang)}: finished
+        </h1>
         <p className="g1-end__line">
           {isCheck &&
             (right >= 8 ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}

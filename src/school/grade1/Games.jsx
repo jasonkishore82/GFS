@@ -1169,7 +1169,7 @@ function NameRound({ round, result, answer, lang, foot }) {
       <h2 className="g1-ask">Write the name you hear</h2>
       <div className="g1-badge">
         <small lang={lang}>{{ de: 'Ich heiße', fr: "Je m'appelle", es: 'Me llamo' }[lang]}</small>
-        <div className="g1-badge__name" aria-label={`${typed.length} of ${n} letters`}>
+        <div className="g1-badge__name" role="group" aria-label={`${typed.length} of ${n} letters`}>
           {round.letters.map((l, i) => (
             <span key={i} className={`${on === i ? 'is-now' : ''}${result ? (typed[i] === l ? ' is-right' : ' is-wrong') : ''}`}>
               {typed[i] || ''}

@@ -2464,3 +2464,8 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
     zoom: 0.95;
   }
 }
+
+.g1-room__body:focus,
+.g1-end h1:focus {
+  outline: none;
+}

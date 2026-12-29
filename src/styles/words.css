@@ -213,6 +213,8 @@
   font-weight: 700;
   line-height: 1.22;
   overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   animation: word-in 0.25s ease;
 }
 

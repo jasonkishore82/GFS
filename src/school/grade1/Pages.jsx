@@ -210,7 +210,7 @@ function Cover({ unit, lang }) {
     default:
       return (
         <span className="g1-cover g1-cover--letters">
-          {{ de: ['ä', 'ß', 'eu'], fr: ['é', 'ç', 'ou'], es: ['ñ', 'll', 'á'] }[lang].map((l) => (
+          {{ de: ['ä', 'ß', 'eu'], fr: ['é', 'ç', 'ou'], es: ['ñ', 'rr', 'á'] }[lang].map((l) => (
             <b key={l}>{l}</b>
           ))}
         </span>

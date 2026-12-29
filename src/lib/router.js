@@ -3,7 +3,7 @@ import { LEARN } from './features.js';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
 //   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
-//   #/school         GFS School: the 12 grades (coming soon)
+//   #/school         GFS School: the 12 grades; a grade with an href in data/grades.js is open
 //   #/school/1       Grade 1; #/school/1/colours a unit, #/school/1/colours/paint an assignment, #/school/1/test
 //   #/learn          Learn: the lesson path (off, see features.js: opens Words)
 //   #/lesson/d3-2    a lesson on that path (off with it: opens Words)

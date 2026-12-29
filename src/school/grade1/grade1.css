@@ -239,6 +239,10 @@
 
 /* ---------- A unit ---------- */
 
+.g1-h2 + .g1-acts {
+  margin-top: var(--s3);
+}
+
 .g1-acts {
   border-top: 1px solid var(--line-strong);
 }
@@ -2453,8 +2457,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 
   .g1-unitpage {
-    grid-template-columns: minmax(0, 760px);
-    justify-content: center;
+    grid-template-columns: minmax(0, 800px);
   }
 
   .g1-cover {

@@ -1,0 +1,94 @@
+// Grade 1 results, kept on this device and separately for each language:
+//   gfs-school-g1-de          { done: { "colours/paint": { date, right, total } }, test: { best, passedOn, last } }
+//   gfs-school-g1-run-de-...  an assignment or test that was left halfway
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { localDate } from '../../lib/progress.js';
+
+const EVENT = 'gfs-school-g1';
+const keyFor = (lang) => `gfs-school-g1-${lang}`;
+const runKey = (lang, act) => `gfs-school-g1-run-${lang}-${act}`;
+
+function load(key) {
+  try {
+    return JSON.parse(window.localStorage.getItem(key) || 'null');
+  } catch {
+    return null;
+  }
+}
+function save(key, value) {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage blocked: the result lasts for this visit only.
+  }
+}
+
+export function readGrade(lang) {
+  const g = load(keyFor(lang)) || {};
+  return { done: g.done || {}, test: g.test || null };
+}
+
+const share = (r) => (r.total ? r.right / r.total : 1);
+
+// Keeps the best mark for each assignment.
+export function saveDone(lang, act, right, total) {
+  const g = readGrade(lang);
+  const before = g.done[act];
+  if (!before || right / total >= share(before)) g.done[act] = { date: localDate(), right, total };
+  save(keyFor(lang), g);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function saveTest(lang, last, passMark) {
+  const g = readGrade(lang);
+  const best = Math.max(last.score, g.test?.best ?? 0);
+  const passedOn = g.test?.passedOn || (last.score >= passMark ? last.date : null);
+  g.test = { best, passedOn, last };
+  save(keyFor(lang), g);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function useGrade(lang) {
+  const [grade, setGrade] = useState(() => readGrade(lang));
+  useEffect(() => {
+    const sync = () => setGrade(readGrade(lang));
+    sync();
+    window.addEventListener(EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [lang]);
+  return grade;
+}
+
+export const newSeed = () => 1 + Math.floor(Math.random() * 900000);
+export const hasRun = (lang, act) => load(runKey(lang, act)) !== null;
+
+// State that survives a reload until the assignment is finished.
+export function useSaved(lang, act, start) {
+  const key = runKey(lang, act);
+  const [state, setState] = useState(() => load(key) || start());
+  const now = useRef(state);
+  const update = useCallback(
+    (change) => {
+      now.current = typeof change === 'function' ? change(now.current) : { ...now.current, ...change };
+      save(key, now.current);
+      setState(now.current);
+    },
+    [key],
+  );
+  // Forgets the saved state; with a value, the screen goes on from that one.
+  const clear = useCallback(
+    (value) => {
+      save(key, null);
+      if (!value) return;
+      now.current = value;
+      setState(value);
+    },
+    [key],
+  );
+  return [state, update, clear];
+}

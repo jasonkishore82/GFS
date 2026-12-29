@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
-//   #/               Learn: the lesson path
+//   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
+//   #/school         GFS School: the 12 grades (coming soon)
+//   #/learn          Learning Lab: the lesson path
 //   #/lesson/d3-2    a lesson
 //   #/day/3          a day's full word list
 //   #/words          topics
@@ -19,6 +21,9 @@ import { useEffect, useState } from 'react';
 //   #/assessment/t/animals, #/exam/t/animals   the Animals topic as a quiz or an exam
 function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
+  if (path === '/') return { name: 'welcome' };
+  if (/^\/school\/?$/.test(path)) return { name: 'school' };
+  if (/^\/learn\/?$/.test(path)) return { name: 'learn' };
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
   if (m) return { name: 'lesson', lesson: m[1] };
   m = path.match(/^\/assessment\/(\d+)\/?$/);
@@ -60,7 +65,9 @@ export function useRoute() {
   return route;
 }
 
-export const homeHref = '#/';
+export const welcomeHref = '#/';
+export const schoolHref = '#/school';
+export const homeHref = '#/learn';
 export const lessonHref = (id) => `#/lesson/${id}`;
 export const dayHref = (n) => `#/day/${n}`;
 export const wordsHref = '#/words';

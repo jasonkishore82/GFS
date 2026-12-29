@@ -1,7 +1,7 @@
 import Owl from './Owl.jsx';
 import { CalendarIcon, CardsIcon, ChartIcon, PathIcon, TestIcon } from './Icons.jsx';
 import { ThemeToggle } from '../lib/theme.jsx';
-import { assessmentHref, homeHref, progressHref, routineHref, wordsHref } from '../lib/router.js';
+import { assessmentHref, homeHref, progressHref, routineHref, welcomeHref, wordsHref } from '../lib/router.js';
 
 const NAV = [
   { id: 'learn', label: 'Learn', href: homeHref, Icon: PathIcon, match: ['learn'] },
@@ -15,7 +15,7 @@ export function Header({ route }) {
   return (
     <header className="topbar">
       <div className="wrap topbar__inner">
-        <a className="brand" href={homeHref}>
+        <a className="brand" href={welcomeHref}>
           <Owl size={36} label="" />
           <span>GFS</span>
         </a>

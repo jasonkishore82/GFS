@@ -14,6 +14,8 @@ import Images from './pages/Images.jsx';
 import Routine from './pages/Routine.jsx';
 import Progress from './pages/Progress.jsx';
 import Assessment from './pages/Assessment.jsx';
+import Welcome from './pages/Welcome.jsx';
+import School from './pages/School.jsx';
 
 function Page({ route }) {
   switch (route.name) {
@@ -39,6 +41,8 @@ function Page({ route }) {
       return <Progress />;
     case 'assessment':
       return <Assessment />;
+    case 'school':
+      return <School />;
     default:
       return <Learn />;
   }
@@ -48,7 +52,9 @@ export default function App() {
   const route = useRoute();
   return (
     <LanguageProvider>
-      {route.name === 'lesson' ? (
+      {route.name === 'welcome' ? (
+        <Welcome />
+      ) : route.name === 'lesson' ? (
         <Lesson key={route.lesson} id={route.lesson} />
       ) : route.name === 'exam' ? (
         <Exam key={route.test} id={route.test} />

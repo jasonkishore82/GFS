@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCENES, SceneArt } from './scenes.jsx';
+import { SCENES } from './scenes.jsx';
 import { lessMotion, useStage } from '../lib/stage.js';
 
 // An action picture (see scenes.jsx). It rests on its clearest moment; when its turn to move
 // comes it plays on from there, and it always finishes the loop before it rests again.
-export default function InkScene({ id, label, size = 96, animate = false, plays = Infinity, className = '' }) {
+export default function InkScene({ id, scene = SCENES[id], label, size = 96, animate = false, plays = Infinity, className = '' }) {
   const ref = useRef(null);
   const staged = useStage(ref);
-  const { still = 0, loop } = SCENES[id];
+  const { still = 0, loop } = scene;
   const [u, setU] = useState(still);
   const wanted = useRef(false);
   wanted.current = Boolean(loop) && (staged || animate) && !lessMotion();
@@ -65,15 +65,15 @@ export default function InkScene({ id, label, size = 96, animate = false, plays 
     <svg
       ref={ref}
       onPointerEnter={plays === Infinity ? undefined : () => go.current?.()}
-      className={`doodle doodle--ink ${className}`.trim()}
-      viewBox="0 0 96 96"
-      width={size}
+      className={`${id ? 'doodle doodle--ink' : ''} ${className}`.trim() || undefined}
+      viewBox={`0 0 ${scene.w || 96} 96`}
+      width={(size * (scene.w || 96)) / 96}
       height={size}
       role={label ? 'img' : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
     >
-      <SceneArt id={id} u={u} />
+      {scene.art(u)}
     </svg>
   );
 }

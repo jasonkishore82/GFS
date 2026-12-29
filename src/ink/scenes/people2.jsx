@@ -1,4 +1,4 @@
-import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Note, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
+import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Note, Speed, Star, clamp, ease, keys, mix, swell, wave, OnFace } from '../figure.jsx';
 import { CAST } from '../cast.js';
 import { blinkAt, part, running, span, spot, walking } from './moves.js';
 import { Book, Table } from './verbs1.jsx';
@@ -57,7 +57,7 @@ export default {
     art: (u) => (
       <>
         <Fig look={CAST.leo} bust s={0.35} at={[48, 104]} mood={{ smile: 5, w: 12, brow: 3, blush: 0.8 }} blink={blinkAt(u, 0.6)} />
-        <ellipse cx="48" cy="47" rx="27" ry="31" fill="none" stroke="#e8584d" strokeWidth="2.600" strokeDasharray="6 4.500" strokeDashoffset={-u * 21} strokeLinecap="round" />
+        <ellipse cx="48" cy="43" rx="27" ry="31" fill="none" stroke="#e8584d" strokeWidth="2.600" strokeDasharray="6 4.500" strokeDashoffset={-u * 21} strokeLinecap="round" />
         <Go x={77 + 2 * swell(u * 2)} y={20 - 2 * swell(u * 2)} r={-45}><I f="#ffd23f" d="M 0,0 L 8,-6 V -2.500 H 17 V 2.500 H 8 V 6 Z" /></Go>
       </>
     ),
@@ -77,7 +77,7 @@ export default {
     art: (u) => (
       <>
         <Fig look={CAST.kim} bust s={0.32} at={[42, 97]} mood={{ smile: 3, w: 10, open: 5, brow: 5, worry: 3, blush: 0.9 }} talk={0.5 * Math.abs(wave(u, 3))} tilt={5 + 2 * wave(u)} blink={blinkAt(u, 0.75)}
-          armR={{ to: [84 + 2 * wave(u, 2), 146], bend: 1, hand: 'point', r: 184 }} armL={{ to: [-12, 262], bend: -1, hand: 'flat', r: -96 }} />
+          armR={{ to: [84 + 2 * wave(u, 2), 146], bend: 1, hand: 'point', r: 184 }} />
         <Rays x={71} y={48} r={13} n={3} from={-120} to={-20} u={u * 2} />
       </>
     ),
@@ -107,7 +107,6 @@ export default {
     art: (u) => (
       <>
         <Ground x={48} rx={42} /><Fig look={CAST.raj} bust s={0.26} at={[28, 91]} turn={0.5} mood={{ smile: 5, w: 11, open: 4, brow: 3, look: 1.300, blush: 0.7 }} tilt={2 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [102 + 3 * wave(u, 2), 184], bend: 1, hand: 'point', r: -104 }} />
-        <path d="M 59,72 L 70,70" stroke="#5a6fa8" strokeWidth="2.200" strokeLinecap="round" strokeDasharray="0.1 5" strokeDashoffset={-u * 20} />
         <Ir x={72} y={70} w={18} h={20} r={1} f="#fff3d9" /><I f="#e8584d" d="M 68,71 L 81,56 L 94,71 Z" /><Ir x={78} y={78} w={6} h={12} r={0.5} f="#a0694f" /><I f="#e8584d" d={`M 81,${50 - 3 * swell(u * 2)} C 78,${44 - 3 * swell(u * 2)} 74.500,${41 - 3 * swell(u * 2)} 74.500,${36 - 3 * swell(u * 2)} A 6.500 6.500 0 0 1 87.500,${36 - 3 * swell(u * 2)} C 87.500,${41 - 3 * swell(u * 2)} 84,${44 - 3 * swell(u * 2)} 81,${50 - 3 * swell(u * 2)} Z`} /><Ic x={81} y={36 - 3 * swell(u * 2)} r={2.400} f="#fff" />
       </>
     ),
@@ -133,7 +132,7 @@ export default {
   headache: face(CAST.kim, (u) => ({ smile: -5, w: 11, lidL: 0, lidR: 0, brow: -1, worry: 6, blush: 0.4 }), { loop: 1.800, fig: (u) => ({ s: 0.32, at: [48, 98], tilt: 5 + 2 * wave(u), armL: { to: [-58, 116], bend: -1, hand: 'flat', r: 190 }, armR: { to: [60, 116], bend: 1, hand: 'flat', r: 170 } }) },
     (u) => <><Bolt x={15} y={24} s={1 + 0.15 * swell(u * 2)} /><Bolt x={82} y={22} s={1 + 0.15 * swell(u * 2)} /></>),
   fever: face(CAST.max, { smile: -3, w: 10, lidL: 0.4, lidR: 0.4, brow: 0, worry: 5, blush: 1.330, flush: '#ff5a4d' }, { fig: (u) => ({ s: 0.34, at: [46, 97], tilt: -5 + 2 * wave(u) }) },
-    (u) => <><Thermo x={53} y={62} r={-14} /><I f="#fff" d="M 28,25 Q 46,18 64,25 L 65,35 Q 46,28 27,35 Z" />{[0, 0.5].map((d, i) => { const v = (u * 1 + d) % 1; return <path key={i} d={`M ${76 + i * 8},${34 - v * 12} q -3,-3.500 0,-7 q 3,-3.500 0,-7`} fill="none" stroke="#e8584d" strokeWidth="2.200" strokeLinecap="round" opacity={Math.sin(v * Math.PI)} />; })}<I f="#7dc4f5" w={0.8} d={`M 27,${50 + 6 * u} q 3,4.200 0,6 q -3,-1.800 0,-6 Z`} o={Math.sin(u * Math.PI)} /></>),
+    (u) => <><OnFace s={0.34} at={[46, 97]}><Thermo x={53} y={62} r={-14} /><I f="#fff" d="M 28,25 Q 46,18 64,25 L 65,35 Q 46,28 27,35 Z" /></OnFace>{[0, 0.5].map((d, i) => { const v = (u * 1 + d) % 1; return <path key={i} d={`M ${76 + i * 8},${34 - v * 12} q -3,-3.500 0,-7 q 3,-3.500 0,-7`} fill="none" stroke="#e8584d" strokeWidth="2.200" strokeLinecap="round" opacity={Math.sin(v * Math.PI)} />; })}<I f="#7dc4f5" w={0.8} d={`M 27,${50 + 6 * u} q 3,4.200 0,6 q -3,-1.800 0,-6 Z`} o={Math.sin(u * Math.PI)} /></>),
   cough: {
     loop: 1.800, still: 0.200,
     art: (u) => {
@@ -146,8 +145,8 @@ export default {
       );
     },
   },
-  happy: face(CAST.sam, { smile: 9, w: 17, open: 8, brow: 4, blush: 1.200 }, { loop: 2.400, fig: (u) => ({ tilt: 5 * wave(u), at: [48, 98 - 1.500 * Math.abs(wave(u, 1))] }) }, (u) => <Rays x={48} y={52} r={39} n={7} from={-172} to={-8} u={u} />),
-  sad: face(CAST.eva, { smile: -7, w: 12, brow: 2, worry: 7, lidL: 0.8, lidR: 0.8, pitch: 6, blush: 0.3 }, { fig: (u) => ({ tilt: -6 + 2 * wave(u) }) }, (u) => <I f="#7dc4f5" w={0.9} o={Math.sin(clamp(u / 0.8) * Math.PI) || 0.001} d={`M 42,${54 + 16 * ease(u / 0.8)} q 3.400,4.800 0,6.800 q -3.400,-2 0,-6.800 Z`} />),
+  happy: face(CAST.sam, { smile: 9, w: 17, open: 8, brow: 4, blush: 1.200 }, { loop: 2.400, fig: (u) => ({ tilt: 5 * wave(u), at: [48, 98 - 2 * Math.abs(wave(u, 1))], armL: { to: [-116, 146 + 8 * wave(u, 2)], raw: true, bend: -1, hand: 'open', r: 168 + 8 * wave(u, 2) }, armR: { to: [116, 146 + 8 * wave(u, 2)], raw: true, bend: 1, hand: 'open', r: 192 - 8 * wave(u, 2) } }) }, (u) => <Rays x={48} y={50} r={36} n={5} from={-138} to={-42} u={u} />),
+  sad: face(CAST.eva, { smile: -7, w: 12, brow: 2, worry: 7, lidL: 0.8, lidR: 0.8, pitch: 6, blush: 0.3 }, { fig: (u) => ({ tilt: -6 + 2 * wave(u), armR: { to: [52 + 2 * wave(u), 154], raw: true, elbow: [80, 246], hand: 'flat', r: 184 } }) }, (u) => <OnFace s={0.35} at={[48, 97]}><I f="#7dc4f5" w={0.9} o={Math.sin(clamp(u / 0.8) * Math.PI) || 0.001} d={`M 42,${54 + 16 * ease(u / 0.8)} q 3.400,4.800 0,6.800 q -3.400,-2 0,-6.800 Z`} /></OnFace>),
   sorry: face(CAST.zoe, { smile: -3, w: 10, brow: 3, worry: 8, look: 0, lidL: 0.9, lidR: 0.9, pitch: 5, blush: 1 }, { still: 0.100, fig: (u) => ({ at: [40, 97], s: 0.32, tilt: -6 + 2 * wave(u), armL: { to: [-2, 226], bend: -1, hand: 'flat', r: -174 }, armR: { to: [10, 226], bend: 1, hand: 'flat', r: 174 } }) }, (u) => <Go x={79} y={28 - 2 * swell(u)}><Heart x={0} y={0} s={1.250} /><I w={1.300} d="M 0,-5 L -2.500,0 L 2,3 L 0,9" /></Go>),
   quiet: face(CAST.kim, { smile: 1, w: 5, open: 3, brow: 4, blush: 0.8 }, { fig: (u) => ({ s: 0.35, tilt: 3 * wave(u), armR: { to: [10, 176], bend: 1, hand: 'point', r: 176 } }) }, (u) => <g stroke="#1f5c99" strokeWidth="2.200" fill="none" strokeLinecap="round" opacity="0.9"><path d="M 80,40 l 8,-6 v 20 l -8,-6 h -5 v -8 Z" fill="#fff" strokeLinejoin="round" stroke={INK} strokeWidth="1.300" /><path d="M 73,56 L 91,32" stroke="#e8584d" strokeWidth="3" /></g>),
   wet: {
@@ -178,7 +177,7 @@ export default {
     art: (u) => (
       <>
         <Fig look={CAST.mia} bust s={0.215} at={[18, 97]} turn={0.45} mood={{ smile: 7, w: 13, brow: 3, blush: 1 }} tilt={4 + 2 * wave(u)} blink={blinkAt(u, 0.5)} />
-        <Fig look={CAST.sam} bust s={0.270} at={[59, 97]} mood={{ smile: 9, w: 16, open: 6, brow: 4, blush: 1.1 }} tilt={-4 + 3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [92, 196 + 4 * wave(u, 2)], bend: 1, hand: 'thumb', mirror: true, r: -92 + 4 * wave(u, 2) }} />
+        <Fig look={CAST.sam} bust s={0.270} at={[59, 97]} mood={{ smile: 9, w: 16, open: 6, brow: 4, blush: 1.1 }} tilt={-4 + 3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [112, 226 + 5 * wave(u, 2)], raw: true, bend: 1, hand: 'thumb', big: 1.2, mirror: true, r: -92 + 4 * wave(u, 2) }} />
         <Bubble x={37} y={17} w={42} h={27} tail={[47, 42]} f="#d6f1de"><Smiley x={27} y={17} /><path d="M 40,17 l 4,4.500 l 7.500,-9" stroke="#3fa66a" strokeWidth="3.600" fill="none" strokeLinecap="round" strokeLinejoin="round" /></Bubble>
       </>
     ),
@@ -239,8 +238,8 @@ export default {
       return (
         <>
           <Fig look={{ ...CAST.sam, topColor: '#f5a7b8' }} bust s={0.35} at={[48, 97]} mood={{ smile: 8, w: 15, open: 8, lidL: 0, lidR: 0, brow: 6, blush: 1.330 }} tilt={5 * wave(u)}
-            head={undefined} />
-          <g transform={`rotate(${5 * wave(u)} 48 68)`}><Heart x={42} y={48.500} s={0.920 * b} /><Heart x={55} y={48} s={0.920 * b} /></g>
+            armL={{ to: [16, 252], raw: true, bend: -1, hand: 'flat', r: -112 }} armR={{ to: [-14, 244], raw: true, bend: 1, hand: 'flat', r: 112 }} />
+          <OnFace s={0.35} at={[48, 97]}><g transform={`rotate(${5 * wave(u)} 48 68)`}><Heart x={42} y={48.500} s={0.920 * b} /><Heart x={55} y={48} s={0.920 * b} /></g></OnFace>
           {[[14, 0], [82, 0.3], [76, 0.65], [22, 0.8]].map(([x, d], i) => { const v = (u + d) % 1; return <Heart key={i} x={x + 2 * Math.sin(v * 7)} y={52 - 36 * v} s={0.7} f="#f5768a" o={Math.sin(v * Math.PI)} />; })}
         </>
       );

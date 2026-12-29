@@ -19,6 +19,24 @@ const FORE = 50;
 const THIGH = 49;
 const SHIN = 47.5;
 const D = Math.PI / 180;
+// A bust is drawn down to the hips, so its arms and hands are in the picture. It keeps the
+// place of a head and shoulders: the same top and foot, a head WAIST_HEAD times as big for its
+// body, and the whole WAIST as large. EDGE is where the picture cuts it off.
+const WAIST = 0.665;
+const WAIST_HEAD = 1.3;
+const EDGE = 330;
+// A point given on the chest's grid (y 250 is its foot), moved to where it is on a figure drawn
+// to the hips: it stays put in the picture, and a point at the face stays at the face.
+export const onWaist = (q, H = WAIST_HEAD) => {
+  const face = ease((222 - q[1]) / 26) * ease((104 - Math.abs(q[0])) / 26);
+  return [mix(q[0] / WAIST, q[0] * H, face), mix(EDGE - (250 - q[1]) / WAIST, 178 + (q[1] - 178) * H, face)];
+};
+// the same, in the scene's own units, for something a hand holds
+export const inScene = (at, s, q) => { const [x, y] = onWaist(q); return [at[0] + x * s * WAIST, at[1] + (y - EDGE) * s * WAIST]; };
+// drawings that sit on a bust's face, given for a head and shoulders of size s at `at`
+export const OnFace = ({ at, s, children }) => { const h = WAIST * WAIST_HEAD; return <g transform={`translate(${f1(at[0])} ${f1(at[1] - s * (WAIST * (EDGE - 178 + 168 * WAIST_HEAD) - 240 * h))}) scale(${h}) translate(${-at[0]} ${-at[1]})`}>{children}</g>; };
+// what stands behind a table: nothing shows below y
+export const Behind = ({ y, children }) => <svg width="96" height={y} viewBox={`0 0 96 ${y}`} overflow="hidden">{children}</svg>;
 
 export const mix = (a, b, k) => a + (b - a) * k;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -125,6 +143,10 @@ const SHOE = 'M -13,-10 L 13,-10 C 16,0 16,9 14,15 L -30,15 C -36,4 -25,-3 -13,-
 // `len` makes an arm longer, for a hand that has to come up over the head.
 // turn: -1 to 1, how far it faces the side. lean: the body about the hips. drop: lowers the hips.
 // bare: the head alone, for someone under a blanket.
+// bust: from the hips up, with the points still given on the chest's own grid (y 250 is its foot);
+//   an arm without a `to` hangs at the side. bust="chest" is the head and shoulders alone, for a
+//   photo or a close-up. An arm's `raw` point is on the figure's own grid instead.
+//   `elbow` puts the elbow there, for an arm folded tight, as with a hand on the cheek.
 // mid: things drawn over the body and under the front arms, in the scene's own units.
 export default function Fig({
   look, at = [48, 90], s = 0.215, bust = false, mood = 'idle', talk = 0, blink = 0, turn = 0, lean = 0, tilt = 0, nod = 0,
@@ -132,9 +154,10 @@ export default function Fig({
 }) {
   const id = 'f' + useId().replace(/[^a-z0-9]/gi, '');
   const p = { hair: 'crop', top: 'plain', neck: 'crew', nose: 'hook', skinColor: '#f3cba6', hairColor: '#33211b', shineColor: '#7a5444', topColor: '#5d8fd6', patternColor: '#fff', innerColor: '#fff', bottoms: 'trousers', bottomColor: '#3a4a7a', shoeColor: '#f6f3ee', ...look };
-  const k = s * (p.baby ? 0.62 : p.young && !bust ? 0.86 : 1);
+  const waist = bust && bust !== 'chest' && !bare;
+  const k = s * (waist ? WAIST : 1) * (p.baby ? 0.62 : p.young && !bust ? 0.86 : 1);
   const line = wantLine || clamp(0.84 / k, 2.6, 4.4);
-  const H = head || (bust ? 1 : p.baby ? 1.62 : p.young ? 1.38 : 1.2);
+  const H = waist ? WAIST_HEAD * (head || 1) : head || (bust ? 1 : p.baby ? 1.62 : p.young ? 1.38 : 1.2);
   const c = typeof mood === 'object' ? { ...REST, ...mood } : MOODS[mood] || REST;
   const ink = { stroke: INK, strokeWidth: line, strokeLinecap: 'round', strokeLinejoin: 'round' };
   const pen = { ...ink, fill: 'none' };
@@ -154,18 +177,19 @@ export default function Fig({
     const o = (left ? armL : armR) || {};
     const sgn = left ? -1 : 1;
     const root = up([root0(sgn), 209]);
-    const rest = up([sgn * mix(68, 34, side), 300]);
-    const to = o.to || rest;
+    const rest = up(waist ? [sgn * mix(68, 38, side) + turn * 6, 284] : [sgn * mix(68, 34, side), 300]);
+    const to = (waist && o.to && !o.raw ? onWaist(o.to, H) : o.to) || rest;
+    const len = waist ? Math.max(o.len || (o.to ? 1 : 0.84), clamp(Math.hypot(to[0] - root[0], to[1] - root[1]) / 99, 0, 1.35)) : o.len || 1;
     // a hand held out, up or level, hangs from a low elbow, whichever way the arm bends otherwise
     const out = (to[0] - root[0]) * sgn, fall = to[1] - root[1];
     const raised = o.wing ? 0 : ease((out + 4 - Math.max(0, fall) * 0.5) / 22) * ease((74 - fall) / 34);
-    const [j, b] = limb(root, to, UPPER * (o.len || 1), FORE * (o.len || 1), mix(o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn), -sgn, raised));
+    const [j, b] = o.elbow ? [up(o.elbow), to] : limb(root, to, UPPER * len, FORE * len, mix(o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn), -sgn, raised));
     return { key, left, o, root, j, b, back: o.back ?? (side > 0.4 && key !== near) };
   };
   // An arm: the forearm and hand, then the sleeve, set into the shoulder from the top of the
   // shoulder to the armpit. Shapes are inked a line wider and filled over, so joins stay clean.
   const sleeve = p.sleeve === 'short' ? 0.98 : 1.76;
-  const handK = bust ? 1.95 : p.baby ? 1.5 : 1.62;
+  const handK = waist ? 2.05 : bust ? 1.95 : p.baby ? 1.5 : 1.62;
   const drawArm = ({ key, left, o, root, j, b }) => {
     const sgn = left ? -1 : 1;
     const aim = (Math.atan2(b[1] - j[1], b[0] - j[0]) / D) - 90;
@@ -182,7 +206,7 @@ export default function Fig({
     const n = [d[1] * sgn, -d[0] * sgn];
     const top = up([(root0(sgn) - sgn * 7 * wide), 191]);
     const hang = ease((d[1] + 0.35) / 1.1);
-    const pit = along(up([root0(sgn) + sgn * 11 * (1 - 0.7 * side), 231]), [root[0] - n[0] * w[0] + d[0] * 20, root[1] - n[1] * w[0] + d[1] * 20], hang);
+    const pit = along(up([root0(sgn) + sgn * mix(8, 11, hang) * (1 - 0.7 * side), mix(236, 231, hang)]), [root[0] - n[0] * w[0] + d[0] * 20, root[1] - n[1] * w[0] + d[1] * 20], hang);
     // round the shoulder from its top to where the outer edge starts
     const a0 = Math.atan2(top[1] - root[1], (top[0] - root[0]) * sgn), a1 = Math.atan2(n[1], n[0] * sgn);
     let sweep = a1 - a0;
@@ -197,6 +221,11 @@ export default function Fig({
     const chest = up([root0(sgn) - sgn * 13 * wide, 214]);
     const shape = `${soft(outline)} Q ${xy(chest)} ${xy(top)} Z`;
     const bone = poly(Array.from({ length: 12 }, (_, i) => armLine(root, j, b, mix(0.1, sleeve - 0.3, i / 11))));
+    const folded = (more) => `M ${xy(root)} L ${xy(j)} L ${xy(along(j, b, sleeve - 1 + more))}`;
+    const bands = o.elbow && [[root, j, 12, 4], [j, b, 18, 24]].flatMap(([m, q, from, stop]) => {
+      const l = Math.hypot(q[0] - m[0], q[1] - m[1]), ux = (q[0] - m[0]) / l, uy = (q[1] - m[1]) / l, h = w[1];
+      return Array.from({ length: Math.max(0, Math.ceil((l - from - stop) / 14)) }, (_, i) => { const t = from + i * 14, x = m[0] + ux * t, y = m[1] + uy * t; return `M ${xy([x - uy * h, y + ux * h])} L ${xy([x + uy * h, y - ux * h])}`; });
+    }).join(' ');
     const across = (v, bow) => {
       const [m, q] = edges(root, j, b, v, v + 0.001, w);
       const e = armLine(root, j, b, Math.min(2, v + bow));
@@ -210,16 +239,27 @@ export default function Fig({
         <path d={fore} stroke={INK} strokeWidth={line * 2} />
         <path d={fore} fill={p.skinColor} />
         {o.held && <g transform={unplace}>{o.held}</g>}
-        {o.hand !== 'none' && <Hand at={b} r={o.r ?? aim} side={(o.mirror ? -1 : 1) * (left ? 1 : -1)} kind={o.hand} skin={p.skinColor} line={line} k={handK} />}
+        {o.hand !== 'none' && <Hand at={b} r={o.r ?? (waist && !o.to ? sgn * -5 : aim)} side={(o.mirror ? -1 : 1) * (left ? 1 : -1)} kind={o.hand} skin={p.skinColor} line={line} k={handK * (o.big || 1)} />}
         {o.hand !== 'none' && <path d={fore} fill={p.skinColor} />}
+        {o.elbow ? (
+          // folded tight: one thick line round the elbow, set into the shoulder
+          <>
+            <path d={folded(line / Math.hypot(b[0] - j[0], b[1] - j[1]))} stroke={INK} strokeWidth={w[1] * 2 + line * 2} strokeLinecap="butt" />
+            <circle cx={f1(root[0])} cy={f1(root[1])} r={f1(w[1] + line)} fill={INK} />
+            <path d={folded(0)} stroke={p.topColor} strokeWidth={w[1] * 2} strokeLinecap="butt" />
+            <circle cx={f1(root[0])} cy={f1(root[1])} r={f1(w[1])} fill={p.topColor} />
+            <path d={`M ${xy(up([root0(sgn) - sgn * 6, 196]))} L ${xy(up([root0(sgn) - sgn * 13, 201]))} L ${xy(up([root0(sgn) - sgn * 15, 212]))} L ${xy(up([root0(sgn) + sgn * 2, 234]))}`} stroke={p.topColor} strokeWidth={line * 2.6} strokeLinecap="round" />
+          </>
+        ) : (<>
         <path d={soft(outline)} stroke={INK} strokeWidth={line * 2} strokeLinecap="butt" />
         {[[top, 1], [pit, -1]].map(([q, k2]) => <circle key={k2} cx={f1(q[0] + (n[0] * k2 * line) / 2)} cy={f1(q[1] + (n[1] * k2 * line) / 2)} r={f1(line / 2)} fill={INK} />)}
         <path d={shape} fill={p.topColor} />
         <path d={bone} stroke={p.topColor} strokeWidth={w[1] * 1.7} strokeLinecap="butt" />
-        {(p.top === 'stripes' || p.top === 'bars') && <path d={rows.map((v) => across(v, 0.06)).join(' ')} stroke={p.patternColor} strokeWidth="5" strokeLinecap="butt" />}
+        </>)}
+        {(p.top === 'stripes' || p.top === 'bars') && <path d={o.elbow ? bands : rows.map((v) => across(v, 0.06)).join(' ')} stroke={p.patternColor} strokeWidth="5" strokeLinecap="butt" />}
         {p.top === 'checks' && <><path d={rows.map((v) => across(v, 0)).join(' ')} stroke={p.patternColor} strokeWidth="2.4" strokeLinecap="butt" /><path d={bone} stroke={p.patternColor} strokeWidth="2.4" /></>}
         {p.top === 'dots' && rows.map((v, i) => { const q = armLine(root, j, b, v), m = edges(root, j, b, v, v + 0.001, w)[i % 2][0]; const e = along(q, m, 0.45); return <circle key={i} cx={f1(e[0])} cy={f1(e[1])} r="3" fill={p.patternColor} />; })}
-        {printed && <path d={`M ${xy(pit)} Q ${xy(chest)} ${xy(top)}`} stroke={INK} strokeWidth={line * 0.6} />}
+        {printed && !o.elbow && <path d={`M ${xy(pit)} Q ${xy(chest)} ${xy(top)}`} stroke={INK} strokeWidth={line * 0.6} />}
       </g>
     );
   };
@@ -296,14 +336,14 @@ export default function Fig({
   const arms = [arm('L'), arm('R')];
   const legOrder = near === 'L' ? ['R', 'L'] : ['L', 'R'];
   // back from the figure's grid to the scene's, for the things it holds
-  const place = bust ? 250 : GROUND;
+  const place = waist ? EDGE : bust ? 250 : GROUND;
   const unplace = `translate(0 ${place}) rotate(${f1(-rotate)}) scale(${flip ? -1 / k : 1 / k} ${1 / k}) translate(${-at[0]} ${-at[1]})`;
 
   return (
     <g transform={`translate(${f1(at[0])} ${f1(at[1])}) scale(${flip ? -k : k} ${k}) rotate(${f1(rotate)}) translate(0 ${-place})`}>
       <defs><clipPath id={id}><path d={cloth} /></clipPath></defs>
       {under && <g transform={unplace}>{under}</g>}
-      {(bust ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && a.back).map(drawArm)}
+      {(bust && !waist ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && a.back).map(drawArm)}
       <g transform={body}>
         <g transform={headTurn}>
           {h.wisps && <path d={hang(h.wisps)} {...penH} strokeWidth={lnH * 0.75} />}
@@ -312,6 +352,7 @@ export default function Fig({
           {h.loops && <path d={hang(h.loops)} {...curl} />}
         </g>
       </g>
+      {waist && !p.baby && <path transform={body} d={p.bottoms === 'skirt' ? 'M -44,292 L -52,352 H 50 L 42,292 Z' : 'M -43,292 L -45,352 H 43 L 41,292 Z M -1,322 V 352'} fill={p.bottomColor} {...ink} />}
       {!bust && !noLegs && legOrder.map(leg)}
       {!bust && p.bottoms === 'skirt' && (
         <g transform={`translate(${f1(dx)} ${f1(drop)})`}>
@@ -340,7 +381,7 @@ export default function Fig({
           {p.tie && <path d="M -6,203 H 6 L 4,212 L 9,258 L 0,270 L -9,258 L -4,212 Z" fill={p.tie} {...ink} strokeWidth={line * 0.8} />}
         </g>}
         <g transform={headTurn}>
-          {h.lock && (!h.lockOn || (bust && !armL && !armR)) && <path d={hang(h.lock)} fill={p.hairColor} {...inkH} />}
+          {h.lock && (!h.lockOn || (bust === 'chest')) && <path d={hang(h.lock)} fill={p.hairColor} {...inkH} />}
           <g transform={`translate(${f1(-yaw * 0.3)} ${f1(-pitch * 0.3)})`}>
             {turn > -0.6 && <><path d="M -41,92 C -50,86 -57,94 -55,103 C -53,112 -46,117 -40,113 Z" fill={p.skinColor} {...inkH} /><path d="M -50,98 C -46,98 -46,102 -48,106" {...penH} strokeWidth={lnH * 0.75} /></>}
             {turn < 0.6 && <><path d="M 44,92 C 53,86 60,94 58,103 C 56,112 49,117 43,113 Z" fill={p.skinColor} {...inkH} /><path d="M 53,98 C 49,98 49,102 51,106" {...penH} strokeWidth={lnH * 0.75} /></>}
@@ -383,7 +424,7 @@ export default function Fig({
         </g>
       </g>
       {mid && <g transform={unplace}>{mid}</g>}
-      {(bust ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && !a.back).map(drawArm)}
+      {(bust && !waist ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && !a.back).map(drawArm)}
     </g>
   );
 }

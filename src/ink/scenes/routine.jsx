@@ -1,4 +1,4 @@
-import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
+import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave, OnFace, Behind } from '../figure.jsx';
 import { CAST } from '../cast.js';
 import { blinkAt, part, span, spot, walking } from './moves.js';
 import { Mug, Table } from './verbs1.jsx';
@@ -59,7 +59,7 @@ export default {
         <>
           <Fig look={{ ...CAST.zoe, ...PJ }} bust s={s} at={at} mood={{ smile: 9, w: 17, open: 9, brow: 4, blush: 1 }} tilt={2 * wave(u, 2)}
             armR={{ to: h, bend: 1, hand: 'fist', r: 130, held: <Go x={q[0] - 3} y={q[1] - 1} r={17}><Ir x={-25} y={-2} w={33} h={4} r={1.800} f="#4a90e2" /><Ir x={-24} y={-6} w={9} h={4.500} r={0.8} f="#fff" /></Go> }} />
-          {[[36, 65, 2.600], [41, 67.500, 3], [47, 67.500, 2.200]].map(([a, b, r], i) => <Ic key={i} x={a + 0.6 * x * 0.3} y={b} r={r} f="#fff" w={0.8} />)}
+          <OnFace s={s} at={at}>{[[36, 65, 2.600], [41, 67.500, 3], [47, 67.500, 2.200]].map(([a, b, r], i) => <Ic key={i} x={a + 0.6 * x * 0.3} y={b} r={r} f="#fff" w={0.8} />)}</OnFace>
           {[[78, 26, 4, 0], [86, 40, 2.600, 0.4], [14, 36, 3.200, 0.7]].map(([a, b, r, d], i) => { const v = (u + d) % 1; return <Ic key={i} x={a} y={b - 10 * v} r={r} f="#d8eefc" w={0.9} o={Math.sin(v * Math.PI)} />; })}
         </>
       );
@@ -101,8 +101,8 @@ export default {
       return (
         <>
           <Ic x={83} y={18} r={8} f="#ffd23f" />{Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 + u * 0.785; return <path key={i} d={`M ${83 + 11 * Math.cos(a)},${18 + 11 * Math.sin(a)} l ${3 * Math.cos(a)},${3 * Math.sin(a)}`} stroke="#e09a1c" strokeWidth="2" strokeLinecap="round" />; })}
-          <Fig look={{ ...CAST.eva, hair: 'bun' }} bust s={s} at={at} mood={{ smile: 6, w: 12, open: k > 0.6 && u < 0.46 ? 10 : u > 0.5 && u < 0.9 ? 3 * Math.abs(wave(u, 8)) : 0, brow: 3, blush: 0.9 }}
-            armR={{ to: h, bend: 1, hand: 'fist', r: mix(-100, 120, k), held: <Go x={q[0] - 2} y={q[1] - 3} r={-20}><I f="#e0a25c" d="M -7,-9 C -12,-9 -12,-3 -8,-3 V 7 H 8 V -3 C 12,-3 12,-9 7,-9 Z" /><I f="#fbe3b5" w={0.8} d="M -5.500,-6.500 C -8,-6.500 -8,-4.500 -5.500,-4.500 V 4.500 H 5.500 V -4.500 C 8,-4.500 8,-6.500 5.500,-6.500 Z" /></Go> }} />
+          <Behind y={84}><Fig look={{ ...CAST.eva, hair: 'bun' }} bust s={s} at={at} mood={{ smile: 6, w: 12, open: k > 0.6 && u < 0.46 ? 10 : u > 0.5 && u < 0.9 ? 3 * Math.abs(wave(u, 8)) : 0, brow: 3, blush: 0.9 }}
+            armR={{ to: h, bend: 1, hand: 'fist', r: mix(-100, 120, k), held: <Go x={q[0] - 2} y={q[1] - 3} r={-20}><I f="#e0a25c" d="M -7,-9 C -12,-9 -12,-3 -8,-3 V 7 H 8 V -3 C 12,-3 12,-9 7,-9 Z" /><I f="#fbe3b5" w={0.8} d="M -5.500,-6.500 C -8,-6.500 -8,-4.500 -5.500,-4.500 V 4.500 H 5.500 V -4.500 C 8,-4.500 8,-6.500 5.500,-6.500 Z" /></Go> }} /></Behind>
           <Table y={82} legs={false} />
           <Ie x={44} y={80} rx={17} ry={4.200} f="#fff" /><I f="#fff" d="M 32,79.500 C 31,75 40,74 43,76 C 50,73 57,76 55,79.500 C 50,82 37,82 32,79.500 Z" /><Ie x={43} y={77.500} rx={4} ry={2.200} f="#f8b83c" />
           <Mug x={80} y={78} f="#e8584d" /><path d={`M 79,${64 - 2 * wave(u)} q -2,-3 0,-5 q 2,-2.500 0,-5`} fill="none" stroke="#8a94ab" strokeWidth="1.600" strokeLinecap="round" opacity="0.75" />

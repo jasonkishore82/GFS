@@ -56,7 +56,8 @@ move. Plain objects, animals, places and flags mostly keep the flat 2D drawings 
 - `src/ink/people.js` holds one look for each people word, keyed by the word's picture id, and
   `BODY_MAN` for the body page. A look can be a list of people, which are drawn side by side (for
   example friend, cousin, twin, family, godfather with a baby).
-- `src/ink/InkPerson.jsx` draws a word's people as head-and-shoulders portraits at a given size.
+- `src/ink/InkPerson.jsx` draws a word's people from the hips up, with both arms and hands, at a given size.
+  Their poses are in `src/ink/portraits.jsx`: one for each feeling, a few ways of standing for everyone else.
   On cards and lists they are still drawings, so a page of 36 family cards costs nothing. On the
   lesson's new-word screen and on the body page they move.
 - `src/components/Doodle.jsx` checks `isPerson(id)` first: a people word gets `InkPerson`, any other
@@ -76,7 +77,7 @@ A scene is a picture drawn as a pure function of time:
   the assessment pictures and people who ask for reduced motion see. Use `loop: 0` for a picture that doesn't move.
 - `src/ink/figure.jsx` has `Fig`, the whole person. Arms and legs are placed by where the hand or foot goes
   (`armR={{ to: [x, y], bend, hand, held }}`, with `hand` one of rest, open, flat, fist, point, thumb, none; `legL={{ to: [x, y] }}`), and the elbow or knee follows. `at` is the
-  ground point, or the chest when `bust` is set. It also has small helpers: `I` (inked path), `Ic`, `Ie`, `Ir`
+  ground point, or the foot of the picture when `bust` is set. It also has small helpers: `I` (inked path), `Ic`, `Ie`, `Ir`
   (circle, ellipse, rectangle), `Ground`, `Bubble`, `Cloud`, `Bulb`, `Heart`, `Star`, `Mark` (question mark), and
   `keys`, `wave`, `swell` for timing.
 - `src/ink/cast.js` holds the twelve people who come back in the scenes.
@@ -129,3 +130,14 @@ A picture is ready only when every line is true.
 - A picture with a person, or a person's hand, in it is always an ink picture, never a flat one.
 - A uniform or tool for a job (a police cap, a stethoscope) is a small `badge`, drawn in
   `src/illustrations/flat/badges.jsx`.
+
+## Arms and hands
+
+Nobody is armless. A `bust` figure is drawn to the hips, and an arm without a target hangs at its side.
+
+- Give both hands something to do where it helps the word: thumbs up, hands on the cheeks, holding the prop.
+- Thumbs up or down: the shoulder, a clearly bent elbow, then the hand, all inside the picture. See `good` and `bad`.
+- `armL`/`armR` take `{ to, raw: true }` for a point on the figure's own grid (shoulders y 209, chin 164, hips 300).
+- For an arm folded tight, such as a hand on the cheek, also give `elbow`.
+- A drawing on the face (tears, foam) goes in `<OnFace>`. Someone behind a table goes in `<Behind y>`.
+- Leave a figure as `bust="chest"` only for a photo or a close-up of the head.

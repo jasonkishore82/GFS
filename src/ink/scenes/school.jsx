@@ -196,7 +196,7 @@ export default {
     art: (u) => (
       <>
         <Fig look={{ ...CAST.max, young: false, hair: 'curls', neck: 'collar', top: 'plain', topColor: '#ffffff', tie: '#4a90e2' }} bust s={0.33} at={[42, 97]} mood={{ smile: 8, w: 14, open: 4, brow: 5, blush: 1.100 }} tilt={3 * wave(u)} blink={blinkAt(u, 0.7)} />
-        <I w={2.200} c="#e8584d" d="M 32,77 L 41,94 L 52,77" />
+        <I w={2.200} c="#e8584d" d="M 37.500,67 L 42,84 L 47,67" />
         <Go x={74} y={42} r={5 * wave(u)}><I w={2.200} c="#1f5c99" d="M -8,-32 L 0,-14 L 8,-32" /><Ir x={-14} y={-14} w={28} h={36} r={3} f="#fff" /><path d="M -13.400,-11 Q -13.400,-13.400 -11,-13.400 H 11 Q 13.400,-13.400 13.400,-11 V -6 H -13.400 Z" fill="#1f5c99" /><Ir x={-4} y={-11.500} w={8} h={2.500} r={1.200} f="#fff" p={0.700} />
           <svg x="-9" y="-3" width="18" height="15" viewBox="0 0 18 15"><rect width="18" height="15" fill="#d8eefc" /><Fig look={{ ...CAST.max, young: false }} bust s={0.080} at={[9, 16.500]} mood="happy" /></svg><path d="M -8,16.500 h 16" stroke="#8a94ab" strokeWidth="2" strokeLinecap="round" /></Go>
       </>

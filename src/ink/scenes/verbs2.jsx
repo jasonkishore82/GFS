@@ -116,8 +116,8 @@ export default {
     art: (u) => (
       <>
         <Fig look={CAST.zoe} bust s={0.32} at={[48, 97]} mood={{ smile: 8, w: 15, lidL: 0, lidR: 0, arc: 1, brow: 3, blush: 1.2 }} tilt={6 * wave(u)}
-          mid={<Go x={48} y={98} r={3 * wave(u)}><I f="#b97f45" d="M -9,-23 C -14,-29 -7,-33 -5,-28 M 9,-23 C 14,-29 7,-33 5,-28" /><Ic x={-8} y={-25} r={3.4} f="#b97f45" /><Ic x={8} y={-25} r={3.4} f="#b97f45" /><Ic x={0} y={-18} r={10} f="#c98d55" /><Ie x={0} y={-14.5} rx={4.6} ry={3.6} f="#f3dcb4" /><Ic x={-4} y={-20} r={0.8} f={INK} /><Ic x={4} y={-20} r={0.8} f={INK} /><Ie x={0} y={-16.5} rx={1.5} ry={1} f={INK} /><Ie x={0} y={4} rx={11} ry={12} f="#c98d55" /></Go>}
-          armL={{ to: [22, 256], bend: -1, hand: 'flat', r: -100 }} armR={{ to: [-14, 244], bend: 1, hand: 'flat', r: 100 }} />
+          armL={{ to: [14, 304], raw: true, bend: -1, hand: 'flat', r: -92 }} armR={{ to: [-10, 292], raw: true, bend: 1, hand: 'flat', r: 92 }} />
+        <Go x={48} y={100} r={3 * wave(u)}><I f="#b97f45" d="M -9,-23 C -14,-29 -7,-33 -5,-28 M 9,-23 C 14,-29 7,-33 5,-28" /><Ic x={-8} y={-25} r={3.4} f="#b97f45" /><Ic x={8} y={-25} r={3.4} f="#b97f45" /><Ic x={0} y={-18} r={10} f="#c98d55" /><Ie x={0} y={-14.5} rx={4.6} ry={3.6} f="#f3dcb4" /><Ic x={-4} y={-20} r={0.8} f={INK} /><Ic x={4} y={-20} r={0.8} f={INK} /><Ie x={0} y={-16.5} rx={1.5} ry={1} f={INK} /><Ie x={0} y={4} rx={11} ry={12} f="#c98d55" /></Go>
         <Heart x={82} y={34 - 3 * swell(u)} s={0.75} /><Heart x={16} y={26 + 3 * swell(u)} s={0.55} />
       </>
     ),
@@ -260,7 +260,7 @@ export default {
     art: (u) => (
       <>
         <Fig look={{ ...CAST.ana, topColor: '#e8508a', top: 'dots' }} bust s={0.32} at={[42, 97]} mood={{ smile: 5, w: 11, open: 13 + 5 * wave(u, 2), lidL: 0, lidR: 0, arc: 1, brow: 6, blush: 1 }} tilt={7 * wave(u)}
-          armL={{ to: [-20, 196], bend: -1, hand: 'fist', r: -170, held: <Go x={36} y={77} r={12}><Ir x={-1.8} y={-4} w={3.6} h={16} r={1.2} f="#3b4290" /><Ic x={0} y={-7} r={4.6} f="#8a94ab" /><I w={0.8} d="M -3,-10 L 3,-4 M 3,-10 L -3,-4" /></Go> }}
+          armL={{ to: [-20, 196], bend: -1, hand: 'fist', r: -170, held: <Go x={37.5} y={68.5} r={12}><Ir x={-1.8} y={-4} w={3.6} h={16} r={1.2} f="#3b4290" /><Ic x={0} y={-7} r={4.6} f="#8a94ab" /><I w={0.8} d="M -3,-10 L 3,-4 M 3,-10 L -3,-4" /></Go> }}
           armR={{ to: [84, 190 + 8 * wave(u)], bend: 1, hand: 'open', r: -140 }} />
         {[[72, 44, '#7d62c9', 0], [84, 34, '#1f9a90', 0.36], [76, 26, '#f39a3c', 0.7]].map(([x, y, f, d], i) => { const v = (u + d) % 1; return <Note key={i} x={x + 3 * Math.sin(v * 6)} y={y - 16 * v + 6} s={1.15} f={f} o={Math.sin(v * Math.PI)} />; })}
       </>

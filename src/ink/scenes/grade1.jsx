@@ -122,11 +122,11 @@ export default {
   'nice-to-meet-you': {
     loop: 1.800, still: 0.200,
     art: (u) => {
-      const y = 262 - 10 * Math.max(0, wave(u, 2));
+      const y = 272 - 12 * Math.max(0, wave(u, 2));
       return (
         <>
-          <Fig look={CAST.raj} bust s={0.25} at={[21, 92]} turn={0.55} mood={{ smile: 8, w: 14, open: 4, brow: 4, blush: 0.9 }} blink={blinkAt(u, 0.7)} armL={{ to: [112, y], len: 1.250, bend: -1, hand: 'flat', r: -90, back: false }} />
-          <Fig look={CAST.eva} bust s={0.25} at={[75, 92]} turn={-0.55} mood={{ smile: 8, w: 14, open: 4, brow: 4, blush: 0.9 }} blink={blinkAt(u, 0.4)} armR={{ to: [-106, y], len: 1.250, bend: 1, hand: 'fist', r: 90, back: false }} />
+          <Fig look={CAST.raj} bust s={0.25} at={[26, 92]} turn={0.55} mood={{ smile: 8, w: 14, open: 4, brow: 4, blush: 0.9 }} blink={blinkAt(u, 0.7)} armL={{ to: [100, y], raw: true, len: 1.35, bend: -1, hand: 'flat', r: -90, back: false }} />
+          <Fig look={CAST.eva} bust s={0.25} at={[70, 92]} turn={-0.55} mood={{ smile: 8, w: 14, open: 4, brow: 4, blush: 0.9 }} blink={blinkAt(u, 0.4)} armR={{ to: [-100, y], raw: true, len: 1.35, bend: 1, hand: 'fist', r: 90, back: false }} />
           <Speed c="#e09a1c" d={`M 48,${76 - 2 * swell(u * 2)} v -5 M 40,${78 - 2 * swell(u * 2)} l -3,-4 M 56,${78 - 2 * swell(u * 2)} l 3,-4`} />
           <Ground x={48} y={94} rx={42} />
         </>

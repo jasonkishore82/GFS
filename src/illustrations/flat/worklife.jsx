@@ -226,8 +226,6 @@ export default {
         <R key={x} f={K.sky} x={x} y={y} w="20" h="4" />
       ))}
       <R f={K.navy} x="80" y="30" w="8" h="58" o={0.25} />
-      <B c={K.coral} w={4} d="M12 62 L54 24" />
-      <P f={K.coral} d="M58 20 L46 22 L56 32 Z" />
       <g className="a-bounce">
         <P f={K.mustard} d={star(78, 16, 10)} />
       </g>

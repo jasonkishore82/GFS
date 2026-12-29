@@ -1,15 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cardsHref, homeHref, topicExamHref, topicTestHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
+import Tabs from '../components/Tabs.jsx';
 import Doodle from '../components/Doodle.jsx';
-import { ArrowLeft, SpeakerIcon } from '../components/Icons.jsx';
+import { SpeakerIcon } from '../components/Icons.jsx';
 
 // Antonyms: words learned in opposite pairs (src/data/sections/antonyms.json). Three parts:
 //   1. Pairs: every pair side by side, with pictures; tap a word to hear it;
 //   2. Match: five pairs at a time, tap a word and then its opposite;
 //   3. Quiz: see a word and pick its opposite from four.
+
+const TABS = [
+  ['pairs', 'Pairs'],
+  ['match', 'Match'],
+  ['quiz', 'Quiz'],
+];
 
 const PAGE = 10;
 const ROUND = 5;
@@ -104,7 +111,8 @@ function PairList({ section, lang, onMatch, onQuiz }) {
               aria-label={`Play ${p.a.en} and ${p.b.en}`}
               title="Play both"
             >
-              <span aria-hidden="true">⇄</span>
+              <SpeakerIcon active />
+              <span aria-hidden="true">Both</span>
             </button>
             <Side word={p.b} lang={lang} playing={playing} onPlay={play} index={i * 2 + 1} />
           </li>
@@ -354,14 +362,6 @@ export default function Antonyms({ section }) {
   useEffect(() => {
     document.title = 'Antonyms · GFS';
   }, []);
-  const tabs = useMemo(
-    () => [
-      ['pairs', 'Pairs'],
-      ['match', 'Match'],
-      ['quiz', 'Quiz'],
-    ],
-    [],
-  );
   const show = (m) => {
     setMode(m);
     window.scrollTo({ top: 0 });
@@ -370,32 +370,19 @@ export default function Antonyms({ section }) {
   return (
     <main className="wrap page">
       <a className="back" href={cardsHref}>
-        <ArrowLeft /> Words
+        Back to Words
       </a>
       <header className="page-head page-head--bar">
         <div>
           <h1>{section.title}</h1>
           <p className="muted">
-            {section.pairs.length} opposite pairs in {target.english}. Tap a word to hear it, or ⇄ to hear both.
+            {section.pairs.length} opposite pairs in {target.english}. Tap a word to hear it, or Both to hear the pair.
           </p>
         </div>
         <LanguagePill />
       </header>
 
-      <div className="gtabs" role="tablist" aria-label="Antonyms activities">
-        {tabs.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            className={`gtab${mode === id ? ' is-on' : ''}`}
-            onClick={() => show(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <Tabs label="Antonyms activities" value={mode} onChange={show} tabs={TABS} />
 
       {mode === 'pairs' && (
         <>

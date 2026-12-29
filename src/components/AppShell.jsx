@@ -15,19 +15,23 @@ export function Header({ route, nav = true }) {
   return (
     <header className="topbar">
       <div className="wrap topbar__inner">
-        <a className="brand" href={welcomeHref}>
-          <Owl size={36} label="" />
-          <span>GFS</span>
+        <a className="brand" href={welcomeHref} aria-label="GFS, welcome page">
+          <span className="brand__owl">
+            <Owl size={38} label="" perch={false} />
+          </span>
+          GFS
         </a>
         {nav && (
-        <nav className="topnav" aria-label="Main">
-          {NAV.map(({ id, label, href, Icon, match }) => (
-            <a key={id} href={href} className={match.includes(route.name) ? 'is-active' : undefined}>
-              <Icon />
-              {label}
-            </a>
-          ))}
-        </nav>
+          <nav className="topnav" aria-label="Main">
+            {NAV.map(({ id, label, href, match }) => {
+              const active = match.includes(route.name);
+              return (
+                <a key={id} href={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+                  {label}
+                </a>
+              );
+            })}
+          </nav>
         )}
         <ThemeToggle />
       </div>
@@ -38,12 +42,15 @@ export function Header({ route, nav = true }) {
 export function TabBar({ route }) {
   return (
     <nav className="tabbar" aria-label="Main">
-      {NAV.map(({ id, label, href, Icon, match }) => (
-        <a key={id} href={href} className={match.includes(route.name) ? 'is-active' : undefined}>
-          <Icon />
-          <span>{label}</span>
-        </a>
-      ))}
+      {NAV.map(({ id, label, href, Icon, match }) => {
+        const active = match.includes(route.name);
+        return (
+          <a key={id} href={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+            <Icon />
+            <span>{label}</span>
+          </a>
+        );
+      })}
     </nav>
   );
 }

@@ -255,8 +255,9 @@ export default {
       <R f={K.cream} x="10" y="70" w="18" h="20" r="2" />
       <R f={K.cream} x="68" y="76" w="18" h="14" r="2" />
       <g className="a-bob">
-        <R f={K.green} x="62" y="10" w="8" h="28" r="2" />
-        <P f={K.green} d="M56 14 L66 2 L76 14 Z" />
+        <R f={K.sky} x="50" y="18" w="38" h="11" r="5.5" />
+        <C f={K.sky} x={66} y={18} r={8} />
+        <C f={K.sky} x={76} y={20} r={6} />
       </g>
     </>
   ),

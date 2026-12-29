@@ -6,6 +6,7 @@ import { TARGETS, useLanguage } from '../lib/language.jsx';
 import { saveLesson } from '../lib/progress.js';
 import Doodle from '../components/Doodle.jsx';
 import Owl from '../components/Owl.jsx';
+import { plateOfUnit } from '../lib/plates.js';
 import { CloseIcon, SpeakerIcon } from '../components/Icons.jsx';
 
 // A lesson: first each new word is shown with its picture and recording, then every word
@@ -140,26 +141,28 @@ export default function Lesson({ id }) {
     return (
       <main className="lesson lesson--end">
         <div className="lesson__end">
-          <Owl size={150} />
+          <span className="end-owl">
+            <Owl size={170} perch={false} />
+          </span>
           <h1>{lesson.test ? `${lesson.unit.title} finished` : 'Lesson finished'}</h1>
           <p className="muted">
             {lesson.unit.title}, {lesson.title}
           </p>
-          <div className="end-stats">
-            <div className="end-stat end-stat--gold">
-              <span>{lesson.test ? 'Score' : 'Words'}</span>
-              <strong>{lesson.test ? `${right} / ${lesson.items.length}` : lesson.items.length}</strong>
+          <dl className="end-stats">
+            <div>
+              <dt>{lesson.test ? 'Score' : lesson.kind === 'numbers' ? 'Numbers' : 'Words'}</dt>
+              <dd>{lesson.test ? `${right} / ${lesson.items.length}` : lesson.items.length}</dd>
             </div>
-            <div className="end-stat end-stat--green">
-              <span>Right first time</span>
-              <strong>{score}%</strong>
+            <div>
+              <dt>Right first time</dt>
+              <dd>{score}%</dd>
             </div>
-          </div>
+          </dl>
         </div>
         <footer className="lesson__foot">
           <div className="lesson__footin">
             <a className="btn btn--ghost" href={lesson.test ? assessmentHref : homeHref}>
-              {lesson.test ? 'All assessments' : 'Back to path'}
+              {lesson.test ? 'All assessments' : 'Back to Learn'}
             </a>
             {nextLesson && (
               <a className="btn btn--go" href={lessonHref(nextLesson.id)}>
@@ -181,8 +184,15 @@ export default function Lesson({ id }) {
     listen: 'Listen and choose what you hear',
   }[step.type];
 
+  // The picked answer, the right one and a miss each look different once checked.
+  const optionClass = (opt) => {
+    const picked = choice && keyOf(choice) === keyOf(opt);
+    const right = status !== 'idle' && keyOf(opt) === keyOf(step.item);
+    return `${picked ? ' is-picked' : ''}${right ? ' is-right' : ''}${picked && status === 'wrong' ? ' is-miss' : ''}`;
+  };
+
   return (
-    <main className="lesson">
+    <main className="lesson" data-plate={plateOfUnit(lesson.unit)}>
       <header className="lesson__head">
         <a className="lesson__close" href={lesson.test ? assessmentHref : homeHref} aria-label="Leave the lesson">
           <CloseIcon />
@@ -201,16 +211,16 @@ export default function Lesson({ id }) {
       </header>
 
       <section className="lesson__body" key={index}>
-        <h1 className="lesson__prompt">{prompt}</h1>
+        <h1 className={`lesson__prompt${step.type === 'teach' ? ' lesson__prompt--quiet' : ''}`}>{prompt}</h1>
 
         {step.type === 'teach' && (
           <div className="teach">
             <div className="teach__pic">
-              <Picture item={step.item} size={170} animate />
+              <Picture item={step.item} size={190} animate />
             </div>
             <button type="button" className="teach__word" onClick={() => say(step.item)} lang={language}>
-              <SpeakerIcon active />
               <span>{step.item[language]}</span>
+              <SpeakerIcon active />
             </button>
             <p className="teach__en">{step.item.en}</p>
             <dl className="teach__others">
@@ -230,9 +240,7 @@ export default function Lesson({ id }) {
               <button
                 key={keyOf(opt)}
                 type="button"
-                className={`option option--pic${choice && keyOf(choice) === keyOf(opt) ? ' is-picked' : ''}${
-                  status !== 'idle' && keyOf(opt) === keyOf(step.item) ? ' is-right' : ''
-                }`}
+                className={`option option--pic${optionClass(opt)}`}
                 onClick={() => status === 'idle' && setChoice(opt)}
                 aria-pressed={choice ? keyOf(choice) === keyOf(opt) : false}
                 aria-label={`Option ${i + 1}`}
@@ -262,9 +270,7 @@ export default function Lesson({ id }) {
                 <button
                   key={keyOf(opt)}
                   type="button"
-                  className={`option${choice && keyOf(choice) === keyOf(opt) ? ' is-picked' : ''}${
-                    status !== 'idle' && keyOf(opt) === keyOf(step.item) ? ' is-right' : ''
-                  }`}
+                  className={`option${optionClass(opt)}`}
                   onClick={() => status === 'idle' && setChoice(opt)}
                   aria-pressed={choice ? keyOf(choice) === keyOf(opt) : false}
                   lang={step.type === 'pick-meaning' ? 'en' : language}

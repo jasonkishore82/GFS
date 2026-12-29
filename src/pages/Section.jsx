@@ -7,7 +7,6 @@ import { cardsHref, grammarTopicHref } from '../lib/router.js';
 import { getGrammarTopic } from '../data/index.js';
 import LanguagePill from '../components/LanguagePill.jsx';
 import WordCard from '../components/WordCard.jsx';
-import { ArrowLeft } from '../components/Icons.jsx';
 import Antonyms from './Antonyms.jsx';
 
 export default function Section({ id }) {
@@ -42,7 +41,7 @@ export default function Section({ id }) {
   return (
     <main className="wrap page">
       <a className="back" href={cardsHref}>
-        <ArrowLeft /> Words
+        Back to Words
       </a>
       <header className="page-head page-head--bar">
         <div>

@@ -4,6 +4,7 @@ import { getDay } from '../data/index.js';
 import { assessmentTestHref, dayHref, examHref, sectionHref, topicExamHref, topicTestHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
 import LanguagePill from '../components/LanguagePill.jsx';
+import Tabs from '../components/Tabs.jsx';
 import Doodle from '../components/Doodle.jsx';
 
 // Assessments come two ways: one per day, and one per Words topic. Each has a quiz (pick the
@@ -79,16 +80,15 @@ export default function Assessment() {
         <LanguagePill />
       </header>
 
-      <div className="viewswitch" role="tablist" aria-label="Assessments by">
-        <button type="button" role="tab" aria-selected={view === 'day'} onClick={() => setView('day')}>
-          <strong>By day</strong>
-          <span>{assessments.length} assessments</span>
-        </button>
-        <button type="button" role="tab" aria-selected={view === 'topic'} onClick={() => setView('topic')}>
-          <strong>By topic</strong>
-          <span>{topicTests.length} topics</span>
-        </button>
-      </div>
+      <Tabs
+        label="Assessments by"
+        value={view}
+        onChange={setView}
+        tabs={[
+          ['day', 'By day', assessments.length],
+          ['topic', 'By topic', topicTests.length],
+        ]}
+      />
 
       <ul className="tests">
         {view === 'day'

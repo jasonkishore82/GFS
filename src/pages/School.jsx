@@ -1,49 +1,75 @@
 import { useEffect } from 'react';
+import Doodle from '../components/Doodle.jsx';
 import Owl from '../components/Owl.jsx';
 import { stages } from '../data/grades.js';
-import { homeHref, welcomeHref } from '../lib/router.js';
+import { homeHref } from '../lib/router.js';
 
-// GFS School: the 12 grades, grouped into Primary, Middle and Senior. Not built yet.
+// GFS School: the 12 grades as a register, grouped into Primary, Middle and Senior.
+// A grade with an `href` in grades.js is open and gets a button; the others wait their turn.
+const PLATES = { primary: 'sage', middle: 'sky', senior: 'lilac' };
+
+// "Greetings, colours, numbers 1 to 20": the topics read as one line.
+const sentence = (topics) => topics.map((t, i) => (i ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join(', ');
+
+function openText(open) {
+  if (!open.length) return 'Grade 1 is being built now, and the others follow.';
+  const names = open.map((g) => g.n);
+  const list = names.length === 1 ? `Grade ${names[0]} is` : `Grades ${names.slice(0, -1).join(', ')} and ${names.at(-1)} are`;
+  return `${list} open. The others are still being built.`;
+}
+
 export default function School() {
   useEffect(() => {
     document.title = 'GFS School · GFS';
   }, []);
+  const open = stages.flatMap((s) => s.grades).filter((g) => g.href);
 
   return (
     <main className="wrap page school">
-      <a className="link back" href={welcomeHref}>
-        ← Welcome
-      </a>
-      <div className="school__head">
-        <Owl size={88} label="" />
-        <div>
+      <header className="school__head">
+        <div className="school__text">
           <h1>GFS School</h1>
           <p className="muted">
-            12 grades that follow the language levels, from first words (A1) to confident speaking (B2). Each
-            grade ends with an assessment to move up. The school is being built now.
+            Twelve grades, from first words (A1) to confident speaking (B2). Each one ends with a test to move up.{' '}
+            {openText(open)}
           </p>
         </div>
-      </div>
+        <div className="school__owl">
+          <Owl size={170} label="" perch={false} />
+        </div>
+      </header>
 
       {stages.map((stage) => (
-        <section key={stage.id} className="school__stage" aria-labelledby={`${stage.id}-title`}>
-          <header className={`unit__banner unit__banner--${stage.colour}`}>
-            <div>
-              <p className="unit__kicker">{stage.level}</p>
-              <h2 id={`${stage.id}-title`}>{stage.title}</h2>
-              <p className="unit__sub">
-                Grades {stage.grades[0].n} to {stage.grades[stage.grades.length - 1].n}
-              </p>
-            </div>
+        <section key={stage.id} className="stage" aria-labelledby={`${stage.id}-title`}>
+          <header className="stage__head">
+            <h2 id={`${stage.id}-title`}>{stage.title}</h2>
+            <p>{stage.level}</p>
+            <p>
+              Grades {stage.grades[0].n} to {stage.grades[stage.grades.length - 1].n}
+            </p>
           </header>
-          <ul className="grades">
+          <ul>
             {stage.grades.map((g) => (
               <li key={g.n} className="grade">
-                <div className="grade__top">
-                  <strong>Grade {g.n}</strong>
-                  <span className="grade__soon">Coming soon</span>
+                <h3 className="grade__n">
+                  <span className="sr-only">Grade </span>
+                  {g.n}
+                </h3>
+                <div className="grade__what">
+                  <p>{sentence(g.topics)}.</p>
+                  {g.href && (
+                    <a className="btn" href={g.href}>
+                      Open Grade {g.n}
+                    </a>
+                  )}
                 </div>
-                <p className="muted">{g.topics.join(' · ')}</p>
+                {g.pictures && (
+                  <div className="plate grade__pics" data-plate={PLATES[stage.id]} aria-hidden="true">
+                    {g.pictures.map((id, i) => (
+                      <Doodle key={id} id={id} index={g.n + i * 2} size={52} />
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -51,7 +77,7 @@ export default function School() {
       ))}
 
       <p className="school__lab">
-        Until then, everything on GFS today is in the{' '}
+        Everything already on GFS is in the{' '}
         <a className="link" href={homeHref}>
           Learning Lab
         </a>

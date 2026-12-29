@@ -1,0 +1,306 @@
+/* The welcome page: Finneas on his branch, in front of the sun (the moon in dark mode),
+   with two signboards hanging from it. */
+
+.welcome {
+  --branch: 18px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  overflow-x: clip;
+  padding-bottom: var(--s7);
+}
+
+.welcome__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.welcome__name {
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 1.4rem;
+}
+
+.welcome__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s3);
+  padding-top: clamp(16px, 5vh, 56px);
+}
+
+.welcome__say {
+  padding-bottom: clamp(20px, 4vw, 44px);
+}
+
+.welcome__hello {
+  display: grid;
+  justify-items: start;
+  font-size: clamp(2.1rem, 10.6vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.welcome__hello button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.welcome__hello button:hover,
+.welcome__hello button.is-playing {
+  text-decoration-color: var(--gold);
+}
+
+.welcome__lead {
+  margin-top: var(--s3);
+  max-width: 34ch;
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: clamp(1rem, 0.94rem + 0.4vw, 1.2rem);
+}
+
+/* Finneas. His feet stand on the branch's top edge, at 105 of the drawing's 120. */
+.welcome__owl {
+  --size: clamp(118px, 40vw, 330px);
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) * 0.883);
+  margin-right: clamp(-14px, 2vw, 40px);
+}
+
+.welcome__owl::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fbe3a0;
+  transform: translateX(-50%);
+}
+
+[data-theme='dark'] .welcome__owl::before {
+  background: #dfe3ee;
+}
+
+.welcome__owl svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+}
+
+.welcome__branch {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--branch);
+}
+
+.welcome__branch > svg:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.welcome__branch path {
+  fill: var(--brown);
+}
+
+.welcome__leaf {
+  position: absolute;
+  width: clamp(26px, 5vw, 44px);
+  height: auto;
+}
+
+.welcome__leaf path {
+  fill: #1f5c99;
+}
+
+[data-theme='dark'] .welcome__leaf path {
+  fill: #4f8fcb;
+}
+
+.welcome__leaf--a {
+  left: clamp(10px, 3vw, 60px);
+  top: 10px;
+  transform: rotate(150deg);
+}
+
+.welcome__leaf--b {
+  right: 2vw;
+  bottom: calc(100% - 3px);
+}
+
+/* The signboards. --drop is the length of cord above each one. */
+.signs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  align-items: start;
+  align-content: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.sign {
+  --drop: 44px;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 150px;
+  margin-top: var(--drop);
+  padding: 28px 28px 24px;
+  border-radius: var(--radius);
+  background: var(--board);
+  color: var(--board-text);
+  text-align: center;
+  text-decoration: none;
+  transform-origin: 50% calc(-1 * var(--drop));
+  transition: transform 0.35s ease;
+  animation: sign-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.sign + .sign {
+  --drop: 84px;
+  animation-delay: 0.12s;
+}
+
+.sign--school {
+  --board: #262b63;
+  --board-text: #ffffff;
+  --board-line: #f8c249;
+}
+
+[data-theme='dark'] .sign--school {
+  --board: #353c8a;
+}
+
+.sign--lab {
+  --board: #f8c249;
+  --board-text: #1a1f4b;
+  --board-line: #1a1f4b;
+}
+
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 11px);
+  width: 2px;
+  height: calc(var(--drop) + 11px + 14px);
+  background: var(--brown);
+}
+
+.sign::before {
+  left: 14%;
+}
+
+.sign::after {
+  right: 14%;
+}
+
+/* The painted line inside the edge. */
+.sign__line {
+  position: absolute;
+  inset: 7px;
+  border: 1.5px solid var(--board-line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.sign strong {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.sign > span:last-child {
+  max-width: 32ch;
+  text-wrap: balance;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.sign:hover {
+  transform: rotate(-0.9deg);
+}
+
+.sign + .sign:hover {
+  transform: rotate(0.9deg);
+}
+
+.sign:active {
+  transform: translateY(2px);
+}
+
+.sign:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+@keyframes sign-drop {
+  from {
+    transform: translateY(-34px);
+  }
+}
+
+@media (max-width: 640px) {
+  .signs {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sign {
+    --drop: 24px;
+    min-height: 116px;
+    padding: 22px 24px 18px;
+  }
+
+  .sign + .sign {
+    --drop: 22px;
+    animation-delay: 0s;
+  }
+
+  .sign + .sign::before,
+  .sign + .sign::after {
+    height: calc(var(--drop) + 22px);
+  }
+
+  /* The lower board hangs from the upper one, so both move together. */
+  .sign:hover,
+  .sign + .sign:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 760px) {
+  .welcome__top {
+    padding-top: 0;
+  }
+
+  .welcome__hello {
+    font-size: clamp(2.6rem, 9vh, 5.75rem);
+  }
+
+  .welcome__owl {
+    --size: 240px;
+  }
+}

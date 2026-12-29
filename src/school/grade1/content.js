@@ -1203,10 +1203,11 @@ const dotsOut = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // and so does ñ.
 const NAMES = /\b(Anna|Maya|Leo|Karl|Sara|Tom)\b/;
 const BY_EAR = { anna: /^ana$/, maya: /^(maia|maïa|maja|mayah)$/, leo: /^(léo|leó)$/, karl: /^carl$/, sara: /^sarah$/, tom: /^thom$/ };
-const sameButNames = (given, want) => {
-  const g = given.split(' ');
-  const w = want.split(' ');
-  return g.length === w.length && w.some((x) => BY_EAR[x]) && w.every((x, i) => x === g[i] || BY_EAR[x]?.test(g[i]));
+// The typed line with each name written as in the answer, or null if no name was spelled by ear.
+const nameMended = (typed, answer) => {
+  const names = Object.keys(BY_EAR).filter((n) => new RegExp(`\\b${n}\\b`, 'i').test(answer));
+  const out = typed.replace(/\p{L}+/gu, (word) => names.find((n) => BY_EAR[n].test(word.toLowerCase())) || word);
+  return out === typed ? null : out;
 };
 export function judge(typed, answers, lang) {
   const given = bareText(typed);
@@ -1224,8 +1225,11 @@ export function judge(typed, answers, lang) {
     if (lang === 'fr' && /['’]/.test(a) && accentsOut(given.replace(ELIDED, '$1')) === accentsOut(want)) return { ok: true, note: `With an apostrophe: ${a}` };
   }
   // A name can't be spelled by ear: Maia for Maya, Ana for Anna.
-  const named = answers.find((a) => sameButNames(given, bareText(a)));
-  if (named) return { ok: true, note: `The name here is written ${named.match(NAMES)[0]}.` };
+  for (const a of answers) {
+    const mended = nameMended(typed, a);
+    const again = mended && judge(mended, [a], lang);
+    if (again?.ok) return { ok: true, note: `${/^(Mind|With an)/.test(again.note || '') ? `${again.note} ` : ''}The name here is written ${a.match(NAMES)[0]}.` };
+  }
   const near = answers.map(bareText).find((want) => dotsOut(given) === dotsOut(want));
   if (near) {
     const lost = [...near].filter((ch) => /[äöüñ]/.test(ch) && !given.includes(ch));

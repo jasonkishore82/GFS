@@ -481,6 +481,11 @@ test('a name spelled as it sounds is right, the rest of the line still counts', 
     assert.ok(r.ok && /Maya/.test(r.note), lang);
     assert.ok(!c.judge(line[lang].replace('Maya', 'Tom'), [line[lang]], lang).ok);
   }
+  // Together with a small slip that is forgiven on its own.
+  for (const typed of ["Ma mere s'appelle Maia", 'Ma mere s appelle Maïa', 'ma mère s appelle maia.']) assert.ok(c.judge(typed, [line.fr], 'fr').ok, typed);
+  assert.match(c.judge("Ma mere s'appelle Maia", [line.fr], 'fr').note, /accent.*Maya/);
+  assert.equal(c.judge('meine Mutter heisst Maia', [line.de], 'de').ok, c.judge('meine Mutter heisst Maya', [line.de], 'de').ok);
+  assert.ok(!c.judge("Ma mere s'appelle Tom", [line.fr], 'fr').ok);
   assert.ok(!c.judge('Mi madre es Maia', [line.es], 'es').ok);
   assert.ok(!c.judge('Mi padre se llama Maia', [line.es], 'es').ok);
 });

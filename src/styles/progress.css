@@ -30,6 +30,7 @@
 
 .dayitem__text {
   display: grid;
+  overflow-wrap: anywhere;
   gap: 2px;
   min-width: 0;
 }
@@ -100,6 +101,7 @@
 }
 
 .stats dt {
+  overflow-wrap: anywhere;
   color: var(--muted);
   font-size: 0.97rem;
 }

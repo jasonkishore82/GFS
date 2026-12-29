@@ -343,7 +343,7 @@ Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Image
 
 ## GFS School, Grade 1
 
-`#/school` asks for a language; each language is a school of its own at `#/school/de`, `#/school/fr` and `#/school/es` (old addresses without a language are sent on). Grade 1 is at `#/school/de/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test.
+`#/school` asks for a language; each language is a school of its own at `#/school/de`, `#/school/fr` and `#/school/es` (old addresses without a language are sent on). Grade 1 is at `#/school/de/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test. Every unit has a listening text and speaking practice; About me has a form and the learner's own introduction, Family a message to write, and the Grade 1 page a daily review.
 
 - `src/school/grade1/content.js`: the units, every question generator and how typed answers are judged.
 - `src/data/school/grade-1.json`: sentences, dialogues, letters and writing tasks that only Grade 1 uses.

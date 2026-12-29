@@ -317,3 +317,65 @@ test('monsters: new orders, four different parts each', () => {
   assert.ok(new Set(all).size > 40);
   for (const s of SEEDS) for (const m of c.monsterOrders(s)) assert.equal(new Set(m.lines.map((l) => l.part)).size, 4);
 });
+
+test('listening: every text is there, and each question has one right answer', () => {
+  each((lang, seed) => {
+    for (const u of c.units) {
+      const text = c.heardText(u.id);
+      assert.ok(text.length >= 5 && text.every((l) => l[lang] && l.en), `${u.id} ${lang}`);
+      const rounds = c.listenRounds(u.id)(lang, seed);
+      assert.equal(rounds.length, 4);
+      for (const r of rounds) {
+        assert.equal(r.options.filter((o) => o === r.answer).length, 1);
+        assert.equal(new Set(r.options).size, 3);
+        assert.ok(text[r.line]);
+      }
+      assert.equal(c.speakRounds(u.id)(lang, seed).length, 6, `${u.id} speaking`);
+    }
+    assert.equal(c.testQuestions(lang, seed).filter((q) => q.sayAll && q.long).length, 4);
+    assert.ok(c.testQuestions(lang, seed).filter((q) => c.skillOf(q) === 'listening').length >= 4);
+  });
+});
+
+test('own introduction: every country and language works, digits are fine', () => {
+  for (const lang of LANGS) {
+    for (const country of c.COUNTRIES) {
+      for (const t of c.TONGUES) {
+        const form = { name: 'Ravi', age: '34', city: 'Pune', country: country.en, tongues: [...new Set(['English', t.en])] };
+        assert.ok(c.goodForm(form));
+        for (const { q } of c.mineRounds(form)(lang)) {
+          assert.ok(!/undefined/.test(q.answers.join()), q.answers.join());
+          q.answers.forEach((a) => assert.ok(c.isRight(q, a, lang), a));
+        }
+      }
+    }
+  }
+  const es = c.mineRounds({ name: 'Ana', age: '12', city: 'Lima', country: 'India', tongues: ['Spanish', 'English'] })('es');
+  assert.equal(es[4].q.answer, 'Hablo español e inglés.');
+  assert.ok(c.isRight(es[1].q, 'tengo 12 años', 'es') && c.isRight(es[1].q, 'Tengo doce años', 'es'));
+  assert.ok(!c.goodForm({ name: 'A', age: '2', city: 'B', country: 'India', tongues: ['English'] }));
+});
+
+test('the message to Leo: its own example has all four parts, an empty one has none', () => {
+  for (const lang of LANGS) {
+    const { parts } = c.LETTER[lang];
+    const whole = parts.map((p) => p[2]).join(' ');
+    parts.forEach(([label, find]) => {
+      assert.ok(find.test(whole), `${lang} ${label}`);
+      assert.ok(!find.test(''), label);
+    });
+  }
+});
+
+test('daily review: ten different questions, weak words first', () => {
+  each((lang, seed) => {
+    const ids = ['greetings', 'colours', 'family'];
+    const some = c.checkRounds('family')(lang, seed + 977).map((r) => r.q).filter((q) => !q.long)[0].right.text;
+    const rounds = c.reviewRounds(ids, [some])(lang, seed);
+    assert.equal(rounds.length, 10);
+    assert.ok(rounds.some((r) => r.q.right.text === some), `${lang} ${some}`);
+    assert.equal(new Set(rounds.map((r) => r.q.right.text)).size, 10);
+    rounds.forEach((r) => goodQuestion(r.q, lang));
+    assert.equal(c.reviewRounds(['greetings'], [])(lang, seed).length, 10);
+  });
+});

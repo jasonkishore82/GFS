@@ -78,7 +78,7 @@ const said = (q, value, lang) => {
   // Name what stood on the button first.
   return q.as === 'english' && word ? `${o.word.en ?? o.word.value}, ${word}` : word || o.word.en;
 };
-function Asked({ round, result, answer, lang, foot }) {
+export function Asked({ round, result, answer, lang, foot }) {
   const { q } = round;
   const [value, setValue] = useState(undefined);
   const check = () => {

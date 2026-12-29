@@ -81,6 +81,22 @@ export function hasRun(lang, act) {
   return run.marks || run.seen ? Object.keys(run.marks || {}).length + Object.keys(run.seen || {}).length > 0 : true;
 }
 
+// Answers that went wrong lately, for the daily review: { "der Hals": 2 }. Right again takes one off.
+const weakKey = (lang) => `gfs-school-g1-weak-${lang}`;
+export const readWeak = (lang) => Object.keys(load(weakKey(lang)) || {});
+export function noteAnswer(lang, text, ok) {
+  if (!text) return;
+  const w = load(weakKey(lang)) || {};
+  const n = (w[text] || 0) + (ok ? -1 : 2);
+  if (n > 0) w[text] = Math.min(n, 4);
+  else delete w[text];
+  // The newest sixty are enough.
+  save(weakKey(lang), Object.fromEntries(Object.entries(w).slice(-60)));
+}
+
+// Throws away what was left halfway.
+export const forget = (lang, act) => save(runKey(lang, act), null);
+
 // The part opened last, so that Continue leads back to it.
 export const saveLast = (lang, act) => save(`gfs-school-g1-last-${lang}`, act);
 export const readLast = (lang) => load(`gfs-school-g1-last-${lang}`);

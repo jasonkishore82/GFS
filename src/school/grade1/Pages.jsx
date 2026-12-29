@@ -9,6 +9,7 @@ import { NamedPic, Pic, Pot, Say } from './ui.jsx';
 import Learn, { Letters } from './Learn.jsx';
 import { Explain, Read, UnitCheck, Write } from './Study.jsx';
 import * as Games from './Games.jsx';
+import { Letter, Listen, Mine, Review, Speak, begunUnits, reviewedToday } from './Practice.jsx';
 import Test from './Test.jsx';
 import { standing } from './standing.js';
 import { hasRun, isDone, saveLast, useGrade } from './store.js';
@@ -22,6 +23,10 @@ const TYPES = {
   write: Write,
   read: Read,
   check: UnitCheck,
+  listen: Listen,
+  speak: Speak,
+  mine: Mine,
+  letter: Letter,
   pack: Games.Pack,
   situations: Games.Situations,
   chat: Games.Chat,
@@ -51,7 +56,7 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
   const { english } = TARGETS.find((t) => t.code === language);
   const unit = getUnit(unitId);
   const act = unit?.acts.find((a) => a.id === actId);
-  const page = unitId === 'test' ? 'Grade 1 test' : act ? pickText(act.title, language) : unit ? unit.title : 'Grade 1';
+  const page = unitId === 'test' ? 'Grade 1 test' : unitId === 'review' ? 'Daily review' : act ? pickText(act.title, language) : unit ? unit.title : 'Grade 1';
   useEffect(() => {
     document.title = `${page} · ${english} · GFS School`;
     saveSchoolLanguage(language);
@@ -60,6 +65,7 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
   }, [page, english, language, unit, act]);
 
   if (unitId === 'test') return <Test key={language} lang={language} />;
+  if (unitId === 'review') return <Review key={language} lang={language} />;
   if (act) {
     const Act = TYPES[act.type];
     return <Act key={`${language}-${unit.id}-${act.id}`} unit={unit} act={act} lang={language} />;
@@ -82,6 +88,12 @@ function Home({ lang }) {
   const grade = useGrade(lang);
   const target = TARGETS.find((t) => t.code === lang);
   const { all, done, next, half } = standing(lang, grade);
+  const failed = (u) => {
+    const k = `${u.id}/check`;
+    return Boolean(grade.done[k]) && !isDone(grade, k);
+  };
+  const begun = begunUnits(lang);
+  const fresh = !reviewedToday(lang);
   const testHalf = hasRun(lang, 'test');
   const test = grade.test;
   return (
@@ -113,6 +125,18 @@ function Home({ lang }) {
         </a>
       )}
 
+      {begun.length > 0 && (
+        <section className="g1-testrow g1-daily" aria-labelledby="g1-daily">
+          <div>
+            <h2 id="g1-daily">Daily review</h2>
+            <p>{fresh ? 'Ten questions from the units you have begun, with the words that went wrong first.' : 'Done for today. Ten new questions come tomorrow.'}</p>
+          </div>
+          <a className="btn btn--ghost g1-btn" href={grade1Href(lang, 'review')}>
+            {fresh ? 'Start the review' : 'See it again'}
+          </a>
+        </section>
+      )}
+
       <div className="g1-unitlist">
         <ul className="g1-units">
           {units.map((u, i) => {
@@ -125,8 +149,14 @@ function Home({ lang }) {
                   </span>
                   <strong>
                     {i + 1}. {u.title}
+                    {n === u.acts.length && <Tick />}
                   </strong>
-                  <span className="g1-unit__count">{n === 0 ? pickText(u.count, lang) : n === u.acts.length ? 'All done' : `${n} of ${u.acts.length} done`}</span>
+                  <span className="g1-unit__bar" aria-hidden="true">
+                    <i style={{ width: `${(n / u.acts.length) * 100}%` }} />
+                  </span>
+                  <span className={`g1-unit__count${n === u.acts.length ? ' is-done' : failed(u) ? ' is-red' : ''}`}>
+                    {n === u.acts.length ? 'All done' : failed(u) ? 'Try the check again' : n === 0 ? pickText(u.count, lang) : `${n} of ${u.acts.length} done`}
+                  </span>
                 </a>
               </li>
             );
@@ -151,6 +181,12 @@ function Home({ lang }) {
     </main>
   );
 }
+
+const Tick = () => (
+  <svg className="g1-unit__tick" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2.5 6.5 5 9 9.5 3.5" />
+  </svg>
+);
 
 // Each unit has its own picture.
 function Cover({ unit, lang }) {
@@ -259,7 +295,7 @@ function Unit({ unit, lang }) {
                         <strong>{pickText(a.title, lang)}</strong>
                         <span>{pickText(a.about, lang)}</span>
                       </span>
-                      <span className={`g1-acts__state${isDone(grade, key) ? ' is-done' : ''}`}>
+                      <span className={`g1-acts__state${isDone(grade, key) ? ' is-done' : d ? ' is-red' : ''}`}>
                         {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}${isDone(grade, key) ? '' : ', try again'}`) : a === first ? 'Start' : ''}
                       </span>
                     </a>

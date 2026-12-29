@@ -2315,6 +2315,355 @@
           }
         }
       ]
+    },
+    {
+      "id": "listen-greetings",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning, Mrs Sala!",
+          "de": "Guten Morgen, Frau Sala!",
+          "fr": "Bonjour, madame Sala !",
+          "es": "¡Buenos días, señora Sala!"
+        },
+        {
+          "id": "2",
+          "en": "Good morning, Tom! How are you?",
+          "de": "Guten Morgen, Tom! Wie geht es dir?",
+          "fr": "Bonjour, Tom ! Comment vas-tu ?",
+          "es": "¡Buenos días, Tom! ¿Cómo estás?"
+        },
+        {
+          "id": "3",
+          "en": "Fine, thank you. And you?",
+          "de": "Gut, danke. Und Ihnen?",
+          "fr": "Bien, merci. Et vous ?",
+          "es": "Bien, gracias. ¿Y usted?"
+        },
+        {
+          "id": "4",
+          "en": "Very well, thank you. This is Anna. She is new here.",
+          "de": "Sehr gut, danke. Das ist Anna. Sie ist neu hier.",
+          "fr": "Très bien, merci. Voici Anna. Elle est nouvelle ici.",
+          "es": "Muy bien, gracias. Esta es Anna. Es nueva aquí."
+        },
+        {
+          "id": "5",
+          "en": "Hello, Anna! See you later!",
+          "de": "Hallo, Anna! Bis später!",
+          "fr": "Bonjour, Anna ! À plus tard !",
+          "es": "¡Hola, Anna! ¡Hasta luego!"
+        }
+      ]
+    },
+    {
+      "id": "listen-sounds",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello! My name is Nina.",
+          "de": "Hallo! Ich heiße Nina.",
+          "fr": "Bonjour ! Je m'appelle Nina.",
+          "es": "¡Hola! Me llamo Nina."
+        },
+        {
+          "id": "2",
+          "en": "Can you spell that, please?",
+          "de": "Kannst du das bitte buchstabieren?",
+          "fr": "Tu peux épeler, s'il te plaît ?",
+          "es": "¿Puedes deletrearlo, por favor?"
+        },
+        {
+          "id": "3",
+          "en": "N, I, N, A.",
+          "de": "N, I, N, A.",
+          "fr": "N, I, N, A.",
+          "es": "N, I, N, A."
+        },
+        {
+          "id": "4",
+          "en": "Thank you. I am Paul: P, A, U, L.",
+          "de": "Danke. Ich bin Paul: P, A, U, L.",
+          "fr": "Merci. Je suis Paul : P, A, U, L.",
+          "es": "Gracias. Soy Paul: P, A, U, L."
+        },
+        {
+          "id": "5",
+          "en": "Nice to meet you!",
+          "de": "Freut mich!",
+          "fr": "Enchantée !",
+          "es": "¡Encantada!"
+        }
+      ]
+    },
+    {
+      "id": "listen-numbers",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello, Mia! What is your phone number?",
+          "de": "Hallo, Mia! Wie ist deine Telefonnummer?",
+          "fr": "Salut, Mia ! Quel est ton numéro de téléphone ?",
+          "es": "¡Hola, Mia! ¿Cuál es tu número de teléfono?"
+        },
+        {
+          "id": "2",
+          "en": "Seven, three, nine, two, eight.",
+          "de": "Sieben, drei, neun, zwei, acht.",
+          "fr": "Sept, trois, neuf, deux, huit.",
+          "es": "Siete, tres, nueve, dos, ocho."
+        },
+        {
+          "id": "3",
+          "en": "Thank you. And how old are you?",
+          "de": "Danke. Und wie alt bist du?",
+          "fr": "Merci. Et tu as quel âge ?",
+          "es": "Gracias. ¿Y cuántos años tienes?"
+        },
+        {
+          "id": "4",
+          "en": "I am twelve. My brother is sixteen.",
+          "de": "Ich bin zwölf. Mein Bruder ist sechzehn.",
+          "fr": "J'ai douze ans. Mon frère a seize ans.",
+          "es": "Tengo doce años. Mi hermano tiene dieciséis."
+        },
+        {
+          "id": "5",
+          "en": "The party is at house number thirteen.",
+          "de": "Die Party ist im Haus Nummer dreizehn.",
+          "fr": "La fête est au numéro treize.",
+          "es": "La fiesta es en el número trece."
+        }
+      ]
+    },
+    {
+      "id": "listen-me",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello! I am Sofia and I come from Spain.",
+          "de": "Hallo! Ich bin Sofia und ich komme aus Spanien.",
+          "fr": "Bonjour ! Je suis Sofia et je viens d'Espagne.",
+          "es": "¡Hola! Soy Sofía y soy de España."
+        },
+        {
+          "id": "2",
+          "en": "I am nine years old.",
+          "de": "Ich bin neun Jahre alt.",
+          "fr": "J'ai neuf ans.",
+          "es": "Tengo nueve años."
+        },
+        {
+          "id": "3",
+          "en": "Now I live in Berlin.",
+          "de": "Jetzt wohne ich in Berlin.",
+          "fr": "Maintenant, j'habite à Berlin.",
+          "es": "Ahora vivo en Berlín."
+        },
+        {
+          "id": "4",
+          "en": "I speak Spanish and a little German.",
+          "de": "Ich spreche Spanisch und ein bisschen Deutsch.",
+          "fr": "Je parle espagnol et un peu allemand.",
+          "es": "Hablo español y un poco de alemán."
+        },
+        {
+          "id": "5",
+          "en": "I have two cats and I like football.",
+          "de": "Ich habe zwei Katzen und ich mag Fußball.",
+          "fr": "J'ai deux chats et j'aime le football.",
+          "es": "Tengo dos gatos y me gusta el fútbol."
+        }
+      ]
+    },
+    {
+      "id": "listen-class",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning, everyone! Open your books, please.",
+          "de": "Guten Morgen, alle zusammen! Öffnet bitte die Bücher.",
+          "fr": "Bonjour à tous ! Ouvrez vos livres, s'il vous plaît.",
+          "es": "¡Buenos días a todos! Abrid los libros, por favor."
+        },
+        {
+          "id": "2",
+          "en": "Excuse me, I don't have a pencil.",
+          "de": "Entschuldigung, ich habe keinen Bleistift.",
+          "fr": "Excusez-moi, je n'ai pas de crayon.",
+          "es": "Perdón, no tengo lápiz."
+        },
+        {
+          "id": "3",
+          "en": "Here are two pencils. They are on the table.",
+          "de": "Hier sind zwei Bleistifte. Sie sind auf dem Tisch.",
+          "fr": "Voici deux crayons. Ils sont sur la table.",
+          "es": "Aquí hay dos lápices. Están en la mesa."
+        },
+        {
+          "id": "4",
+          "en": "Thank you! And where is the ruler?",
+          "de": "Danke! Und wo ist das Lineal?",
+          "fr": "Merci ! Et où est la règle ?",
+          "es": "¡Gracias! ¿Y dónde está la regla?"
+        },
+        {
+          "id": "5",
+          "en": "The ruler is under your chair.",
+          "de": "Das Lineal ist unter deinem Stuhl.",
+          "fr": "La règle est sous ta chaise.",
+          "es": "La regla está debajo de tu silla."
+        }
+      ]
+    },
+    {
+      "id": "listen-colours",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Excuse me, I am looking for my bag.",
+          "de": "Entschuldigung, ich suche meine Tasche.",
+          "fr": "Excusez-moi, je cherche mon sac.",
+          "es": "Perdón, busco mi bolso."
+        },
+        {
+          "id": "2",
+          "en": "What colour is it?",
+          "de": "Welche Farbe hat sie?",
+          "fr": "De quelle couleur est-il ?",
+          "es": "¿De qué color es?"
+        },
+        {
+          "id": "3",
+          "en": "It is blue and white.",
+          "de": "Sie ist blau und weiß.",
+          "fr": "Il est bleu et blanc.",
+          "es": "Es azul y blanco."
+        },
+        {
+          "id": "4",
+          "en": "There is a red bag here, and a green one.",
+          "de": "Hier ist eine rote Tasche und eine grüne.",
+          "fr": "Il y a un sac rouge ici, et un sac vert.",
+          "es": "Aquí hay un bolso rojo y uno verde."
+        },
+        {
+          "id": "5",
+          "en": "Look, the blue bag is behind the black door!",
+          "de": "Schau, die blaue Tasche ist hinter der schwarzen Tür!",
+          "fr": "Regardez, le sac bleu est derrière la porte noire !",
+          "es": "¡Mira, el bolso azul está detrás de la puerta negra!"
+        }
+      ]
+    },
+    {
+      "id": "listen-family",
+      "rows": [
+        {
+          "id": "1",
+          "en": "This is a photo of my family.",
+          "de": "Das ist ein Foto von meiner Familie.",
+          "fr": "Voici une photo de ma famille.",
+          "es": "Esta es una foto de mi familia."
+        },
+        {
+          "id": "2",
+          "en": "My grandfather's name is Otto. He is very funny.",
+          "de": "Mein Großvater heißt Otto. Er ist sehr lustig.",
+          "fr": "Mon grand-père s'appelle Otto. Il est très drôle.",
+          "es": "Mi abuelo se llama Otto. Es muy divertido."
+        },
+        {
+          "id": "3",
+          "en": "My aunt has three children.",
+          "de": "Meine Tante hat drei Kinder.",
+          "fr": "Ma tante a trois enfants.",
+          "es": "Mi tía tiene tres hijos."
+        },
+        {
+          "id": "4",
+          "en": "This is my sister with the baby.",
+          "de": "Das ist meine Schwester mit dem Baby.",
+          "fr": "C'est ma sœur avec le bébé.",
+          "es": "Esta es mi hermana con el bebé."
+        },
+        {
+          "id": "5",
+          "en": "And I am next to my father.",
+          "de": "Und ich bin neben meinem Vater.",
+          "fr": "Et moi, je suis à côté de mon père.",
+          "es": "Y yo estoy al lado de mi padre."
+        }
+      ]
+    },
+    {
+      "id": "listen-body",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning. My head hurts.",
+          "de": "Guten Morgen. Mein Kopf tut weh.",
+          "fr": "Bonjour. J'ai mal à la tête.",
+          "es": "Buenos días. Me duele la cabeza."
+        },
+        {
+          "id": "2",
+          "en": "Does your neck hurt too?",
+          "de": "Tut der Hals auch weh?",
+          "fr": "Tu as aussi mal au cou ?",
+          "es": "¿Te duele también el cuello?"
+        },
+        {
+          "id": "3",
+          "en": "No, but my knee hurts.",
+          "de": "Nein, aber mein Knie tut weh.",
+          "fr": "Non, mais j'ai mal au genou.",
+          "es": "No, pero me duele la rodilla."
+        },
+        {
+          "id": "4",
+          "en": "Open your mouth, please. Good!",
+          "de": "Mach bitte den Mund auf. Gut!",
+          "fr": "Ouvre la bouche, s'il te plaît. Bien !",
+          "es": "Abre la boca, por favor. ¡Bien!"
+        },
+        {
+          "id": "5",
+          "en": "Now close your eyes and sleep well.",
+          "de": "Jetzt mach die Augen zu und schlaf gut.",
+          "fr": "Maintenant, ferme les yeux et dors bien.",
+          "es": "Ahora cierra los ojos y duerme bien."
+        }
+      ]
+    },
+    {
+      "id": "greetings-more",
+      "rows": [
+        {
+          "id": "good afternoon",
+          "en": "good afternoon",
+          "de": "Guten Tag",
+          "fr": "Bonjour",
+          "es": "Buenas tardes",
+          "icon": "afternoon"
+        },
+        {
+          "id": "good evening",
+          "en": "good evening",
+          "de": "Guten Abend",
+          "fr": "Bonsoir",
+          "es": "Buenas noches",
+          "icon": "evening"
+        },
+        {
+          "id": "bye",
+          "en": "bye (to a friend)",
+          "de": "Tschüss",
+          "fr": "Salut",
+          "es": "Chao",
+          "icon": "goodbye"
+        }
+      ]
     }
   ]
 }

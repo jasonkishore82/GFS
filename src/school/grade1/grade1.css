@@ -3082,3 +3082,254 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 .g1-bubble.is-struck {
   opacity: 0.7;
 }
+
+/* ---------- Listening, speaking, own writing, the review ---------- */
+
+.g1-heard {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  width: 100%;
+  padding: var(--s4);
+  border-radius: 8px;
+  background: var(--surface-2);
+  text-align: left;
+}
+
+.g1-heard .g1-bigsay {
+  margin-bottom: var(--s2);
+}
+
+.g1-heard h2 {
+  margin: var(--s4) 0 0;
+  font-size: 1.1rem;
+}
+
+.g1-aloud {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  text-align: center;
+}
+
+.g1-aloud__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.g1-aloud__row .g1-say {
+  min-height: 52px;
+  padding-inline: 18px;
+  font-weight: 650;
+}
+
+.g1-aloud__rec i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.g1-aloud__rec.is-on {
+  border-color: var(--red);
+}
+
+.g1-aloud__rec.is-on i {
+  border-radius: 3px;
+}
+
+.g1-aloud audio {
+  width: min(320px, 100%);
+}
+
+.g1-aloud__say {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+}
+
+.g1-foot__slot .g1-aloud__say .btn {
+  width: auto;
+  flex: 1 1 0;
+  max-width: 220px;
+}
+
+.g1-form {
+  display: grid;
+  gap: var(--s4);
+}
+
+.g1-form label,
+.g1-form fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 600;
+}
+
+.g1-form legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.g1-form input,
+.g1-form select,
+.g1-letter {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.g1-form input:focus,
+.g1-form select:focus,
+.g1-letter:focus {
+  border-color: var(--g-ink);
+  outline: 2px solid var(--g-ink);
+}
+
+.g1-form fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.g1-form fieldset button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.g1-form fieldset button[aria-pressed='true'] {
+  border-color: var(--g-ink);
+  background: var(--g-ink);
+  color: var(--g-on-ink);
+}
+
+.g1-letter {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.g1-letter__list {
+  display: grid;
+  gap: 8px;
+}
+
+.g1-letter__list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.g1-letter__list svg {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+
+.g1-letter__list .is-done svg {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.g1-letter__mine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.g1-daily {
+  border-block: 0;
+  padding: var(--s4) var(--s5);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.g1-unit__bar {
+  display: block;
+  height: 5px;
+  margin-block: 4px 2px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.g1-unit__bar i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.g1-unit__tick {
+  width: 1em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.g1-unit__count.is-done {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.g1-unit__count.is-red,
+.g1-acts__state.is-red {
+  color: var(--red);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .g1-unit__bar i {
+  background: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__tick {
+  stroke: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__count.is-done {
+  color: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__count.is-red,
+[data-theme='dark'] .g1-acts__state.is-red {
+  color: #f0908a;
+}
+
+.g1-text__line > svg {
+  display: block;
+  flex: none;
+  margin-top: 4px;
+}
+
+.g1-text__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}

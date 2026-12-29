@@ -9,7 +9,7 @@ import InkPortrait, { FigurePaused } from '../../ink/InkPortrait.jsx';
 import { grade1Href } from '../../lib/router.js';
 import { CHECK_PASS, HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
 import { hush, say } from './voice.js';
-import { isDone, newSeed, readGrade, saveDone, useSaved } from './store.js';
+import { isDone, newSeed, noteAnswer, readGrade, saveDone, useSaved } from './store.js';
 import { allAnswered, firstTries, markStep, newRun, nextStep, stateOf, upgrade } from './steps.js';
 import { SchoolLinks } from '../../components/AppShell.jsx';
 
@@ -400,7 +400,7 @@ const lower = (en) => (/^(I'm|I )/.test(en) ? en : en.charAt(0).toLowerCase() + 
 // An assignment made of numbered rounds, to be answered in any order. Continue leads to the next
 // open one, then to the red ones. The mark counts first tries. Everything survives a reload, and a
 // finished assignment opens on its result, with every step still there to practise.
-export function Rounds({ unit, act, lang, build, children, prompt, names, extra }) {
+export function Rounds({ unit, act, lang, build, children, prompt, names, extra, finale }) {
   const key = actKey(unit, act);
   const [saved, setRun] = useSaved(lang, key, () => newRun(newSeed()));
   const [spare] = useState(newSeed);
@@ -435,6 +435,7 @@ export function Rounds({ unit, act, lang, build, children, prompt, names, extra 
         total={n}
         steps={steps(-1)}
         red={rounds.filter((_, i) => stateOf(marks, i) === 'wrong').length}
+        finale={finale}
         onRed={() => go(rounds.findIndex((_, i) => stateOf(marks, i) === 'wrong'))}
         onAgain={() => {
           setRun(newRun(newSeed()));
@@ -449,6 +450,7 @@ export function Rounds({ unit, act, lang, build, children, prompt, names, extra 
   const answer = (ok, title, text) => {
     if (result) return;
     setResult({ ok, title, text });
+    noteAnswer(lang, round.review?.asked ? null : round.review?.text, ok);
     setRun((r) => {
       const old = upgrade(r, spare);
       return { ...old, at, marks: markStep(old.marks, at, ok), draft: undefined };
@@ -527,7 +529,7 @@ export function Mark({ right, total, size = 148 }) {
   );
 }
 
-export function Finish({ unit, act, lang, right, total, review = [], line, steps, red = 0, onRed, onAgain }) {
+export function Finish({ unit, act, lang, right, total, review = [], line, finale, steps, red = 0, onRed, onAgain }) {
   const i = unit.acts.indexOf(act);
   const done = readGrade(lang).done;
   const open = (a) => a !== act && !isDone({ done }, actKey(unit, a));
@@ -581,6 +583,7 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
             {steps}
           </div>
         )}
+        {finale}
         <div className="g1-end__more">
           {red > 0 && (
             <button type="button" className="btn g1-btn" onClick={onRed}>

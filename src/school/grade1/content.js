@@ -47,12 +47,16 @@ const FACE = new Set(Object.keys(FACE_POINTS));
 export const words = {
   me: group('me').map((r) => ({ ...r, kind: 'phrase', key: `me:${r.id}` })),
   class: lookUp(['book', 'notebook', 'pen', 'pencil', 'eraser', 'ruler', 'school bag', 'chair', 'table', 'window', 'door', 'blackboard'], 'thing'),
-  greetings: lookUp(
+  greetings: [
+    ...lookUp(
     ['hello', 'good morning', 'my name is anna', 'how are you?', "i'm fine", 'thank you', 'please', 'yes', 'no', 'good night', 'see you later', 'goodbye'],
     'phrase',
     // The shared drawing for this phrase holds up a card that says Leo.
     (en) => (en === 'my name is anna' ? { icon: 'woman' } : {}),
-  ),
+    ),
+    ...group('greetings-more').map((r) => ({ ...r, kind: 'phrase', key: `phrase:${r.id}` })),
+    ...lookUp(['sorry', 'excuse me', 'nice to meet you'], 'phrase'),
+  ],
   colours: lookUp(Object.keys(HEX), 'colour', (en) => ({ hex: HEX[en] })),
   numbers: Array.from({ length: 20 }, (_, i) => numberByValue.get(i + 1))
     .filter(Boolean)
@@ -104,6 +108,8 @@ const how = (about) => ({ id: 'how', type: 'explain', part: 'learn', title: 'How
 const write = (about) => ({ id: 'write', type: 'write', part: 'class', title: 'Write it', about, icon: 'pencil' });
 const order = (about) => ({ id: 'order', type: 'order', part: 'class', title: 'Put it in order', about, icon: 'to-write' });
 const read = (title, about, icon) => ({ id: 'read', type: 'read', part: 'class', title, about, icon });
+const listen = (about) => ({ id: 'listen', type: 'listen', part: 'class', title: 'Listen', about, icon: 'headphones' });
+const speak = (about) => ({ id: 'speak', type: 'speak', part: 'class', title: 'Say it aloud', about, icon: 'microphone' });
 const check = { id: 'check', type: 'check', part: 'check', title: 'Unit check', about: 'Ten questions on everything in this unit. With 8 right you are ready for the next one', icon: 'test' };
 
 export const PARTS = [
@@ -119,13 +125,15 @@ export const units = [
     title: 'Greetings',
     plate: 'butter',
     about: 'Greet people the right way, ask how they are and say goodbye.',
-    count: '12 phrases',
+    count: '18 phrases',
     words: words.greetings,
     acts: [
-      { id: 'learn', type: 'learn', part: 'learn', title: 'Twelve phrases', about: 'See and hear them, with a quick check after every four', icon: 'hello' },
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Eighteen phrases', about: 'See and hear them, with a quick check after every four', icon: 'hello' },
       how(T('du or Sie, greetings by the clock, ways to say goodbye', 'tu or vous, greetings by the clock, ways to say goodbye', 'tú or usted, greetings by the clock, ways to say goodbye')),
       write('Eight phrases to complete, translate or take down by ear'),
       order('Build six sentences from loose words'),
+      listen('Tom meets his teacher. Four questions, then the text'),
+      speak('Six phrases to hear, repeat and compare'),
       { id: 'situations', type: 'situations', part: 'play', title: 'What do you say?', about: 'Ten everyday moments, one right phrase for each', icon: 'classroom' },
       { id: 'chat', type: 'chat', part: 'play', title: 'Finish the chat', about: 'Talk to Anna, then spend a day with Grandma', icon: 'girl', chats: ['anna', 'grandma'] },
       check,
@@ -143,6 +151,8 @@ export const units = [
       { id: 'learn', type: 'learn', part: 'learn', title: 'Special sounds', about: 'Twelve spellings that sound different from English', icon: 'letter:special' },
       how(T('Letters that fool you, vowel pairs, capital letters', 'Silent letters, accents, sounds through the nose', 'One letter, one sound, and which part is loud')),
       write('Dictation: hear eight words and write them down'),
+      listen('Nina and Paul spell their names'),
+      speak('Six words full of special sounds'),
       { id: 'gap', type: 'gap', part: 'play', title: 'The missing sound', about: 'Hear the word and fill the gap', icon: 'headphones' },
       { id: 'match', type: 'match', part: 'play', title: 'Sound pairs', about: 'Match each spelling to what it sounds like', icon: 'speaker' },
       { id: 'names', type: 'names', part: 'play', title: 'Write the name tag', about: 'Someone spells a name. Type what you hear', icon: 'my-name-is' },
@@ -162,6 +172,8 @@ export const units = [
       how(T('How the teens are built, ein or eine, more than one', 'Why 17 is ten-seven, un or une, more than one', 'Why 16 is ten and six, un or una, more than one')),
       write('Eight figures to write out as words'),
       { id: 'sums', type: 'sums', part: 'class', title: 'Sums in words', about: 'Read the sum, type the answer', icon: 'calculator' },
+      listen('A phone call with numbers in it'),
+      speak('Six numbers from 6 to 20'),
       { id: 'count', type: 'count', part: 'play', title: 'How many?', about: 'Count the pictures and pick the number', icon: 'apple' },
       { id: 'lift', type: 'lift', part: 'play', title: 'Run the lift', about: 'Listen to each passenger and take them to their floor', icon: 'number:20' },
       check,
@@ -180,6 +192,9 @@ export const units = [
       write('Eight sentences about yourself and others'),
       order('Questions and answers from loose words'),
       read('A letter from Leo', 'Read it, then say what is true', 'message'),
+      listen('Sofia is new next door'),
+      speak('Six sentences about you'),
+      { id: 'mine', type: 'mine', part: 'class', title: 'Now you', about: 'Fill in a form, then write your own introduction', icon: 'student-card' },
       { id: 'chat', type: 'chat', part: 'play', title: 'Video call with Leo', about: 'Leo has questions. Answer them', icon: 'boy', chats: ['leo'] },
       check,
     ],
@@ -197,6 +212,8 @@ export const units = [
       write('Eight sentences and words for the classroom'),
       order('Six sentences you need in every lesson'),
       read('Our classroom', 'Read the text and find what is where', 'classroom'),
+      listen('Where is the ruler?'),
+      speak('Six sentences for the classroom'),
       { id: 'pack', type: 'pack', part: 'play', title: 'Pack the bag', about: 'Listen to the list and put the right things in', icon: 'school-bag' },
       { id: 'chat', type: 'chat', part: 'play', title: 'First lesson', about: 'The teacher speaks. Pick a good answer', icon: 'teacher', chats: ['teacher'] },
       check,
@@ -213,6 +230,8 @@ export const units = [
       { id: 'learn', type: 'learn', part: 'learn', title: 'Eleven colours', about: 'Eleven paint pots, with quick checks', icon: 'colour:red' },
       how(T('The ball is red, asking about colours, a red ball', 'Colours that change, colours that don\'t, and where they stand', 'Colours that change, plurals, and where they stand')),
       write('Say what colour the car, the cat and the house are'),
+      listen('Someone has lost a bag'),
+      speak('Six sentences with colours'),
       { id: 'paint', type: 'paint', part: 'play', title: 'A silly painting', about: 'Finneas wants a blue cat. Or was it green?', icon: 'colour:blue' },
       { id: 'memory', type: 'memory', part: 'play', title: 'Colour pairs', about: 'Turn the cards and match each pot to its name', icon: 'colour:pink' },
       { id: 'mix', type: 'mix', part: 'play', title: 'Mix the paint', about: 'Two pots go in. Which colour comes out?', icon: 'colour:green' },
@@ -232,6 +251,9 @@ export const units = [
       write('Introduce your sister, your parents and your uncle'),
       order('Five sentences about brothers, sisters and a grandfather'),
       read("Maya's family", 'Read about Maya, then say what is true', 'parents'),
+      listen('A family photo'),
+      speak('Six sentences about a family'),
+      { id: 'letter', type: 'letter', part: 'class', title: 'Write to Leo', about: 'A short message about your family', icon: 'envelope' },
       { id: 'tree', type: 'tree', part: 'play', title: 'Label the family tree', about: 'Hang each name tag on the right person', icon: 'grandfather' },
       { id: 'riddles', type: 'riddles', part: 'play', title: 'Who is it?', about: 'Nine small riddles about relatives', icon: 'uncle' },
       { id: 'articles', type: 'articles', part: 'play', title: T('der, die or das?', "le, la or l'?", 'el or la?'), about: 'Give each person the right article', icon: 'baby' },
@@ -250,6 +272,8 @@ export const units = [
       { id: 'learn-body', type: 'learn', part: 'learn', title: 'Arms, legs and the rest', about: 'Seven more parts', icon: 'body:hand', from: 8, to: 15 },
       how(T('One hand, two hands, what hurts, describing a face', 'One hand, two hands, what hurts, describing a face', 'One hand, two hands, what hurts, describing a face')),
       write('Parts of the body, alone and in sentences'),
+      listen('A visit to the doctor'),
+      speak('Six sentences about the body'),
       { id: 'touch', type: 'touch', part: 'play', title: 'Finneas says', about: 'Touch the part he names, but never obey the fox', icon: 'animal-fox' },
       { id: 'monster', type: 'monster', part: 'play', title: 'Build a monster', about: 'Three orders to follow, eye by eye', icon: 'monster' },
       { id: 'spell', type: 'spell', part: 'play', title: 'Spell it', about: 'Put the letters of eight words in order', icon: 'letter:B' },
@@ -276,6 +300,12 @@ const NOTES = {
   'phrase:good night': T('Only when someone is off to bed.', 'Only when someone is off to bed. Earlier in the evening: bonsoir.', 'Also a greeting once it is dark.'),
   'phrase:see you later': T(null, 'The s in plus is silent here.', 'Works even if you don\'t know when you will meet again.'),
   'phrase:goodbye': T('A little formal. With friends, say Tschüss.', 'Said quickly, the first e almost disappears.', 'Hasta luego is more common in everyday life.'),
+  'phrase:good afternoon': T('For the whole day, and more formal than Hallo.', 'French says bonjour until early evening.', 'From lunch until it gets dark.'),
+  'phrase:good evening': T('From about six in the evening.', 'From early evening on.', 'The same words as good night.'),
+  'phrase:bye': T('With friends and family.', 'Hi and bye in one word. The t is silent.', 'With friends and family. You will also hear adiós.'),
+  'phrase:sorry': T('Word for word: it does me harm.', 'A girl or a woman writes désolée.', 'Word for word: I feel it.'),
+  'phrase:excuse me': T('To get past, or to ask someone something.', 'To someone you call tu: excuse-moi.', 'To someone you call tú: disculpa.'),
+  'phrase:nice to meet you': T('Word for word: it makes me glad.', 'A girl or a woman writes enchantée.', 'A girl or a woman says encantada.'),
   'colour:white': T('The ß sounds like ss.', 'With la words it becomes blanche.', null),
   'colour:green': T(null, 'The t is silent. In verte you hear it.', null),
   'colour:brown': T(null, 'Also the word for a chestnut, so it never changes.', 'In many countries you will hear café instead.'),
@@ -715,6 +745,248 @@ export const readRounds = (unitId) => (lang, seed) =>
     review: { text: readText(unitId)[line][lang], en: readText(unitId)[line].en },
   }));
 
+// ---------- Listening ----------
+
+// One short text for each unit, heard before it is read. The right option stands first here and
+// is moved about when asked; the last number is the line that says so.
+const HEARD = {
+  greetings: [
+    ['When do they meet?', ['In the morning', 'In the afternoon', 'In the evening'], 0],
+    ['How does Tom ask Mrs Sala back?', ['With the polite you', 'With the friendly you', 'He does not ask'], 2],
+    ['Who is new here?', ['Anna', 'Tom', 'Mrs Sala'], 3],
+    ['What does Mrs Sala say at the end?', ['See you later', 'Good night', 'Thank you'], 4],
+  ],
+  sounds: [
+    ['What is the girl called?', ['Nina', 'Lina', 'Mina'], 2],
+    ['What does the boy ask her to do?', ['Spell her name', 'Say her age', 'Say goodbye'], 1],
+    ['Which letter does the boy\'s name start with?', ['P', 'B', 'T'], 3],
+    ['What does the girl say at the end?', ['Nice to meet you', 'See you tomorrow', 'How are you?'], 4],
+  ],
+  numbers: [
+    ['What is Mia\'s number?', ['7 3 9 2 8', '7 3 9 8 2', '3 7 9 2 8'], 1],
+    ['How old is Mia?', ['12', '2', '20'], 3],
+    ['How old is her brother?', ['16', '6', '14'], 3],
+    ['At which house is the party?', ['Number 13', 'Number 3', 'Number 14'], 4],
+  ],
+  me: [
+    ['Where does Sofia come from?', ['Spain', 'Italy', 'Germany'], 0],
+    ['How old is she?', ['9', '19', '5'], 1],
+    ['Where does she live now?', ['In Berlin', 'In Madrid', 'In Rome'], 2],
+    ['What pets does she have?', ['Two cats', 'Two dogs', 'One cat'], 4],
+  ],
+  class: [
+    ['What does the teacher ask everyone to do?', ['Open the books', 'Close the door', 'Write a word'], 0],
+    ['What is missing at first?', ['A pencil', 'A book', 'A notebook'], 1],
+    ['How many pencils are on the table?', ['Two', 'Three', 'One'], 2],
+    ['Where is the ruler?', ['Under the chair', 'On the table', 'In the bag'], 4],
+  ],
+  colours: [
+    ['What is the person looking for?', ['A bag', 'A cat', 'A book'], 0],
+    ['What colour is it?', ['Blue and white', 'Blue and black', 'Red and white'], 2],
+    ['Which other bags are there?', ['A red and a green one', 'A red and a yellow one', 'A grey and a green one'], 3],
+    ['What colour is the door?', ['Black', 'Brown', 'Blue'], 4],
+  ],
+  family: [
+    ['Who is Otto?', ['The grandfather', 'The uncle', 'The brother'], 1],
+    ['How many children does the aunt have?', ['3', '2', '13'], 2],
+    ['Who is with the baby?', ['The sister', 'The mother', 'The aunt'], 3],
+    ['Who stands next to the speaker?', ['The father', 'The grandfather', 'The sister'], 4],
+  ],
+  body: [
+    ['What hurts first of all?', ['The head', 'The neck', 'The stomach'], 0],
+    ['And the neck?', ['It does not hurt', 'It hurts too', 'It hurts at night'], 2],
+    ['What else hurts?', ['The knee', 'The foot', 'The hand'], 2],
+    ['What does the doctor want to see?', ['The mouth', 'The eyes', 'The hand'], 3],
+  ],
+};
+export const heardText = (unitId) => group(`listen-${unitId}`);
+export const listenRounds = (unitId) => (lang, seed) => {
+  const rand = rng(seed + 11);
+  return HEARD[unitId].map(([ask, options, line]) => ({
+    ask,
+    line,
+    options: shuffled(options, rand),
+    answer: options[0],
+    review: { text: heardText(unitId)[line][lang], en: `${ask} ${options[0]}`, asked: true },
+  }));
+};
+// The same questions inside the Grade 1 test, where the text is only heard.
+const heardQuestion = (unitId, lang, rand) => {
+  const r = shuffled(listenRounds(unitId)(lang, 1 + Math.floor(rand() * 9999)), rand)[0];
+  return {
+    unit: unitId,
+    kind: 'choice',
+    prompt: r.ask,
+    sayAll: heardText(unitId).map((l) => l[lang]),
+    options: r.options.map((t) => ({ key: t, text: t })),
+    answer: r.answer,
+    long: true,
+    right: { text: r.review.text, en: heardText(unitId)[r.line].en },
+  };
+};
+
+// ---------- Speaking ----------
+
+export const speakRounds = (unitId) => (lang, seed) => {
+  const rand = rng(seed + 17);
+  const seen = new Set();
+  const own = [...group(`order-${unitId}`), ...group(`write-${unitId}`).filter((r) => r.en.includes(' '))].filter((r) => {
+    const key = bareText(r[lang]);
+    return !seen.has(key) && seen.add(key);
+  });
+  const list = { greetings: words.greetings, sounds: sounds(lang), numbers: words.numbers.slice(5) }[unitId] || own;
+  return shuffled(list, rand)
+    .slice(0, 6)
+    .map((w) => ({ text: show(w, lang), en: w.en ?? String(w.value), review: { text: show(w, lang), en: w.en ?? String(w.value) } }));
+};
+
+// ---------- The learner's own introduction ----------
+
+// Countries with the words that go in front of them: I come from ...
+export const COUNTRIES = [
+  ['India', 'aus Indien', "d'Inde", 'de India'],
+  ['Bangladesh', 'aus Bangladesch', 'du Bangladesh', 'de Bangladés'],
+  ['Brazil', 'aus Brasilien', 'du Brésil', 'de Brasil'],
+  ['Canada', 'aus Kanada', 'du Canada', 'de Canadá'],
+  ['China', 'aus China', 'de Chine', 'de China'],
+  ['England', 'aus England', "d'Angleterre", 'de Inglaterra'],
+  ['France', 'aus Frankreich', 'de France', 'de Francia'],
+  ['Germany', 'aus Deutschland', "d'Allemagne", 'de Alemania'],
+  ['Indonesia', 'aus Indonesien', "d'Indonésie", 'de Indonesia'],
+  ['Italy', 'aus Italien', "d'Italie", 'de Italia'],
+  ['Japan', 'aus Japan', 'du Japon', 'de Japón'],
+  ['Kenya', 'aus Kenia', 'du Kenya', 'de Kenia'],
+  ['Mexico', 'aus Mexiko', 'du Mexique', 'de México'],
+  ['Nepal', 'aus Nepal', 'du Népal', 'de Nepal'],
+  ['Nigeria', 'aus Nigeria', 'du Nigeria', 'de Nigeria'],
+  ['Pakistan', 'aus Pakistan', 'du Pakistan', 'de Pakistán'],
+  ['Spain', 'aus Spanien', "d'Espagne", 'de España'],
+  ['Sri Lanka', 'aus Sri Lanka', 'du Sri Lanka', 'de Sri Lanka'],
+  ['the United States', 'aus den USA', 'des États-Unis', 'de Estados Unidos'],
+].map(([en, de, fr, es]) => ({ en, de, fr, es }));
+export const TONGUES = [
+  ['English', 'Englisch', 'anglais', 'inglés'],
+  ['Arabic', 'Arabisch', 'arabe', 'árabe'],
+  ['Bengali', 'Bengalisch', 'bengali', 'bengalí'],
+  ['Chinese', 'Chinesisch', 'chinois', 'chino'],
+  ['French', 'Französisch', 'français', 'francés'],
+  ['German', 'Deutsch', 'allemand', 'alemán'],
+  ['Hindi', 'Hindi', 'hindi', 'hindi'],
+  ['Italian', 'Italienisch', 'italien', 'italiano'],
+  ['Marathi', 'Marathi', 'marathi', 'maratí'],
+  ['Portuguese', 'Portugiesisch', 'portugais', 'portugués'],
+  ['Punjabi', 'Punjabi', 'pendjabi', 'panyabí'],
+  ['Spanish', 'Spanisch', 'espagnol', 'español'],
+  ['Tamil', 'Tamil', 'tamoul', 'tamil'],
+  ['Telugu', 'Telugu', 'télougou', 'telugu'],
+  ['Urdu', 'Urdu', 'ourdou', 'urdu'],
+].map(([en, de, fr, es]) => ({ en, de, fr, es }));
+
+export function mineRounds(form) {
+  return (lang) => {
+    const { name, city } = form;
+    const age = Number(form.age);
+    const n = age <= 20 ? show(number(age), lang) : String(age);
+    const from = COUNTRIES.find((x) => x.en === form.country)[lang];
+    const [a, b] = form.tongues.map((t) => TONGUES.find((x) => x.en === t));
+    const and = { de: 'und', fr: 'et', es: b && /^h?i/i.test(b.es) ? 'e' : 'y' }[lang];
+    const talk = b ? `${a[lang]} ${and} ${b[lang]}` : a[lang];
+    const back = b && `${b[lang]} ${lang === 'es' && /^h?i/i.test(a.es) ? 'e' : and} ${a[lang]}`;
+    const both = (f) => (back ? [f(talk), f(back)] : [f(talk)]);
+    const years = [...new Set([n, String(age)])];
+    const lines = {
+      de: [
+        [`Ich heiße ${name}.`, `Ich bin ${name}.`, `Mein Name ist ${name}.`],
+        years.flatMap((y) => [`Ich bin ${y} Jahre alt.`, `Ich bin ${y}.`]),
+        [`Ich komme ${from}.`, `Ich bin ${from}.`],
+        [`Ich wohne in ${city}.`, `Ich lebe in ${city}.`],
+        both((t) => `Ich spreche ${t}.`),
+      ],
+      fr: [
+        [`Je m'appelle ${name}.`, `Je suis ${name}.`, `Mon nom est ${name}.`, `Moi, c'est ${name}.`],
+        years.map((y) => `J'ai ${y} ans.`),
+        [`Je viens ${from}.`],
+        [`J'habite à ${city}.`, `J'habite ${city}.`, `Je vis à ${city}.`],
+        both((t) => `Je parle ${t}.`),
+      ],
+      es: [
+        [`Me llamo ${name}.`, `Soy ${name}.`, `Yo soy ${name}.`, `Mi nombre es ${name}.`, `Yo me llamo ${name}.`],
+        years.flatMap((y) => [`Tengo ${y} años.`, `Yo tengo ${y} años.`]),
+        [`Soy ${from}.`, `Vengo ${from}.`, `Yo soy ${from}.`],
+        [`Vivo en ${city}.`, `Yo vivo en ${city}.`],
+        both((t) => `Hablo ${t}.`),
+      ],
+    }[lang];
+    const en = [`My name is ${name}.`, `I am ${age} years old.`, `I come from ${form.country}.`, `I live in ${city}.`, `I speak ${form.tongues.join(' and ')}.`];
+    return lines.map((answers, i) =>
+      asRound({
+        unit: 'me',
+        kind: 'type',
+        mode: 'type',
+        prompt: `Write it in ${inLang[lang]}`,
+        text: en[i],
+        speak: answers[0],
+        answer: answers[0],
+        answers,
+        right: { text: answers[0], en: en[i] },
+      }),
+    );
+  };
+}
+export const goodForm = (f) =>
+  Boolean(f?.name?.trim() && f.city?.trim() && f.country && f.tongues?.length) && Number.isInteger(Number(f.age)) && Number(f.age) >= 3 && Number(f.age) <= 110;
+
+// ---------- A message of the learner's own ----------
+
+// Four things a message to Leo needs. Each is looked for, not marked letter by letter.
+export const LETTER = {
+  de: {
+    parts: [
+      ['Greet Leo', /\b(hallo|hi|hey|lieber|guten (tag|morgen|abend))\b/i, 'Hallo Leo!'],
+      ['Say who is in your family', /\b(ich habe|das (ist|sind)|meine?|wir sind)\b[^.!?]*(mutter|vater|eltern|schwester|bruder|brüder|großmutter|großvater|oma|opa|tante|onkel|familie|kind)/i, 'Ich habe eine Schwester und zwei Brüder.'],
+      ['Say what one of them is called, or how old they are', /\b(heißt|heisst|heißen|heissen|jahre alt)\b/i, 'Meine Schwester heißt Mira.'],
+      ['Say goodbye', /\b(tschüss|tschüs|bis (bald|später|morgen|dann)|(viele|liebe) grüße|auf wiedersehen|deine?)\b/i, 'Bis bald!'],
+    ],
+  },
+  fr: {
+    parts: [
+      ['Greet Leo', /\b(bonjour|salut|coucou|cher|bonsoir)\b/i, 'Salut Leo !'],
+      ['Say who is in your family', /(j'ai|j’ai|voici|c'est|c’est|ce sont|\bmon\b|\bma\b|\bmes\b)[^.!?]*(mère|père|parents|sœur|soeur|frère|grand-mère|grand-père|tante|oncle|famille|enfant)/i, "J'ai une sœur et deux frères."],
+      ['Say what one of them is called, or how old they are', /(s['’]appelle|\bans\b)/i, "Ma sœur s'appelle Mira."],
+      ['Say goodbye', /(au revoir|à (bientôt|plus|demain|plus tard)|a bientot|bisous|amitiés|salut\s*!?\s*$)/i, 'À bientôt !'],
+    ],
+  },
+  es: {
+    parts: [
+      ['Greet Leo', /(hola|querido|buenos días|buenas (tardes|noches))/i, '¡Hola, Leo!'],
+      ['Say who is in your family', /\b(tengo|est[aeo]s?|mis?|somos)\b[^.!?]*(madre|padre|herman[ao]|abuel[ao]|tí[ao]|famili|hij[ao])/i, 'Tengo una hermana y dos hermanos.'],
+      ['Say what one of them is called, or how old they are', /(se llaman?|\baños\b)/i, 'Mi hermana se llama Mira.'],
+      ['Say goodbye', /(adiós|adios|hasta (luego|pronto|mañana)|un (abrazo|saludo)|chao|besos)/i, '¡Hasta pronto!'],
+    ],
+  },
+};
+
+// ---------- The daily review ----------
+
+// Ten questions from the units already begun, the words that went wrong lately first.
+export const reviewRounds = (unitIds, weak) => (lang, seed) => {
+  const rand = rng(seed + 23);
+  const used = new Set();
+  const all = shuffled([0, 1, 2].flatMap((k) => unitIds.flatMap((id) => checkRounds(id)(lang, seed + k * 977))), rand).filter((r) => {
+    const key = bareText(r.q.right.text);
+    if (used.has(key)) return false;
+    used.add(key);
+    return true;
+  });
+  const hard = new Set(weak.map(bareText));
+  const first = all.filter((r) => hard.has(bareText(r.q.right.text)));
+  // One from each unit in turn after that, so older units come back as well.
+  const rest = all.filter((r) => !first.includes(r));
+  const turns = shuffled(unitIds, rand).map((id) => rest.filter((r) => r.q.unit === id));
+  const mixedUp = Array.from({ length: 10 }, (_, i) => turns.map((t) => t[i])).flat().filter(Boolean);
+  return shuffled([...first.slice(0, 6), ...mixedUp].slice(0, 10), rand);
+};
+
 // ---------- Pack the bag ----------
 
 export const SHELF = ['book', 'notebook', 'pen', 'pencil', 'eraser', 'ruler'];
@@ -998,10 +1270,13 @@ export const WRITTEN_PASS = units.length / 2;
 export const skillOf = (q) => (['type', 'order', 'spell'].includes(q.kind) ? 'writing' : (q.say || q.sayAll) && !q.show ? 'listening' : 'reading');
 
 // Four from each unit: two mixed, one on how the language works, one to write.
+// In four of the units one of them is a short text to listen to.
 export function testQuestions(lang, seed) {
   const rand = rng(seed);
+  const heard = shuffled(units.map((u) => u.id), rand).slice(0, 4);
   return units.flatMap((u, i) => [
-    ...shuffled(mixed(u.id, lang, seed + 30 + i), rand).slice(0, 2),
+    ...shuffled(mixed(u.id, lang, seed + 30 + i), rand).slice(0, heard.includes(u.id) ? 1 : 2),
+    ...(heard.includes(u.id) ? [heardQuestion(u.id, lang, rand)] : []),
     pageQuestions(u.id, lang, rand)[0],
     typed(u.id, writeItems(u.id, lang, rand)[0], lang),
   ]);

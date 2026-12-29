@@ -8,6 +8,9 @@ import { homeHref } from '../lib/router.js';
 // A grade with an `href` in grades.js is open and gets a button; the others wait their turn.
 const PLATES = { primary: 'sage', middle: 'sky', senior: 'lilac' };
 
+// "Greetings, colours, numbers 1 to 20": the topics read as one line.
+const sentence = (topics) => topics.map((t, i) => (i ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join(', ');
+
 function openText(open) {
   if (!open.length) return 'Grade 1 is being built now, and the others follow.';
   const names = open.map((g) => g.n);
@@ -53,7 +56,7 @@ export default function School() {
                   {g.n}
                 </h3>
                 <div className="grade__what">
-                  <p>{g.topics.join(', ')}</p>
+                  <p>{sentence(g.topics)}.</p>
                   {g.href && (
                     <a className="btn" href={g.href}>
                       Open Grade {g.n}

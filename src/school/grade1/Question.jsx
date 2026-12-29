@@ -15,6 +15,19 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
     // Only when the question appears.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Enter checks a picked answer, so a question can be done from the keyboard alone.
+  const enter = useRef(null);
+  enter.current = q.options && value !== undefined && !result ? onEnter : null;
+  useEffect(() => {
+    const onKey = (e) => {
+      const on = document.activeElement;
+      if (e.key !== 'Enter' || !enter.current || /^(A|INPUT|TEXTAREA)$/.test(on?.tagName) || (on?.tagName === 'BUTTON' && !on.closest('.g1-options'))) return;
+      e.preventDefault();
+      enter.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const state = result ? (result.ok ? 'is-right' : 'is-wrong') : '';
   return (
     <div className="g1-paper">
@@ -70,10 +83,8 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
   );
 }
 
-// A line to write on. For a gap, the line sits inside its sentence.
-function Write({ q, value, put, lang, result, state, onEnter }) {
-  const field = useRef(null);
-  const gap = q.mode === 'gap' && gapOf(q.item, lang);
+// The letters an English keyboard lacks, put in where the cursor is.
+export function LetterKeys({ field, value, put, lang, disabled = false }) {
   const add = (letter) => {
     const el = field.current;
     const at = el.selectionStart ?? value.length;
@@ -81,6 +92,23 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
     el.focus();
     window.requestAnimationFrame(() => el.setSelectionRange(at + letter.length, at + letter.length));
   };
+  return (
+    <div className="g1-write__letters" role="group" aria-label="Special letters">
+      {SPECIAL_LETTERS[lang]
+        .filter((l) => l === l.toLowerCase())
+        .map((l) => (
+          <button key={l} type="button" disabled={disabled} onMouseDown={(e) => e.preventDefault()} onClick={() => add(l)}>
+            {l}
+          </button>
+        ))}
+    </div>
+  );
+}
+
+// A line to write on. For a gap, the line sits inside its sentence.
+function Write({ q, value, put, lang, result, state, onEnter }) {
+  const field = useRef(null);
+  const gap = q.mode === 'gap' && gapOf(q.item, lang);
   const input = (
     <input
       ref={field}
@@ -119,15 +147,7 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
       ) : (
         input
       )}
-      <div className="g1-write__letters" role="group" aria-label="Special letters">
-        {SPECIAL_LETTERS[lang]
-          .filter((l) => l === l.toLowerCase())
-          .map((l) => (
-            <button key={l} type="button" disabled={Boolean(result)} onMouseDown={(e) => e.preventDefault()} onClick={() => add(l)}>
-              {l}
-            </button>
-          ))}
-      </div>
+      <LetterKeys field={field} value={value} put={put} lang={lang} disabled={Boolean(result)} />
     </div>
   );
 }

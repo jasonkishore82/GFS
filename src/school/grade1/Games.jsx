@@ -1152,7 +1152,7 @@ function NameRound({ round, result, answer, lang, foot }) {
       say(round.name, lang);
       return;
     }
-    const called = (l) => lettersOf(lang).find((x) => x.letter === l).name;
+    const called = (l) => lettersOf(lang).find((x) => x.letter === l)?.name || l;
     answer(false, `The name is ${round.name}`, `Letter ${wrongAt + 1} was ${called(round.letters[wrongAt])}, which is ${round.letters[wrongAt]}. You typed ${typed[wrongAt]}, which is called ${called(typed[wrongAt])}.`);
     spell();
   };

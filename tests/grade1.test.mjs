@@ -379,3 +379,45 @@ test('daily review: ten different questions, weak words first', () => {
     assert.equal(c.reviewRounds(['greetings'], [])(lang, seed).length, 10);
   });
 });
+
+test('no question offers two words that are written the same', () => {
+  const flat = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  for (const lang of LANGS) {
+    for (let seed = 1; seed <= 400; seed += 1) {
+      for (const { q } of c.checkRounds('greetings')(lang, seed)) {
+        const texts = (q.options || []).filter((o) => o.word).map((o) => flat(c.show(o.word, lang)));
+        assert.equal(new Set(texts).size, texts.length, `${lang} ${seed} ${texts}`);
+      }
+    }
+  }
+});
+
+test('ages in words, as they stand before the word for years', () => {
+  const right = {
+    de: { 21: 'einundzwanzig', 34: 'vierunddreißig', 40: 'vierzig', 76: 'sechsundsiebzig', 100: 'hundert', 101: 'hunderteins', 110: 'hundertzehn' },
+    fr: { 21: 'vingt et un', 22: 'vingt-deux', 70: 'soixante-dix', 71: 'soixante et onze', 77: 'soixante-dix-sept', 80: 'quatre-vingts', 81: 'quatre-vingt-un', 91: 'quatre-vingt-onze', 99: 'quatre-vingt-dix-neuf', 100: 'cent', 104: 'cent quatre' },
+    es: { 21: 'veintiún', 22: 'veintidós', 24: 'veinticuatro', 26: 'veintiséis', 31: 'treinta y un', 45: 'cuarenta y cinco', 100: 'cien', 103: 'ciento tres' },
+  };
+  for (const [lang, list] of Object.entries(right)) for (const [n, w] of Object.entries(list)) assert.equal(c.ageInWords(Number(n), lang), w);
+  for (const lang of LANGS) for (let n = 3; n <= 110; n += 1) assert.ok(!/undefined/.test(c.ageInWords(n, lang)), `${lang} ${n}`);
+});
+
+test('own introduction: a country off the list, accents in names, articles in Spanish', () => {
+  const base = { name: 'José', age: '34', city: 'São Paulo', country: 'India', tongues: ['Hindi'] };
+  const ok = (form, lang, i, typed) => c.isRight(c.mineRounds(form)(lang)[i].q, typed, lang);
+  assert.ok(ok(base, 'de', 0, 'Ich heiße Jose') && ok(base, 'es', 3, 'Vivo en Sao Paulo'));
+  assert.ok(ok(base, 'de', 1, 'Ich bin vierunddreißig Jahre alt') && ok(base, 'fr', 1, "J'ai trente-quatre ans"));
+  assert.ok(ok(base, 'es', 2, 'Soy de la India') && ok(base, 'es', 2, 'Soy de India'));
+  assert.ok(!ok(base, 'de', 0, 'Ich heiße Anna'));
+  const other = { ...base, country: c.OTHER, countryOwn: 'aus Georgien', tongues: [c.OTHER], tongueOwn: 'Georgisch' };
+  assert.ok(c.goodForm(other) && !c.goodForm({ ...other, countryOwn: ' ' }) && !c.goodForm({ ...other, tongueOwn: '' }));
+  assert.ok(ok(other, 'de', 2, 'Ich komme aus Georgien') && ok(other, 'de', 4, 'Ich spreche Georgisch'));
+});
+
+test('the message to Leo: everyday words and plain spellings count', () => {
+  const has = (lang, i, t) => c.LETTER[lang].parts[i][1].test(t);
+  assert.ok(has('es', 1, 'Hola Leo. Mi mamá se llama Rita.') && has('es', 1, 'Tengo dos primos') && has('es', 2, 'Tiene cinco anos') && has('es', 3, 'Chau') && has('es', 3, 'Hasta la vista'));
+  assert.ok(has('de', 1, 'Meine Mama heisst Rita') && has('de', 1, 'Ich habe zwei Brueder') && has('de', 3, 'Tschuess') && has('de', 3, 'Ciao Leo') && has('de', 3, 'Viele Gruesse'));
+  assert.ok(has('fr', 1, "J’ai une sœur") && has('fr', 1, 'Ma maman est Rita') && has('fr', 1, 'Mon papa est gentil') && has('fr', 3, 'Bises'));
+  assert.ok(!has('de', 1, 'Ich habe ein Buch') && !has('es', 1, 'Tengo un libro') && !has('fr', 3, 'Salut Leo ! Ça va ?'));
+});

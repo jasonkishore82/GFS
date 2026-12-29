@@ -450,6 +450,78 @@
             "z"
           ],
           "icon": "yes"
+        },
+        {
+          "id": "more-1",
+          "letters": "s",
+          "like": "z in 'zoo'",
+          "de": "Sonne",
+          "en": "sun",
+          "options": [
+            "z",
+            "w"
+          ],
+          "icon": "sun"
+        },
+        {
+          "id": "more-2",
+          "letters": "st",
+          "like": "sht, as in 'washtub'",
+          "de": "Stuhl",
+          "en": "chair",
+          "options": [
+            "sch",
+            "sp"
+          ],
+          "icon": "chair"
+        },
+        {
+          "id": "more-3",
+          "letters": "sp",
+          "like": "shp, as in 'fishpond'",
+          "de": "spielen",
+          "en": "to play",
+          "options": [
+            "st",
+            "sch"
+          ],
+          "icon": "to-play"
+        },
+        {
+          "id": "more-4",
+          "letters": "au",
+          "like": "ow in 'cow'",
+          "de": "Haus",
+          "en": "house",
+          "options": [
+            "ei",
+            "eu"
+          ],
+          "icon": "house"
+        },
+        {
+          "id": "more-5",
+          "letters": "d",
+          "like": "a t, at the end of a word",
+          "de": "Hund",
+          "en": "dog",
+          "options": [
+            "g",
+            "b"
+          ],
+          "icon": "animal-dog"
+        },
+        {
+          "id": "more-6",
+          "letters": "cht",
+          "like": "a rough h from the throat, then t",
+          "de": "Nacht",
+          "en": "night",
+          "options": [
+            "st",
+            "sch"
+          ],
+          "icon": "night"
         }
       ]
     },
@@ -466,8 +538,8 @@
           "fr": "café",
           "en": "coffee",
           "options": [
-            "ou",
-            "oi"
+            "è",
+            "eu"
           ],
           "icon": "coffee"
         },
@@ -478,7 +550,7 @@
           "fr": "mère",
           "en": "mother",
           "options": [
-            "oi",
+            "é",
             "ou"
           ],
           "icon": "mother"
@@ -491,7 +563,7 @@
           "en": "boy",
           "options": [
             "ch",
-            "gn"
+            "j"
           ],
           "icon": "boy"
         },
@@ -502,8 +574,8 @@
           "fr": "rouge",
           "en": "red",
           "options": [
-            "on",
-            "oi"
+            "u",
+            "on"
           ],
           "icon": "red"
         },
@@ -525,8 +597,8 @@
           "fr": "lune",
           "en": "moon",
           "options": [
-            "oi",
-            "an"
+            "ou",
+            "eu"
           ],
           "icon": "moon"
         },
@@ -537,8 +609,8 @@
           "fr": "deux",
           "en": "two",
           "options": [
-            "oi",
-            "in"
+            "u",
+            "é"
           ]
         },
         {
@@ -548,8 +620,8 @@
           "fr": "maison",
           "en": "house",
           "options": [
-            "in",
-            "ou"
+            "an",
+            "in"
           ],
           "icon": "house"
         },
@@ -561,7 +633,7 @@
           "en": "white",
           "options": [
             "on",
-            "ou"
+            "in"
           ],
           "icon": "white"
         },
@@ -572,8 +644,8 @@
           "fr": "matin",
           "en": "morning",
           "options": [
-            "on",
-            "ou"
+            "an",
+            "on"
           ],
           "icon": "morning"
         },
@@ -584,8 +656,8 @@
           "fr": "chat",
           "en": "cat",
           "options": [
-            "ç",
-            "gn"
+            "j",
+            "ç"
           ],
           "icon": "animal-cat"
         },
@@ -597,9 +669,80 @@
           "en": "mountain",
           "options": [
             "ch",
-            "ç"
+            "ill"
           ],
           "icon": "mountain"
+        },
+        {
+          "id": "more-1",
+          "letters": "eau",
+          "like": "'oh' with round lips",
+          "fr": "bateau",
+          "en": "boat",
+          "options": [
+            "ou",
+            "eu"
+          ],
+          "icon": "boat"
+        },
+        {
+          "id": "more-2",
+          "letters": "ill",
+          "like": "'ee' that runs into a y",
+          "fr": "famille",
+          "en": "family",
+          "options": [
+            "gn",
+            "ch"
+          ],
+          "icon": "family"
+        },
+        {
+          "id": "more-3",
+          "letters": "r",
+          "like": "a soft gargle in the throat",
+          "fr": "rue",
+          "en": "street",
+          "options": [
+            "l",
+            "v"
+          ],
+          "icon": "street"
+        },
+        {
+          "id": "more-4",
+          "letters": "j",
+          "like": "s in 'pleasure'",
+          "fr": "jaune",
+          "en": "yellow",
+          "options": [
+            "ch",
+            "gn"
+          ],
+          "icon": "yellow"
+        },
+        {
+          "id": "more-5",
+          "letters": "h",
+          "like": "nothing at all: it is silent",
+          "fr": "homme",
+          "en": "man",
+          "options": [
+            "r",
+            "ch"
+          ],
+          "icon": "man"
+        },
+        {
+          "id": "more-6",
+          "letters": "qu",
+          "like": "k in 'kite'",
+          "fr": "quatre",
+          "en": "four",
+          "options": [
+            "ch",
+            "gn"
+          ]
         }
       ]
     },
@@ -730,25 +873,71 @@
           "icon": "tree"
         },
         {
-          "id": "u",
-          "letters": "u",
-          "like": "oo in 'food'",
-          "es": "uno",
-          "en": "one",
+          "id": "more-1",
+          "letters": "ci",
+          "like": "'thee' in Spain, 'see' in Latin America",
+          "es": "cine",
+          "en": "cinema",
           "options": [
-            "e",
-            "a"
+            "chi",
+            "ji"
+          ],
+          "icon": "cinema"
+        },
+        {
+          "id": "more-2",
+          "letters": "ge",
+          "like": "a rough h, then the e in 'bed'",
+          "es": "gente",
+          "en": "people",
+          "options": [
+            "gue",
+            "che"
           ]
         },
         {
-          "id": "i",
-          "letters": "i",
-          "like": "ee in 'see'",
-          "es": "cinco",
-          "en": "five",
+          "id": "more-3",
+          "letters": "gui",
+          "like": "'gee' with a hard g: the u is silent",
+          "es": "guitarra",
+          "en": "guitar",
           "options": [
-            "a",
-            "o"
+            "qui",
+            "chi"
+          ],
+          "icon": "guitar"
+        },
+        {
+          "id": "more-4",
+          "letters": "r",
+          "like": "one quick tap, like tt in 'butter'",
+          "es": "cara",
+          "en": "face",
+          "options": [
+            "rr",
+            "l"
+          ]
+        },
+        {
+          "id": "more-5",
+          "letters": "gü",
+          "like": "gw in 'Gwen'",
+          "es": "pingüino",
+          "en": "penguin",
+          "options": [
+            "qu",
+            "gu"
+          ]
+        },
+        {
+          "id": "more-6",
+          "letters": "d",
+          "like": "almost th in 'this', between vowels",
+          "es": "nada",
+          "en": "nothing",
+          "options": [
+            "t",
+            "b"
           ]
         }
       ]
@@ -1046,6 +1235,31 @@
           "letter": "Z",
           "name": "zède",
           "fr": "Z"
+        },
+        {
+          "letter": "É",
+          "name": "é accent aigu",
+          "fr": "E accent aigu"
+        },
+        {
+          "letter": "È",
+          "name": "è accent grave",
+          "fr": "E accent grave"
+        },
+        {
+          "letter": "Ê",
+          "name": "ê accent circonflexe",
+          "fr": "E accent circonflexe"
+        },
+        {
+          "letter": "Ë",
+          "name": "ë tréma",
+          "fr": "E tréma"
+        },
+        {
+          "letter": "Ç",
+          "name": "c cédille",
+          "fr": "C cédille"
         }
       ]
     },
@@ -1212,6 +1426,36 @@
         },
         {
           "de": "Jörg"
+        },
+        {
+          "de": "Anna"
+        },
+        {
+          "de": "Lena"
+        },
+        {
+          "de": "Finn"
+        },
+        {
+          "de": "Mia"
+        },
+        {
+          "de": "Jonas"
+        },
+        {
+          "de": "Clara"
+        },
+        {
+          "de": "Oskar"
+        },
+        {
+          "de": "Sofie"
+        },
+        {
+          "de": "Max"
+        },
+        {
+          "de": "Tim"
         }
       ]
     },
@@ -1235,6 +1479,36 @@
         },
         {
           "fr": "Yves"
+        },
+        {
+          "fr": "Zoé"
+        },
+        {
+          "fr": "Hélène"
+        },
+        {
+          "fr": "Léo"
+        },
+        {
+          "fr": "Chloé"
+        },
+        {
+          "fr": "Paul"
+        },
+        {
+          "fr": "Alice"
+        },
+        {
+          "fr": "Louis"
+        },
+        {
+          "fr": "Emma"
+        },
+        {
+          "fr": "Noé"
+        },
+        {
+          "fr": "Inès"
         }
       ]
     },
@@ -1258,6 +1532,36 @@
         },
         {
           "es": "Begoña"
+        },
+        {
+          "es": "Lola"
+        },
+        {
+          "es": "Diego"
+        },
+        {
+          "es": "Carmen"
+        },
+        {
+          "es": "Pedro"
+        },
+        {
+          "es": "Iker"
+        },
+        {
+          "es": "Nuria"
+        },
+        {
+          "es": "Mateo"
+        },
+        {
+          "es": "Sara"
+        },
+        {
+          "es": "Toño"
+        },
+        {
+          "es": "Raquel"
         }
       ]
     },

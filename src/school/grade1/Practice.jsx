@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
 import { localDate } from '../../lib/progress.js';
-import { COUNTRIES, LETTER, TONGUES, actKey, goodForm, heardText, listenRounds, mineRounds, reviewRounds, speakRounds, units } from './content.js';
+import { COUNTRIES, LETTER, OTHER, TONGUES, actKey, goodForm, heardText, listenRounds, mineRounds, reviewRounds, speakRounds, units } from './content.js';
 import { BigSay, Choice, Finish, Foot, Rounds, Say, Shell } from './ui.jsx';
 import { Asked } from './Study.jsx';
+import { LetterKeys } from './Question.jsx';
 import { forget, isDone, newSeed, readGrade, readWeak, saveDone, useSaved } from './store.js';
 import { hush, sayAll } from './voice.js';
 
@@ -71,7 +72,7 @@ function Heard({ round, result, answer, text, lang, index }) {
         onPick={(o) => {
           setPicked(o.key);
           const ok = o.key === round.answer;
-          answer(ok, ok ? 'Right' : `It is: ${round.answer}`, `You heard: ${line[lang]}`);
+          answer(ok, ok ? 'Right' : `It is: ${round.answer}`, `You heard: ${line[lang]} ${line.en}`);
         }}
       />
     </>
@@ -216,7 +217,9 @@ export function Mine(props) {
       </Rounds>
     );
   }
-  const toggle = (t) => set('tongues', form.tongues.includes(t) ? form.tongues.filter((x) => x !== t) : [...form.tongues, t].slice(-2));
+  const target = { de: 'German', fr: 'French', es: 'Spanish' }[lang];
+  const sample = { de: ['aus Georgien', 'Georgisch'], fr: ['de Géorgie', 'géorgien'], es: ['de Georgia', 'georgiano'] }[lang];
+  const tongue = (i, v) => set('tongues', [0, 1].map((k) => (k === i ? v : form.tongues[k])).filter((t, k, all) => t && all.indexOf(t) === k));
   const ready = goodForm(form);
   return (
     <Shell
@@ -266,18 +269,39 @@ export function Mine(props) {
                 {x.en}
               </option>
             ))}
+            <option value={OTHER}>Not on this list</option>
           </select>
         </label>
-        <fieldset>
-          <legend>Languages you speak, one or two</legend>
-          <div>
-            {TONGUES.map((t) => (
-              <button key={t.en} type="button" aria-pressed={form.tongues.includes(t.en)} onClick={() => toggle(t.en)}>
-                {t.en}
-              </button>
-            ))}
-          </div>
-        </fieldset>
+        {form.country === OTHER && (
+          <label>
+            <span>
+              Your country in {target}, such as <i lang={lang}>{sample[0]}</i>
+            </span>
+            <input type="text" lang={lang} value={form.countryOwn || ''} maxLength={50} autoComplete="off" onChange={(e) => set('countryOwn', e.target.value)} />
+          </label>
+        )}
+        {[0, 1].map((i) => (
+          <label key={i}>
+            <span>{i ? 'A second language, if you have one' : 'A language you speak'}</span>
+            <select value={form.tongues[i] || ''} disabled={i === 1 && !form.tongues[0]} onChange={(e) => tongue(i, e.target.value)}>
+              <option value="">{i ? 'None' : 'Choose'}</option>
+              {TONGUES.map((t) => (
+                <option key={t.en} value={t.en}>
+                  {t.en}
+                </option>
+              ))}
+              <option value={OTHER}>Not on this list</option>
+            </select>
+          </label>
+        ))}
+        {form.tongues.includes(OTHER) && (
+          <label>
+            <span>
+              That language in {target}, such as <i lang={lang}>{sample[1]}</i>
+            </span>
+            <input type="text" lang={lang} value={form.tongueOwn || ''} maxLength={40} autoComplete="off" onChange={(e) => set('tongueOwn', e.target.value)} />
+          </label>
+        )}
         <p className="g1-small">This stays on your device. You can use a made-up name.</p>
       </form>
     </Shell>
@@ -290,6 +314,7 @@ export function Letter({ unit, act, lang }) {
   const key = actKey(unit, act);
   const [run, setRun] = useSaved(lang, key, () => ({ seen: {}, text: '', finished: false }));
   const { parts } = LETTER[lang];
+  const field = useRef(null);
   const has = parts.map(([, find]) => find.test(run.text));
   const n = has.filter(Boolean).length;
   const write = (text) => setRun((r) => ({ ...r, text, seen: { 0: true }, finished: false }));
@@ -347,7 +372,8 @@ export function Letter({ unit, act, lang }) {
       }
     >
       <h2 className="g1-ask">Leo wants to know about your family. Write him three or four sentences.</h2>
-      <textarea className="g1-letter" rows={5} lang={lang} value={run.text} maxLength={600} aria-label="Your message" spellCheck={false} autoCapitalize="sentences" onChange={(e) => write(e.target.value)} />
+      <textarea ref={field} className="g1-letter" rows={5} lang={lang} value={run.text} maxLength={600} aria-label="Your message" spellCheck={false} autoCapitalize="sentences" onChange={(e) => write(e.target.value)} />
+      <LetterKeys field={field} value={run.text} put={write} lang={lang} />
       <ul className="g1-letter__list">
         {parts.map(([label], i) => (
           <li key={label} className={has[i] ? 'is-done' : ''}>

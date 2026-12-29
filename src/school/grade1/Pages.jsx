@@ -4,7 +4,7 @@ import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
 import { TARGETS, saveSchoolLanguage } from '../../lib/language.jsx';
 import { grade1Href, gradesHref } from '../../lib/router.js';
-import { HEX, PARTS, PASS, TEST_SIZE, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
+import { HEX, PARTS, PASS, TEST_SIZE, WRITTEN, WRITTEN_PASS, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
 import { NamedPic, Pic, Pot, Say } from './ui.jsx';
 import Learn, { Letters } from './Learn.jsx';
 import { Explain, Read, UnitCheck, Write } from './Study.jsx';
@@ -12,7 +12,7 @@ import * as Games from './Games.jsx';
 import { Letter, Listen, Mine, Review, Speak, begunUnits, reviewedToday } from './Practice.jsx';
 import Test from './Test.jsx';
 import { standing } from './standing.js';
-import { copyProgress, hasRun, isDone, restoreProgress, saveLast, useGrade } from './store.js';
+import { copyProgress, hasRun, isDone, restoreProgress, useGrade } from './store.js';
 import { hush } from './voice.js';
 import './grade1.css';
 
@@ -60,7 +60,6 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
   useEffect(() => {
     document.title = `${page} · ${english} · GFS School`;
     saveSchoolLanguage(language);
-    if (act) saveLast(language, actKey(unit, act));
     return hush;
   }, [page, english, language, unit, act]);
 
@@ -170,7 +169,7 @@ function Home({ lang }) {
           <p>
             {test
               ? `${test.passedOn ? 'Passed' : 'Not passed yet'}. Best mark: ${test.best} of ${TEST_SIZE}.`
-              : `${TEST_SIZE} questions, four from each unit. ${PASS} right is a pass.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
+              : `${TEST_SIZE} questions, four from each unit. To pass: ${PASS} right, and at least ${WRITTEN_PASS} of the ${WRITTEN} written answers.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
           </p>
         </div>
         <a className={`btn g1-btn${done < all.length && !testHalf ? ' btn--ghost' : ''}`} href={grade1Href(lang, 'test')}>
@@ -348,7 +347,7 @@ function Unit({ unit, lang }) {
 
       <section aria-labelledby="g1-words">
         <h2 id="g1-words" className="g1-h2">
-          {unit.id === 'sounds' ? 'The twelve sounds' : unit.id === 'me' || unit.id === 'greetings' ? 'Every phrase in this unit' : 'Every word in this unit'}
+          {unit.id === 'sounds' ? 'The special sounds' : unit.id === 'me' || unit.id === 'greetings' ? 'Every phrase in this unit' : 'Every word in this unit'}
         </h2>
         <ul className={`g1-words g1-words--${unit.id}`}>
           {list.map((w) => (

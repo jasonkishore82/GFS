@@ -299,16 +299,45 @@ export function Room({ lang, className = '', children, footer }) {
   );
 }
 
+// Lessons are enlarged on tablets and desktops (see "Any screen" in grade1.css). Where an activity
+// would then run under the bar at the bottom, it is made smaller again, down to its plain size.
+function useFit(main, step) {
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = main.current;
+      if (!el) return;
+      el.style.zoom = '';
+      if (window.innerWidth < 700 || window.innerHeight < 560) return;
+      const foot = document.querySelector('.g1-foot');
+      const body = el.querySelector('.g1-room__body');
+      const last = body?.lastElementChild;
+      if (!foot || !last) return;
+      const full = parseFloat(getComputedStyle(el).zoom) || 1;
+      const least = Math.min(full, (0.9 * full) / (el.currentCSSZoom || full));
+      const over = () => last.getBoundingClientRect().bottom + window.scrollY - foot.getBoundingClientRect().top > -4;
+      for (let z = full; over() && z > least; ) {
+        z = Math.max(least, z - 0.05);
+        el.style.zoom = z;
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [main, step]);
+}
+
 export function Shell({ back, backTo, title, progress, note, lang, steps, children, footer }) {
   const target = TARGETS.find((t) => t.code === lang);
   const body = useRef(null);
+  const main = useRef(null);
+  useFit(main, `${title}/${note}`);
   // The button that led here is gone, so keyboard and screen reader go on at the new question.
   useEffect(() => {
     if (document.activeElement === document.body) body.current?.focus({ preventScroll: true });
   }, [note, progress]);
   return (
     <Room lang={lang} footer={footer}>
-      <main className="g1-room__main">
+      <main ref={main} className="g1-room__main">
         <div className="g1-room__head">
           <a className="back g1-room__back" href={back}>
             Back to {backTo}

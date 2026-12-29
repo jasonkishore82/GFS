@@ -133,9 +133,11 @@ export function useSaved(lang, act, start) {
     (change) => {
       now.current = typeof change === 'function' ? change(now.current) : { ...now.current, ...change };
       save(key, now.current);
+      // The place to go on from: the last part something was done in, not merely looked at.
+      if (/^[a-z]+\//.test(act)) saveLast(lang, act.replace(/-(form|board)$/, ''));
       setState(now.current);
     },
-    [key],
+    [key, lang, act],
   );
   // Forgets the saved state; with a value, the screen goes on from that one.
   const clear = useCallback(

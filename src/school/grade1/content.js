@@ -144,11 +144,11 @@ export const units = [
     title: 'Letters and sounds',
     plate: 'lilac',
     about: 'Say the alphabet, spell a name and read new words aloud.',
-    count: T('30 letters, 12 sounds', '26 letters, 12 sounds', '27 letters, 12 sounds'),
+    count: T('30 letters, 18 sounds', '26 letters, 18 sounds', '27 letters, 16 sounds'),
     words: [],
     acts: [
       { id: 'letters', type: 'letters', part: 'learn', title: 'The alphabet', about: 'Tap every letter, then name eight of them', icon: 'letter:A' },
-      { id: 'learn', type: 'learn', part: 'learn', title: 'Special sounds', about: 'Twelve spellings that sound different from English', icon: 'letter:special' },
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Special sounds', about: 'Spellings that sound different from English', icon: 'letter:special' },
       how(T('Letters that fool you, vowel pairs, capital letters', 'Silent letters, accents, sounds through the nose', 'One letter, one sound, and which part is loud')),
       write('Dictation: hear eight words and write them down'),
       listen('Nina and Paul spell their names'),
@@ -191,7 +191,7 @@ export const units = [
       how(T('I am, I have, and the endings of verbs', 'I am, I have, and the endings of verbs', 'I am, I have, and the endings of verbs')),
       write('Eight sentences about yourself and others'),
       order('Questions and answers from loose words'),
-      read('A letter from Leo', 'Read it, then say what is true', 'message'),
+      read('A letter from Leo', 'Read it, then say what is true', 'envelope'),
       listen('Sofia is new next door'),
       speak('Six sentences about you'),
       { id: 'mine', type: 'mine', part: 'class', title: 'Now you', about: 'Fill in a form, then write your own introduction', icon: 'student-card' },
@@ -360,12 +360,13 @@ export function shuffled(list, rand) {
 
 // n other words that don't read the same as the answer or each other in this language.
 export function others(pool, word, lang, n, rand) {
-  const used = new Set([show(word, lang)]);
+  // "Buenas noches" is good evening and good night: only one of the two may stand among the options.
+  const used = new Set([bareText(show(word, lang))]);
   const out = [];
   for (const w of shuffled(pool, rand)) {
     if (out.length === n) break;
-    if (w.key === word.key || used.has(show(w, lang))) continue;
-    used.add(show(w, lang));
+    if (w.key === word.key || used.has(bareText(show(w, lang)))) continue;
+    used.add(bareText(show(w, lang)));
     out.push(w);
   }
   return out;
@@ -685,7 +686,7 @@ export const letterRounds = (lang, seed, n = 8) => {
 };
 
 export const nameRounds = (lang, seed) =>
-  shuffled(names(lang), rng(seed)).map((name) => ({
+  shuffled(names(lang), rng(seed)).slice(0, 6).map((name) => ({
     name,
     letters: [...name.toUpperCase()],
     spoken: [...name.toUpperCase()].map((c) => letters(lang).find((l) => l.letter === c)[lang]),
@@ -695,7 +696,7 @@ export const nameRounds = (lang, seed) =>
 export const matchBoards = (lang, seed) => {
   const rand = rng(seed);
   const all = shuffled(sounds(lang), rand);
-  return [all.slice(0, 6), all.slice(6, 12)].map((list) => ({ left: list, right: shuffled(list, rand) }));
+  return [all.slice(0, 6), all.slice(6, 12), all.slice(12)].map((list) => ({ left: list, right: shuffled(list, rand) }));
 };
 
 // ---------- How it works ----------
@@ -794,7 +795,7 @@ const HEARD = {
   ],
   body: [
     ['What hurts first of all?', ['The head', 'The neck', 'The stomach'], 0],
-    ['And the neck?', ['It does not hurt', 'It hurts too', 'It hurts at night'], 2],
+    ['How is the neck?', ['It does not hurt', 'It hurts too', 'It hurts at night'], 2],
     ['What else hurts?', ['The knee', 'The foot', 'The hand'], 2],
     ['What does the doctor want to see?', ['The mouth', 'The eyes', 'The hand'], 3],
   ],
@@ -863,7 +864,60 @@ export const COUNTRIES = [
   ['Spain', 'aus Spanien', "d'Espagne", 'de España'],
   ['Sri Lanka', 'aus Sri Lanka', 'du Sri Lanka', 'de Sri Lanka'],
   ['the United States', 'aus den USA', 'des États-Unis', 'de Estados Unidos'],
-].map(([en, de, fr, es]) => ({ en, de, fr, es }));
+  ['Afghanistan', 'aus Afghanistan', "d'Afghanistan", 'de Afganistán'],
+  ['Argentina', 'aus Argentinien', "d'Argentine", 'de Argentina'],
+  ['Australia', 'aus Australien', "d'Australie", 'de Australia'],
+  ['Austria', 'aus Österreich', "d'Autriche", 'de Austria'],
+  ['Belgium', 'aus Belgien', 'de Belgique', 'de Bélgica'],
+  ['Chile', 'aus Chile', 'du Chili', 'de Chile'],
+  ['Colombia', 'aus Kolumbien', 'de Colombie', 'de Colombia'],
+  ['Croatia', 'aus Kroatien', 'de Croatie', 'de Croacia'],
+  ['Cuba', 'aus Kuba', 'de Cuba', 'de Cuba'],
+  ['Czechia', 'aus Tschechien', 'de Tchéquie', 'de Chequia'],
+  ['Denmark', 'aus Dänemark', 'du Danemark', 'de Dinamarca'],
+  ['Egypt', 'aus Ägypten', "d'Égypte", 'de Egipto'],
+  ['Ethiopia', 'aus Äthiopien', "d'Éthiopie", 'de Etiopía'],
+  ['Finland', 'aus Finnland', 'de Finlande', 'de Finlandia'],
+  ['Ghana', 'aus Ghana', 'du Ghana', 'de Ghana'],
+  ['Greece', 'aus Griechenland', 'de Grèce', 'de Grecia'],
+  ['Hungary', 'aus Ungarn', 'de Hongrie', 'de Hungría'],
+  ['Iran', 'aus dem Iran', "d'Iran", 'de Irán'],
+  ['Iraq', 'aus dem Irak', "d'Irak", 'de Irak'],
+  ['Ireland', 'aus Irland', "d'Irlande", 'de Irlanda'],
+  ['Israel', 'aus Israel', "d'Israël", 'de Israel'],
+  ['Jamaica', 'aus Jamaika', 'de Jamaïque', 'de Jamaica'],
+  ['Malaysia', 'aus Malaysia', 'de Malaisie', 'de Malasia'],
+  ['Morocco', 'aus Marokko', 'du Maroc', 'de Marruecos'],
+  ['the Netherlands', 'aus den Niederlanden', 'des Pays-Bas', 'de los Países Bajos'],
+  ['New Zealand', 'aus Neuseeland', 'de Nouvelle-Zélande', 'de Nueva Zelanda'],
+  ['Norway', 'aus Norwegen', 'de Norvège', 'de Noruega'],
+  ['Peru', 'aus Peru', 'du Pérou', 'de Perú'],
+  ['the Philippines', 'aus den Philippinen', 'des Philippines', 'de Filipinas'],
+  ['Poland', 'aus Polen', 'de Pologne', 'de Polonia'],
+  ['Portugal', 'aus Portugal', 'du Portugal', 'de Portugal'],
+  ['Romania', 'aus Rumänien', 'de Roumanie', 'de Rumanía'],
+  ['Russia', 'aus Russland', 'de Russie', 'de Rusia'],
+  ['Saudi Arabia', 'aus Saudi-Arabien', "d'Arabie saoudite", 'de Arabia Saudí'],
+  ['Scotland', 'aus Schottland', "d'Écosse", 'de Escocia'],
+  ['Senegal', 'aus dem Senegal', 'du Sénégal', 'de Senegal'],
+  ['Singapore', 'aus Singapur', 'de Singapour', 'de Singapur'],
+  ['South Africa', 'aus Südafrika', "d'Afrique du Sud", 'de Sudáfrica'],
+  ['South Korea', 'aus Südkorea', 'de Corée du Sud', 'de Corea del Sur'],
+  ['Sweden', 'aus Schweden', 'de Suède', 'de Suecia'],
+  ['Switzerland', 'aus der Schweiz', 'de Suisse', 'de Suiza'],
+  ['Syria', 'aus Syrien', 'de Syrie', 'de Siria'],
+  ['Tanzania', 'aus Tansania', 'de Tanzanie', 'de Tanzania'],
+  ['Thailand', 'aus Thailand', 'de Thaïlande', 'de Tailandia'],
+  ['Tunisia', 'aus Tunesien', 'de Tunisie', 'de Túnez'],
+  ['Turkey', 'aus der Türkei', 'de Turquie', 'de Turquía'],
+  ['Uganda', 'aus Uganda', "d'Ouganda", 'de Uganda'],
+  ['Ukraine', 'aus der Ukraine', "d'Ukraine", 'de Ucrania'],
+  ['the United Arab Emirates', 'aus den Vereinigten Arabischen Emiraten', 'des Émirats arabes unis', 'de los Emiratos Árabes Unidos'],
+  ['Venezuela', 'aus Venezuela', 'du Venezuela', 'de Venezuela'],
+  ['Vietnam', 'aus Vietnam', 'du Vietnam', 'de Vietnam'],
+  ['Wales', 'aus Wales', 'du pays de Galles', 'de Gales'],
+].map(([en, de, fr, es]) => ({ en, de, fr, es }))
+  .sort((a, b) => a.en.replace(/^the /, '').localeCompare(b.en.replace(/^the /, '')));
 export const TONGUES = [
   ['English', 'Englisch', 'anglais', 'inglés'],
   ['Arabic', 'Arabisch', 'arabe', 'árabe'],
@@ -880,46 +934,106 @@ export const TONGUES = [
   ['Tamil', 'Tamil', 'tamoul', 'tamil'],
   ['Telugu', 'Telugu', 'télougou', 'telugu'],
   ['Urdu', 'Urdu', 'ourdou', 'urdu'],
-].map(([en, de, fr, es]) => ({ en, de, fr, es }));
+  ['Dutch', 'Niederländisch', 'néerlandais', 'neerlandés'],
+  ['Filipino', 'Filipino', 'filipino', 'filipino'],
+  ['Greek', 'Griechisch', 'grec', 'griego'],
+  ['Gujarati', 'Gujarati', 'gujarati', 'guyaratí'],
+  ['Indonesian', 'Indonesisch', 'indonésien', 'indonesio'],
+  ['Japanese', 'Japanisch', 'japonais', 'japonés'],
+  ['Kannada', 'Kannada', 'kannada', 'canarés'],
+  ['Korean', 'Koreanisch', 'coréen', 'coreano'],
+  ['Malayalam', 'Malayalam', 'malayalam', 'malayalam'],
+  ['Nepali', 'Nepali', 'népalais', 'nepalí'],
+  ['Persian', 'Persisch', 'persan', 'persa'],
+  ['Polish', 'Polnisch', 'polonais', 'polaco'],
+  ['Romanian', 'Rumänisch', 'roumain', 'rumano'],
+  ['Russian', 'Russisch', 'russe', 'ruso'],
+  ['Sinhala', 'Singhalesisch', 'cingalais', 'cingalés'],
+  ['Swahili', 'Suaheli', 'swahili', 'suajili'],
+  ['Swedish', 'Schwedisch', 'suédois', 'sueco'],
+  ['Thai', 'Thailändisch', 'thaï', 'tailandés'],
+  ['Turkish', 'Türkisch', 'turc', 'turco'],
+  ['Ukrainian', 'Ukrainisch', 'ukrainien', 'ucraniano'],
+  ['Vietnamese', 'Vietnamesisch', 'vietnamien', 'vietnamita'],
+].map(([en, de, fr, es]) => ({ en, de, fr, es }))
+  .sort((a, b) => a.en.replace(/^the /, '').localeCompare(b.en.replace(/^the /, '')));
+
+// "aus Georgien": what a learner writes for a country or language that is not on the list.
+export const OTHER = 'other';
+// Ages in words, from 3 to 110, each way they are written.
+const TENS = {
+  de: ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'],
+  fr: ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre-vingt', 'quatre-vingt'],
+  es: ['', '', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'],
+};
+export function ageInWords(n, lang) {
+  if (n <= 20) return n ? show(number(n), lang) : '';
+  const rest = ageInWords;
+  if (n >= 100) {
+    const r = rest(n - 100, lang);
+    if (lang === 'de') return `hundert${n === 101 ? 'eins' : r}`;
+    if (lang === 'fr') return r ? `cent ${r}` : 'cent';
+    return r ? `ciento ${n === 101 ? 'un' : r}` : 'cien';
+  }
+  const t = Math.floor(n / 10);
+  const u = n % 10;
+  const ten = TENS[lang][t];
+  if (lang === 'de') return u ? `${u === 1 ? 'ein' : rest(u, lang)}und${ten}` : ten;
+  if (lang === 'es') {
+    if (!u) return ten;
+    if (t === 2) return { 1: 'veintiún', 2: 'veintidós', 3: 'veintitrés', 6: 'veintiséis' }[u] || `veinti${rest(u, lang)}`;
+    return `${ten} y ${u === 1 ? 'un' : rest(u, lang)}`;
+  }
+  const add = t === 7 || t === 9 ? u + 10 : u; // soixante-dix, quatre-vingt-dix
+  if (!add) return t === 8 ? 'quatre-vingts' : ten;
+  return t < 8 && (add === 1 || add === 11) ? `${ten} et ${rest(add, lang)}` : `${ten}-${rest(add, lang)}`;
+}
 
 export function mineRounds(form) {
   return (lang) => {
     const { name, city } = form;
     const age = Number(form.age);
-    const n = age <= 20 ? show(number(age), lang) : String(age);
-    const from = COUNTRIES.find((x) => x.en === form.country)[lang];
-    const [a, b] = form.tongues.map((t) => TONGUES.find((x) => x.en === t));
-    const and = { de: 'und', fr: 'et', es: b && /^h?i/i.test(b.es) ? 'e' : 'y' }[lang];
-    const talk = b ? `${a[lang]} ${and} ${b[lang]}` : a[lang];
-    const back = b && `${b[lang]} ${lang === 'es' && /^h?i/i.test(a.es) ? 'e' : and} ${a[lang]}`;
-    const both = (f) => (back ? [f(talk), f(back)] : [f(talk)]);
-    const years = [...new Set([n, String(age)])];
+    const word = ageInWords(age, lang);
+    const n = age <= 20 ? word : String(age);
+    const from = form.country === OTHER ? form.countryOwn?.trim() : COUNTRIES.find((x) => x.en === form.country)[lang];
+    const [a, b] = form.tongues.map((t) => (t === OTHER ? form.tongueOwn?.trim() : TONGUES.find((x) => x.en === t)[lang])).filter(Boolean);
+    const joint = (x) => ({ de: 'und', fr: 'et', es: /^h?i/i.test(x) ? 'e' : 'y' })[lang];
+    const talk = b ? `${a} ${joint(b)} ${b}` : a;
+    const both = (f) => (b ? [f(talk), f(`${b} ${joint(a)} ${a}`)] : [f(talk)]);
+    const years = [...new Set([n, String(age), word, word.replace(/-/g, ' '), word.replace(/ /g, '-')])];
+    // Some countries are also said with their article in Spanish: de la India, del Perú.
+    const land = { India: 'de la India', Argentina: 'de la Argentina', Brazil: 'del Brasil', Canada: 'del Canadá', China: 'de la China', Japan: 'del Japón', Pakistan: 'del Pakistán', Peru: 'del Perú', 'the Philippines': 'de las Filipinas', 'the United States': 'de los Estados Unidos' }[form.country];
+    const home = from && (lang === 'es' && land ? [from, land] : [from]);
     const lines = {
       de: [
         [`Ich heiße ${name}.`, `Ich bin ${name}.`, `Mein Name ist ${name}.`],
         years.flatMap((y) => [`Ich bin ${y} Jahre alt.`, `Ich bin ${y}.`]),
-        [`Ich komme ${from}.`, `Ich bin ${from}.`],
+        home?.flatMap((h) => [`Ich komme ${h}.`, `Ich bin ${h}.`]),
         [`Ich wohne in ${city}.`, `Ich lebe in ${city}.`],
-        both((t) => `Ich spreche ${t}.`),
+        talk && both((t) => `Ich spreche ${t}.`),
       ],
       fr: [
         [`Je m'appelle ${name}.`, `Je suis ${name}.`, `Mon nom est ${name}.`, `Moi, c'est ${name}.`],
         years.map((y) => `J'ai ${y} ans.`),
-        [`Je viens ${from}.`],
+        home?.map((h) => `Je viens ${h}.`),
         [`J'habite à ${city}.`, `J'habite ${city}.`, `Je vis à ${city}.`],
-        both((t) => `Je parle ${t}.`),
+        talk && both((t) => `Je parle ${t}.`),
       ],
       es: [
         [`Me llamo ${name}.`, `Soy ${name}.`, `Yo soy ${name}.`, `Mi nombre es ${name}.`, `Yo me llamo ${name}.`],
         years.flatMap((y) => [`Tengo ${y} años.`, `Yo tengo ${y} años.`]),
-        [`Soy ${from}.`, `Vengo ${from}.`, `Yo soy ${from}.`],
+        home?.flatMap((h) => [`Soy ${h}.`, `Vengo ${h}.`, `Yo soy ${h}.`]),
         [`Vivo en ${city}.`, `Yo vivo en ${city}.`],
-        both((t) => `Hablo ${t}.`),
+        talk && both((t) => `Hablo ${t}.`),
       ],
     }[lang];
-    const en = [`My name is ${name}.`, `I am ${age} years old.`, `I come from ${form.country}.`, `I live in ${city}.`, `I speak ${form.tongues.join(' and ')}.`];
-    return lines.map((answers, i) =>
-      asRound({
+    const en = [`My name is ${name}.`, `I am ${age} years old.`, form.country === OTHER ? 'Say which country you come from.' : `I come from ${form.country}.`, `I live in ${city}.`, form.tongues.includes(OTHER) ? 'Say which languages you speak.' : `I speak ${form.tongues.join(' and ')}.`];
+    // A name or a town may be typed without its accents; a sentence with nothing to say is left out.
+    const loose = (t) => [name, city].reduce((x, w) => x.replace(w, dotsOut(w)), t);
+    return lines.flatMap((said, i) => {
+      if (!said) return [];
+      const answers = [...new Set(said.flatMap((t) => [t, loose(t)]))];
+      return asRound({
         unit: 'me',
         kind: 'type',
         mode: 'type',
@@ -929,42 +1043,48 @@ export function mineRounds(form) {
         answer: answers[0],
         answers,
         right: { text: answers[0], en: en[i] },
-      }),
-    );
+      });
+    });
   };
 }
 export const goodForm = (f) =>
-  Boolean(f?.name?.trim() && f.city?.trim() && f.country && f.tongues?.length) && Number.isInteger(Number(f.age)) && Number(f.age) >= 3 && Number(f.age) <= 110;
+  Boolean(f?.name?.trim() && f.city?.trim() && f.country && f.tongues?.length && f.tongues.every(Boolean) && (f.country !== OTHER || f.countryOwn?.trim()) && (!f.tongues.includes(OTHER) || f.tongueOwn?.trim())) && Number.isInteger(Number(f.age)) && Number(f.age) >= 3 && Number(f.age) <= 110;
 
 // ---------- A message of the learner's own ----------
 
 // Four things a message to Leo needs. Each is looked for, not marked letter by letter.
-export const LETTER = {
-  de: {
-    parts: [
-      ['Greet Leo', /\b(hallo|hi|hey|lieber|guten (tag|morgen|abend))\b/i, 'Hallo Leo!'],
-      ['Say who is in your family', /\b(ich habe|das (ist|sind)|meine?|wir sind)\b[^.!?]*(mutter|vater|eltern|schwester|bruder|brüder|großmutter|großvater|oma|opa|tante|onkel|familie|kind)/i, 'Ich habe eine Schwester und zwei Brüder.'],
-      ['Say what one of them is called, or how old they are', /\b(heißt|heisst|heißen|heissen|jahre alt)\b/i, 'Meine Schwester heißt Mira.'],
-      ['Say goodbye', /\b(tschüss|tschüs|bis (bald|später|morgen|dann)|(viele|liebe) grüße|auf wiedersehen|deine?)\b/i, 'Bis bald!'],
-    ],
-  },
-  fr: {
-    parts: [
-      ['Greet Leo', /\b(bonjour|salut|coucou|cher|bonsoir)\b/i, 'Salut Leo !'],
-      ['Say who is in your family', /(j'ai|j’ai|voici|c'est|c’est|ce sont|\bmon\b|\bma\b|\bmes\b)[^.!?]*(mère|père|parents|sœur|soeur|frère|grand-mère|grand-père|tante|oncle|famille|enfant)/i, "J'ai une sœur et deux frères."],
-      ['Say what one of them is called, or how old they are', /(s['’]appelle|\bans\b)/i, "Ma sœur s'appelle Mira."],
-      ['Say goodbye', /(au revoir|à (bientôt|plus|demain|plus tard)|a bientot|bisous|amitiés|salut\s*!?\s*$)/i, 'À bientôt !'],
-    ],
-  },
-  es: {
-    parts: [
-      ['Greet Leo', /(hola|querido|buenos días|buenas (tardes|noches))/i, '¡Hola, Leo!'],
-      ['Say who is in your family', /\b(tengo|est[aeo]s?|mis?|somos)\b[^.!?]*(madre|padre|herman[ao]|abuel[ao]|tí[ao]|famili|hij[ao])/i, 'Tengo una hermana y dos hermanos.'],
-      ['Say what one of them is called, or how old they are', /(se llaman?|\baños\b)/i, 'Mi hermana se llama Mira.'],
-      ['Say goodbye', /(adiós|adios|hasta (luego|pronto|mañana)|un (abrazo|saludo)|chao|besos)/i, '¡Hasta pronto!'],
-    ],
-  },
+// The patterns are held against plain text: small letters, no accents, ss for ß, and u for ue.
+const LETTER_ASKS = ['Greet Leo', 'Say who is in your family', 'Say what one of them is called, or how old they are', 'Say goodbye'];
+const LETTER_PATTERNS = {
+  de: [
+    [/\b(hallo|hi|hey|lieber|moin|servus|guten (tag|morgen|abend))\b/, 'Hallo Leo!'],
+    [/\b(ich hab|das ist|das sind|mein|wir sind|es gibt)[^.!?]*(mutter|mutti|mama|vater|vati|papa|eltern|schwester|geschwister|bruder|oma|opa|tante|onkel|cousin|kusine|familie|kind|sohn|tochter)/, 'Ich habe eine Schwester und zwei Brüder.'],
+    [/\b(heisst|heissen|jahre? alt)\b/, 'Meine Schwester heißt Mira.'],
+    [/\b(tschuss|tschus|tschau|ciao|bis (bald|spater|morgen|dann)|(viele|liebe|herzliche|schone) grusse|auf wiedersehen|gute nacht|deine?)\b/, 'Bis bald!'],
+  ],
+  fr: [
+    [/\b(bonjour|salut|coucou|cher|bonsoir)\b/, 'Salut Leo !'],
+    [/(\bj.?ai|voici|c.est|ce sont|il y a|\bmon\b|\bma\b|\bmes\b|\bnous sommes)[^.!?]*(mere|maman|pere|papa|parents|soeur|frere|mamie|papi|papy|tante|tata|oncle|tonton|cousin|famille|enfant|fils|fille)/, "J'ai une sœur et deux frères."],
+    [/(s.appelle|\bans?\b)/, "Ma sœur s'appelle Mira."],
+    [/(au revoir|\ba (bientot|plus|demain|tout a l.heure)|bisous?|\bbises?\b|amities|ciao|adieu|bonne (journee|soiree|nuit)|salut\s*[!.]*\s*$)/, 'À bientôt !'],
+  ],
+  es: [
+    [/\b(hola|querido|buenos dias|buenas)\b/, '¡Hola, Leo!'],
+    [/\b(tengo|est[aeo]s?|mis?|somos|hay)\b[^.!?]*(madre|mama|padre|papa|herman|abuel|\bti[ao]s?\b|prim[ao]|famili|\bhij)/, 'Tengo una hermana y dos hermanos.'],
+    [/(se llaman?|\banos?\b)/, 'Mi hermana se llama Mira.'],
+    [/\b(adios|hasta (luego|pronto|manana|la vista)|abrazos?|saludos?|chao|chau|ciao|besos?|nos vemos)\b/, '¡Hasta pronto!'],
+  ],
 };
+const plainLetter = (t, lang) => {
+  const x = dotsOut(t.toLowerCase().replace(/ß/g, 'ss').replace(/œ/g, 'oe'));
+  return lang === 'de' ? x.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u') : x;
+};
+export const LETTER = Object.fromEntries(
+  Object.entries(LETTER_PATTERNS).map(([lang, list]) => [
+    lang,
+    { parts: list.map(([find, example], i) => [LETTER_ASKS[i], { test: (t) => find.test(plainLetter(t, lang)) }, example]) },
+  ]),
+);
 
 // ---------- The daily review ----------
 

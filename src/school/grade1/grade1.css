@@ -2898,11 +2898,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 
   .g1-steps:not(.g1-steps--many) ol {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: -4px;
-    padding: 4px 4px 8px;
-    scrollbar-width: thin;
+    justify-content: flex-end;
   }
 
   .g1-steps li {
@@ -3376,4 +3372,39 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   display: grid;
   justify-items: center;
   gap: 6px;
+}
+
+.g1-end__steps .g1-steps {
+  justify-self: center;
+}
+
+.g1-end__steps .g1-steps ol {
+  justify-content: center;
+}
+
+/* The painting on any wide window: the pots stand beside the picture. */
+@media (min-width: 900px) and (min-height: 880px) and (min-aspect-ratio: 3 / 2) {
+  .g1-paint {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-paint .g1-scene {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .g1-paint .g1-ask,
+  .g1-paint .g1-pots {
+    grid-column: 2;
+  }
+
+  .g1-paint .g1-ask {
+    align-self: end;
+  }
+
+  .g1-paint .g1-pots {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

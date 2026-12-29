@@ -2,7 +2,8 @@
 
 .tabs {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 0 28px;
   border-bottom: 1px solid var(--line);
 }
 

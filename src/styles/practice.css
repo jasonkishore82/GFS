@@ -35,6 +35,7 @@
 }
 
 .gtable__title {
+  overflow-wrap: anywhere;
   font-size: 1.4rem;
 }
 
@@ -240,7 +241,7 @@
 .entry__letter,
 .numeral {
   font-family: var(--display);
-  font-size: 3.2rem;
+  font-size: min(3.2rem, 60px);
   letter-spacing: -0.03em;
   font-weight: 800;
   line-height: 1.1;
@@ -253,7 +254,7 @@
 
 .term {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s2);
   width: 100%;
@@ -345,7 +346,7 @@
   }
 
   .term {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-columns: 1.4rem minmax(0, 1fr) auto;
     gap: 6px;
     padding-inline: 2px;
   }
@@ -382,7 +383,7 @@
 .test__badge {
   height: 84px;
   font-family: var(--display);
-  font-size: 2.1rem;
+  font-size: min(2.1rem, 40px);
   font-weight: 800;
   letter-spacing: -0.03em;
   overflow: hidden;
@@ -390,6 +391,7 @@
 
 .test__text {
   display: grid;
+  overflow-wrap: anywhere;
   justify-items: start;
   gap: 2px;
 }

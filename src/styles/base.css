@@ -136,6 +136,7 @@ ol {
 
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s6);
   padding-block: var(--s6) var(--s8);
 }
@@ -604,6 +605,7 @@ ol {
 
 .page-head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s2);
 }
 
@@ -660,7 +662,7 @@ ol {
   border-radius: 999px;
   background: none;
   color: var(--muted);
-  font-size: 0.97rem;
+  font-size: min(0.97rem, 5vw);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -675,9 +677,16 @@ ol {
   color: var(--on-ink);
 }
 
+/* On a small phone the three languages share the full width. */
 @media (max-width: 23.75em) {
+  .pill {
+    display: flex;
+    width: 100%;
+  }
+
   .pill__option {
-    padding-inline: 13px;
+    flex: 1 1 auto;
+    padding-inline: 6px;
   }
 }
 

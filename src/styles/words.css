@@ -253,6 +253,7 @@
 
 .more {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--s4);
@@ -537,6 +538,13 @@
   cursor: pointer;
 }
 
+/* A little more to press than you see. */
+.body__label::after {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+}
+
 .body__label:hover {
   box-shadow: 0 0 0 2px #1a1f4b;
 }
@@ -722,5 +730,16 @@
 
   .pair__vs {
     top: 66px;
+  }
+}
+
+/* The page buttons stay on one line on a small phone. */
+@media (max-width: 23.75em) {
+  .more {
+    gap: var(--s2);
+  }
+
+  .more .btn {
+    padding-inline: 14px;
   }
 }

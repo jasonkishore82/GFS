@@ -428,7 +428,7 @@ function CountRound({ round, result, answer, lang }) {
 export function Lift(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={liftRounds}>
+    <Rounds {...props} build={liftRounds} prompt="Tap the floor you hear">
       {(r) => <LiftRound {...r} lang={lang} />}
     </Rounds>
   );

@@ -48,7 +48,7 @@ export default function Schools() {
               </a>
               {(now.done > 0 || now.half) && now.next && (
                 <a className="link door__next" href={grade1Href(t.code, now.next.unit.id, now.next.act.id)}>
-                  Continue with {pickText(now.next.act.title, t.code)}
+                  Continue: {pickText(now.next.act.title, t.code)}
                 </a>
               )}
             </li>

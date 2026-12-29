@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLesson, allLessons } from '../data/lessons.js';
 import { assessmentHref, homeHref, lessonHref } from '../lib/router.js';
+import { LEARN } from '../lib/features.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import { saveLesson } from '../lib/progress.js';
@@ -127,8 +128,8 @@ export default function Lesson({ id }) {
     return (
       <main className="wrap page">
         <h1>This lesson doesn't exist.</h1>
-        <a className="link" href={homeHref}>
-          Back to the lessons
+        <a className="link" href={LEARN ? homeHref : assessmentHref}>
+          {LEARN ? 'Back to the lessons' : 'All assessments'}
         </a>
       </main>
     );

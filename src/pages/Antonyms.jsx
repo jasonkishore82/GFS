@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { cardsHref, homeHref, topicExamHref, topicTestHref } from '../lib/router.js';
+import { cardsHref, topicExamHref, topicTestHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -60,16 +60,17 @@ function speakPair(first, second, lang, setPlaying) {
   });
 }
 
-function Side({ word, lang, playing, onPlay, index }) {
+function Side({ word, lang, playing, onPlay, index, plate }) {
   return (
     <button
       type="button"
+      data-plate={plate}
       className={`pair__side${playing === word.en ? ' is-playing' : ''}`}
       onClick={() => onPlay(word)}
       aria-label={`${word[lang]}, ${word.en}. Play`}
     >
       <span className="pair__art">
-        <Doodle id={word.icon} index={index} size={72} />
+        <Doodle id={word.icon} index={index} size={88} />
       </span>
       <span className="pair__word" lang={lang}>
         {word[lang]}
@@ -103,7 +104,7 @@ function PairList({ section, lang, onMatch, onQuiz }) {
       <ul className="pairs">
         {pairs.slice(start, end).map((p, i) => (
           <li key={`${p.a.en}-${p.b.en}`} className="pair">
-            <Side word={p.a} lang={lang} playing={playing} onPlay={play} index={i * 2} />
+            <Side word={p.a} lang={lang} playing={playing} onPlay={play} index={i * 2} plate="butter" />
             <button
               type="button"
               className="pair__vs"
@@ -112,9 +113,8 @@ function PairList({ section, lang, onMatch, onQuiz }) {
               title="Play both"
             >
               <SpeakerIcon active />
-              <span aria-hidden="true">Both</span>
             </button>
-            <Side word={p.b} lang={lang} playing={playing} onPlay={play} index={i * 2 + 1} />
+            <Side word={p.b} lang={lang} playing={playing} onPlay={play} index={i * 2 + 1} plate="sky" />
           </li>
         ))}
       </ul>
@@ -124,7 +124,7 @@ function PairList({ section, lang, onMatch, onQuiz }) {
             Previous
           </button>
           <span className="more__count" aria-live="polite">
-            Pairs {start + 1}–{end} of {pairs.length}
+            {start + 1} to {end} of {pairs.length}
           </span>
           <button type="button" className="btn btn--ghost" onClick={() => goTo(page + 1)} disabled={page >= lastPage}>
             Next
@@ -222,8 +222,8 @@ function Match({ section, lang, onDone }) {
         {mistakes ? `, ${mistakes} ${mistakes === 1 ? 'miss' : 'misses'}` : ''}.
       </p>
       <div className="match__board">
-        <div className="match__col">{board.round.map((item) => cell('left', item))}</div>
-        <div className="match__col">{board.right.map((item) => cell('right', item))}</div>
+        <div className="match__col" data-plate="butter">{board.round.map((item) => cell('left', item))}</div>
+        <div className="match__col" data-plate="sky">{board.right.map((item) => cell('right', item))}</div>
       </div>
       {finished && (
         <div className="gquiz__verdict is-correct" aria-live="polite">
@@ -311,7 +311,7 @@ function Quiz({ section, lang, onDone }) {
         Question {index + 1} of {questions.length}
       </p>
       <div className="oask">
-        <span className="oask__art">
+        <span className="oask__art" data-plate="butter">
           <Doodle id={q.item.icon} size={110} />
         </span>
         <button type="button" className="teach__word" onClick={() => speak(q.item[lang], lang)} lang={lang}>
@@ -324,7 +324,7 @@ function Quiz({ section, lang, onDone }) {
           <button
             key={w.en}
             type="button"
-            className={`option${picked && picked.en === w.en ? ' is-picked' : ''}${picked && isRight(w) ? ' is-right' : ''}`}
+            className={`option${picked && isRight(w) ? ' is-right' : picked && picked.en === w.en ? ' is-miss' : ''}`}
             onClick={() => choose(w)}
             lang={lang}
           >
@@ -376,7 +376,7 @@ export default function Antonyms({ section }) {
         <div>
           <h1>{section.title}</h1>
           <p className="muted">
-            {section.pairs.length} opposite pairs in {target.english}. Tap a word to hear it, or Both to hear the pair.
+            {section.pairs.length} opposite pairs in {target.english}. Tap a word to hear it, or the button between two words to hear both.
           </p>
         </div>
         <LanguagePill />
@@ -387,11 +387,8 @@ export default function Antonyms({ section }) {
       {mode === 'pairs' && (
         <>
           <p className="gnote">
-            Learning a word with its opposite makes both easier to remember. The pairs are also lessons on{' '}
-            <a className="link" href={homeHref}>
-              Learn
-            </a>{' '}
-            and a test under Assessment (
+            Learning a word with its opposite makes both easier to remember. The pairs are also a test under
+            Assessment (
             <a className="link" href={topicTestHref(section.id)}>
               quiz
             </a>{' '}

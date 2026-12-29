@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Footer, Header } from '../../components/AppShell.jsx';
+import { Footer, SidePanel } from '../../components/AppShell.jsx';
 import LanguagePill from '../../components/LanguagePill.jsx';
 import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
@@ -64,7 +64,7 @@ export default function Grade1({ unit: unitId, act: actId }) {
   }
   return (
     <div className="app app--school">
-      <Header route={{ name: 'school' }} nav={false} />
+      <SidePanel route={{ name: 'school' }} nav={false} />
       {unit ? <Unit unit={unit} lang={language} /> : <Home lang={language} />}
       <Footer />
     </div>

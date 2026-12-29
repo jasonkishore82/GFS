@@ -22,7 +22,7 @@ export default function WordCard({ word, index = 0 }) {
         {word.value !== undefined ? (
           <span className="wordcard__numeral">{word.value}</span>
         ) : (
-          <Doodle id={word.icon} index={index} size={88} />
+          <Doodle id={word.icon} index={index} size={112} />
         )}
       </span>
       <span className="wordcard__word" lang={language}>

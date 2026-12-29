@@ -44,7 +44,7 @@ export default function TermList({ entry }) {
   return (
     <ul className="terms">
       {LANGUAGES.map((lang) => (
-        <li key={lang.code} className={`terms__${lang.code}`}>
+        <li key={lang.code} className={lang.code === 'en' ? 'terms__en' : undefined}>
           <TermRow lang={lang} text={entry[lang.code]} />
         </li>
       ))}

@@ -14,7 +14,7 @@ import { useStage } from '../lib/stage.js';
 // Pictures take turns to move (src/lib/stage.js); `animate` is for a picture on its own.
 export default function Doodle({ id, label, index = 0, size = 96, className = '', animate = false, plays }) {
   if (isScene(id)) return <InkScene id={id} label={label} size={size} animate={animate} plays={plays} className={className} />;
-  if (isPerson(id)) return <InkPerson id={id} size={size} animate={animate} />;
+  if (isPerson(id)) return <InkPerson id={id} size={size} animate={animate} plays={plays} />;
   return <FlatDoodle id={id} label={label} index={index} size={size} className={className} />;
 }
 

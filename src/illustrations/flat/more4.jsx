@@ -60,9 +60,9 @@ const box = (x, y, f = K.mustard) => (
 export default {
   'good-morning': (
     <>
-      <R f={K.skyL} x="0" y="0" w="96" h="96" o={0.5} />
+      <R f={K.sky} x="6" y="10" w="84" h="76" r="6" />
       <g className="a-arrive">
-        <C f={K.mustard} x={48} y={62} r={22} />
+        <C f={K.mustard} x={48} y={62} r={20} />
         {[200, 235, 270, 305, 340].map((a) => (
           <R key={a} f={K.orange} x="46" y="24" w="4" h="10" r="2" transform={`rotate(${a - 270} 48 62)`} />
         ))}
@@ -70,12 +70,12 @@ export default {
         <C f={K.navy} x={55} y={60} r={2} />
         <L c={K.navy} w={1.6} d="M42 68 Q48 72 54 68" />
       </g>
-      <P f={K.green} d="M0 70 C30 62 60 76 96 66 V96 H0 Z" />
+      <P f={K.green} d="M6 72 C32 64 60 78 90 68 V80 A6 6 0 0 1 84 86 H12 A6 6 0 0 1 6 80 Z" />
     </>
   ),
   'good-night': (
     <>
-      <R f={K.navy} x="0" y="0" w="96" h="96" />
+      <R f={K.navy} x="6" y="10" w="84" h="76" r="6" />
       <g className="a-rock">
         <P f={K.mustard} d="M56 16 C38 18 28 36 34 54 C40 72 62 78 78 66 C60 68 46 54 48 38 C49 28 52 20 56 16 Z" />
         <C f={K.navy} x={44} y={46} r={1.6} />

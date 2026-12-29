@@ -234,7 +234,6 @@ export default {
   ),
   blackboard: (
     <>
-      <R f={K.skyL} x="0" y="0" w="96" h="96" o={0.6} />
       <R f={K.brown} x="6" y="14" w="84" h="60" r="3" />
       <R f={K.green} x="11" y="19" w="74" h="50" />
       <R f={K.greenD} x="11" y="19" w="74" h="50" o={0.55} />

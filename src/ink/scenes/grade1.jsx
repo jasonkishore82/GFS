@@ -137,7 +137,7 @@ export default {
     loop: 2.800, still: 0.200,
     art: (u) => (
       <>
-        <Fig look={{ ...CAST.leo, topColor: '#62a5ee' }} bust s={0.34} at={[44, 92]} mood={{ smile: 8, w: 15, brow: 4, blush: 1 }} talk={u < 0.5 ? Math.abs(wave(u, 4)) * 0.7 : 0} tilt={3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [58, 262], bend: 1, hand: 'point', r: 100 }} />
+        <Fig look={PEOPLE.boy} bust s={0.34} at={[44, 92]} mood={{ smile: 8, w: 15, brow: 4, blush: 1 }} talk={u < 0.5 ? Math.abs(wave(u, 4)) * 0.7 : 0} tilt={3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [58, 262], bend: 1, hand: 'point', r: 100 }} />
         <Go x={43} y={84} r={-4}><Ir x={-19} y={-11} w={38} h={22} r={2.500} f="#fff" /><path d="M -18.500,-8.500 Q -18.500,-10.500 -16.500,-10.500 H 16.500 Q 18.500,-10.500 18.500,-8.500 V -4 H -18.500 Z" fill="#e8584d" /><path d="M -11,-7.300 H 11" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" /><I w={2.400} c="#1f5c99" d="M -12,6 V -0.500 M -12,6 H -8 M -4,3 C -4,-0.500 0.500,-0.500 0.500,2.500 H -4 C -4,6.500 0,6.500 0.500,5.500 M 8,3.500 m -3,0 a 3 3 0 1 0 6,0 a 3 3 0 1 0 -6,0" /></Go>
       </>
     ),

@@ -265,7 +265,7 @@
 
 @keyframes sign-drop {
   from {
-    transform: translateY(-34px);
+    transform: translateY(-4px);
   }
 }
 

@@ -68,7 +68,7 @@ export default function Welcome() {
         <a className="sign sign--school" href={schoolHref}>
           <span className="sign__line" />
           <strong>GFS School</strong>
-          <span>Grades 1 to 12, from first words to confident speaking</span>
+          <span>Grade 1 is open in three languages. Grades 2 to 12 are on the way</span>
         </a>
         <a className="sign sign--lab" href={homeHref}>
           <span className="sign__line" />

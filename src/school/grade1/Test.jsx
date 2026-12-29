@@ -259,6 +259,7 @@ function Result({ lang, target, grade, onAgain }) {
             })}
           </ul>
         </div>
+        {passed && <Diploma lang={lang} target={target} last={last} />}
         {wrong.length > 0 && (
           <section className="g1-review" aria-labelledby="g1-wrong">
             <h2 id="g1-wrong">Look at {wrong.length === 1 ? 'this one' : 'these'} again</h2>
@@ -284,5 +285,35 @@ function Result({ lang, target, grade, onAgain }) {
         )}
       </main>
     </Room>
+  );
+}
+
+// A certificate to print or keep as a PDF. Printing shows this sheet and nothing else.
+function Diploma({ lang, target, last }) {
+  const [saved, setSaved] = useSaved(lang, 'certificate', () => ({ name: '' }));
+  const name = saved.name.trim();
+  return (
+    <section className="g1-diploma" aria-labelledby="g1-diploma">
+      <div className="g1-diploma__sheet">
+        <p>GFS School</p>
+        <h2 id="g1-diploma">{target.english}, Grade 1</h2>
+        <p>This certificate goes to</p>
+        <strong>{name || 'your name'}</strong>
+        <p>
+          for passing the Grade 1 test with {last.score} of {TEST_SIZE} on {formatDate(last.date)}.
+        </p>
+        <Owl size={72} label="" />
+      </div>
+      <div className="g1-diploma__tools">
+        <label>
+          <span>Name on the certificate</span>
+          <input type="text" value={saved.name} maxLength={40} autoComplete="off" onChange={(e) => setSaved({ name: e.target.value })} />
+        </label>
+        <button type="button" className="btn g1-btn" disabled={!name} onClick={() => window.print()}>
+          Print the certificate
+        </button>
+      </div>
+      <p className="g1-small">It is for your own wall, not an official language exam.</p>
+    </section>
   );
 }

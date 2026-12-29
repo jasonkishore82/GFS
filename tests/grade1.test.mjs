@@ -421,3 +421,38 @@ test('the message to Leo: everyday words and plain spellings count', () => {
   assert.ok(has('fr', 1, "J’ai une sœur") && has('fr', 1, 'Ma maman est Rita') && has('fr', 1, 'Mon papa est gentil') && has('fr', 3, 'Bises'));
   assert.ok(!has('de', 1, 'Ich habe ein Buch') && !has('es', 1, 'Tengo un libro') && !has('fr', 3, 'Salut Leo ! Ça va ?'));
 });
+
+test('rules are asked anew in the checks, with one right answer', () => {
+  for (const lang of LANGS) {
+    for (const u of c.units) {
+      for (const p of c.lessonPages(u.id, lang)) {
+        assert.notEqual(p.again.ask, p.ask);
+        assert.ok(p.again.options.length === 3 && new Set(p.again.options).size === 3 && p.again.options.includes(p.again.answer) && p.again.why, `${lang} ${p.title}`);
+        assert.ok(p.options.includes(p.answer) && new Set(p.options).size === p.options.length, `${lang} ${p.title}`);
+      }
+    }
+  }
+});
+
+test('phone numbers, riddles and statements in every language', () => {
+  each((lang, seed) => {
+    for (const r of c.phoneRounds(lang, seed)) {
+      assert.match(r.number, /^[1-9]\d{4,5}$/);
+      assert.ok(r.number.includes('0') && r.spoken.length === r.number.length && r.spoken.every(Boolean));
+    }
+    for (const r of c.riddleRounds(lang, seed)) assert.ok(r.said);
+    for (const u of ['class', 'family']) for (const r of c.readRounds(u)(lang, seed)) assert.ok(r.said && r.text);
+    for (const q of c.testQuestions(lang, seed)) if (q.say || q.sayAll) assert.ok(c.quietText(q, lang), q.prompt);
+  });
+});
+
+test('reasons for a wrong line', () => {
+  const w = c.whyWrong;
+  assert.match(w('Ich Anna bin', ['Ich bin Anna.'], 'de'), /order/);
+  assert.match(w('Ich Anna', ['Ich bin Anna.'], 'de'), /missing: bin/);
+  assert.match(w('das Schwester', ['die Schwester'], 'de'), /die, not das/);
+  assert.match(w('Ich kommst aus Indien', ['Ich komme aus Indien.'], 'de'), /ending.*komme/);
+  assert.match(w('Ich habe Anna', ['Ich bin Anna.'], 'de'), /one word: bin/);
+  assert.match(w('Je suis le Anna', ['Je suis Anna.'], 'fr'), /too many: le/);
+  assert.equal(w('xyz', ['Soy Anna.'], 'es'), null);
+});

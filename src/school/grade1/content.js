@@ -52,7 +52,7 @@ export const words = {
     ['hello', 'good morning', 'my name is anna', 'how are you?', "i'm fine", 'thank you', 'please', 'yes', 'no', 'good night', 'see you later', 'goodbye'],
     'phrase',
     // The shared drawing for this phrase holds up a card that says Leo.
-    (en) => (en === 'my name is anna' ? { icon: 'woman' } : {}),
+    (en) => (en === 'my name is anna' ? { icon: 'girl' } : {}),
     ),
     ...group('greetings-more').map((r) => ({ ...r, kind: 'phrase', key: `phrase:${r.id}` })),
     ...lookUp(['sorry', 'excuse me', 'nice to meet you'], 'phrase'),
@@ -175,6 +175,7 @@ export const units = [
       listen('A phone call with numbers in it'),
       speak('Six numbers from 6 to 20'),
       { id: 'count', type: 'count', part: 'play', title: 'How many?', about: 'Count the pictures and pick the number', icon: 'apple' },
+      { id: 'phone', type: 'phone', part: 'play', title: 'Phone numbers', about: 'Zero joins in. Write down the number you hear', icon: 'phone' },
       { id: 'lift', type: 'lift', part: 'play', title: 'Run the lift', about: 'Listen to each passenger and take them to their floor', icon: 'number:20' },
       check,
     ],
@@ -595,6 +596,7 @@ export const riddleRounds = (lang, seed) => {
   const rand = rng(seed);
   return shuffled(RIDDLES, rand).map(([text, en, wrong]) => ({
     text,
+    said: group('ask-riddles').find((r) => r.en === text)[lang],
     word: F(en),
     options: shuffled([en, ...wrong].map((e) => option(F(e))), rand),
     answer: F(en).key,
@@ -690,6 +692,7 @@ export const nameRounds = (lang, seed) =>
     name,
     letters: [...name.toUpperCase()],
     spoken: [...name.toUpperCase()].map((c) => letters(lang).find((l) => l.letter === c)[lang]),
+    called: [...name.toUpperCase()].map((c) => letters(lang).find((l) => l.letter === c).name).join(', '),
     review: { text: name, en: 'a name' },
   }));
 
@@ -740,7 +743,9 @@ const STATEMENTS = {
 export const readText = (unitId) => group(`read-${unitId}`);
 export const readRounds = (unitId) => (lang, seed) =>
   shuffled(STATEMENTS[unitId], rng(seed)).map(([text, truth, line]) => ({
-    text,
+    text: group(`ask-read-${unitId}`).find((r) => r.en === text)?.[`en-${lang}`] || text,
+    // From the fifth unit on the statements are in the language, with the English on tap.
+    said: group(`ask-read-${unitId}`).find((r) => r.en === text)?.[lang],
     truth,
     line,
     review: { text: readText(unitId)[line][lang], en: readText(unitId)[line].en },
@@ -825,6 +830,53 @@ const heardQuestion = (unitId, lang, rand) => {
     right: { text: r.review.text, en: heardText(unitId)[r.line].en },
   };
 };
+
+// ---------- Phone numbers ----------
+
+export const digitWord = (d, lang) => (d === 0 ? group('zero')[0][lang] : show(number(d), lang));
+export const phoneRounds = (lang, seed) => {
+  const rand = rng(seed + 29);
+  return Array.from({ length: 6 }, (_, i) => {
+    // Five digits at first, six later on. A zero is always among them, though never in front.
+    const n = i < 3 ? 5 : 6;
+    const digits = Array.from({ length: n }, () => 1 + Math.floor(rand() * 9));
+    digits[1 + Math.floor(rand() * (n - 1))] = 0;
+    const spoken = digits.map((d) => digitWord(d, lang));
+    return { number: digits.join(''), spoken, review: { text: spoken.join(', '), en: digits.join(' '), asked: true } };
+  });
+};
+
+// What stands in for the sound when someone can't listen: the text of a long recording, the
+// meaning of a dictation, and otherwise the words that would be heard.
+export const quietText = (q, lang) => {
+  if (q.quiet) return q.quiet;
+  if (q.sayAll) return q.sayAll.join(' ');
+  return q.kind === 'type' ? `Write it in ${inLang[lang]}: ${q.right.en}` : q.say;
+};
+
+// A short reason for a wrong line: the order, one word too many or too few, the article, an ending.
+const LITTLE = { de: /^(der|die|das|ein|eine|einen|mein|meine|meinen|kein|keine)$/, fr: /^(le|la|les|un|une|des|mon|ma|mes)$/, es: /^(el|la|los|las|un|una|mi|mis)$/ };
+export function whyWrong(typed, answers, lang) {
+  const given = bareText(typed).split(' ').filter(Boolean);
+  const reasons = answers.map((a) => {
+    const want = bareText(a).split(' ');
+    const shown = a.replace(/[.!?¡¿,]/g, '').split(' ').filter(Boolean);
+    const lost = want.filter((w) => !given.includes(w));
+    const extra = given.filter((w) => !want.includes(w));
+    const as = (w) => shown.find((x) => bareText(x) === w) || w;
+    if (!lost.length && !extra.length && given.length === want.length && given.length > 1) return [0, 'The words are right, but their order is not.'];
+    if (lost.length === 1 && !extra.length && given.length > 0) return [1, `One word is missing: ${as(lost[0])}.`];
+    if (!lost.length && extra.length === 1) return [1, `One word too many: ${extra[0]}.`];
+    if (lost.length === 1 && extra.length === 1 && given.length === want.length) {
+      const [w, g] = [lost[0], extra[0]];
+      if (LITTLE[lang].test(w) && LITTLE[lang].test(g)) return [2, `Here it is ${as(w)}, not ${g}.`];
+      if (w.length > 3 && w.slice(0, 3) === g.slice(0, 3)) return [2, `Look at the ending or the spelling: ${as(w)}, not ${g}.`];
+      if (want.length > 1) return [3, `All right but one word: ${as(w)}, not ${g}.`];
+    }
+    return [9, null];
+  });
+  return reasons.sort((a, b) => a[0] - b[0])[0]?.[1] || null;
+}
 
 // ---------- Speaking ----------
 
@@ -1240,11 +1292,12 @@ function mixed(unitId, lang, seed) {
       return [
         ...gapRounds(lang, seed + 9)
           .slice(0, 2)
-          .map((x) => q('gap', { prompt: 'Which letters are missing?', say: x.word[lang], sound: x.word, options: x.options, answer: x.answer, right: x.review })),
-        q('choice', { prompt: 'Which letter do you hear?', say: l.word[lang], options: l.options, answer: l.answer, right: l.review }),
+          .map((x) => q('gap', { prompt: 'Which letters are missing?', say: x.word[lang], quiet: `The word means: ${x.word.en}.`, sound: x.word, options: x.options, answer: x.answer, right: x.review })),
+        q('choice', { prompt: 'Which letter do you hear?', say: l.word[lang], quiet: `This letter is called ${l.word.name}.`, options: l.options, answer: l.answer, right: l.review }),
         q('choice', {
           prompt: 'Which name is being spelled?',
           sayAll: n1.spoken,
+          quiet: n1.called,
           options: shuffled([n1, ...rest.slice(0, 3)], rand).map((x) => ({ key: x.name, text: x.name })),
           answer: n1.name,
           right: n1.review,
@@ -1336,7 +1389,8 @@ function mixed(unitId, lang, seed) {
 
 // Questions about how the language works come from the lesson pages.
 const pageQuestions = (unitId, lang, rand) =>
-  shuffled(lessonPages(unitId, lang), rand).map((p) => ({
+  // The same rules as in the lesson, asked with other words.
+  shuffled(lessonPages(unitId, lang).map((p) => p.again), rand).map((p) => ({
     unit: unitId,
     kind: 'choice',
     prompt: p.ask,

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SPECIAL_LETTERS } from '../../lib/answer.js';
-import { gapOf } from './content.js';
-import { BigSay, Choice, Pad, Pic, Tiles } from './ui.jsx';
+import { gapOf, quietText } from './content.js';
+import { BigSay, Choice, Pad, Pic, Quiet, Tiles } from './ui.jsx';
 import { CountPics, GapWord, MixPots } from './Games.jsx';
 import { hush, say, sayAll } from './voice.js';
 
@@ -32,7 +32,12 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
   return (
     <div className="g1-paper">
       <h2 className={`g1-ask${q.long ? ' g1-ask--long' : ''}`}>{q.prompt}</h2>
-      {(q.say || q.sayAll) && <BigSay onClick={play} />}
+      {(q.say || q.sayAll) && (
+        <div className="g1-hearrow">
+          <BigSay onClick={play} />
+          {!q.show && !result && <Quiet>{quietText(q, lang)}</Quiet>}
+        </div>
+      )}
       {q.icon && q.kind === 'choice' && (
         <div className="g1-paper__pic">
           <Pic word={{ icon: q.icon }} size={96} />

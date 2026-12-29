@@ -251,8 +251,40 @@ export function Tiles({ tiles, placed, onChange, lang, letters = false, disabled
   );
 }
 
-export function Pad({ value, onChange, onEnter, disabled = false }) {
-  const put = (d) => value.length < 2 && onChange(value + d);
+// A question in the language itself, with its English on tap. Without one it is asked in English.
+export function InLanguage({ said, en, lang, open = false }) {
+  const [shown, setShown] = useState(false);
+  if (!said) return <h2 className="g1-ask">{en}</h2>;
+  return (
+    <div className="g1-inlang">
+      <h2 className="g1-ask" lang={lang}>
+        {said}
+      </h2>
+      {shown || open ? (
+        <p>{en}</p>
+      ) : (
+        <button type="button" className="g1-quiet" onClick={() => setShown(true)}>
+          In English
+        </button>
+      )}
+    </div>
+  );
+}
+
+// For anyone who can't hear or has the sound off: the same question to read.
+export function Quiet({ children }) {
+  const [open, setOpen] = useState(false);
+  return open ? (
+    <p className="g1-quietly">{children}</p>
+  ) : (
+    <button type="button" className="g1-quiet" onClick={() => setOpen(true)}>
+      I can't listen now
+    </button>
+  );
+}
+
+export function Pad({ value, onChange, onEnter, disabled = false, max = 2 }) {
+  const put = (d) => value.length < max && onChange(value + d);
   useEffect(() => {
     if (disabled) return undefined;
     const onKey = (e) => {
@@ -261,12 +293,12 @@ export function Pad({ value, onChange, onEnter, disabled = false }) {
         e.preventDefault();
         onEnter();
       }
-      if (/^\d$/.test(e.key) && value.length < 2) onChange(value + e.key);
+      if (/^\d$/.test(e.key) && value.length < max) onChange(value + e.key);
       if (e.key === 'Backspace') onChange(value.slice(0, -1));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [value, onChange, onEnter, disabled]);
+  }, [value, onChange, onEnter, disabled, max]);
   return (
     <div className="g1-pad" role="group" aria-label="Number pad">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (

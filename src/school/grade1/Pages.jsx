@@ -46,6 +46,7 @@ const TYPES = {
   gap: Games.Gap,
   match: Games.Match,
   names: Games.Names,
+  phone: Games.Phone,
 };
 
 //   #/school/de/1                Grade 1: its eight units and the test

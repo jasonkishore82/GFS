@@ -2994,6 +2994,181 @@
           "es": "es igual a"
         }
       ]
+    },
+    {
+      "id": "ask-riddles",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Your mother's mother",
+          "de": "Die Mutter deiner Mutter",
+          "fr": "La mère de ta mère",
+          "es": "La madre de tu madre"
+        },
+        {
+          "id": "2",
+          "en": "Your father's father",
+          "de": "Der Vater deines Vaters",
+          "fr": "Le père de ton père",
+          "es": "El padre de tu padre"
+        },
+        {
+          "id": "3",
+          "en": "Your mother's brother",
+          "de": "Der Bruder deiner Mutter",
+          "fr": "Le frère de ta mère",
+          "es": "El hermano de tu madre"
+        },
+        {
+          "id": "4",
+          "en": "Your father's sister",
+          "de": "Die Schwester deines Vaters",
+          "fr": "La sœur de ton père",
+          "es": "La hermana de tu padre"
+        },
+        {
+          "id": "5",
+          "en": "Your mother and father together",
+          "de": "Deine Mutter und dein Vater",
+          "fr": "Ta mère et ton père",
+          "es": "Tu madre y tu padre"
+        },
+        {
+          "id": "6",
+          "en": "A boy with the same parents as you",
+          "de": "Ein Junge mit denselben Eltern wie du",
+          "fr": "Un garçon qui a les mêmes parents que toi",
+          "es": "Un chico con los mismos padres que tú"
+        },
+        {
+          "id": "7",
+          "en": "A girl with the same parents as you",
+          "de": "Ein Mädchen mit denselben Eltern wie du",
+          "fr": "Une fille qui a les mêmes parents que toi",
+          "es": "Una chica con los mismos padres que tú"
+        },
+        {
+          "id": "8",
+          "en": "Your uncle's boy is his...",
+          "de": "Der Junge deines Onkels ist sein...",
+          "fr": "Le garçon de ton oncle, c'est son...",
+          "es": "El niño de tu tío es su..."
+        },
+        {
+          "id": "9",
+          "en": "Your aunt's girl is her...",
+          "de": "Das Mädchen deiner Tante ist ihre...",
+          "fr": "Ta tante a une enfant. C'est sa...",
+          "es": "La niña de tu tía es su..."
+        }
+      ]
+    },
+    {
+      "id": "ask-read-class",
+      "rows": [
+        {
+          "id": "1",
+          "en": "There are more tables than chairs.",
+          "de": "Es gibt mehr Tische als Stühle.",
+          "fr": "Il y a plus de tables que de chaises.",
+          "es": "Hay más mesas que sillas."
+        },
+        {
+          "id": "2",
+          "en": "There are fifteen chairs.",
+          "de": "Es gibt fünfzehn Stühle.",
+          "fr": "Il y a quinze chaises.",
+          "es": "Hay quince sillas."
+        },
+        {
+          "id": "3",
+          "en": "The school bag is under the table.",
+          "de": "Der Schulranzen ist unter dem Tisch.",
+          "fr": "Le cartable est sous la table.",
+          "es": "La mochila está debajo de la mesa."
+        },
+        {
+          "id": "4",
+          "en": "There are two books in the bag.",
+          "de": "Im Schulranzen sind zwei Bücher.",
+          "fr": "Il y a deux livres dans le cartable.",
+          "es": "Hay dos libros en la mochila."
+        },
+        {
+          "id": "5",
+          "en": "There are three pens in the bag.",
+          "de": "Im Schulranzen sind drei Kugelschreiber.",
+          "fr": "Il y a trois stylos dans le cartable.",
+          "es": "Hay tres bolígrafos en la mochila."
+        },
+        {
+          "id": "6",
+          "en": "The ruler is on the table.",
+          "de": "Das Lineal ist auf dem Tisch.",
+          "fr": "La règle est sur la table.",
+          "es": "La regla está en la mesa."
+        }
+      ]
+    },
+    {
+      "id": "ask-read-family",
+      "rows": [
+        {
+          "id": "1",
+          "en": "The mother's name is Sara.",
+          "de": "Die Mutter heißt Sara.",
+          "fr": "La mère s'appelle Sara.",
+          "es": "La madre se llama Sara."
+        },
+        {
+          "id": "2",
+          "en": "Maya has three brothers.",
+          "de": "Maya hat drei Brüder.",
+          "fr": "Maya a trois frères.",
+          "es": "Maya tiene cinco hermanos.",
+          "en-es": "Maya has five brothers and sisters."
+        },
+        {
+          "id": "3",
+          "en": "There are four children in the family.",
+          "de": "Die Familie hat vier Kinder.",
+          "fr": "Il y a quatre enfants dans la famille.",
+          "es": "Hay cuatro niños en la familia."
+        },
+        {
+          "id": "4",
+          "en": "The sister is fourteen years old.",
+          "de": "Die Schwester ist vierzehn Jahre alt.",
+          "fr": "La sœur a quatorze ans.",
+          "es": "La hermana tiene catorce años."
+        },
+        {
+          "id": "5",
+          "en": "The grandmother lives in another city.",
+          "de": "Die Großmutter wohnt in einer anderen Stadt.",
+          "fr": "La grand-mère habite dans une autre ville.",
+          "es": "La abuela vive en otra ciudad."
+        },
+        {
+          "id": "6",
+          "en": "The cat is black.",
+          "de": "Die Katze ist schwarz.",
+          "fr": "Le chat est noir.",
+          "es": "El gato es negro."
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "rows": [
+        {
+          "id": "1",
+          "en": "zero",
+          "de": "null",
+          "fr": "zéro",
+          "es": "cero"
+        }
+      ]
     }
   ]
 }

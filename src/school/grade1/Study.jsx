@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { answerText, checkRounds, isComplete, isRight, judge, pageRounds, readRounds, readText, writeRounds } from './content.js';
-import { Choice, Rounds, Say } from './ui.jsx';
+import { answerText, checkRounds, isComplete, isRight, judge, pageRounds, readRounds, readText, whyWrong, writeRounds } from './content.js';
+import { Choice, Rounds, Say, InLanguage } from './ui.jsx';
 import Question from './Question.jsx';
 import { say } from './voice.js';
 
@@ -88,7 +88,7 @@ export function Asked({ round, result, answer, lang, foot }) {
     if (heard) say(heard, lang);
     if (q.kind === 'type') {
       const { note, hint } = judge(value, q.answers, lang);
-      const why = hint || q.nope?.find((x) => judge(value, [x.text], lang).ok)?.why;
+      const why = hint || q.nope?.find((x) => judge(value, [x.text], lang).ok)?.why || whyWrong(value, q.answers, lang);
       answer(ok, ok ? 'Right' : `It is ${q.answer}`, ok ? note || (q.mode === 'type' ? null : `${q.right.text} ${q.right.en}`) : `${sentence(`You wrote ${value.trim()}`)}${why ? ` ${why}` : ''}${q.mode === 'gap' ? ` ${q.right.text}` : q.mode === 'hear' ? ` It means: ${q.right.en}` : ''}`);
       return;
     }
@@ -134,7 +134,7 @@ function Statement({ round, result, answer, unit, lang, english, setEnglish }) {
           {english ? 'Hide the English' : 'Show the English'}
         </button>
       </div>
-      <h2 className="g1-ask">{round.text}</h2>
+      <InLanguage said={round.said} en={round.text} lang={lang} open={english || Boolean(result)} />
       <Choice
         big
         options={[

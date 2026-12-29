@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
 import { actKey, learnItems, letterRounds, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
-import { BigSay, Choice, Finish, Foot, Pic, Rounds, Say, Shell, Steps } from './ui.jsx';
+import { BigSay, Choice, Finish, Foot, Pic, Quiet, Rounds, Say, Shell, Steps } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
 import { hush, say } from './voice.js';
 import { VERSION, groupsOf, markStep } from './steps.js';
@@ -253,7 +253,10 @@ function Check({ items, seed, lang, onMark, onAll, onDone, ...shell }) {
       }
     >
       <h2 className="g1-ask">{sound ? 'Which letters are in the word you hear?' : 'Tap what you hear'}</h2>
-      <BigSay onClick={() => word && say(show(word, lang), lang)} />
+      <div className="g1-hearrow">
+        <BigSay onClick={() => word && say(show(word, lang), lang)} />
+        {word && <Quiet key={i}>{show(word, lang)}</Quiet>}
+      </div>
       <div className="g1-options g1-options--pics" data-count={items.length}>
         {laid.map((w) => (
           <button
@@ -264,6 +267,8 @@ function Check({ items, seed, lang, onMark, onAll, onDone, ...shell }) {
             aria-label={w.kind === 'sound' ? w.letters : w.en ?? String(w.value)}
           >
             <Pic word={w} size={w.kind === 'sound' ? 104 : 100} />
+            {/* Two people talking look much alike, so a phrase says what it means as well. */}
+            {w.kind === 'phrase' && <small>{w.en}</small>}
           </button>
         ))}
       </div>
@@ -356,7 +361,10 @@ function LetterRound({ round, result, answer, lang }) {
   return (
     <>
       <h2 className="g1-ask">Which letter is this?</h2>
-      <BigSay onClick={again} />
+      <div className="g1-hearrow">
+        <BigSay onClick={again} />
+        {!result && <Quiet>This letter is called {round.word.name}.</Quiet>}
+      </div>
       <Choice
         big
         options={round.options}

@@ -38,9 +38,11 @@ import {
   touchRounds,
   treeRounds,
   words,
+  digitWord,
   group,
+  phoneRounds,
 } from './content.js';
-import { BigSay, BodyPic, Choice, Finish, Foot, Pad, Pic, Pot, Rounds, Say, Shell, Tiles, means } from './ui.jsx';
+import { BigSay, BodyPic, Choice, Finish, Foot, InLanguage, Pad, Pic, Pot, Quiet, Rounds, Say, Shell, Tiles, means } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
 import { say, sayAll } from './voice.js';
 import { Monster, Scene } from './art.jsx';
@@ -63,7 +65,7 @@ function Situation({ round, result, answer, lang }) {
         <span className="g1-moment__pic">
           <Pic word={{ icon: round.icon }} size={104} />
         </span>
-        <h2>{round.text}</h2>
+        <InLanguage said={round.said} en={round.text} lang={lang} open={Boolean(result)} />
       </div>
       <Choice
         options={round.options}
@@ -538,6 +540,51 @@ function SumRound({ round, result, answer, lang, foot }) {
       <Pad value={value} onChange={setValue} onEnter={check} disabled={Boolean(result)} />
       {foot(
         <button type="button" className="btn g1-btn" disabled={!value} onClick={check}>
+          Check
+        </button>,
+      )}
+    </>
+  );
+}
+
+// A number is read out digit by digit, zero among them, and written down.
+export function Phone(props) {
+  const { lang } = props;
+  return (
+    <Rounds {...props} build={phoneRounds}>
+      {(r) => <PhoneRound key={r.slot} {...r} lang={lang} />}
+    </Rounds>
+  );
+}
+function PhoneRound({ round, result, answer, lang, foot }) {
+  const [value, setValue] = useState('');
+  const play = () => sayAll(round.spoken, lang, { gap: 380 });
+  useEffect(() => {
+    sayAll(round.spoken, lang, { gap: 380 });
+  }, [round, lang]);
+  const full = value.length === round.number.length;
+  const check = () => {
+    if (!full) return;
+    const ok = value === round.number;
+    answer(ok, ok ? 'Right number' : `It is ${[...round.number].join(' ')}`, ok ? null : `You heard: ${round.spoken.join(', ')}`);
+    if (!ok) play();
+  };
+  return (
+    <>
+      <h2 className="g1-ask">Write down the phone number</h2>
+      <p className="g1-small">
+        {round.number.length} digits. Zero is <Say text={digitWord(0, lang)} lang={lang} className="g1-tag"><span lang={lang}>{digitWord(0, lang)}</span></Say>
+      </p>
+      <div className="g1-hearrow">
+        <BigSay onClick={play} />
+        {!result && <Quiet>{round.spoken.join(', ')}</Quiet>}
+      </div>
+      <output className={`g1-sum__out g1-sum__out--alone g1-phone${result ? (result.ok ? ' is-right' : ' is-wrong') : ''}`} aria-label="The number so far">
+        {value || ' '}
+      </output>
+      <Pad value={value} onChange={setValue} onEnter={check} disabled={Boolean(result)} max={round.number.length} />
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={!full} onClick={check}>
           Check
         </button>,
       )}
@@ -1173,6 +1220,7 @@ function NameRound({ round, result, answer, lang, foot }) {
         <SpeakerIcon active />
         <span>Spell it again</span>
       </button>
+      {!result && <Quiet>{round.called}</Quiet>}
       <div className="g1-keys" role="group" aria-label="Letters">
         {keys.map((l) => (
           <button key={l} type="button" disabled={Boolean(result)} onClick={() => put(l)}>

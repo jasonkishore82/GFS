@@ -51,8 +51,8 @@ export const words = {
     ...lookUp(
     ['hello', 'good morning', 'my name is anna', 'how are you?', "i'm fine", 'thank you', 'please', 'yes', 'no', 'good night', 'see you later', 'goodbye'],
     'phrase',
-    // The shared drawing for this phrase holds up a card that says Leo.
-    (en) => (en === 'my name is anna' ? { icon: 'girl' } : {}),
+    // The shared drawing for this phrase shows Leo with his card. Here it is Anna.
+    (en) => (en === 'my name is anna' ? { icon: 'name-anna' } : {}),
     ),
     ...group('greetings-more').map((r) => ({ ...r, kind: 'phrase', key: `phrase:${r.id}` })),
     ...lookUp(['sorry', 'excuse me', 'nice to meet you'], 'phrase'),
@@ -362,12 +362,15 @@ export function shuffled(list, rand) {
 // n other words that don't read the same as the answer or each other in this language.
 export function others(pool, word, lang, n, rand) {
   // "Buenas noches" is good evening and good night: only one of the two may stand among the options.
-  const used = new Set([bareText(show(word, lang))]);
+  // Nor may Anna stand beside the girl: she is one.
+  const pic = (w) => (w.icon === 'name-anna' ? 'girl' : w.icon) || w.key;
+  const used = new Set([bareText(show(word, lang)), pic(word)]);
   const out = [];
   for (const w of shuffled(pool, rand)) {
     if (out.length === n) break;
-    if (w.key === word.key || used.has(bareText(show(w, lang)))) continue;
+    if (w.key === word.key || used.has(bareText(show(w, lang))) || used.has(pic(w))) continue;
     used.add(bareText(show(w, lang)));
+    used.add(pic(w));
     out.push(w);
   }
   return out;

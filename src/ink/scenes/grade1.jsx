@@ -142,6 +142,16 @@ export default {
       </>
     ),
   },
+  // Anna with her own card: the same girl as in the chat.
+  'name-anna': {
+    loop: 2.800, still: 0.200,
+    art: (u) => (
+      <>
+        <Fig look={PEOPLE.girl} bust s={0.34} at={[44, 92]} mood={{ smile: 8, w: 15, brow: 4, blush: 1 }} talk={u < 0.5 ? Math.abs(wave(u, 4)) * 0.7 : 0} tilt={3 * wave(u)} blink={blinkAt(u, 0.7)} armR={{ to: [58, 262], bend: 1, hand: 'point', r: 100 }} />
+        <Go x={43} y={84} r={-4}><Ir x={-19} y={-11} w={38} h={22} r={2.500} f="#fff" /><path d="M -18.500,-8.500 Q -18.500,-10.500 -16.500,-10.500 H 16.500 Q 18.500,-10.500 18.500,-8.500 V -4 H -18.500 Z" fill="#e8584d" /><path d="M -11,-7.300 H 11" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" /><I w={2.400} c="#1f5c99" d="M -14,6.500 L -11,-1 L -8,6.500 M -13,4 H -9 M -5.500,6.500 V 1 M -5.500,3 C -5.500,0.500 -1.500,0.500 -1.500,3 V 6.500 M 1.500,6.500 V 1 M 1.500,3 C 1.500,0.500 5.500,0.500 5.500,3 V 6.500 M 8.500,3.800 a 2.600 2.600 0 1 0 5.200,0 a 2.600 2.600 0 1 0 -5.200,0 M 13.700,1 V 6.500" /></Go>
+      </>
+    ),
+  },
   how: {
     loop: 3.200, still: 0.200,
     art: (u) => {

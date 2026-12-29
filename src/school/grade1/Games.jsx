@@ -1210,7 +1210,7 @@ function NameRound({ round, result, answer, lang, foot }) {
   useEffect(() => {
     if (result) return undefined;
     const onKey = (e) => {
-      const k = e.key.length === 1 ? e.key.toLocaleUpperCase() : e.key;
+      const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
       if (keys.includes(k)) setTyped((t) => (t.length < n ? [...t, k] : t));
       if (e.key === 'Backspace') setTyped((t) => t.slice(0, -1));
     };

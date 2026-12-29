@@ -528,11 +528,7 @@
   border-color: var(--g-ink);
 }
 
-.g1-step.is-right,
-.g1-step.is-wrong {
-  padding-right: 18px;
-}
-
+/* The tick sits in the corner and takes no room, so a button never changes size. */
 .g1-step.is-right {
   border-color: var(--green);
   background: var(--green);

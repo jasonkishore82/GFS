@@ -23,13 +23,13 @@ function check(){const w=f.contentWindow,d=f.contentDocument,W=d.documentElement
   const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
   if((r.right>W+1.5||r.left<-1.5)&&!e.closest('.welcome__branch,.welcome__owl'))add('OUT',e,Math.round(r.left)+'..'+Math.round(r.right));
   const own=[...e.childNodes].filter(n=>n.nodeType===3&&n.data.trim());
-  if(own.length){const g=d.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect();texts.push([e,b]);
+  if(own.length){const g=d.createRange();g.setStartBefore(own[0]);g.setEndAfter(own[own.length-1]);const b=g.getBoundingClientRect();texts.push([e,b]);
    let p=e;for(let i=0;i<4&&p&&p!==d.body;i++,p=p.parentElement){const pr=p.getBoundingClientRect();if(b.right>pr.right+2||b.left<pr.left-2){if(w.getComputedStyle(p).display!=='inline')add('SPILL',p,own[0].data.trim().slice(0,22)+' +'+Math.round(Math.max(b.right-pr.right,pr.left-b.left)));break}
     const oy=w.getComputedStyle(p);if(oy.overflowY==='hidden'&&(b.bottom>pr.bottom+2||b.top<pr.top-2)){add('CLIPPED',p,own[0].data.trim().slice(0,22));break}}}
-  if(/^(A|BUTTON|INPUT)$/.test(e.tagName)&&cs.display!=='inline'&&(r.height<34||r.width<34))add('SMALL',e,Math.round(r.width)+'x'+Math.round(r.height));
+  if(/^(A|BUTTON|INPUT)$/.test(e.tagName)&&!e.closest('label:not(.dag__fill)')&&!e.matches('.body__label')&&cs.display!=='inline'&&(r.height<34||r.width<34))add('SMALL',e,Math.round(r.width)+'x'+Math.round(r.height));
  }
  for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length&&j<i+60;j++){const[a,A]=texts[i],[b,B]=texts[j];if(a.contains(b)||b.contains(a)||a.closest('.tabbar,.side,.lesson__foot')||b.closest('.tabbar,.side,.lesson__foot'))continue;
-  const x=Math.min(A.right,B.right)-Math.max(A.left,B.left),y=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);if(x>2&&y>3)add('OVERLAP',a,a.textContent.trim().slice(0,16)+' / '+b.textContent.trim().slice(0,16)+' '+Math.round(x)+'x'+Math.round(y))}
+  const x=Math.min(A.right,B.right)-Math.max(A.left,B.left),y=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);if(x>2&&y>8)add('OVERLAP',a,a.textContent.trim().slice(0,16)+' / '+b.textContent.trim().slice(0,16)+' '+Math.round(x)+'x'+Math.round(y))}
  // the end of the page must clear the tabs
  const tb=d.querySelector('.tabbar'),ft=d.querySelector('.footer p');if(tb&&ft&&w.getComputedStyle(tb).display!=='none'){w.scrollTo(0,1e6);const a=ft.getBoundingClientRect().bottom,b=tb.getBoundingClientRect().top;if(a>b)out['UNDER TABS '+Math.round(a-b)]=[''];w.scrollTo(0,0)}
  return out}

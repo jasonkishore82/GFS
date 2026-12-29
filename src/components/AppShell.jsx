@@ -11,7 +11,7 @@ const NAV = [
   { id: 'progress', label: 'Progress', href: progressHref, Icon: ChartIcon, match: ['progress'] },
 ];
 
-export function Header({ route }) {
+export function Header({ route, nav = true }) {
   return (
     <header className="topbar">
       <div className="wrap topbar__inner">
@@ -19,6 +19,7 @@ export function Header({ route }) {
           <Owl size={36} label="" />
           <span>GFS</span>
         </a>
+        {nav && (
         <nav className="topnav" aria-label="Main">
           {NAV.map(({ id, label, href, Icon, match }) => (
             <a key={id} href={href} className={match.includes(route.name) ? 'is-active' : undefined}>
@@ -27,6 +28,7 @@ export function Header({ route }) {
             </a>
           ))}
         </nav>
+        )}
         <ThemeToggle />
       </div>
     </header>

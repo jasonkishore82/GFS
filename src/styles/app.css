@@ -3200,3 +3200,8 @@ ol {
   color: var(--muted);
   font-weight: 600;
 }
+
+/* GFS School has no tab bar, so its footer needs no room for one. */
+.app--school .footer {
+  padding-bottom: var(--s5);
+}

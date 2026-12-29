@@ -59,11 +59,12 @@ export default function App() {
       ) : route.name === 'exam' ? (
         <Exam key={route.test} id={route.test} />
       ) : (
-        <div className="app">
-          <Header route={route} />
+        <div className={route.name === 'school' ? 'app app--school' : 'app'}>
+          {/* GFS School stands on its own: no Learning Lab menu in the header or tab bar. */}
+          <Header route={route} nav={route.name !== 'school'} />
           <Page route={route} />
           <Footer />
-          <TabBar route={route} />
+          {route.name !== 'school' && <TabBar route={route} />}
         </div>
       )}
     </LanguageProvider>

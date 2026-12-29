@@ -19,8 +19,8 @@ export const PORTRAIT_MOODS = ['idle', 'happy', 'laugh', 'talk', 'think', 'liste
 // smile: mouth curve. open: mouth opening. w: mouth half-width. lidL/lidR: eye
 // opening. arc: closed eyes curve up (1) or down (0). brow: lift. worry: inner
 // brow ends up (+) or down (-). yaw/pitch/tilt: the head.
-const REST = { smile: 4, open: 0, w: 14, lidL: 1, lidR: 1, arc: 0, brow: 0, browR: 0, worry: 0, yaw: 0, pitch: 0, tilt: 0, blush: 0.5 }
-const MOODS = {
+export const REST = { smile: 4, open: 0, w: 14, lidL: 1, lidR: 1, arc: 0, brow: 0, browR: 0, worry: 0, yaw: 0, pitch: 0, tilt: 0, blush: 0.5 }
+export const MOODS = {
   idle: {},
   happy: { smile: 8, w: 17, brow: 2, tilt: 4, blush: 1 },
   laugh: { smile: 5, open: 17, w: 17, lidL: 0, lidR: 0, arc: 1, brow: 4, pitch: -3, blush: 1 },
@@ -54,7 +54,7 @@ for (const k in MOODS) MOODS[k] = { ...REST, ...MOODS[k] }
 // forehead (closed over the crown to make the front piece).
 const CHOPPY = 'M -46,96 C -42,89 -37,85 -34,77 C -33,81 -31,83 -28,84 C -24,82 -22,79 -21,75 C -19,80 -15,83 -11,82 C -7,80 -5,77 -4,73 C -1,79 5,81 9,80 C 12,78 13,75 13,71 C 17,77 23,80 28,79 C 33,83 42,88 49,97'
 const SWEPT = 'M -46,98 C -42,84 -22,80 -2,66 C 4,62 8,58 10,54 C 18,70 38,74 49,98'
-const CROWN = ' C 54,64 42,36 8,36 C -32,36 -52,62 -46,96 Z'
+export const CROWN = ' C 54,64 42,36 8,36 C -32,36 -52,62 -46,96 Z'
 const ring = (cx, cy, r, n, bump) => {
   const at = (a, R) => `${(cx + Math.cos(a) * R).toFixed(2)},${(cy + Math.sin(a) * R * 0.98).toFixed(2)}`
   let d = `M ${at(0, r)}`
@@ -64,7 +64,7 @@ const ring = (cx, cy, r, n, bump) => {
   }
   return d + ' Z'
 }
-const HAIR = {
+export const HAIR = {
   wavy: { back: 'M -30,28 C -12,13 24,14 39,35 C 57,46 56,74 55,92 C 54,112 53,126 60,138 C 65,146 69,154 62,161 C 57,166 53,165 50,161 C 47,172 37,173 33,164 C 29,174 20,174 15,166 L -15,166 C -20,175 -30,174 -34,165 C -38,175 -50,174 -53,163 C -58,170 -72,165 -68,153 C -63,140 -67,118 -67,92 C -69,58 -54,31 -30,28 Z', fringe: CHOPPY },
   bob: { back: 'M -30,28 C -12,14 26,14 42,34 C 64,52 64,92 64,122 C 64,138 60,148 48,152 C 36,154 24,150 18,146 L -16,146 C -24,151 -38,155 -50,152 C -62,148 -67,138 -67,122 C -68,78 -62,36 -30,28 Z', fringe: 'M -46,97 C -42,90 -40,84 -38,79 C -22,83 22,83 40,79 C 43,84 46,90 49,97' },
   long: { back: 'M -30,28 C -12,14 24,14 40,34 C 62,52 58,92 62,122 C 66,152 78,180 70,214 C 58,220 44,214 34,206 L -36,206 C -48,216 -62,220 -74,212 C -80,180 -68,152 -66,122 C -64,78 -62,36 -30,28 Z', fringe: SWEPT },
@@ -82,14 +82,14 @@ export const PORTRAIT_GLASSES = ['round', 'large', 'square']
 export const PORTRAIT_BACKDROPS = ['none', 'circle', 'square']
 
 // Move every point of a path: cheap enough per frame, and it lets hair bend.
-const warp = (d, f) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => {
+export const warp = (d, f) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => {
   const p = f(+x, +y)
   return p[0].toFixed(2) + ',' + p[1].toFixed(2)
 })
 
 const SPOTS = [[-58, 209], [-41, 203], [-49, 224], [-30, 217], [-65, 232], [-36, 237], [-15, 224], [-20, 241], [2, 221], [-2, 237], [17, 215], [15, 233], [34, 205], [33, 224], [51, 209], [50, 230], [63, 220], [65, 238]]
-const HEART = 'M 0,7 C -12,-1 -7,-10 0,-4 C 7,-10 12,-1 0,7 Z'
-const SHIRT = 'M -44,190 C -62,195 -71,214 -72,246 L 70,246 C 69,214 60,195 41,189 C 30,200 12,210 -3,212 C -20,208 -34,200 -44,190 Z'
+export const HEART = 'M 0,7 C -12,-1 -7,-10 0,-4 C 7,-10 12,-1 0,7 Z'
+export const SHIRT = 'M -44,190 C -62,195 -71,214 -72,246 L 70,246 C 69,214 60,195 41,189 C 30,200 12,210 -3,212 C -20,208 -34,200 -44,190 Z'
 
 // Full body. Hands are placed by target (x, y) and the elbow is solved; `b` is
 // which way it bends (1 or -1, eased between). Left and right as seen on screen.
@@ -108,34 +108,34 @@ const POSES = {
   sad: { lx: -14, ly: 296, rx: 11, ry: 300 },
 }
 // Four fingers, little to index: where each starts, its length and how far it fans
-const FINGERS = [[-6.3, 10, -15], [-2.1, 13.6, -5], [2.1, 14.8, 4], [6.3, 12.6, 13]]
-const finger = (n) => `M -2.1,0 V ${n - 2.1} A 2.1 2.1 0 0 0 2.1,${n - 2.1} V 0`
+export const FINGERS = [[-6.3, 10, -15], [-2.1, 13.6, -5], [2.1, 14.8, 4], [6.3, 12.6, 13]]
+export const finger = (n) => `M -2.1,0 V ${n - 2.1} A 2.1 2.1 0 0 0 2.1,${n - 2.1} V 0`
 // a child's head is bigger, so hands beside it move out
 const YOUNG_POSES = { listen: { rx: 84, ry: 134 }, wink: { rx: 110 }, surprised: { lx: -103, rx: 100 } }
 // and a baby's arms are short, next to a head that is bigger still
 const BABY_POSES = { think: { rx: 26, ry: 204 }, listen: { rx: 106, ry: 150 }, wink: { rx: 118, ry: 160 }, surprised: { lx: -116, ly: 162, rx: 114, ry: 162 } }
 const poseOf = (name, p) => ({ ...ARMS_DOWN, ...POSES[name], ...(p.baby ? BABY_POSES[name] : p.young && YOUNG_POSES[name]) })
 export const PORTRAIT_WRINKLES = ['none', 'some', 'many']
-const WRINKLES = {
+export const WRINKLES = {
   some: 'M -33,99 L -37,97 M -33,104 L -37,105 M 36,98 L 40,96 M 36,103 L 40,104 M -12,78 Q 2,75 16,78',
   many: 'M -14,73 Q 2,70 18,73 M -10,79 Q 2,77 14,79 M -24,114 Q -17,118 -10,114 M 13,113 Q 20,117 27,113 M -15,120 Q -24,126 -24,134 M 18,120 Q 27,126 27,134',
 }
-const HEAD = 'M -43,88 C -43,58 -20,48 2,48 C 28,48 46,62 46,90 C 46,134 33,157 2,157 C -31,157 -43,132 -43,88 Z'
-const BABY_HEAD = 'M -43,88 C -43,58 -20,48 2,48 C 28,48 46,62 46,90 C 56,130 37,157 2,157 C -34,157 -53,130 -43,88 Z'
+export const HEAD = 'M -43,88 C -43,58 -20,48 2,48 C 28,48 46,62 46,90 C 46,134 33,157 2,157 C -31,157 -43,132 -43,88 Z'
+export const BABY_HEAD = 'M -43,88 C -43,58 -20,48 2,48 C 28,48 46,62 46,90 C 56,130 37,157 2,157 C -34,157 -53,130 -43,88 Z'
 // a sleepsuit has no hem: the torso ends in a round bottom instead
 const roundTummy = (d) => d.replace('-51,268 -48,306', '-68,302 -38,314').replace('Q -1,316 46,306', 'Q -1,322 36,314').replace('C 49,268 55,246', 'C 66,302 55,246')
-const BIB = 'M -30,187 C -44,222 -28,256 -1,256 C 26,256 42,222 28,187 C 16,208 -18,208 -30,187 Z'
+export const BIB = 'M -30,187 C -44,222 -28,256 -1,256 C 26,256 42,222 28,187 C 16,208 -18,208 -30,187 Z'
 export const PORTRAIT_BODIES = ['bust', 'full']
 export const PORTRAIT_BOTTOMS = ['trousers', 'shorts', 'skirt']
-const TORSO = 'M -44,190 C -56,193 -62,202 -61,214 C -57,246 -51,268 -48,306 Q -1,316 46,306 C 49,268 55,246 59,214 C 60,202 54,193 41,189 C 30,200 12,210 -3,212 C -20,208 -34,200 -44,190 Z'
+export const TORSO = 'M -44,190 C -56,193 -62,202 -61,214 C -57,246 -51,268 -48,306 Q -1,316 46,306 C 49,268 55,246 59,214 C 60,202 54,193 41,189 C 30,200 12,210 -3,212 C -20,208 -34,200 -44,190 Z'
 const TORSO_SPOTS = [...SPOTS.filter(([, y]) => y < 236), ...[0, 1, 2, 3, 4].flatMap((row) => [-44, -24, -3, 17, 37].map((x, i) => [x + (row % 2) * 10 - 4, 244 + row * 17 + ((i * 7 + row * 5) % 6)]))]
 // all the dots as one path: far cheaper to repaint than an element each
 const dots = (list) => list.map(([x, y], i) => {
   const a = ((i * 37) % 30) - 15, r = (a * Math.PI) / 180, dx = -Math.sin(r) * 4.1, dy = Math.cos(r) * 4.1
   return `M ${(x - dx).toFixed(2)},${(y - dy).toFixed(2)} A 2.5 4.1 ${a} 1 1 ${(x + dx).toFixed(2)},${(y + dy).toFixed(2)} A 2.5 4.1 ${a} 1 1 ${(x - dx).toFixed(2)},${(y - dy).toFixed(2)} Z`
 }).join(' ')
-const BUST_DOTS = dots(SPOTS)
-const FULL_DOTS = dots(TORSO_SPOTS)
+export const BUST_DOTS = dots(SPOTS)
+export const FULL_DOTS = dots(TORSO_SPOTS)
 const at = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]
 const xy = (a) => a[0].toFixed(2) + ',' + a[1].toFixed(2)
 // middle joint of a two-part limb reaching from `a` to `b`

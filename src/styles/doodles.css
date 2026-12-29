@@ -11,18 +11,19 @@
    Each loop is mostly still with a short movement, so a page of twenty
    doodles stays calm. --i staggers them so they do not move in step. */
 
-.doodle * {
-  animation-play-state: paused;
+.doodle:not(.is-live) * {
+  animation: none !important;
+}
+
+/* Ink pictures are cut off at the edge of their card, like the portraits. */
+.doodle--ink {
+  overflow: hidden;
 }
 
 /* Only animated parts measure transforms from their own box; shapes placed
    with an SVG transform attribute must keep the default view box. */
 .doodle [class*='a-'] {
   transform-box: fill-box;
-}
-
-.doodle.is-live * {
-  animation-play-state: running;
 }
 
 .a-wave {

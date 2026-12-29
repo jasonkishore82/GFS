@@ -65,7 +65,12 @@ export function useGrade(lang) {
 }
 
 export const newSeed = () => 1 + Math.floor(Math.random() * 900000);
-export const hasRun = (lang, act) => load(runKey(lang, act)) !== null;
+// Left halfway: something was answered or viewed, and it was not finished.
+export function hasRun(lang, act) {
+  const run = load(runKey(lang, act));
+  if (!run || run.finished) return false;
+  return run.marks || run.seen ? Object.keys(run.marks || {}).length + Object.keys(run.seen || {}).length > 0 : true;
+}
 
 // State that survives a reload until the assignment is finished.
 export function useSaved(lang, act, start) {

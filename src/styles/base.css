@@ -513,10 +513,6 @@ ol {
     padding-bottom: calc(var(--tab) + var(--s5) + env(safe-area-inset-bottom));
   }
 
-  /* GFS School has no tab bar, so its footer needs no room for one. */
-  .app--school .footer {
-    padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom));
-  }
 }
 
 /* ---------- Page heads ---------- */

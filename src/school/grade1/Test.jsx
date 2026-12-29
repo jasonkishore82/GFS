@@ -1,11 +1,11 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
 import { localDate } from '../../lib/progress.js';
 import { TARGETS } from '../../lib/language.jsx';
 import Owl from '../../components/Owl.jsx';
 import { formatDate } from '../../data/index.js';
 import { PASS, TEST_SIZE, answerText, isComplete, isRight, testQuestions, units } from './content.js';
-import { Foot, Mark, Say, Shell } from './ui.jsx';
+import { Foot, Mark, Room, Say, Shell, Steps } from './ui.jsx';
 import Question from './Question.jsx';
 import { newSeed, saveTest, useGrade, useSaved } from './store.js';
 import { hush } from './voice.js';
@@ -21,26 +21,30 @@ export default function Test({ lang }) {
   if (!run.seed && last) return <Result lang={lang} target={target} grade={grade} onAgain={() => setRun({ seed: newSeed(), at: 0, answers: {} })} />;
   if (!run.seed) {
     return (
-      <main className="g1-room g1-end">
-        <div className="g1-room__body">
+      <Room
+        className="g1-end"
+        footer={
+          <footer className="g1-foot">
+            <div className="g1-foot__in">
+              <a className="btn btn--ghost g1-btn" href={grade1Href()}>
+                Back to Grade 1
+              </a>
+              <button type="button" className="btn g1-btn" onClick={() => setRun({ seed: newSeed(), at: 0, answers: {} })}>
+                Start the test
+              </button>
+            </div>
+          </footer>
+        }
+      >
+        <main className="g1-room__body">
           <Owl size={132} label="" />
           <h1>Grade 1 test</h1>
           <p className="g1-end__line">
             {TEST_SIZE} questions in {target.english}, four from each unit. Some you tap, some you write. {PASS} right is a pass.
           </p>
-          <p className="g1-end__line">You see your marks at the end. Until then you can go back and change an answer.</p>
-        </div>
-        <footer className="g1-foot">
-          <div className="g1-foot__in">
-            <a className="btn btn--ghost g1-btn" href={grade1Href()}>
-              Not yet
-            </a>
-            <button type="button" className="btn g1-btn" onClick={() => setRun({ seed: newSeed(), at: 0, answers: {} })}>
-              Start the test
-            </button>
-          </div>
-        </footer>
-      </main>
+          <p className="g1-end__line">Answer them in any order. You see your marks when you hand it in, and until then you can change an answer.</p>
+        </main>
+      </Room>
     );
   }
   return (
@@ -53,7 +57,15 @@ export default function Test({ lang }) {
         hush();
         const questions = testQuestions(lang, run.seed);
         const score = questions.filter((q, i) => isRight(q, answers[i], lang)).length;
-        saveTest(lang, { seed: run.seed, answers, score, date: localDate() }, PASS);
+        // The marks are kept with the result, so it reads the same after the questions change.
+        const rows = questions.map((q, i) => ({
+          unit: q.unit,
+          ok: isRight(q, answers[i], lang),
+          text: q.right.text,
+          en: q.right.en,
+          given: readable(q, answers[i], lang),
+        }));
+        saveTest(lang, { score, rows, date: localDate() }, PASS);
         clearRun({ seed: 0, at: 0, answers: {} });
         window.scrollTo(0, 0);
       }}
@@ -69,28 +81,71 @@ function Paper({ lang, run, setRun, onFinish }) {
   const unit = units.find((u) => u.id === q.unit);
   const put = (v) => setRun((r) => ({ ...r, answers: { ...r.answers, [at]: v } }));
   const go = (n) => {
+    setAsk(false);
     setRun((r) => ({ ...r, at: n }));
     window.scrollTo(0, 0);
   };
+  const [ask, setAsk] = useState(false);
+  const empty = questions.map((x, i) => (isComplete(x, run.answers[i]) ? null : i)).filter((i) => i !== null);
   const lastOne = at === questions.length - 1;
+  const handIn = () => (empty.length && !ask ? setAsk(true) : onFinish(run.answers));
+  const list = empty.slice(0, 6).map((i) => i + 1);
   return (
     <Shell
       back={grade1Href()}
-      title={unit.title}
+      backTo="Grade 1"
+      title="Grade 1 test"
       lang={lang}
-      note={`${at + 1} of ${questions.length}`}
+      note={`${unit.title}, ${at + 1} of ${questions.length}`}
       progress={at / questions.length}
+      steps={
+        <Steps
+          items={questions.map((x, i) => ({ label: i + 1, name: `Question ${i + 1}`, state: isComplete(x, run.answers[i]) ? 'answered' : 'open' }))}
+          at={at}
+          onGo={go}
+          label="Questions"
+        />
+      }
       footer={
-        <Foot>
-          {at > 0 && (
-            <button type="button" className="btn btn--ghost g1-btn" onClick={() => go(at - 1)}>
-              Back
-            </button>
-          )}
-          <button type="button" className="btn g1-btn" disabled={!isComplete(q, value)} onClick={() => (lastOne ? onFinish(run.answers) : go(at + 1))}>
-            {lastOne ? 'Hand in' : 'Next'}
-          </button>
-        </Foot>
+        ask && empty.length > 0 ? (
+          <footer className="g1-foot">
+            <div className="g1-foot__in">
+              <div className="g1-foot__text" role="alert">
+                <strong>
+                  {empty.length} {empty.length === 1 ? 'question is' : 'questions are'} not answered
+                </strong>
+                <p>
+                  {empty.length === 1 ? 'Number' : 'Numbers'} {list.join(', ')}
+                  {empty.length > list.length ? ' and more' : ''}
+                </p>
+              </div>
+              <button type="button" className="btn btn--ghost g1-btn" onClick={() => onFinish(run.answers)}>
+                Hand in anyway
+              </button>
+              <button type="button" className="btn g1-btn" onClick={() => go(empty[0])}>
+                Go to {empty[0] + 1}
+              </button>
+            </div>
+          </footer>
+        ) : (
+          <Foot>
+            {at > 0 && (
+              <button type="button" className="btn btn--ghost g1-btn" onClick={() => go(at - 1)}>
+                Previous
+              </button>
+            )}
+            {!lastOne && (
+              <button type="button" className={`btn g1-btn${empty.length ? '' : ' btn--ghost'}`} onClick={() => go(at + 1)}>
+                {isComplete(q, value) ? 'Next' : 'Skip'}
+              </button>
+            )}
+            {(lastOne || empty.length === 0) && (
+              <button type="button" className="btn g1-btn" onClick={handIn}>
+                Hand in
+              </button>
+            )}
+          </Foot>
+        )
       }
     >
       <Question key={at} q={q} value={value} put={put} lang={lang} />
@@ -113,13 +168,26 @@ function readable(q, value, lang) {
 
 function Result({ lang, target, grade, onAgain }) {
   const { last, passedOn, best } = grade.test;
-  const questions = useMemo(() => testQuestions(lang, last.seed), [lang, last.seed]);
-  const marked = questions.map((q, i) => ({ q, ok: isRight(q, last.answers[i], lang), value: last.answers[i] }));
+  const marked = last.rows || [];
   const passed = last.score >= PASS;
   const wrong = marked.filter((m) => !m.ok);
   return (
-    <main className="g1-room g1-end g1-result">
-      <div className="g1-room__body">
+    <Room
+      className="g1-end g1-result"
+      footer={
+        <footer className="g1-foot">
+          <div className="g1-foot__in">
+            <button type="button" className="btn btn--ghost g1-btn" onClick={onAgain}>
+              Take a new test
+            </button>
+            <a className="btn g1-btn" href={grade1Href()}>
+              Back to Grade 1
+            </a>
+          </div>
+        </footer>
+      }
+    >
+      <main className="g1-room__body">
         <div className={`g1-certificate${passed ? ' is-passed' : ''}`}>
           <div className="g1-end__top">
             <Owl size={120} label="" />
@@ -133,8 +201,8 @@ function Result({ lang, target, grade, onAgain }) {
           </p>
           {passedOn && !passed && <p className="g1-end__line">Your earlier pass still counts. Best mark: {best} of {TEST_SIZE}.</p>}
           <ul className="g1-scores">
-            {units.map((u) => {
-              const mine = marked.filter((m) => m.q.unit === u.id);
+            {marked.length > 0 && units.map((u) => {
+              const mine = marked.filter((m) => m.unit === u.id);
               const n = mine.filter((m) => m.ok).length;
               return (
                 <li key={u.id}>
@@ -156,30 +224,20 @@ function Result({ lang, target, grade, onAgain }) {
           <section className="g1-review" aria-labelledby="g1-wrong">
             <h2 id="g1-wrong">Look at {wrong.length === 1 ? 'this one' : 'these'} again</h2>
             <ul>
-              {wrong.map(({ q, value }, i) => (
+              {wrong.map((m, i) => (
                 <li key={i}>
-                  <Say text={q.right.text} lang={lang} className="g1-say g1-say--row">
-                    <span lang={lang}>{q.right.text}</span>
+                  <Say text={m.text} lang={lang} className="g1-say g1-say--row">
+                    <span lang={lang}>{m.text}</span>
                   </Say>
                   <span>
-                    {sentence(q.right.en)} {sentence(`You answered ${readable(q, value, lang)}`)}
+                    {sentence(m.en)} {m.given === 'nothing' ? 'You left it empty.' : sentence(`You answered ${m.given}`)}
                   </span>
                 </li>
               ))}
             </ul>
           </section>
         )}
-      </div>
-      <footer className="g1-foot">
-        <div className="g1-foot__in">
-          <button type="button" className="btn btn--ghost g1-btn" onClick={onAgain}>
-            Take a new test
-          </button>
-          <a className="btn g1-btn" href={grade1Href()}>
-            Back to Grade 1
-          </a>
-        </div>
-      </footer>
-    </main>
+      </main>
+    </Room>
   );
 }

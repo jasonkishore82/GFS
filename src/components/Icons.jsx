@@ -160,3 +160,27 @@ export function CalendarIcon() {
     </svg>
   );
 }
+
+export function HomeIcon() {
+  return (
+    <svg {...base}>
+      <path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z" />
+    </svg>
+  );
+}
+
+export function FlaskIcon() {
+  return (
+    <svg {...base}>
+      <path d="M9 3.5h6M10 3.5V9l-5.2 9a1.7 1.7 0 0 0 1.5 2.5h11.4a1.7 1.7 0 0 0 1.5-2.5L14 9V3.5M7.5 15h9" />
+    </svg>
+  );
+}
+
+export function SchoolIcon() {
+  return (
+    <svg {...base}>
+      <path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.7V16c0 1.4 2.4 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.3M21.5 9.5V15" />
+    </svg>
+  );
+}

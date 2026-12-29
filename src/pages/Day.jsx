@@ -4,7 +4,6 @@ import { dayHref, homeHref, lessonHref, routineHref } from '../lib/router.js';
 import { units } from '../data/lessons.js';
 import { WordEntry, NumberEntry } from '../components/Entry.jsx';
 import Tabs from '../components/Tabs.jsx';
-import { ArrowLeft, ArrowRight } from '../components/Icons.jsx';
 
 export default function Day({ number }) {
   const day = getDay(number);
@@ -36,7 +35,7 @@ export default function Day({ number }) {
   return (
     <main className="wrap page">
       <a className="back" href={routineHref}>
-        <ArrowLeft /> Routine
+        Back to Routine
       </a>
 
       <header className="page-head page-head--bar">
@@ -82,14 +81,14 @@ export default function Day({ number }) {
       <nav className="pager" aria-label="Other days">
         {prev ? (
           <a className="btn btn--ghost" href={dayHref(prev.day)}>
-            <ArrowLeft /> Day {prev.day}
+            Previous: Day {prev.day}
           </a>
         ) : (
           <span />
         )}
         {next ? (
           <a className="btn btn--ghost" href={dayHref(next.day)}>
-            Day {next.day} <ArrowRight />
+            Next: Day {next.day}
           </a>
         ) : (
           <span className="muted">This is the latest day.</span>

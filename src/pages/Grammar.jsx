@@ -6,7 +6,7 @@ import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
 import Tabs from '../components/Tabs.jsx';
 import Doodle from '../components/Doodle.jsx';
-import { ArrowLeft, SpeakerIcon } from '../components/Icons.jsx';
+import { SpeakerIcon } from '../components/Icons.jsx';
 
 // Grammar: a section under Words whose subsections are interactive. Each subsection has three parts:
 //   1. a table in the language chosen in the pill: tap a row to hear it;
@@ -26,7 +26,7 @@ export function Grammar() {
   return (
     <main className="wrap page">
       <a className="back" href={wordsHref}>
-        <ArrowLeft /> Words
+        Back to Words
       </a>
       <header className="page-head">
         <h1>Grammar</h1>
@@ -278,7 +278,7 @@ export function GrammarTopic({ id }) {
   return (
     <main className="wrap page">
       <a className="back" href={grammarHref}>
-        <ArrowLeft /> Grammar
+        Back to Grammar
       </a>
       <header className="page-head page-head--bar">
         <div>

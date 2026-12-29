@@ -1361,11 +1361,6 @@
   background: var(--art);
 }
 
-.antonyms-hero__vs {
-  color: #8a8fa3;
-  font-weight: 700;
-}
-
 .antonyms-hero h2 {
   margin: 0;
   font-size: 1.3rem;
@@ -1375,19 +1370,10 @@
   margin: 2px 0 0;
 }
 
-.antonyms-hero__go {
-  font-weight: 700;
-  color: var(--green-dark);
-  white-space: nowrap;
-}
-
 @media (max-width: 560px) {
   .antonyms-hero {
     grid-template-columns: auto minmax(0, 1fr);
     padding: var(--s4);
-  }
-  .antonyms-hero__go {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1402,7 +1388,7 @@
 
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
   align-items: stretch;
   gap: var(--s2);
   padding: var(--s2);
@@ -1472,19 +1458,20 @@
   align-self: center;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--gold-soft);
-  color: var(--text);
-  font-size: 1.15rem;
-  font-weight: 700;
+  gap: 1px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-[data-theme='dark'] .pair__vs {
-  background: var(--surface-2);
+.pair__vs:hover {
+  color: var(--text);
 }
 
 @media (max-width: 420px) {
@@ -1492,13 +1479,8 @@
     grid-template-columns: 1fr;
   }
   .pair {
-    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
     gap: var(--s1);
-  }
-  .pair__vs {
-    width: 32px;
-    height: 32px;
-    font-size: 1rem;
   }
 }
 

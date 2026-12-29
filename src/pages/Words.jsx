@@ -19,7 +19,6 @@ export default function Words() {
         <a className="antonyms-hero" href={sectionHref(antonyms.id)}>
           <span className="antonyms-hero__art" aria-hidden="true">
             <Doodle id="big" size={48} />
-            <span className="antonyms-hero__vs">⇄</span>
             <Doodle id="small" size={48} />
           </span>
           <div>
@@ -28,7 +27,6 @@ export default function Words() {
               {antonyms.pairs.length} opposite pairs, with a matching game and a quiz.
             </p>
           </div>
-          <span className="antonyms-hero__go">Start →</span>
         </a>
       )}
 

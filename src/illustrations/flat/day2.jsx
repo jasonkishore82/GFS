@@ -76,12 +76,12 @@ export default {
   ),
   big: (
     <>
-      <Shadow y={88} rx={30} />
+      <Shadow x={50} y={89} rx={40} />
       <g className="a-grow">
-        <C f={K.mustard} x={48} y={56} r={30} />
-        <P f={K.mustardD} d="M18 56 H78 C78 73 65 86 48 86 C31 86 18 73 18 56 Z" o={0.6} />
+        <C f={K.mustard} x={44} y={50} r={36} />
+        <P f={K.mustardD} d="M8 50 H80 C80 71 64 86 44 86 C24 86 8 71 8 50 Z" o={0.6} />
       </g>
-      <B c={K.navy} w={3} d="M8 18 L18 28 M8 18 H16 M8 18 V26 M88 18 L78 28 M88 18 H80 M88 18 V26" />
+      <C f={K.blue} x={89} y={81} r={6} />
     </>
   ),
   small: (

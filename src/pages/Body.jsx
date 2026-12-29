@@ -4,7 +4,6 @@ import { speak } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
 import InkPortrait from '../ink/InkPortrait.jsx';
-import { ArrowLeft } from '../components/Icons.jsx';
 import { wordsHref } from '../lib/router.js';
 import { BODY_MAN } from '../ink/people.js';
 
@@ -63,7 +62,7 @@ export default function Body() {
   return (
     <main className="wrap page">
       <a className="back" href={wordsHref}>
-        <ArrowLeft /> Words
+        Back to Words
       </a>
       <header className="page-head page-head--bar">
         <div>

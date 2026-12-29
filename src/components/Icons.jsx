@@ -71,22 +71,6 @@ export function PlayIcon() {
   );
 }
 
-export function ArrowRight() {
-  return (
-    <svg {...base} width={18} height={18}>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-export function ArrowLeft() {
-  return (
-    <svg {...base} width={18} height={18}>
-      <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  );
-}
-
 export function CheckIcon() {
   return (
     <svg {...base} width={18} height={18} strokeWidth={2.6}>

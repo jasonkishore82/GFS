@@ -106,8 +106,6 @@ export default {
       <g opacity={0.25}>
         <R f={K.tan} x="6" y="52" w="28" h="34" r="2" />
       </g>
-      <B c={K.mustardD} w={4} d="M20 44 C26 26 52 24 62 38" />
-      <P f={K.mustardD} d="M56 38 L66 44 L67 33 Z" />
       <g className="a-nudge">
         <R f={K.sky} x="36" y="58" w="10" h="3" r="1.5" />
         <R f={K.sky} x="38" y="68" w="8" h="3" r="1.5" />

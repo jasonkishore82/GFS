@@ -7,9 +7,9 @@ import { TARGETS } from '../../lib/language.jsx';
 import { isPerson, BODY_MAN } from '../../ink/people.js';
 import InkPortrait, { FigurePaused } from '../../ink/InkPortrait.jsx';
 import { grade1Href } from '../../lib/router.js';
-import { HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
+import { CHECK_PASS, HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
 import { hush, say } from './voice.js';
-import { newSeed, readGrade, saveDone, useSaved } from './store.js';
+import { isDone, newSeed, readGrade, saveDone, useSaved } from './store.js';
 import { allAnswered, firstTries, markStep, newRun, nextStep, stateOf, upgrade } from './steps.js';
 import { SchoolLinks } from '../../components/AppShell.jsx';
 
@@ -149,15 +149,31 @@ export function BigSay({ onClick, label = 'Hear it again' }) {
 }
 
 // Answers to tap. Each option holds a word or a plain text; `as` says how words are shown.
+// Among options every phrase starts with a capital, however its word card writes it.
+const asOption = (word, lang) => {
+  const t = show(word, lang);
+  return word.kind === 'phrase' ? t.replace(/^([¿¡"]*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase()) : t;
+};
 export function Choice({ options, lang, as = 'word', picked, answers, onPick, big = false }) {
   const done = answers !== undefined;
   const pictures = as === 'picture';
+  // The keys 1 to 4 pick an answer too.
+  const pick = useRef(null);
+  pick.current = done ? null : (n) => options[n] && onPick(options[n]);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+      if (/^[1-9]$/.test(e.key)) pick.current?.(Number(e.key) - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   return (
     <div className={`g1-options${pictures ? ' g1-options--pics' : ''}${big ? ' g1-options--big' : ''}`} data-count={options.length}>
       {options.map((o) => {
         const right = done && answers.includes(o.key);
         const wrong = done && picked === o.key && !right;
-        const text = o.text ?? (as === 'english' ? o.word.en ?? String(o.word.value) : o.word && show(o.word, lang));
+        const text = o.text ?? (as === 'english' ? o.word.en ?? String(o.word.value) : o.word && asOption(o.word, lang));
         return (
           <button
             key={o.key}
@@ -209,17 +225,22 @@ export function Tiles({ tiles, placed, onChange, lang, letters = false, disabled
   );
 }
 
-export function Pad({ value, onChange, disabled = false }) {
+export function Pad({ value, onChange, onEnter, disabled = false }) {
   const put = (d) => value.length < 2 && onChange(value + d);
   useEffect(() => {
     if (disabled) return undefined;
     const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Enter' && value && onEnter && document.activeElement?.tagName !== 'A') {
+        e.preventDefault();
+        onEnter();
+      }
       if (/^\d$/.test(e.key) && value.length < 2) onChange(value + e.key);
       if (e.key === 'Backspace') onChange(value.slice(0, -1));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [value, onChange, disabled]);
+  }, [value, onChange, onEnter, disabled]);
   return (
     <div className="g1-pad" role="group" aria-label="Number pad">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
@@ -371,7 +392,7 @@ export function Foot({ result, onNext, nextLabel = 'Continue', extra, children }
   );
 }
 
-const cap = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // "Rot means red."
 export const means = (word, lang) => `${cap(show(word, lang)).replace(/[.!?\s]+$/, '')} means ${word.value !== undefined ? word.value : lower(word.en)}.`;
 const lower = (en) => (/^(I'm|I )/.test(en) ? en : en.charAt(0).toLowerCase() + en.slice(1)).replace(/[.!]$/, '');
@@ -509,7 +530,8 @@ export function Mark({ right, total, size = 148 }) {
 export function Finish({ unit, act, lang, right, total, review = [], line, steps, red = 0, onRed, onAgain }) {
   const i = unit.acts.indexOf(act);
   const done = readGrade(lang).done;
-  const next = unit.acts.slice(i + 1).find((a) => !done[actKey(unit, a)]) || unit.acts.find((a) => !done[actKey(unit, a)]);
+  const open = (a) => a !== act && !isDone({ done }, actKey(unit, a));
+  const next = unit.acts.slice(i + 1).find(open) || unit.acts.find(open);
   const learn = act.type === 'learn';
   const isCheck = act.type === 'check';
   const heading = useRef(null);
@@ -550,8 +572,8 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
         </h1>
         <p className="g1-end__line">
           {isCheck &&
-            (right >= 8 ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
-          {line || (learn ? `You have been through all ${total}.` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
+            (right >= CHECK_PASS ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
+          {line || (learn ? `You have been through all ${total}.${right < total ? ` In the quick checks, ${right} were right on the first try.` : ''}` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
         </p>
         {steps && (
           <div className="g1-end__steps">
@@ -575,12 +597,13 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
           <section className="g1-review" aria-labelledby="g1-review">
             <h2 id="g1-review">Not right on the first try</h2>
             <ul>
-              {review.map((r) => (
-                <li key={r.text + r.en}>
+              {review.map((r, k) => (
+                <li key={k}>
+                  {r.asked && <span className="g1-review__ask">{r.en}</span>}
                   <Say text={r.text} lang={lang} className="g1-say g1-say--row">
                     <span lang={lang}>{r.text}</span>
                   </Say>
-                  <span>{r.en}</span>
+                  {!r.asked && <span>{r.en}</span>}
                 </li>
               ))}
             </ul>

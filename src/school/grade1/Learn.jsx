@@ -47,6 +47,8 @@ export default function Learn({ unit, act, lang }) {
     if (!seenNow) change((r) => ({ ...r, seen: { ...r.seen, [step.n]: true } }));
   });
 
+  // Right on the first try in the quick checks.
+  const clean = items.filter((_, i) => run.marks[i]?.first !== false).length;
   const go = (i) => {
     hush();
     setShowEnd(false);
@@ -64,7 +66,7 @@ export default function Learn({ unit, act, lang }) {
       go(undone);
       return;
     }
-    if (!run.finished) saveDone(lang, key, items.length, items.length);
+    if (!run.finished) saveDone(lang, key, clean, items.length);
     change((r) => ({ ...r, finished: true }));
     setShowEnd(true);
   };
@@ -77,7 +79,7 @@ export default function Learn({ unit, act, lang }) {
       label="Words and checks"
     />
   );
-  if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={items.length} total={items.length} steps={bar(-1)} />;
+  if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={clean} total={items.length} steps={bar(-1)} />;
 
   const common = { back: grade1Href(lang, unit.id), backTo: unit.title, title: act.title, lang, progress: at / steps.length, steps: bar(at) };
   if (step.check) {

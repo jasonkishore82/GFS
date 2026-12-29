@@ -3,6 +3,7 @@
 //   gfs-school-g1-run-de-...  an assignment or test that was left halfway
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { localDate } from '../../lib/progress.js';
+import { CHECK_PASS, EDITION } from './content.js';
 
 const EVENT = 'gfs-school-g1';
 const keyFor = (lang) => `gfs-school-g1-${lang}`;
@@ -40,10 +41,16 @@ export function saveDone(lang, act, right, total) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function saveTest(lang, last, passMark) {
+// A unit check counts as done from eight right; anything else once it is finished.
+export const isDone = (grade, act) => {
+  const d = grade.done[act];
+  return Boolean(d) && (!act.endsWith('/check') || d.right >= CHECK_PASS);
+};
+
+export function saveTest(lang, last) {
   const g = readGrade(lang);
   const best = Math.max(last.score, g.test?.best ?? 0);
-  const passedOn = g.test?.passedOn || (last.score >= passMark ? last.date : null);
+  const passedOn = g.test?.passedOn || (last.passed ? last.date : null);
   g.test = { best, passedOn, last };
   save(keyFor(lang), g);
   window.dispatchEvent(new Event(EVENT));
@@ -69,8 +76,14 @@ export const newSeed = () => 1 + Math.floor(Math.random() * 900000);
 export function hasRun(lang, act) {
   const run = load(runKey(lang, act));
   if (!run || run.finished) return false;
+  // Answers to other questions than today's are not gone on with (see EDITION).
+  if (!run.seen && !run.turns && run.edition !== EDITION) return false;
   return run.marks || run.seen ? Object.keys(run.marks || {}).length + Object.keys(run.seen || {}).length > 0 : true;
 }
+
+// The part opened last, so that Continue leads back to it.
+export const saveLast = (lang, act) => save(`gfs-school-g1-last-${lang}`, act);
+export const readLast = (lang) => load(`gfs-school-g1-last-${lang}`);
 
 // State that survives a reload until the assignment is finished.
 export function useSaved(lang, act, start) {

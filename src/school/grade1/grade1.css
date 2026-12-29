@@ -2663,7 +2663,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 /* ---------- Any screen ---------- */
 
 /* On bigger screens a lesson grows as a whole, so it fills a tablet or a desktop. */
-@media (min-width: 700px) and (min-height: 760px) {
+@media (min-width: 700px) and (min-height: 880px) {
   .g1-room__main,
   .g1-end .g1-room__body {
     zoom: 1.2;
@@ -2701,7 +2701,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 }
 
-@media (max-width: 720px), (max-height: 620px) {
+@media (max-width: 900px), (max-height: 900px) {
   .g1-steps__fold {
     display: block;
     width: 100%;
@@ -2868,4 +2868,217 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   .g1-panel {
     gap: 5px;
   }
+}
+
+/* ---------- Wide and low: a laptop, a tablet on its side ---------- */
+
+/* The way back, the title and the numbers share one line, and the picture stands beside the
+   answers, so that a whole question is on the screen. */
+@media (min-width: 900px) and (max-height: 879px) {
+  .g1-room__head,
+  .g1-foot__in {
+    width: min(1040px, 100% - 2 * 24px);
+  }
+
+  .g1-room__head {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px var(--s4);
+    padding-block: 6px 0;
+  }
+
+  .g1-room__title {
+    gap: 0 var(--s3);
+  }
+
+  .g1-steps {
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .g1-steps:not(.g1-steps--many) ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -4px;
+    padding: 4px 4px 8px;
+    scrollbar-width: thin;
+  }
+
+  .g1-steps li {
+    flex: none;
+  }
+
+  .g1-steps--many.is-unfolded {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .g1-meter {
+    grid-column: 1 / -1;
+  }
+
+  .g1-room__body {
+    width: min(1000px, 100% - 2 * 24px);
+    padding-block: var(--s3) var(--s4);
+  }
+
+  .g1-end .g1-room__body {
+    width: min(680px, 100% - 2 * 24px);
+  }
+
+  .g1-foot__in {
+    min-height: 68px;
+    padding-block: var(--s2);
+  }
+
+  .g1-room__body > .g1-ask,
+  .g1-room__body > .g1-options,
+  .g1-room__body > .g1-match,
+  .g1-room__body > .g1-tiles,
+  .g1-room__body > .g1-write {
+    width: min(720px, 100%);
+    margin-inline: auto;
+  }
+
+  .g1-paint {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-paint .g1-scene {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    max-height: calc(100vh - 230px);
+  }
+
+  .g1-paint .g1-ask,
+  .g1-paint .g1-pots {
+    grid-column: 2;
+  }
+
+  .g1-paint .g1-ask {
+    align-self: end;
+  }
+
+  .g1-paint .g1-pots {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .g1-lesson {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s3) var(--s6);
+    align-items: start;
+  }
+
+  .g1-lesson > * {
+    grid-column: 1;
+  }
+
+  .g1-lesson > .g1-lesson__try {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    margin-top: 0;
+  }
+
+  .g1-paper {
+    width: min(640px, 100%);
+    margin-inline: auto;
+    gap: var(--s3);
+  }
+
+  .g1-paper:has(> .g1-paper__pic, > .g1-count, > .g1-mix, > .g1-bigsay):has(> .g1-options) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--s3) var(--s5);
+    width: min(860px, 100%);
+    align-items: center;
+  }
+
+  .g1-paper > .g1-ask {
+    grid-column: 1 / -1;
+  }
+
+  .g1-paper:has(> .g1-paper__pic, > .g1-count, > .g1-mix, > .g1-bigsay) > .g1-options {
+    grid-column: 2;
+    grid-row: 2 / 6;
+  }
+
+  .g1-memory {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .g1-lift__house {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .g1-panel {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .g1-monster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .g1-monster__tools {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .g1-pack {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-pack > .g1-ask,
+  .g1-pack > .g1-lift__say {
+    grid-column: 1 / -1;
+  }
+
+  .g1-pack > .g1-small {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .g1-pack > .g1-shelf {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .g1-tree__stage {
+    height: min(420px, calc(100vh - 290px));
+    min-height: 330px;
+  }
+}
+
+/* ---------- The result, the chat, the keys ---------- */
+
+.g1-review__ask {
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.g1-review__ask b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.g1-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s1) var(--s5);
+}
+
+.g1-chat__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s4);
+}
+
+.g1-bubble.is-struck {
+  opacity: 0.7;
 }

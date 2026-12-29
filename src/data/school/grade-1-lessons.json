@@ -40,7 +40,7 @@
         "de"
       ],
       "title": "Greetings follow the clock",
-      "text": "Guten Morgen is for the morning, Guten Tag for the day and Guten Abend for the evening. Hallo works at any hour, but only where you would say du. Gute Nacht is not a greeting: it is the last thing you say before bed.",
+      "text": "Guten Morgen is for the morning, Guten Tag for the day and Guten Abend for the evening. Hallo works at any hour. It is informal and friendly, and fine with most people; Guten Tag is more formal. Gute Nacht is not a greeting: it is the last thing you say before bed.",
       "rows": [
         {
           "de": "Guten Morgen",
@@ -310,7 +310,7 @@
         "de"
       ],
       "title": "Four letters that fool you",
-      "text": "Most German letters sound the way you expect. Four don't. W sounds like an English v. V sounds like f. Z sounds like ts. J sounds like the y in yes.",
+      "text": "Most German letters sound the way you expect. Four don't. W sounds like an English v. V mostly sounds like f, though in borrowed words such as Vase or November it is a v. Z sounds like ts. J sounds like the y in yes.",
       "rows": [
         {
           "de": "Wasser",
@@ -412,7 +412,7 @@
         "fr"
       ],
       "title": "Letters you don't say",
-      "text": "Most consonants at the end of a French word are silent. So is the e. You write petit and say \"puh-tee\". Four consonants are usually spoken at the end: c, r, f and l. They are the ones in the word careful.",
+      "text": "Most consonants at the end of a French word are silent. So is the e. You write petit and say \"puh-tee\". Four consonants are usually spoken at the end: c, r, f and l. They are the ones in the word careful. There are exceptions: the c of blanc is silent, and so is the r at the end of verbs like parler.",
       "rows": [
         {
           "fr": "petit",
@@ -429,6 +429,10 @@
         {
           "fr": "neuf",
           "en": "nine"
+        },
+        {
+          "fr": "parler",
+          "en": "to speak"
         }
       ],
       "ask": "In which word do you hear the last letter?",
@@ -994,7 +998,7 @@
         "de"
       ],
       "title": "Endings on verbs",
-      "text": "Most verbs follow one pattern. Take the en off the end and add e for ich, st for du, t for er and sie. Learn it once and you can use hundreds of verbs.",
+      "text": "Most verbs follow one pattern. Take the en off the end and add e for ich, st for du, t for er and sie. Two verbs you use every day bend it: du heißt needs no extra s, and sprechen changes its vowel, du sprichst.",
       "rows": [
         {
           "de": "Ich wohne in Delhi.",
@@ -1011,6 +1015,10 @@
         {
           "de": "Ich komme aus Indien.",
           "en": "I come from India."
+        },
+        {
+          "de": "Du sprichst Englisch.",
+          "en": "You speak English."
         }
       ],
       "ask": "kommen: Woher ... du?",
@@ -1206,7 +1214,7 @@
         "es"
       ],
       "title": "Endings on verbs",
-      "text": "Most verbs end in ar. Take it off and add o for I, as for you, a for he and she. The ending tells you who does it, so choose it with care.",
+      "text": "Most verbs end in ar. Take it off and add o for I, as for you, a for he and she. Verbs in er and ir also take o for I, but es for you and e for he and she: vivo, vives, vive.",
       "rows": [
         {
           "es": "Hablo inglés.",
@@ -1223,6 +1231,10 @@
         {
           "es": "Vivo en Delhi.",
           "en": "I live in Delhi."
+        },
+        {
+          "es": "Vives en Madrid.",
+          "en": "You live in Madrid."
         }
       ],
       "ask": "hablar: how do you ask a friend \"Do you speak English?\"",
@@ -1399,7 +1411,7 @@
           "en": "I don't speak Italian."
         }
       ],
-      "ask": "\"I don't speak English.\"",
+      "ask": "Which one means \"I don't speak English\"?",
       "options": [
         "Je parle ne pas anglais.",
         "Je ne parle pas anglais.",
@@ -1452,7 +1464,7 @@
         "es"
       ],
       "title": "What is this?",
-      "text": "To name something, say Esto es and then un or una. Un goes with el words, una with la words. In an answer, es alone is enough.",
+      "text": "To name something, say Esto es and then un or una. Un goes with el words, una with la words. In an answer, es alone is enough. Esto is for a thing you have not named yet. Once you name it, use este with el words and esta with la words: este libro, esta silla.",
       "rows": [
         {
           "es": "¿Qué es esto?",
@@ -1469,6 +1481,10 @@
         {
           "es": "Es una puerta.",
           "en": "It is a door."
+        },
+        {
+          "es": "Este libro es nuevo.",
+          "en": "This book is new."
         }
       ],
       "ask": "el cuaderno. How do you introduce it?",
@@ -1505,7 +1521,7 @@
           "en": "I don't speak Italian."
         }
       ],
-      "ask": "\"I don't speak English.\"",
+      "ask": "Which one means \"I don't speak English\"?",
       "options": [
         "Hablo no inglés.",
         "No hablo inglés.",
@@ -1660,7 +1676,7 @@
         "fr"
       ],
       "title": "Saying what colour something is",
-      "text": "Put est between the thing and the colour. The colour copies its noun: with la words it usually gets an e. If it already ends in e, nothing happens.",
+      "text": "Put est between the thing and the colour. The colour copies its noun: with la words it usually gets an e. If it already ends in e, nothing happens. For more than one thing, add an s that you do not say: les yeux bleus.",
       "rows": [
         {
           "fr": "Le ballon est vert.",
@@ -1677,6 +1693,10 @@
         {
           "fr": "La voiture est rouge.",
           "en": "The car is red."
+        },
+        {
+          "fr": "Les portes sont vertes.",
+          "en": "The doors are green."
         }
       ],
       "ask": "la voiture, black. Which sentence is right?",
@@ -1864,7 +1884,7 @@
         "de"
       ],
       "title": "Der, die, das",
-      "text": "Every German noun has a gender: der, die or das. With people it is mostly what you expect. A famous exception is das Mädchen, the girl, because every word that ends in chen takes das.",
+      "text": "Every German noun has a gender: der, die or das. With people it is mostly what you expect. A famous exception is das Mädchen, the girl, because -chen makes a word small, and words made small with it always take das: der Hund, das Hündchen. Der Kuchen only looks like one of them.",
       "rows": [
         {
           "de": "der Vater",
@@ -1881,6 +1901,10 @@
         {
           "de": "das Mädchen",
           "en": "the girl"
+        },
+        {
+          "de": "das Hündchen",
+          "en": "the little dog"
         }
       ],
       "ask": "Which article does Mädchen take?",
@@ -1890,7 +1914,7 @@
         "der"
       ],
       "answer": "das",
-      "why": "Words that end in chen always take das."
+      "why": "Mädchen is made with the small ending -chen, so it takes das."
     },
     {
       "unit": "family",
@@ -1950,7 +1974,7 @@
           "en": "I have no brothers or sisters."
         }
       ],
-      "ask": "\"I have two sisters.\"",
+      "ask": "Which one means \"I have two sisters\"?",
       "options": [
         "Ich habe zwei Schwester.",
         "Ich habe zwei Schwestern.",
@@ -1999,7 +2023,7 @@
         "fr"
       ],
       "title": "My mother, my father",
-      "text": "My has three forms: mon with le words, ma with la words, mes for more than one. It follows the person you talk about, not the person who speaks. Your works the same way: ton, ta, tes.",
+      "text": "My has three forms: mon with le words, ma with la words, mes for more than one. It follows the person you talk about, not the person who speaks. One exception: before a vowel, ma turns into mon, so a girl friend is mon amie. Your works the same way: ton, ta, tes.",
       "rows": [
         {
           "fr": "C'est mon frère.",
@@ -2016,6 +2040,10 @@
         {
           "fr": "C'est ta mère ?",
           "en": "Is that your mother?"
+        },
+        {
+          "fr": "C'est mon amie Léa.",
+          "en": "This is my friend Léa."
         }
       ],
       "ask": "... tante s'appelle Léa.",
@@ -2052,7 +2080,7 @@
           "en": "I don't have a sister."
         }
       ],
-      "ask": "\"I don't have a brother.\"",
+      "ask": "Which one means \"I don't have a brother\"?",
       "options": [
         "Je n'ai pas un frère.",
         "Je n'ai pas de frère.",
@@ -2152,7 +2180,7 @@
           "en": "I have no brothers or sisters."
         }
       ],
-      "ask": "\"I have two sisters.\"",
+      "ask": "Which one means \"I have two sisters\"?",
       "options": [
         "Tengo dos hermana.",
         "Tengo dos hermanas.",
@@ -2354,7 +2382,7 @@
           "en": "The elephant has big ears."
         }
       ],
-      "ask": "\"I have green eyes.\"",
+      "ask": "Which one means \"I have green eyes\"?",
       "options": [
         "J'ai les verts yeux.",
         "J'ai les yeux verts.",
@@ -2454,7 +2482,7 @@
           "en": "The elephant has big ears."
         }
       ],
-      "ask": "\"I have green eyes.\"",
+      "ask": "Which one means \"I have green eyes\"?",
       "options": [
         "Tengo los verdes ojos.",
         "Tengo los ojos verdes.",
@@ -2462,6 +2490,130 @@
       ],
       "answer": "Tengo los ojos verdes.",
       "why": "The noun first, then the colour, with tengo."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "es"
+      ],
+      "title": "Soy or estoy?",
+      "text": "Spanish has two verbs for to be. Soy is for who you are: your name, where you come from, your job. Estoy is for how you are right now and for where you are.",
+      "rows": [
+        {
+          "es": "Soy Anna.",
+          "en": "I am Anna."
+        },
+        {
+          "es": "Soy de India.",
+          "en": "I am from India."
+        },
+        {
+          "es": "Estoy bien.",
+          "en": "I am fine."
+        },
+        {
+          "es": "Estoy en Madrid.",
+          "en": "I am in Madrid."
+        }
+      ],
+      "ask": "Which one means \"I am at home\"?",
+      "options": [
+        "Soy en casa.",
+        "Estoy en casa.",
+        "Tengo en casa."
+      ],
+      "answer": "Estoy en casa.",
+      "why": "Where you are takes estar, so it is estoy."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "de"
+      ],
+      "title": "In, on, under",
+      "text": "To say where a thing is, use in, auf and unter. After them the article changes: der and das become dem, die becomes der. In dem is shortened to im.",
+      "rows": [
+        {
+          "de": "Das Buch ist im Schulranzen.",
+          "en": "The book is in the school bag."
+        },
+        {
+          "de": "Der Stift ist auf dem Tisch.",
+          "en": "The pen is on the table."
+        },
+        {
+          "de": "Das Heft ist unter dem Stuhl.",
+          "en": "The notebook is under the chair."
+        }
+      ],
+      "ask": "The cat is under the table. Which one is right?",
+      "options": [
+        "Die Katze ist auf dem Tisch.",
+        "Die Katze ist im Tisch.",
+        "Die Katze ist unter dem Tisch."
+      ],
+      "answer": "Die Katze ist unter dem Tisch.",
+      "why": "Unter is under, auf is on and in is in."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "fr"
+      ],
+      "title": "In, on, under",
+      "text": "To say where a thing is, use dans for in, sur for on and sous for under. Nothing else changes. Take care with sur and sous: only the vowel tells them apart.",
+      "rows": [
+        {
+          "fr": "Le livre est dans le cartable.",
+          "en": "The book is in the school bag."
+        },
+        {
+          "fr": "Le stylo est sur la table.",
+          "en": "The pen is on the table."
+        },
+        {
+          "fr": "Le cahier est sous la chaise.",
+          "en": "The notebook is under the chair."
+        }
+      ],
+      "ask": "The cat is under the table. Which one is right?",
+      "options": [
+        "Le chat est sur la table.",
+        "Le chat est dans la table.",
+        "Le chat est sous la table."
+      ],
+      "answer": "Le chat est sous la table.",
+      "why": "Sous is under, sur is on and dans is in."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "es"
+      ],
+      "title": "In, on, under",
+      "text": "En means both in and on. When it matters, say dentro de for inside and sobre for on top. Under is debajo de. De and el join up: debajo del libro. The verb is está, because it is about where.",
+      "rows": [
+        {
+          "es": "El libro está en la mochila.",
+          "en": "The book is in the school bag."
+        },
+        {
+          "es": "El bolígrafo está en la mesa.",
+          "en": "The pen is on the table."
+        },
+        {
+          "es": "El cuaderno está debajo de la silla.",
+          "en": "The notebook is under the chair."
+        }
+      ],
+      "ask": "The cat is under the table. Which one is right?",
+      "options": [
+        "El gato está en la mesa.",
+        "El gato es debajo de la mesa.",
+        "El gato está debajo de la mesa."
+      ],
+      "answer": "El gato está debajo de la mesa.",
+      "why": "Debajo de is under, and a place takes está."
     }
   ]
 }

@@ -69,7 +69,7 @@ export function speak(text, langCode, callbacks = {}) {
   const { onStart, onEnd } = callbacks;
   stopAll();
 
-  const src = recordingFor(text, langCode);
+  const src = callbacks.browser ? null : recordingFor(text, langCode);
   if (!src) {
     speakWithBrowser(text, langCode, callbacks);
     return;

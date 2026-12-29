@@ -11,7 +11,7 @@ import { Explain, Read, UnitCheck, Write } from './Study.jsx';
 import * as Games from './Games.jsx';
 import Test from './Test.jsx';
 import { standing } from './standing.js';
-import { hasRun, useGrade } from './store.js';
+import { hasRun, isDone, saveLast, useGrade } from './store.js';
 import { hush } from './voice.js';
 import './grade1.css';
 
@@ -55,8 +55,9 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
   useEffect(() => {
     document.title = `${page} · ${english} · GFS School`;
     saveSchoolLanguage(language);
+    if (act) saveLast(language, actKey(unit, act));
     return hush;
-  }, [page, english, language]);
+  }, [page, english, language, unit, act]);
 
   if (unitId === 'test') return <Test key={language} lang={language} />;
   if (act) {
@@ -75,7 +76,7 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
 
 // ---------- Grade 1 ----------
 
-const doneIn = (unit, grade) => unit.acts.filter((a) => grade.done[actKey(unit, a)]).length;
+const doneIn = (unit, grade) => unit.acts.filter((a) => isDone(grade, actKey(unit, a))).length;
 
 function Home({ lang }) {
   const grade = useGrade(lang);
@@ -222,7 +223,7 @@ function Cover({ unit, lang }) {
 function Unit({ unit, lang }) {
   const grade = useGrade(lang);
   const list = unitWords(unit, lang);
-  const first = unit.acts.find((a) => !grade.done[actKey(unit, a)]);
+  const first = unit.acts.find((a) => !isDone(grade, actKey(unit, a)));
   return (
     <main className="wrap page g1 g1-unitpage" data-plate={unit.plate}>
       <a className="back g1-back" href={grade1Href(lang)}>
@@ -258,8 +259,8 @@ function Unit({ unit, lang }) {
                         <strong>{pickText(a.title, lang)}</strong>
                         <span>{pickText(a.about, lang)}</span>
                       </span>
-                      <span className={`g1-acts__state${d ? ' is-done' : ''}`}>
-                        {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : a === first ? 'Start' : ''}
+                      <span className={`g1-acts__state${isDone(grade, key) ? ' is-done' : ''}`}>
+                        {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}${isDone(grade, key) ? '' : ', try again'}`) : a === first ? 'Start' : ''}
                       </span>
                     </a>
                   </li>

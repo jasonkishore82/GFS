@@ -63,7 +63,7 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
       {q.kind === 'pad' && (
         <>
           <output className={`g1-sum__out g1-sum__out--alone ${state}`}>{value || ' '}</output>
-          <Pad value={value || ''} onChange={put} disabled={Boolean(result)} />
+          <Pad value={value || ''} onChange={put} onEnter={onEnter} disabled={Boolean(result)} />
         </>
       )}
     </div>
@@ -121,7 +121,7 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
       )}
       <div className="g1-write__letters" role="group" aria-label="Special letters">
         {SPECIAL_LETTERS[lang]
-          .filter((l) => l === l.toLocaleLowerCase())
+          .filter((l) => l === l.toLowerCase())
           .map((l) => (
             <button key={l} type="button" disabled={Boolean(result)} onMouseDown={(e) => e.preventDefault()} onClick={() => add(l)}>
               {l}

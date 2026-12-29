@@ -109,6 +109,8 @@ test('unit checks: ten good questions', () => {
       const rounds = c.checkRounds(u.id)(lang, seed);
       assert.equal(rounds.length, 10, `${lang} ${u.id}`);
       rounds.forEach((r) => goodQuestion(r.q, lang));
+      const answers = rounds.map((r) => r.q.right.text.toLowerCase());
+      assert.equal(new Set(answers).size, 10, `${lang} ${u.id} ${seed} repeats an answer: ${answers}`);
     }
   });
 });
@@ -213,11 +215,9 @@ test('steps: words are split into groups that cover them all', () => {
   }
 });
 
-test('steps: work saved before the numbered buttons carries over', () => {
-  const run = steps.upgrade({ seed: 9, at: 3, again: [1] }, 1);
-  assert.equal(run.seed, 9);
-  assert.equal(run.at, 3);
-  assert.deepEqual([0, 1, 2, 3].map((i) => steps.stateOf(run.marks, i)), ['right', 'wrong', 'right', 'open']);
+test('steps: half-done work goes on only with the same questions', () => {
+  const run = steps.markStep && { ...steps.newRun(9), at: 3, marks: steps.markStep({}, 1, false) };
+  assert.deepEqual(steps.upgrade({ ...run, edition: 'older' }, 4), steps.newRun(4), 'other questions: afresh');
   assert.equal(steps.upgrade(null, 5).seed, 5);
   assert.equal(steps.upgrade(run, 5), run);
 });
@@ -234,13 +234,13 @@ test('progress: the best mark stays, languages are apart, damaged storage is sur
 });
 
 test('progress: a pass stays a pass after a worse test', () => {
-  saved.saveTest('fr', { score: c.PASS, date: '2026-12-29' }, c.PASS);
-  saved.saveTest('fr', { score: 3, date: '2026-12-30' }, c.PASS);
+  saved.saveTest('fr', { score: c.PASS, passed: true, date: '2026-12-29' });
+  saved.saveTest('fr', { score: 3, passed: false, date: '2026-12-30' });
   const t = saved.readGrade('fr').test;
   assert.equal(t.best, c.PASS);
   assert.equal(t.passedOn, '2026-12-29');
   assert.equal(t.last.score, 3);
-  saved.saveTest('es', { score: c.PASS - 1, date: '2026-12-29' }, c.PASS);
+  saved.saveTest('es', { score: c.PASS + 2, passed: false, date: '2026-12-29' });
   assert.equal(saved.readGrade('es').test.passedOn, null);
 });
 
@@ -268,4 +268,52 @@ test('every picture named in Grade 1 has a drawing', async () => {
     for (const lang of LANGS) for (const w of c.unitWords(u, lang)) if (w.icon) assert.ok(drawn(w.icon), `${w.key}: ${w.icon}`);
     for (const a of u.acts) if (!a.icon.includes(':') && a.icon !== 'monster') assert.ok(drawn(a.icon), `${u.id}/${a.id}: ${a.icon}`);
   }
+});
+
+// ---------- From the review ----------
+
+test('typed answers: other right ones count, and near misses are explained', () => {
+  const item = (unit, lang, en) => SEEDS.flatMap((s) => c.writeRounds(unit)(lang, s)).find((r) => r.q.right.en === en).q;
+  const ok = (unit, lang, en, text) => c.isRight(item(unit, lang, en), text, lang);
+  assert.ok(ok('me', 'de', 'I live in Delhi.', 'lebe'));
+  assert.ok(ok('greetings', 'fr', 'Thank you.', 'Merci beaucoup'));
+  assert.ok(ok('greetings', 'es', 'Thank you.', 'muchas gracias'));
+  assert.ok(ok('me', 'es', 'I come from India.', 'Vengo'));
+  assert.ok(!ok('colours', 'es', 'The cat is black.', 'El gato está negro'));
+  assert.ok(!ok('body', 'es', 'the ears', 'los oídos'));
+  assert.ok(c.judge('j ai un chien', ["J'ai un chien."], 'fr').ok);
+  assert.ok(c.judge('l oncle', ["l'oncle"], 'fr').ok);
+  assert.match(c.judge('funf', ['fünf'], 'de').hint, /ü needs its dots/);
+  assert.match(c.judge('nino', ['niño'], 'es').hint, /ñ/);
+  assert.equal(c.judge('acht', ['fünf'], 'de').hint, undefined);
+});
+
+test('how it works: the right option moves about', () => {
+  for (const lang of LANGS) {
+    const at = SEEDS.flatMap((s) => c.units.flatMap((u) => c.pageRounds(u.id)(lang, s).filter((r) => r.options.length === 3).map((r) => r.options.indexOf(r.page.answer))));
+    for (const i of [0, 1, 2]) assert.ok(at.filter((x) => x === i).length / at.length > 0.25, `${lang} place ${i}`);
+  }
+});
+
+test('a saved answer of the wrong kind counts as empty', () => {
+  const qs = c.testQuestions('de', 7);
+  const order = SEEDS.flatMap((s) => c.testQuestions('de', s)).find((q) => q.kind === 'order');
+  assert.equal(c.isRight(order, 'abc', 'de'), false);
+  assert.equal(c.isComplete(order, 'abc'), false);
+  const type = qs.find((q) => q.kind === 'type');
+  assert.equal(c.isRight(type, [0, 1], 'de'), false);
+  assert.equal(c.isComplete(type, [0, 1]), false);
+});
+
+test('a unit check is done from eight right', () => {
+  saved.saveDone('de', 'family/check', 6, 10);
+  assert.equal(saved.isDone(saved.readGrade('de'), 'family/check'), false);
+  saved.saveDone('de', 'family/check', 8, 10);
+  assert.equal(saved.isDone(saved.readGrade('de'), 'family/check'), true);
+});
+
+test('monsters: new orders, four different parts each', () => {
+  const all = SEEDS.map((s) => JSON.stringify(c.monsterOrders(s)));
+  assert.ok(new Set(all).size > 40);
+  for (const s of SEEDS) for (const m of c.monsterOrders(s)) assert.equal(new Set(m.lines.map((l) => l.part)).size, 4);
 });

@@ -4,7 +4,7 @@ import { localDate } from '../../lib/progress.js';
 import { TARGETS } from '../../lib/language.jsx';
 import Owl from '../../components/Owl.jsx';
 import { formatDate } from '../../data/index.js';
-import { PASS, TEST_SIZE, answerText, isComplete, isRight, testQuestions, units } from './content.js';
+import { EDITION, PASS, TEST_SIZE, WRITTEN, WRITTEN_PASS, answerText, isComplete, isRight, skillOf, testQuestions, units } from './content.js';
 import { Foot, Mark, Room, Say, Shell, Steps } from './ui.jsx';
 import Question from './Question.jsx';
 import { newSeed, saveTest, useGrade, useSaved } from './store.js';
@@ -14,11 +14,14 @@ import { hush } from './voice.js';
 // and an unfinished test goes on where it was left.
 export default function Test({ lang }) {
   const grade = useGrade(lang);
-  const [run, setRun, clearRun] = useSaved(lang, 'test', () => ({ seed: 0, at: 0, answers: {} }));
+  const [saved, setRun, clearRun] = useSaved(lang, 'test', () => ({ seed: 0, at: 0, answers: {} }));
+  // A test begun before the questions changed can't go on.
+  const run = saved.edition === EDITION ? saved : { seed: 0, at: 0, answers: {} };
+  const begin = () => setRun({ seed: newSeed(), edition: EDITION, at: 0, answers: {} });
   const target = TARGETS.find((t) => t.code === lang);
   const last = grade.test?.last;
 
-  if (!run.seed && last) return <Result lang={lang} target={target} grade={grade} onAgain={() => setRun({ seed: newSeed(), at: 0, answers: {} })} />;
+  if (!run.seed && last) return <Result lang={lang} target={target} grade={grade} onAgain={begin} />;
   if (!run.seed) {
     return (
       <Room
@@ -30,7 +33,7 @@ export default function Test({ lang }) {
               <a className="btn btn--ghost g1-btn" href={grade1Href(lang)}>
                 Back to Grade 1
               </a>
-              <button type="button" className="btn g1-btn" onClick={() => setRun({ seed: newSeed(), at: 0, answers: {} })}>
+              <button type="button" className="btn g1-btn" onClick={begin}>
                 Start the test
               </button>
             </div>
@@ -41,7 +44,7 @@ export default function Test({ lang }) {
           <Owl size={132} label="" />
           <h1>Grade 1 test</h1>
           <p className="g1-end__line">
-            {TEST_SIZE} questions in {target.english}, four from each unit. Some you tap, some you write. {PASS} right is a pass.
+            {TEST_SIZE} questions in {target.english}, four from each unit. Some you tap, some you write. For a pass you need {PASS} right, and {WRITTEN_PASS} of the {WRITTEN} written answers among them.
           </p>
           <p className="g1-end__line">Answer them in any order. You see your marks when you hand it in, and until then you can change an answer.</p>
         </main>
@@ -64,9 +67,14 @@ export default function Test({ lang }) {
           ok: isRight(q, answers[i], lang),
           text: q.right.text,
           en: q.right.en,
+          ask: q.prompt,
+          about: q.text || q.caption || (q.show !== q.right.text ? q.show : undefined),
+          asked: q.right.asked,
+          skill: skillOf(q),
           given: readable(q, answers[i], lang),
         }));
-        saveTest(lang, { score, rows, date: localDate() }, PASS);
+        const written = questions.filter((q, i) => q.kind === 'type' && isRight(q, answers[i], lang)).length;
+        saveTest(lang, { score, written, rows, passed: score >= PASS && written >= WRITTEN_PASS, date: localDate() });
         clearRun({ seed: 0, at: 0, answers: {} });
         window.scrollTo(0, 0);
       }}
@@ -162,7 +170,8 @@ function readable(q, value, lang) {
     const o = q.options.find((x) => x.key === value);
     if (!o) return 'nothing';
     if (o.text) return o.text;
-    return q.as === 'english' || q.as === 'picture' ? o.word.en ?? o.word.value : o.word[lang].replace(/\s*\([^)]*\)/g, '');
+    const word = o.word[lang].replace(/\s*\([^)]*\)/g, '');
+    return q.as === 'english' || q.as === 'picture' ? `${o.word.en ?? o.word.value}, ${word}` : word;
   }
   return answerText(q, value);
 }
@@ -170,7 +179,12 @@ function readable(q, value, lang) {
 function Result({ lang, target, grade, onAgain }) {
   const { last, passedOn, best } = grade.test;
   const marked = last.rows || [];
-  const passed = last.score >= PASS;
+  // Results from before the written answers counted keep the pass they earned.
+  const passed = last.passed ?? last.score >= PASS;
+  const short = PASS - last.score;
+  const unwritten = last.written === undefined ? 0 : Math.max(0, WRITTEN_PASS - last.written);
+  const weak = marked.length ? units.filter((u) => marked.filter((m) => m.unit === u.id && m.ok).length < 2) : [];
+  const skills = ['listening', 'reading', 'writing'].map((s) => [s, marked.filter((m) => m.skill === s)]).filter(([, list]) => list.length);
   const wrong = marked.filter((m) => !m.ok);
   return (
     <Room
@@ -199,9 +213,32 @@ function Result({ lang, target, grade, onAgain }) {
           <p className="g1-end__line">
             {passed
               ? `${target.english}, ${formatDate(last.date)}. You can introduce yourself, talk about your family, manage a first lesson and write short sentences.`
-              : `${PASS} right is a pass, so ${PASS - last.score} more will do it. The list below shows where they are.`}
+              : `${short > 0 ? `${PASS} right is a pass, so ${short} more will do it.` : 'Your mark is high enough.'}${unwritten ? ` You also need ${unwritten} more written ${unwritten === 1 ? 'answer' : 'answers'} right.` : ''} The list below shows where to look.`}
           </p>
+          {weak.length > 0 && (
+            <p className="g1-end__line">
+              Go over{' '}
+              {weak.map((u, i) => (
+                <span key={u.id}>
+                  {i > 0 && (i === weak.length - 1 ? ' and ' : ', ')}
+                  <a className="link" href={grade1Href(lang, u.id)}>
+                    {u.title}
+                  </a>
+                </span>
+              ))}{' '}
+              again{passed ? ' before Grade 2' : ''}.
+            </p>
+          )}
           {passedOn && !passed && <p className="g1-end__line">Your earlier pass still counts. Best mark: {best} of {TEST_SIZE}.</p>}
+          {skills.length > 0 && (
+            <p className="g1-skills">
+              {skills.map(([s, list]) => (
+                <span key={s}>
+                  <b>{s === 'reading' ? 'Reading and grammar' : s === 'listening' ? 'Listening' : 'Writing'}</b> {list.filter((m) => m.ok).length} of {list.length}
+                </span>
+              ))}
+            </p>
+          )}
           <ul className="g1-scores">
             {marked.length > 0 && units.map((u) => {
               const mine = marked.filter((m) => m.unit === u.id);
@@ -228,11 +265,17 @@ function Result({ lang, target, grade, onAgain }) {
             <ul>
               {wrong.map((m, i) => (
                 <li key={i}>
+                  {m.ask && (
+                    <span className="g1-review__ask">
+                      {m.ask}
+                      {m.about && <b> {m.about}</b>}
+                    </span>
+                  )}
                   <Say text={m.text} lang={lang} className="g1-say g1-say--row">
                     <span lang={lang}>{m.text}</span>
                   </Say>
                   <span>
-                    {sentence(m.en)} {m.given === 'nothing' ? 'You left it empty.' : sentence(`You answered ${m.given}`)}
+                    {!m.asked && `${sentence(String(m.en))} `}{m.given === 'nothing' ? 'You left it empty.' : sentence(`You answered ${m.given}`)}
                   </span>
                 </li>
               ))}

@@ -1365,7 +1365,17 @@
           "alt": {
             "de": [
               "Danke schön",
-              "Vielen Dank"
+              "Vielen Dank",
+              "Danke sehr",
+              "Dankeschön",
+              "Ich danke dir"
+            ],
+            "fr": [
+              "Merci beaucoup",
+              "Merci bien"
+            ],
+            "es": [
+              "Muchas gracias"
             ]
           }
         },
@@ -1389,15 +1399,22 @@
           "es": "¿Cómo estás?",
           "alt": {
             "de": [
-              "Wie geht es dir?"
+              "Wie geht es dir?",
+              "Wie geht's dir?",
+              "Wie geht es?"
             ],
             "fr": [
               "Ça va ?",
-              "Comment vas-tu ?"
+              "Comment vas-tu ?",
+              "Tu vas bien ?",
+              "Comment tu vas ?",
+              "Ça va bien ?"
             ],
             "es": [
               "¿Qué tal?",
-              "¿Cómo estás tú?"
+              "¿Cómo estás tú?",
+              "¿Qué tal estás?",
+              "¿Cómo te va?"
             ]
           }
         },
@@ -1411,6 +1428,11 @@
             "de": "geht's",
             "fr": "vais",
             "es": "Estoy"
+          },
+          "gapAlt": {
+            "de": [
+              "geht es"
+            ]
           }
         },
         {
@@ -1421,10 +1443,19 @@
           "es": "¡Hasta luego!",
           "alt": {
             "fr": [
-              "À plus"
+              "À plus",
+              "À tout à l'heure",
+              "À bientôt"
             ],
             "de": [
-              "Bis nachher"
+              "Bis nachher",
+              "Bis dann",
+              "Bis bald"
+            ],
+            "es": [
+              "Hasta después",
+              "Hasta más tarde",
+              "Nos vemos"
             ]
           }
         },
@@ -1474,6 +1505,12 @@
             "de": "komme",
             "fr": "viens",
             "es": "Soy"
+          },
+          "gapAlt": {
+            "es": [
+              "Vengo",
+              "Yo soy"
+            ]
           }
         },
         {
@@ -1486,6 +1523,11 @@
             "de": "wohne",
             "fr": "habite",
             "es": "Vivo"
+          },
+          "gapAlt": {
+            "de": [
+              "lebe"
+            ]
           }
         },
         {
@@ -1603,7 +1645,19 @@
           "en": "the notebook",
           "de": "das Heft",
           "fr": "le cahier",
-          "es": "el cuaderno"
+          "es": "el cuaderno",
+          "alt": {
+            "de": [
+              "das Notizbuch",
+              "das Schreibheft"
+            ],
+            "fr": [
+              "le carnet"
+            ],
+            "es": [
+              "la libreta"
+            ]
+          }
         },
         {
           "mode": "hear",
@@ -1687,8 +1741,15 @@
               "La chatte est noire"
             ],
             "es": [
-              "La gata es negra",
-              "El gato está negro"
+              "La gata es negra"
+            ]
+          },
+          "nope": {
+            "es": [
+              {
+                "text": "El gato está negro",
+                "why": "A thing's own colour takes es. Está would say it got that way, say with soot."
+              }
             ]
           }
         },
@@ -1743,6 +1804,9 @@
             ],
             "fr": [
               "Voici ma sœur"
+            ],
+            "de": [
+              "Dies ist meine Schwester"
             ]
           }
         },
@@ -1767,6 +1831,9 @@
           "alt": {
             "es": [
               "Yo tengo dos hermanos"
+            ],
+            "de": [
+              "Ich hab zwei Brüder"
             ]
           }
         },
@@ -1883,9 +1950,12 @@
           "de": "die Ohren",
           "fr": "les oreilles",
           "es": "las orejas",
-          "alt": {
+          "nope": {
             "es": [
-              "los oídos"
+              {
+                "text": "los oídos",
+                "why": "El oído is hearing, or the inner ear. The ears you see are las orejas."
+              }
             ]
           }
         },

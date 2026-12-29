@@ -51,9 +51,9 @@ export function Scene({ colours, active }) {
           <g
             key={id}
             className={`g1-scene__part${on ? ' is-active' : ''}`}
-            fill={hex || (on ? 'url(#g1-hatch-on)' : 'url(#g1-hatch)')}
+            fill={hex || 'url(#g1-hatch)'}
             stroke={hex ? 'none' : NAVY}
-            strokeWidth={on ? 2.6 : 1.3}
+            strokeWidth={on ? 4 : 1.3}
             strokeDasharray={hex ? undefined : '5 4'}
             strokeLinejoin="round"
           >

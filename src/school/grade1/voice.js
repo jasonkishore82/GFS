@@ -4,6 +4,7 @@ import { recordingFor, speak } from '../../lib/speech.js';
 
 let element = null;
 let turn = 0;
+let stopped = null; // tells the button of the word that is playing that it was cut off
 
 // iPhones let an audio element play by itself only after it has played inside a tap. The first
 // tap anywhere on the site plays a moment of silence, so the first word of a lesson is heard.
@@ -16,19 +17,31 @@ function unlock() {
 }
 if (typeof window !== 'undefined') window.addEventListener('click', unlock, true);
 
-function play(src, onEnd) {
+function play(src, onEnd, onFail) {
   if (!element) element = new Audio();
-  element.onended = onEnd;
-  element.onerror = onEnd;
+  // Each word ends once, whichever of these comes first.
+  let over = false;
+  const once = (f) => () => {
+    if (over) return;
+    over = true;
+    f();
+  };
+  element.onended = once(onEnd);
+  element.onerror = once(onFail);
   element.src = src;
   element.play().catch((e) => {
-    // Interrupted by the next word, or not allowed to play before the first tap.
-    if (e.name !== 'AbortError') onEnd();
+    // Not allowed to play before the first tap: go on. A file that didn't load comes through
+    // onerror as well, and an interrupted one belongs to the next word.
+    if (e.name === 'NotAllowedError') once(onEnd)();
+    else if (e.name !== 'AbortError') once(onFail)();
   });
 }
 
 export function hush() {
   turn += 1;
+  const tell = stopped;
+  stopped = null;
+  tell?.(-1);
   if (element) {
     element.onended = null;
     element.onerror = null;
@@ -41,9 +54,11 @@ export function hush() {
 export function sayAll(texts, lang, { onStep, gap = 260 } = {}) {
   hush();
   const mine = turn;
+  stopped = onStep || null;
   const step = (i) => {
     if (mine !== turn) return;
     if (i >= texts.length) {
+      stopped = null;
       onStep?.(-1);
       return;
     }
@@ -52,7 +67,7 @@ export function sayAll(texts, lang, { onStep, gap = 260 } = {}) {
       if (mine === turn) window.setTimeout(() => step(i + 1), i + 1 < texts.length ? gap : 0);
     };
     const src = recordingFor(texts[i], lang);
-    if (src) play(src, next);
+    if (src) play(src, next, () => mine === turn && speak(texts[i], lang, { onEnd: next, browser: true }));
     else speak(texts[i], lang, { onEnd: next });
   };
   step(0);

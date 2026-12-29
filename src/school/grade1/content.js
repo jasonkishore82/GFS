@@ -39,7 +39,10 @@ export const HEX = {
   grey: '#9a9ea8',
 };
 
-const FACE = new Set(['head', 'hair', 'eye', 'ear', 'nose', 'mouth', 'neck', 'shoulder']);
+// Measured on the head-and-shoulders drawing, which is 240 wide and 250 high. The parts below
+// the shoulders use the points of the full figure in sections/body.json.
+const FACE_POINTS = { head: [120, 105], hair: [116, 54], eye: [103, 121], ear: [172, 118], nose: [122, 130], mouth: [121, 155], neck: [119, 189], shoulder: [168, 216] };
+const FACE = new Set(Object.keys(FACE_POINTS));
 
 export const words = {
   me: group('me').map((r) => ({ ...r, kind: 'phrase', key: `me:${r.id}` })),
@@ -64,8 +67,7 @@ export const words = {
     (en) => {
       const [x, y] = bodySection?.points?.[en] || [];
       const face = FACE.has(en);
-      // The points belong to the full figure; the head-and-shoulders drawing sits 10 higher.
-      return { point: x && [x, face ? y - 10 : y], view: face ? 'face' : 'body' };
+      return { point: FACE_POINTS[en] || (x && [x, y]), view: face ? 'face' : 'body' };
     },
   ),
 };
@@ -265,7 +267,7 @@ export const learnItems = (unit, act, lang) => unitWords(unit, lang).slice(act.f
 // ---------- Notes on single words, shown while learning ----------
 
 const NOTES = {
-  'phrase:hello': T(null, 'Polite and friendly at once. With close friends you will also hear salut.', 'The h is silent, so it sounds like "ola".'),
+  'phrase:hello': T('Friendly and informal, fine with most people. Guten Tag is more formal.', 'Polite and friendly at once. With close friends you will also hear salut.', 'The h is silent, so it sounds like "ola".'),
   'phrase:good morning': T('Said until about eleven. After that, Guten Tag.', 'French has no separate good morning. Bonjour does both jobs.', 'Used until lunch, which in Spain can be two o\'clock.'),
   'phrase:my name is anna': T('Put your own name at the end. Heiße sounds like "high-suh".', 'Put your own name at the end. Word for word: I call myself Anna.', 'Put your own name at the end. The ll sounds like the y in yes.'),
   'phrase:how are you?': T('Short for Wie geht es dir?', 'The ç sounds like s.', 'For a friend. To a stranger or an older person: ¿Cómo está?'),
@@ -281,8 +283,8 @@ const NOTES = {
   'colour:pink': T('Pink exists too, for a very bright pink.', 'Also the flower: une rose.', 'Also the flower: una rosa.'),
   'number:1': T('Only when counting. Before a noun: ein or eine.', 'Une with la words.', 'Before a noun: un or una.'),
   'number:2': T('On the phone many people say zwo, so it isn\'t mistaken for drei.', 'The x is silent.', null),
-  'number:6': T(null, 'The x sounds like an s.', null),
-  'number:8': T(null, 'The h is silent and the t is said.', null),
+  'number:6': T(null, 'The x sounds like an s, but it is silent before a consonant: six livres.', null),
+  'number:8': T(null, 'The h is silent and the t is said, except before a consonant: huit livres.', null),
   'number:11': T('Its own word, like eleven in English.', null, null),
   'number:16': T('Sechs loses its last s.', 'The last number with its own word.', 'Diez y seis, run together.'),
   'number:17': T('Sieben loses its en.', 'Ten-seven.', 'Diez y siete, run together.'),
@@ -579,7 +581,7 @@ export const articleRounds = (lang, seed) => {
   return shuffled([...rare, ...rest], rand).map((w) => ({ word: w, ...splitArticle(w, lang), review: review(w, lang) }));
 };
 export const ARTICLE_TIPS = {
-  de: { der: 'Men and boys take der.', die: 'Women take die, and so do daughters, sisters and die Familie.', das: 'Das Kind and das Baby can be a boy or a girl, so they take das.' },
+  de: { der: 'Men and boys take der.', die: 'Women take die, and so do daughters, sisters and die Familie.', das: 'Das Kind and das Baby can be a boy or a girl, so they take das. So does das Mädchen, because of its ending -chen.' },
   fr: { le: 'Men and boys take le, and so does le bébé.', la: 'Women and girls take la, and so does la famille.', "l'": "In front of a vowel, le and la shrink to l'." },
   es: { el: 'Men and boys take el, and so does el bebé.', la: 'Women and girls take la, and so does la familia.' },
 };
@@ -600,11 +602,18 @@ const orderLine = (id) => {
   const [part, n] = id.split('-');
   return { part, n: Number(n), row: monster[id] };
 };
-export const MONSTERS = [
-  { colour: C('blue'), lines: ['eyes-3', 'ears-2', 'arms-4', 'legs-2'].map(orderLine) },
-  { colour: C('green'), lines: ['eyes-1', 'mouths-2', 'ears-4', 'legs-6'].map(orderLine) },
-  { colour: C('purple'), lines: ['eyes-5', 'noses-1', 'arms-3', 'ears-1'].map(orderLine) },
-];
+// Three new orders each time: a colour and four different parts each.
+const PARTS_OF = ['eyes', 'ears', 'arms', 'legs', 'noses', 'mouths'];
+export const monsterOrders = (seed) => {
+  const rand = rng(seed + 3);
+  const colours = shuffled(['blue', 'green', 'purple', 'red', 'yellow', 'orange', 'pink'], rand);
+  return [0, 1, 2].map((i) => ({
+    colour: C(colours[i]),
+    lines: shuffled(PARTS_OF, rand)
+      .slice(0, 4)
+      .map((part) => orderLine(shuffled(Object.keys(monster).filter((id) => id.startsWith(`${part}-`)), rand)[0])),
+  }));
+};
 
 export const spellRounds = (lang, seed) => {
   const rand = rng(seed);
@@ -662,7 +671,11 @@ export const matchBoards = (lang, seed) => {
 // ---------- How it works ----------
 
 export const lessonPages = (unitId, lang) => lessons.groups.filter((g) => g.unit === unitId && g.langs[0] === lang);
-export const pageRounds = (unitId) => (lang) => lessonPages(unitId, lang).map((page) => ({ page, review: { text: page.answer, en: page.ask } }));
+// The options come in a new order each time.
+export const pageRounds = (unitId) => (lang, seed) => {
+  const rand = rng(seed + 5);
+  return lessonPages(unitId, lang).map((page) => ({ page, options: shuffled(page.options, rand), review: { text: page.answer, en: page.ask, asked: true } }));
+};
 
 // ---------- Reading ----------
 
@@ -689,7 +702,7 @@ const STATEMENTS = {
     ['Maya has three brothers.', false, 2],
     ['There are four children in the family.', true, 2],
     ['The sister is fourteen years old.', false, 3],
-    ['The grandfather lives with them.', false, 4],
+    ['The grandmother lives in another city.', false, 4],
     ['The cat is black.', true, 5],
   ],
 };
@@ -720,6 +733,9 @@ const bareText = (t) =>
 const umlautsOut = (t) => t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
 const accentsOut = (t) => t.normalize('NFD').replace(/[\u0300\u0301\u0302\u0308\u0327]/g, '').normalize('NFC');
 
+const ELIDED = /\b(qu|[cdjlmnst]) (?=[aeiouyhéèêàâîôûœæ])/g;
+const dotsOut = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 // Capitals, punctuation, ß for ss and ae for ä are all fine. In French and Spanish a missing
 // accent is let through with a note. In German the dots are letters, so they have to be there,
 // and so does ñ.
@@ -731,10 +747,17 @@ export function judge(typed, answers, lang) {
     if (given === want || (lang === 'de' && given === umlautsOut(want))) {
       // German nouns: right without the capital, but worth a word.
       const bare = a.replace(/[.!?]+$/, '');
-      const small = lang === 'de' && typed.toLocaleLowerCase().includes(bare.toLocaleLowerCase()) && !typed.includes(bare);
+      const small = lang === 'de' && typed.toLowerCase().includes(bare.toLowerCase()) && !typed.includes(bare);
       return { ok: true, note: small ? `Written with its capitals: ${a}` : null };
     }
     if (lang !== 'de' && accentsOut(given) === accentsOut(want)) return { ok: true, note: `Mind the accent: ${a}` };
+    // "j ai" for "j'ai": the space stands where the apostrophe belongs.
+    if (lang === 'fr' && /['’]/.test(a) && accentsOut(given.replace(ELIDED, '$1')) === accentsOut(want)) return { ok: true, note: `With an apostrophe: ${a}` };
+  }
+  const near = answers.map(bareText).find((want) => dotsOut(given) === dotsOut(want));
+  if (near) {
+    const lost = [...near].filter((ch) => /[äöüñ]/.test(ch) && !given.includes(ch));
+    if (lost.length) return { ok: false, hint: `The letters are right, but ${lost[0]} needs its ${lost[0] === 'ñ' ? 'wave: ñ is a letter of its own' : 'dots: they change the sound'}.` };
   }
   return { ok: false };
 }
@@ -755,11 +778,13 @@ const typed = (unitId, item, lang) => {
     mode: item.mode,
     item,
     prompt: item.mode === 'type' ? `${PROMPT.type} ${inLang[lang]}` : PROMPT[item.mode],
-    text: item.mode === 'hear' ? undefined : item.en,
+    // Words such as mère and mer sound the same, so a single word comes with its meaning.
+    text: item.mode !== 'hear' ? item.en : unitId === 'sounds' ? `It means: ${item.en}` : undefined,
     say: item.mode === 'hear' ? item[lang] : undefined,
     speak: item[lang],
     answer,
-    answers: [answer, ...((item.mode !== 'gap' && item.alt?.[lang]) || [])],
+    answers: [answer, ...((item.mode === 'gap' ? item.gapAlt?.[lang] : item.alt?.[lang]) || [])],
+    nope: item.nope?.[lang],
     right: { text: item[lang], en: item.en },
   };
 };
@@ -777,16 +802,18 @@ export const writeRounds = (unitId) => (lang, seed) => writeItems(unitId, lang, 
 // Is this answer right? Used by the classwork, the unit checks and the test.
 export function answerText(q, value) {
   if (value === undefined) return '';
+  // A saved answer that belongs to another kind of question counts as empty.
+  if (['order', 'spell'].includes(q.kind) !== Array.isArray(value)) return '';
   if (q.kind === 'order') return value.map((t) => q.tiles[t]).join(' ');
   if (q.kind === 'spell') return value.map((t) => q.tiles[t]).join('');
   return value;
 }
 export function isRight(q, value, lang) {
-  if (value === undefined) return false;
+  if (value === undefined || answerText(q, value) === '') return false;
   return q.kind === 'type' ? judge(value, q.answers, lang).ok : answerText(q, value) === q.answer;
 }
 export function isComplete(q, value) {
-  if (value === undefined) return false;
+  if (value === undefined || answerText(q, value) === '') return false;
   if (q.kind === 'order' || q.kind === 'spell') return value.length === q.tiles.length;
   return value.trim() !== '';
 }
@@ -921,21 +948,54 @@ const pageQuestions = (unitId, lang, rand) =>
     unit: unitId,
     kind: 'choice',
     prompt: p.ask,
-    options: p.options.map((t) => ({ key: t, text: t })),
+    options: shuffled(p.options, rand).map((t) => ({ key: t, text: t })),
     answer: p.answer,
     why: p.why,
     long: true,
-    right: { text: p.answer, en: p.title },
+    right: { text: p.answer, en: p.ask, asked: true },
   }));
 
 export const checkRounds = (unitId) => (lang, seed) => {
   const rand = rng(seed);
-  const written = writeItems(unitId, lang, rand).slice(0, 3).map((i) => typed(unitId, i, lang));
-  return shuffled([...mixed(unitId, lang, seed + 20), ...pageQuestions(unitId, lang, rand), ...written], rand).map(asRound);
+  // No answer comes twice, or one question would give away another.
+  const used = new Set();
+  const fresh = (list, n) => {
+    const out = [];
+    for (const q of list) {
+      const key = bareText(q.right.text);
+      if (out.length < n && !used.has(key)) {
+        used.add(key);
+        out.push(q);
+      }
+    }
+    return out;
+  };
+  const pages = fresh(pageQuestions(unitId, lang, rand), 3);
+  const written = fresh(writeItems(unitId, lang, rand).map((i) => typed(unitId, i, lang)), 3);
+  // Four tapped questions of four different kinds: one that clashes is looked for again.
+  const kinds = new Set();
+  const tapped = [];
+  for (let k = 0; tapped.length < 4 && k < 40; k += 1) {
+    for (const q of mixed(unitId, lang, seed + 20 + k * 101)) {
+      const kind = `${q.kind} ${q.kind === 'count' ? '' : q.prompt}${k < 30 ? '' : k}`;
+      if (tapped.length === 4 || (kinds.has(kind) && !(unitId === 'greetings' || unitId === 'sounds'))) continue;
+      const got = fresh([q], 1);
+      if (!got.length) continue;
+      kinds.add(kind);
+      tapped.push(got[0]);
+    }
+  }
+  return shuffled([...tapped, ...pages, ...written], rand).map(asRound);
 };
+export const CHECK_PASS = 8;
 
 export const TEST_SIZE = units.length * 4;
 export const PASS = 23;
+// A pass also asks for half of the written answers.
+export const WRITTEN = units.length;
+export const WRITTEN_PASS = units.length / 2;
+// The skill a question tests, for the result.
+export const skillOf = (q) => (['type', 'order', 'spell'].includes(q.kind) ? 'writing' : (q.say || q.sayAll) && !q.show ? 'listening' : 'reading');
 
 // Four from each unit: two mixed, one on how the language works, one to write.
 export function testQuestions(lang, seed) {
@@ -946,3 +1006,14 @@ export function testQuestions(lang, seed) {
     typed(u.id, writeItems(u.id, lang, rand)[0], lang),
   ]);
 }
+
+// ---------- Edition ----------
+
+// A short mark of everything the questions are built from. Work saved half done under another
+// edition starts afresh, so an old answer never lands on a new question.
+const mark = (text) => {
+  let h = 5381;
+  for (let i = 0; i < text.length; i += 1) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+export const EDITION = `2-${mark(JSON.stringify([own.groups, lessons.groups, units.map((u) => [u.words, u.acts]), words.numbers, words.body]))}`;

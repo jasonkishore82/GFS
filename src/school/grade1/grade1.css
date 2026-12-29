@@ -2929,6 +2929,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 
   .g1-room__body > .g1-ask,
+  .g1-room__body > .g1-spare,
   .g1-room__body > .g1-options,
   .g1-room__body > .g1-match,
   .g1-room__body > .g1-tiles,

@@ -184,7 +184,7 @@ function OrderRound({ round, result, answer, lang, foot }) {
   return (
     <>
       <h2 className="g1-ask">{round.row.en}</h2>
-      <p className="g1-small">One word is left over.</p>
+      <p className="g1-small g1-spare">One word is left over.</p>
       <Tiles tiles={round.all} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
       {foot(
         <button type="button" className="btn g1-btn" disabled={placed.length < round.parts.length} onClick={check}>

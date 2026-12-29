@@ -43,6 +43,16 @@ export function CardsIcon() {
   );
 }
 
+// Two opposite halves, for Antonyms.
+export function OppositesIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function BodyIcon() {
   return (
     <svg {...base}>

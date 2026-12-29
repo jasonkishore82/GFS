@@ -502,6 +502,13 @@ ol {
     background: var(--gold);
   }
 
+  /* Five labels on the narrowest phones. */
+  @media (max-width: 359px) {
+    .tabbar a {
+      font-size: 0.65rem;
+    }
+  }
+
   .footer {
     padding-bottom: calc(var(--tab) + var(--s5) + env(safe-area-inset-bottom));
   }

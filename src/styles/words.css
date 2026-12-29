@@ -43,7 +43,7 @@
 
 .rows {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
   column-gap: var(--s7);
   border-bottom: 1px solid var(--line);
 }
@@ -98,12 +98,6 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: 1020px) {
-  .rows {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Topics ---------- */
 
 .topics {
@@ -147,7 +141,7 @@
   font-size: 0.94rem;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s5) var(--s3);
@@ -240,7 +234,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .cardgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s5) var(--s3);
@@ -275,7 +269,7 @@
 
 .pairs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   gap: var(--s6) var(--s5);
 }
 
@@ -354,12 +348,6 @@
 
 .pair__vs:hover {
   background: #1f5c99;
-}
-
-@media (max-width: 760px) {
-  .pairs {
-    grid-template-columns: 1fr;
-  }
 }
 
 .match {
@@ -445,7 +433,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .match__board {
     gap: 10px;
   }
@@ -496,6 +484,7 @@
   width: 100%;
   max-width: 760px;
   margin-inline: auto;
+  container-type: inline-size;
 }
 
 .body__man {
@@ -541,7 +530,8 @@
   border-radius: 5px;
   background: #ffffff;
   color: #1a1f4b;
-  font-size: clamp(0.7rem, 0.55rem + 0.6vw, 0.97rem);
+  /* Grows with the drawing, not with the window: the names sit a fixed share of it apart. */
+  font-size: clamp(9.5px, 2.95cqi, 15.5px);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -561,7 +551,7 @@
   animation: word-in 0.25s ease;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .body {
     margin-inline: -12px;
     padding: 10px 4px;
@@ -578,7 +568,7 @@
 /* The same words as an index, large enough to press on a phone. */
 .chips {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   column-gap: var(--s6);
 }
 
@@ -691,8 +681,46 @@
   padding-inline: 14px;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .family__row .chip--strong {
     width: 100%;
+  }
+}
+
+/* Ten words are two rows of five on a wide screen, with larger pictures. */
+@media (min-width: 100em) {
+  .cardgrid,
+  .topics {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s6) var(--s5);
+  }
+
+  .wordcard__art,
+  .topic__art {
+    height: 192px;
+  }
+
+  .wordcard__art .doodle,
+  .topic__art .doodle {
+    width: 142px;
+    height: 142px;
+  }
+
+  .wordcard__art > .ink-person,
+  .topic__art > .ink-person {
+    zoom: 1.26;
+  }
+
+  .pair__art {
+    height: 176px;
+  }
+
+  .pair__art .doodle {
+    width: 108px;
+    height: 108px;
+  }
+
+  .pair__vs {
+    top: 66px;
   }
 }

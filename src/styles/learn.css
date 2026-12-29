@@ -108,7 +108,7 @@
   color: #ffffff;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .next {
     grid-template-columns: 1fr;
   }

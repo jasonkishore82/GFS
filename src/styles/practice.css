@@ -20,6 +20,7 @@
 }
 
 .gcover input {
+  flex: none;
   width: 22px;
   height: 22px;
   margin: 0;
@@ -283,6 +284,7 @@
 }
 
 .term__word {
+  overflow-wrap: break-word;
   font-weight: 500;
   line-height: 1.3;
 }
@@ -320,6 +322,32 @@
 
   .entry__art {
     height: 124px;
+  }
+}
+
+@media (max-width: 22em) {
+  .entry {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  .entry__art {
+    height: 104px;
+  }
+
+  .entry__art > .doodle {
+    width: 76px;
+    height: 76px;
+  }
+
+  .entry__art > .ink-person {
+    zoom: 0.8;
+  }
+
+  .term {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 2px;
   }
 }
 
@@ -375,6 +403,7 @@
 }
 
 .test__list {
+  padding-block: 6px;
   font-size: 0.97rem;
 }
 

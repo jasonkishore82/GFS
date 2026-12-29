@@ -58,25 +58,62 @@ function limb(a, to, l1, l2, bend) {
 // the middle line of a limb: rounded at the joint, cut off at `end` (1 to 2, in limb parts)
 const tube = (a, j, b, end = 2) => `M ${xy(a)} L ${xy(along(a, j, 0.6))} Q ${xy(j)} ${xy(along(j, b, 0.4))} L ${xy(along(j, b, Math.max(0.41, end - 1)))}`;
 
-const HANDS = {
-  rest: { spread: 0.15, curl: 0.1 },
-  open: { spread: 1, curl: 0 },
-  flat: { spread: 0.05, curl: 0 },
-  fist: { spread: 0, curl: 0.62 },
-  point: { spread: 0, curl: 0.62, index: true },
-};
+// The middle line of an arm at v: 0 the shoulder, 1 the elbow, 2 the wrist; a soft bend at the elbow.
+function armLine(a, j, b, v) {
+  if (v < 0.45) return along(a, j, v);
+  if (v > 1.55) return along(j, b, v - 1);
+  const p0 = along(a, j, 0.45), p1 = along(j, b, 0.55), q = (v - 0.45) / 1.1;
+  return along(along(p0, j, q), along(j, p1, q), q);
+}
+// The two edges of a limb whose half width goes through the values in `w`, from v0 to v1.
+function edges(a, j, b, v0, v1, w) {
+  const n = 14, one = [], two = [];
+  for (let i = 0; i <= n; i++) {
+    const v = mix(v0, v1, i / n);
+    const p = armLine(a, j, b, v), q = armLine(a, j, b, Math.min(2, v + 0.02)), r = armLine(a, j, b, Math.max(0, v - 0.02));
+    const l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1;
+    const nx = (q[1] - r[1]) / l, ny = -(q[0] - r[0]) / l;
+    const h = v < 1 ? mix(w[0], w[1], v) : mix(w[1], w[2], v - 1);
+    one.push([p[0] + nx * h, p[1] + ny * h]);
+    two.push([p[0] - nx * h, p[1] - ny * h]);
+  }
+  return [one, two];
+}
+const poly = (list) => `M ${list.map(xy).join(' L ')}`;
 
-function Hand({ at, r, side, kind = 'rest', skin, line, k = 1.5 }) {
-  const { spread, curl, index } = HANDS[kind] || HANDS.rest;
-  const ink = { stroke: INK, strokeWidth: line * 0.62 / k * 1.35, strokeLinecap: 'round', strokeLinejoin: 'round' };
+// the same line with its corners eased
+const soft = (l) => `M ${xy(l[0])} ${l.slice(1, -1).map((p, i) => `Q ${xy(p)} ${xy(i === l.length - 3 ? l[l.length - 1] : along(p, l[i + 2], 0.5))}`).join(' ')}`;
+
+const HANDS = {
+  rest: { spread: 0.15, bent: 0.1 },
+  open: { spread: 1, bent: 0 },
+  flat: { spread: 0.05, bent: 0 },
+  fist: { fist: true },
+  point: { fist: true, index: true },
+  thumb: { fist: true, up: true }, // thumbs up, or down when `mirror` turns it over
+};
+const PALM = 'M -5,-9 C -5.6,-3 -9.2,2 -8.5,9 Q 0,12 8.5,9 C 9.2,3 6,-3 5,-9 Z';
+const FIST = 'M -5,-9 C -5.6,-4 -9.4,-2 -9,4 L -8.6,10 Q -8.2,14.4 -4.4,14.2 Q 0,15.6 4.4,14.2 Q 8.4,14.2 8.8,10 L 9,3 C 9.2,-2 5.8,-4 5,-9 Z';
+const UP = 'M 3,-6 C 8,-5.6 11,-4.4 14,-4.6 L 21,-5 C 26.4,-4.8 26.4,2.6 21.4,3 L 6,7 Z';
+const THUMB = 'M 5,-5 C 9.4,-2 13.6,3.6 15,9.4 C 15.8,13.6 11.6,15 9.6,11.6 L 3,6 Z';
+
+// Every part is inked first and then filled, so the hand is one shape with no seams inside it.
+function Hand({ at, r, side, kind = 'rest', skin, line, k }) {
+  const { spread = 0, bent = 0, fist, index, up } = HANDS[kind] || HANDS.rest;
+  const pen = line / k;
+  const thin = { fill: 'none', stroke: INK, strokeWidth: pen * 0.62, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const digits = FINGERS.map(([x, n, fan], i) => ({ d: finger(n * (1 - bent)), t: `translate(${x} 8) rotate(${f1(-fan * spread)})`, i }));
+  const shapes = fist
+    ? [...(up ? [{ d: UP }] : []), { d: FIST }, ...(index ? [{ d: 'M 2.6,8 V 25 A 2.9 2.9 0 0 0 8.4,25 V 8 Z' }] : [])]
+    : [{ d: THUMB, t: `rotate(${f1(-10 * spread)} 6 -5)` }, ...digits, { d: PALM }];
   return (
-    <g transform={`translate(${f1(at[0])} ${f1(at[1])}) rotate(${f1(r)}) scale(${side * k} ${k})`} fill={skin} {...ink}>
-      <path d="M 6.2,-5 C 8.5,-1 13,4 14.2,10 C 14.8,13.4 11.4,14.6 9.8,11.8 L 3,7" transform={`rotate(${curl > 0.5 ? 14 : -14 * spread} 6.2 -5)`} />
-      {FINGERS.map(([x, n, fan], i) => (
-        <path key={i} d={finger(n * (1 - (index && i === 3 ? -0.15 : curl)))} transform={`translate(${x} 8) rotate(${-fan * spread})`} />
-      ))}
-      <path d="M -6.3,-4 C -7,0 -8.6,4 -8.4,9 Q 0,11.5 8.4,9 C 8.6,5 7,1 5,-4 Z" stroke="none" />
-      <path d="M -6.3,-4 C -7,0 -8.6,4 -8.4,9 M 8.4,9 C 8.5,7.5 8.3,6 8,4.6" />
+    <g transform={`translate(${f1(at[0])} ${f1(at[1])}) rotate(${f1(r)}) scale(${side * k} ${k})`}>
+      {shapes.map((q, i) => <path key={i} d={q.d} transform={q.t} fill={INK} stroke={INK} strokeWidth={pen * 1.7} strokeLinejoin="round" />)}
+      {shapes.map((q, i) => <path key={i} d={q.d} transform={q.t} fill={skin} />)}
+      {!fist && digits.map((q) => q.i < 3 && <path key={q.i} d={`M 2.1,${1.5 - spread} V ${f1(Math.min(FINGERS[q.i][1], FINGERS[q.i + 1][1]) * (1 - bent) - 2)}`} transform={q.t} {...thin} />)}
+      {!fist && spread > 0.5 && <path d="M 5.6,5.5 C 2.6,4 1.6,0.5 2.4,-3" {...thin} strokeWidth={pen * 0.45} />}
+      {fist && <path d={index ? 'M -4.4,13.6 V 8.4 M 0,14.4 V 8.4' : 'M -4.4,13.6 V 8.4 M 0,14.4 V 8.4 M 4.4,13.6 V 8.8'} {...thin} />}
+      {fist && !up && <path d="M 8.6,-0.5 C 5,1.4 1.4,3.4 -2.4,4 C -5.4,4.8 -4.8,8.8 -1.6,8.8 C 3,8.8 7,7.4 9,5.4" fill={skin} stroke={INK} strokeWidth={pen * 0.7} strokeLinecap="round" strokeLinejoin="round" />}
     </g>
   );
 }
@@ -111,36 +148,78 @@ export default function Fig({
   const body = `translate(${f1(dx)} ${f1(drop)}) rotate(${f1(lean)} 0 ${HIP})`;
 
   // ---- arms
+  const root0 = (sgn) => sgn * 47 * (1 - 0.62 * side) + turn * 2;
   const arm = (key) => {
     const left = key === 'L';
     const o = (left ? armL : armR) || {};
     const sgn = left ? -1 : 1;
-    const root = up([sgn * 47 * (1 - 0.62 * side) + turn * 2, 209]);
+    const root = up([root0(sgn), 209]);
     const rest = up([sgn * mix(68, 34, side), 300]);
-    const [j, b] = limb(root, o.to || rest, UPPER * (o.len || 1), FORE * (o.len || 1), o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn));
+    const to = o.to || rest;
+    // a hand held out, up or level, hangs from a low elbow, whichever way the arm bends otherwise
+    const out = (to[0] - root[0]) * sgn, fall = to[1] - root[1];
+    const raised = o.wing ? 0 : ease((out + 4 - Math.max(0, fall) * 0.5) / 22) * ease((74 - fall) / 34);
+    const [j, b] = limb(root, to, UPPER * (o.len || 1), FORE * (o.len || 1), mix(o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn), -sgn, raised));
     return { key, left, o, root, j, b, back: o.back ?? (side > 0.4 && key !== near) };
   };
-  const sleeve = p.sleeve === 'short' ? 0.98 : 1.74;
+  // An arm: the forearm and hand, then the sleeve, set into the shoulder from the top of the
+  // shoulder to the armpit. Shapes are inked a line wider and filled over, so joins stay clean.
+  const sleeve = p.sleeve === 'short' ? 0.98 : 1.76;
+  const handK = bust ? 1.95 : p.baby ? 1.5 : 1.62;
   const drawArm = ({ key, left, o, root, j, b }) => {
-    const W = 29, inW = 18;
+    const sgn = left ? -1 : 1;
     const aim = (Math.atan2(b[1] - j[1], b[0] - j[0]) / D) - 90;
-    const cut = tube(root, j, b, sleeve);
-    const lap = tube(root, j, b, sleeve + line / 2 / FORE);
-    const inside = along(root, up([0, 236]), 0.16);
+    const half = 4.7 * handK - line / 2;
+    const [f, g] = edges(root, j, b, Math.max(0, sleeve - 0.5), 2, [half * 1.35, half * 1.25, half]);
+    const fore = `${poly([...f, ...g.reverse()])} Z`;
+    // the sleeve's two edges: `one` runs from the top of the shoulder, `two` from the armpit
+    const w = [(29 - line) / 2 + 0.6, (28 - line) / 2, (27 - line) / 2 + (bust ? 0.8 : 0)];
+    const pair = edges(root, j, b, 0.3, sleeve, w);
+    const [one, two] = left ? [pair[1], pair[0]] : pair;
+    const dir = [j[0] - root[0], j[1] - root[1]];
+    const len = Math.hypot(...dir) || 1;
+    const d = [dir[0] / len, dir[1] / len];
+    const n = [d[1] * sgn, -d[0] * sgn];
+    const top = up([(root0(sgn) - sgn * 7 * wide), 191]);
+    const hang = ease((d[1] + 0.35) / 1.1);
+    const pit = along(up([root0(sgn) + sgn * 11 * (1 - 0.7 * side), 231]), [root[0] - n[0] * w[0] + d[0] * 20, root[1] - n[1] * w[0] + d[1] * 20], hang);
+    // round the shoulder from its top to where the outer edge starts
+    const a0 = Math.atan2(top[1] - root[1], (top[0] - root[0]) * sgn), a1 = Math.atan2(n[1], n[0] * sgn);
+    let sweep = a1 - a0;
+    while (sweep < -1.6) sweep += Math.PI * 2;
+    while (sweep > 4.6) sweep -= Math.PI * 2;
+    const cap = [];
+    for (let i = 1; i < 6 && sweep > 0.3; i++) {
+      const t = a0 + (sweep * i) / 6, rr = mix(Math.hypot(top[0] - root[0], top[1] - root[1]), w[0], ease(i / 3));
+      cap.push([root[0] + Math.cos(t) * rr * sgn, root[1] + Math.sin(t) * rr]);
+    }
+    const outline = [top, ...cap, ...one, ...two.slice(2).reverse(), pit];
+    const chest = up([root0(sgn) - sgn * 13 * wide, 214]);
+    const shape = `${soft(outline)} Q ${xy(chest)} ${xy(top)} Z`;
+    const bone = poly(Array.from({ length: 12 }, (_, i) => armLine(root, j, b, mix(0.1, sleeve - 0.3, i / 11))));
+    const across = (v, bow) => {
+      const [m, q] = edges(root, j, b, v, v + 0.001, w);
+      const e = armLine(root, j, b, Math.min(2, v + bow));
+      return `M ${xy(m[0])} Q ${xy(e)} ${xy(q[0])}`;
+    };
+    const step = 14 / UPPER;
+    const rows = Array.from({ length: 16 }, (_, i) => 0.12 + i * step).filter((v) => v < sleeve - 0.08);
+    const printed = ['stripes', 'bars', 'checks', 'dots'].includes(p.top);
     return (
-      <g key={key} fill="none" strokeLinejoin="round">
-        <path d={tube(root, j, b)} stroke={INK} strokeWidth={inW + line} />
-        <path d={tube(root, j, b)} stroke={p.skinColor} strokeWidth={inW - line} />
+      <g key={key} fill="none" strokeLinejoin="round" strokeLinecap="round">
+        <path d={fore} stroke={INK} strokeWidth={line * 2} />
+        <path d={fore} fill={p.skinColor} />
         {o.held && <g transform={unplace}>{o.held}</g>}
-        {o.hand !== 'none' && <Hand at={b} r={o.r ?? aim} side={(o.mirror ? -1 : 1) * (left ? 1 : -1)} kind={o.hand} skin={p.skinColor} line={line} />}
-        <circle cx={f1(root[0])} cy={f1(root[1])} r={(W + line) / 2} fill={INK} />
-        <path d={lap} stroke={INK} strokeWidth={W + line} />
-        <path d={cut} stroke={p.topColor} strokeWidth={W - line} />
-        {(p.top === 'stripes' || p.top === 'bars') && <path d={cut} stroke={p.patternColor} strokeWidth={W - line} strokeDasharray="5 9" strokeDashoffset="-14" />}
-        {p.top === 'checks' && <path d={cut} stroke={p.patternColor} strokeWidth={W - line} strokeDasharray="2.4 13" strokeDashoffset="-14" />}
-        {p.top === 'dots' && <path d={cut} stroke={p.patternColor} strokeWidth="6" strokeLinecap="round" strokeDasharray="0.1 15" strokeDashoffset="-20" />}
-        <circle cx={f1(root[0])} cy={f1(root[1])} r={(W - line) / 2} fill={p.topColor} />
-        <circle cx={f1(inside[0])} cy={f1(inside[1])} r={(W - line) / 2 - 0.4} fill={p.topColor} />
+        {o.hand !== 'none' && <Hand at={b} r={o.r ?? aim} side={(o.mirror ? -1 : 1) * (left ? 1 : -1)} kind={o.hand} skin={p.skinColor} line={line} k={handK} />}
+        {o.hand !== 'none' && <path d={fore} fill={p.skinColor} />}
+        <path d={soft(outline)} stroke={INK} strokeWidth={line * 2} strokeLinecap="butt" />
+        {[[top, 1], [pit, -1]].map(([q, k2]) => <circle key={k2} cx={f1(q[0] + (n[0] * k2 * line) / 2)} cy={f1(q[1] + (n[1] * k2 * line) / 2)} r={f1(line / 2)} fill={INK} />)}
+        <path d={shape} fill={p.topColor} />
+        <path d={bone} stroke={p.topColor} strokeWidth={w[1] * 1.7} strokeLinecap="butt" />
+        {(p.top === 'stripes' || p.top === 'bars') && <path d={rows.map((v) => across(v, 0.06)).join(' ')} stroke={p.patternColor} strokeWidth="5" strokeLinecap="butt" />}
+        {p.top === 'checks' && <><path d={rows.map((v) => across(v, 0)).join(' ')} stroke={p.patternColor} strokeWidth="2.4" strokeLinecap="butt" /><path d={bone} stroke={p.patternColor} strokeWidth="2.4" /></>}
+        {p.top === 'dots' && rows.map((v, i) => { const q = armLine(root, j, b, v), m = edges(root, j, b, v, v + 0.001, w)[i % 2][0]; const e = along(q, m, 0.45); return <circle key={i} cx={f1(e[0])} cy={f1(e[1])} r="3" fill={p.patternColor} />; })}
+        {printed && <path d={`M ${xy(pit)} Q ${xy(chest)} ${xy(top)}`} stroke={INK} strokeWidth={line * 0.6} />}
       </g>
     );
   };

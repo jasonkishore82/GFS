@@ -16,6 +16,7 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
   useEffect(() => {
     let raf = 0;
     let from = 0;
+    let drawn = 0;
     const frame = (now) => {
       if (!from) from = now;
       const t = (now - from) / 1000 / loop;
@@ -27,7 +28,11 @@ export default function InkScene({ id, label, size = 96, animate = false, classN
           return;
         }
       }
-      setU((still + t) % 1);
+      // Thirty drawings a second look as smooth as sixty, for half the work and battery.
+      if (now - drawn > 30) {
+        drawn = now;
+        setU((still + t) % 1);
+      }
       raf = requestAnimationFrame(frame);
     };
     go.current = () => {

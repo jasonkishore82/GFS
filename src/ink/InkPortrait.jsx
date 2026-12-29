@@ -456,6 +456,8 @@ function Portrait({ mood, onClick, ...o }) {
       raf = requestAnimationFrame(tick)
       // in a grid the tiles take turns, so twelve cost about as much as a few
       if (live.current.turn !== undefined && frame++ % (live.current.body === 'full' ? 3 : 2)) return
+      // thirty drawings a second look as smooth as sixty, for half the work and battery
+      if (now - last < 30) return
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000))
       last = now
       draw(dt, false)

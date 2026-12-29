@@ -161,7 +161,7 @@ export function Order(props) {
     </Rounds>
   );
 }
-function OrderRound({ round, result, answer, lang }) {
+function OrderRound({ round, result, answer, lang, foot }) {
   const [placed, setPlaced] = useState([]);
   const check = () => {
     const given = placed.map((t) => round.tiles[t]).join(' ');
@@ -173,10 +173,10 @@ function OrderRound({ round, result, answer, lang }) {
     <>
       <h2 className="g1-ask">{round.row.en}</h2>
       <Tiles tiles={round.tiles} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
-      {!result && (
-        <button type="button" className="btn g1-btn g1-check" disabled={placed.length < round.tiles.length} onClick={check}>
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={placed.length < round.tiles.length} onClick={check}>
           Check
-        </button>
+        </button>,
       )}
     </>
   );
@@ -313,6 +313,7 @@ export function Memory({ unit, act, lang }) {
                     <circle cx="27" cy="20" r="9" />
                     <circle cx="13" cy="20" r="3.4" className="dot" />
                     <circle cx="27" cy="20" r="3.4" className="dot" />
+                    <path d="M16 27 H24 L20 34 Z" fill="#f2736d" />
                   </svg>
                 </span>
                 <span className="g1-flip__front" aria-hidden="true">
@@ -379,7 +380,7 @@ function MixRound({ round, result, answer, lang }) {
 export function CountPics({ icon, n }) {
   const size = n > 15 ? 44 : n > 10 ? 50 : 56;
   return (
-    <div className="g1-count" style={{ '--w': `${size}px` }}>
+    <div className="g1-count" style={{ '--w': `${size}px`, '--cols': Math.min(n, 5) }}>
       {Array.from({ length: n }, (_, i) => (
         <Doodle key={i} id={icon} size={size} index={i} />
       ))}
@@ -495,7 +496,7 @@ export function Sums(props) {
     </Rounds>
   );
 }
-function SumRound({ round, result, answer, lang }) {
+function SumRound({ round, result, answer, lang, foot }) {
   const [value, setValue] = useState('');
   const { a, b, minus, word } = round;
   const check = () => {
@@ -517,10 +518,10 @@ function SumRound({ round, result, answer, lang }) {
         <output className={`g1-sum__out${result ? (result.ok ? ' is-right' : ' is-wrong') : ''}`}>{value || ' '}</output>
       </div>
       <Pad value={value} onChange={setValue} disabled={Boolean(result)} />
-      {!result && (
-        <button type="button" className="btn g1-btn g1-check" disabled={!value} onClick={check}>
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={!value} onClick={check}>
           Check
-        </button>
+        </button>,
       )}
     </>
   );
@@ -553,6 +554,7 @@ function TreeRound({ round, rounds, seen, pending, result, answer, lang, slot })
         <Say text={text} lang={lang} className="g1-tag">
           <span lang={lang}>{text}</span>
         </Say>
+        ?
       </h2>
       <div className="g1-tree__stage">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -681,7 +683,7 @@ export function Touch(props) {
     </Rounds>
   );
 }
-function TouchRound({ round, result, answer, lang }) {
+function TouchRound({ round, result, answer, lang, foot }) {
   const [picked, setPicked] = useState(null);
   const stage = useRef(null);
   const { word, fox } = round;
@@ -750,10 +752,10 @@ function TouchRound({ round, result, answer, lang }) {
           );
         })}
       </div>
-      {!result && (
-        <button type="button" className="btn btn--ghost g1-btn g1-check" onClick={still}>
+      {foot(
+        <button type="button" className="btn btn--ghost g1-btn" onClick={still}>
           Stay still
-        </button>
+        </button>,
       )}
     </div>
   );
@@ -877,7 +879,7 @@ export function Spell(props) {
     </Rounds>
   );
 }
-function SpellRound({ round, result, answer, lang }) {
+function SpellRound({ round, result, answer, lang, foot }) {
   const [placed, setPlaced] = useState([]);
   const text = show(round.word, lang);
   useEffect(() => {
@@ -902,10 +904,10 @@ function SpellRound({ round, result, answer, lang }) {
         {round.article}
       </p>
       <Tiles letters tiles={round.tiles} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
-      {!result && (
-        <button type="button" className="btn g1-btn g1-check" disabled={placed.length < round.tiles.length} onClick={check}>
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={placed.length < round.tiles.length} onClick={check}>
           Check
-        </button>
+        </button>,
       )}
     </>
   );
@@ -1070,7 +1072,7 @@ export function Names(props) {
     </Rounds>
   );
 }
-function NameRound({ round, result, answer, lang }) {
+function NameRound({ round, result, answer, lang, foot }) {
   const [typed, setTyped] = useState([]);
   const [on, setOn] = useState(-1);
   const spell = () => sayAll(round.spoken, lang, { onStep: setOn, gap: 420 });
@@ -1128,10 +1130,10 @@ function NameRound({ round, result, answer, lang }) {
           Delete
         </button>
       </div>
-      {!result && (
-        <button type="button" className="btn g1-btn g1-check" disabled={typed.length < n} onClick={check}>
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={typed.length < n} onClick={check}>
           Check
-        </button>
+        </button>,
       )}
     </>
   );

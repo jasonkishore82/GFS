@@ -55,7 +55,12 @@ export const words = {
   body: lookUp(
     ['head', 'hair', 'eye', 'ear', 'nose', 'mouth', 'neck', 'shoulder', 'arm', 'hand', 'finger', 'stomach', 'leg', 'knee', 'foot'],
     'body',
-    (en) => ({ point: bodySection?.points?.[en], view: FACE.has(en) ? 'face' : 'body' }),
+    (en) => {
+      const [x, y] = bodySection?.points?.[en] || [];
+      const face = FACE.has(en);
+      // The points belong to the full figure; the head-and-shoulders drawing sits 10 higher.
+      return { point: x && [x, face ? y - 10 : y], view: face ? 'face' : 'body' };
+    },
   ),
 };
 

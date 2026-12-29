@@ -194,7 +194,7 @@ export function Letters({ unit, act, lang }) {
       progress={(board.heard.length / all.length) * 0.5}
       footer={
         <Foot>
-          <p className="g1-foot__hint">Ready when you are</p>
+          <p className="g1-foot__hint">Tap as many as you like</p>
           <button type="button" className="btn g1-btn" onClick={() => setBoard((b) => ({ ...b, done: true }))}>
             Name eight letters
           </button>

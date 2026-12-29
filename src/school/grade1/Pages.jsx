@@ -181,7 +181,7 @@ function Cover({ unit, lang }) {
     case 'body':
       return (
         <span className="g1-cover">
-          <Doodle id="hand" size={118} />
+          <Doodle id="hand" size={150} />
         </span>
       );
     default:
@@ -200,6 +200,7 @@ function Cover({ unit, lang }) {
 function Unit({ unit, lang }) {
   const grade = useGrade(lang);
   const list = unitWords(unit, lang);
+  const first = unit.acts.find((a) => !grade.done[actKey(unit, a)]);
   return (
     <main className="wrap page g1 g1-unitpage" data-plate={unit.plate}>
       <a className="back g1-back" href={grade1Href()}>
@@ -229,7 +230,7 @@ function Unit({ unit, lang }) {
                   <strong>{pickText(a.title, lang)}</strong>
                   <span>{a.about}</span>
                 </span>
-                <span className={`g1-acts__state${d ? ' is-done' : ''}`}>{half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : 'Start'}</span>
+                <span className={`g1-acts__state${d ? ' is-done' : ''}`}>{half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : a === first ? 'Start' : ''}</span>
               </a>
             </li>
           );

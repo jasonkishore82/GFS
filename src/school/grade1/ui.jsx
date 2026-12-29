@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Doodle from '../../components/Doodle.jsx';
 import Owl from '../../components/Owl.jsx';
 import { CheckIcon, CloseIcon, SpeakerIcon } from '../../components/Icons.jsx';
@@ -307,6 +308,7 @@ export function Rounds({ unit, act, lang, build, children, prompt }) {
   const [rounds] = useState(() => build(lang, run.seed));
   const [result, setResult] = useState(null);
   const [end, setEnd] = useState(null);
+  const [slot, setSlot] = useState(null);
   const queue = [...rounds.keys(), ...run.again];
   const at = Math.min(run.at, queue.length - 1);
   const index = queue[at];
@@ -340,11 +342,11 @@ export function Rounds({ unit, act, lang, build, children, prompt }) {
       progress={at / queue.length}
       footer={
         <Foot result={result} onNext={next}>
-          {prompt && <p className="g1-foot__hint">{prompt}</p>}
+          {prompt ? <p className="g1-foot__hint">{prompt}</p> : <div ref={setSlot} className="g1-foot__slot" />}
         </Foot>
       }
     >
-      {children({ round, rounds, at, index, result, answer, seen: queue.slice(0, at), pending: queue.slice(at), slot: `${at}` })}
+      {children({ round, rounds, at, index, result, answer, seen: queue.slice(0, at), pending: queue.slice(at), slot: `${at}`, foot: (button) => slot && !result && createPortal(button, slot) })}
     </Shell>
   );
 }

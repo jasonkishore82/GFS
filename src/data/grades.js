@@ -8,7 +8,7 @@ export const stages = [
     level: 'Beginner, A1',
     colour: 'green',
     grades: [
-      { n: 1, pictures: ['hello', 'red', 'hand'], topics: ['Greetings', 'Colours', 'Numbers 1 to 20', 'Family', 'Body parts', 'Alphabet sounds'] },
+      { n: 1, href: '#/school/1', pictures: ['hello', 'red', 'hand'], topics: ['Greetings', 'Colours', 'Numbers 1 to 20', 'Family', 'Body parts', 'Alphabet sounds'] },
       { n: 2, pictures: ['bread', 'animal-cat', 'house'], topics: ['Food', 'Animals', 'Clothes', 'Home', 'Numbers to 100', '"I am / I have"'] },
       { n: 3, pictures: ['to-wake-up', 'clock', 'sunny'], topics: ['Daily routine', 'Time and days', 'Weather', 'Likes and dislikes', 'Simple antonyms'] },
       { n: 4, pictures: ['school-bag', 'city', 'to-ask'], topics: ['School life', 'Places in town', 'Present tense of common verbs', 'Asking questions'] },

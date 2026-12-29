@@ -6,7 +6,6 @@
   --g-ink: var(--ink, var(--text));
   --g-on-ink: var(--on-ink, var(--bg));
   --g-display: var(--display, 'Rockwell', 'Georgia', serif);
-  --g-plate: var(--plate, var(--art));
 }
 
 .g1-home,
@@ -78,7 +77,7 @@
   gap: var(--s5);
   padding: var(--s4) var(--s5) var(--s4) var(--s4);
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
   color: #262b63;
   text-decoration: none;
 }
@@ -128,7 +127,7 @@
   height: 176px;
   margin-bottom: var(--s2);
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
   overflow: hidden;
   transition: transform 0.15s ease;
 }
@@ -188,16 +187,16 @@
 }
 
 .g1-cover--numbers b:nth-child(1) {
-  font-size: 2rem;
+  font-size: 1.6rem;
 }
 .g1-cover--numbers b:nth-child(2) {
-  font-size: 2.7rem;
+  font-size: 2.2rem;
 }
 .g1-cover--numbers b:nth-child(3) {
-  font-size: 3.5rem;
+  font-size: 2.9rem;
 }
 .g1-cover--numbers b:nth-child(4) {
-  font-size: 4.4rem;
+  font-size: 3.7rem;
 }
 
 .g1-cover--people {
@@ -215,11 +214,11 @@
 }
 
 .g1-cover--letters b {
-  font-size: 3.6rem;
+  font-size: 3rem;
 }
 
 .g1-cover--letters b:nth-child(2) {
-  font-size: 4.8rem;
+  font-size: 4rem;
 }
 
 .g1-testrow {
@@ -269,7 +268,7 @@
   width: 76px;
   height: 76px;
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
   overflow: hidden;
 }
 
@@ -341,7 +340,7 @@
   margin-bottom: var(--s2);
   border: 2px solid transparent;
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
   overflow: hidden;
 }
 
@@ -375,7 +374,8 @@
   position: relative;
   display: inline-block;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 50%;
+  background: #fff;
 }
 
 .g1-doodle {
@@ -538,9 +538,14 @@
   font-weight: 600;
 }
 
-.g1-check {
+.g1-foot__slot {
+  flex: 1;
+  display: grid;
+}
+
+.g1-foot__slot .btn {
   justify-self: center;
-  min-width: 200px;
+  width: min(100%, 360px);
 }
 
 /* ---------- Sound buttons ---------- */
@@ -614,9 +619,9 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(210px, 36vh, 300px);
+  height: clamp(210px, 40vh, 340px);
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
   overflow: hidden;
 }
 
@@ -1185,7 +1190,7 @@
 
 .g1-count {
   display: grid;
-  grid-template-columns: repeat(5, var(--w));
+  grid-template-columns: repeat(var(--cols), var(--w));
   justify-content: center;
   align-content: center;
   gap: 4px 8px;
@@ -1316,7 +1321,7 @@
 
 .g1-tree__stage {
   position: relative;
-  height: clamp(390px, 54vh, 460px);
+  height: clamp(390px, 58vh, 500px);
   margin-top: var(--s4);
 }
 
@@ -1592,7 +1597,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   height: 100%;
   min-height: 220px;
   border-radius: 6px;
-  background: var(--g-plate);
+  background: var(--plate, var(--art));
 }
 
 .g1-beast {
@@ -1636,7 +1641,8 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 
 .g1-stepper {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 42px 22px 42px;
+  grid-template-columns: minmax(0, 1fr) 40px 20px 40px;
+  font-size: 0.95rem;
   align-items: center;
   gap: 2px;
 }
@@ -1668,10 +1674,6 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   align-items: center;
   justify-content: center;
   gap: var(--s5);
-}
-
-.g1-spell .g1-bodypic {
-  background: var(--art);
 }
 
 .g1-spell > div {
@@ -1796,7 +1798,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 
 .g1-match__l {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 

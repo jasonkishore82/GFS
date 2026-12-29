@@ -34,7 +34,7 @@ move. Plain objects, animals, places and flags mostly keep the flat 2D drawings 
      hairColor: '#b9b4ba', skinColor: '#fbdcc4', topColor: '#7d62c9' }
    ```
 
-   Options: `hair` (wavy, bob, long, bun, crop, curls, parted, layered, quiff, brushed, sideswept,
+   Options: `hair` (pigtails, wavy, bob, long, bun, crop, curls, parted, layered, quiff, brushed, sideswept,
    swept, thinning, tuft, buzz, straight, waves, afro), `top` (dots, stripes, checks, plain,
    stipple, speckle, knit, hearts, leaves, fairisle, bands, pocket, bars), `neck` (scoop, crew,
    ribbed, collar, wrap, cardigan), `nose` (hook, straight, small, round), `beard` (none,

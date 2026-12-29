@@ -73,7 +73,7 @@ export default function Welcome() {
         <a className="sign sign--lab" href={homeHref}>
           <span className="sign__line" />
           <strong>Learning Lab</strong>
-          <span>Lessons, word cards, grammar, daily words and tests</span>
+          <span>Word cards, grammar, daily words and tests</span>
         </a>
       </nav>
     </main>

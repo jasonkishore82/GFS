@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { cardsHref, homeHref, topicExamHref, topicTestHref } from '../lib/router.js';
+import { cardsHref, topicExamHref, topicTestHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -387,11 +387,8 @@ export default function Antonyms({ section }) {
       {mode === 'pairs' && (
         <>
           <p className="gnote">
-            Learning a word with its opposite makes both easier to remember. The pairs are also lessons on{' '}
-            <a className="link" href={homeHref}>
-              Learn
-            </a>{' '}
-            and a test under Assessment (
+            Learning a word with its opposite makes both easier to remember. The pairs are also a test under
+            Assessment (
             <a className="link" href={topicTestHref(section.id)}>
               quiz
             </a>{' '}

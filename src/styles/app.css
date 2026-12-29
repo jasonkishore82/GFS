@@ -3,10 +3,7 @@
 .tile,
 .wordcard,
 .entry,
-.stat,
-.body,
-.dayrow,
-.levels li {
+.body {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -64,28 +61,6 @@
 
 .tile .muted {
   font-size: 0.85rem;
-}
-
-.daylist {
-  display: grid;
-  gap: var(--s2);
-}
-
-.dayrow {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s3);
-  padding: var(--s3) var(--s4);
-  text-decoration: none;
-}
-
-.dayrow:hover {
-  background: var(--surface-2);
-}
-
-.dayrow__count {
-  margin-left: auto;
-  font-size: 0.9rem;
 }
 
 @media (max-width: 520px) {
@@ -432,139 +407,6 @@
   border-color: var(--navy);
 }
 
-/* ---------- Progress and Play ---------- */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s3);
-}
-
-.stat {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding: var(--s4);
-}
-
-.stat__value {
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.stat--flame svg {
-  color: #f08a24;
-  margin-bottom: var(--s1);
-}
-
-.meter {
-  display: block;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.meter span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--green);
-}
-
-.unitbars {
-  display: grid;
-  gap: var(--s3);
-}
-
-.unitbar {
-  display: grid;
-  grid-template-columns: 160px 1fr 48px;
-  align-items: center;
-  gap: var(--s3);
-}
-
-.unitbar__name {
-  font-weight: 600;
-}
-
-.unitbar__count {
-  text-align: right;
-  font-size: 0.9rem;
-}
-
-.hello {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s5);
-}
-
-.hello__text {
-  display: grid;
-  gap: var(--s3);
-  max-width: 560px;
-}
-
-.hello__text .btn {
-  justify-self: start;
-}
-
-.hello__owl {
-  margin: 0;
-}
-
-.path__badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.levels {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--s3);
-}
-
-.levels li {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding: var(--s3) var(--s4);
-  font-weight: 650;
-  color: var(--muted);
-}
-
-@media (max-width: 760px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .unitbar {
-    grid-template-columns: 110px 1fr 40px;
-  }
-
-  .hello__owl {
-    display: none;
-  }
-}
-
-
-/* Drawings use dark navy shapes, so in dark mode they sit on a light tile. */
-.body {
-  background: var(--art);
-}
-
-[data-theme='dark'] .body__label:not(.is-on) {
-  color: var(--text);
-}
-
 /* ---------- Ink portraits ---------- */
 
 .ink-person {
@@ -768,68 +610,6 @@
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Routine ---------- */
-
-.days {
-  display: grid;
-  gap: var(--s3);
-}
-
-.dayitem {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding: var(--s3) var(--s4);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.dayitem__main {
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
-  flex: 1;
-  min-width: 0;
-  text-decoration: none;
-}
-
-.dayitem__art {
-  display: flex;
-  flex-shrink: 0;
-  padding: 4px 6px;
-  border-radius: var(--radius-s);
-  background: var(--art);
-}
-
-.dayitem__art > * + * {
-  margin-left: -6px;
-}
-
-.dayitem__text {
-  display: grid;
-  line-height: 1.35;
-}
-
-.dayitem__text strong {
-  font-size: 1.05rem;
-}
-
-.dayitem__text .muted {
-  font-size: 0.88rem;
-}
-
-.dayitem__go {
-  min-width: 0;
-  flex-shrink: 0;
-}
-
-@media (max-width: 480px) {
-  .dayitem__art {
-    display: none;
-  }
 }
 
 /* ---------- Family portrait ---------- */
@@ -1109,8 +889,11 @@
 }
 
 @media print {
-  .topbar, .tabbar, .footer, .library, .dag__print, .pill {
+  .side, .tabbar, .footer, .library, .dag__print, .pill {
     display: none !important;
+  }
+  .app {
+    padding-left: 0;
   }
   .dag {
     break-after: page;

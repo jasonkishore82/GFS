@@ -1,19 +1,31 @@
-import { useEffect } from 'react';
-import { units, allLessons } from '../data/lessons.js';
+import { useEffect, useState } from 'react';
+import { allLessons, assessments, examKey, topicTests } from '../data/lessons.js';
+import { assessmentHref } from '../lib/router.js';
 import { useProgress } from '../lib/progress.js';
-import { FlameIcon } from '../components/Icons.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
+import Tabs from '../components/Tabs.jsx';
+
+// Results of the quizzes and exams, by day and by topic. Words practised also counts any
+// lessons finished on the Learn path.
+const percent = (r) => `${Math.round(r.score * 100)}%`;
 
 export default function Progress() {
-  const { done, isDone, streak } = useProgress();
+  const { done, streak } = useProgress();
+  const [view, setView] = useState('day');
   useEffect(() => {
     document.title = 'Progress · GFS';
   }, []);
 
-  const finished = allLessons.filter((l) => isDone(l.id));
-  const words = finished.reduce((n, l) => n + l.items.length, 0);
-  const scores = finished.map((l) => done[l.id].score).filter((s) => typeof s === 'number');
-  const average = scores.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100) : null;
+  const tests = [...assessments, ...topicTests];
+  const results = tests.flatMap((t) => [done[t.id], done[examKey(t.id)]].filter(Boolean));
+  const practised = new Set(
+    [...tests.filter((t) => done[t.id] || done[examKey(t.id)]), ...allLessons.filter((l) => done[l.id])].flatMap((l) =>
+      l.items.map((i) => i.en),
+    ),
+  );
+  const scores = results.map((r) => r.score).filter((s) => typeof s === 'number');
+  const average = scores.length ? `${Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100)}%` : '–';
+  const list = view === 'day' ? assessments : topicTests;
 
   return (
     <main className="wrap page">
@@ -25,44 +37,66 @@ export default function Progress() {
         <LanguagePill />
       </header>
 
-      <section className="stats">
-        <div className="stat stat--flame">
-          <FlameIcon />
-          <span className="stat__value">{streak}</span>
-          <span className="muted">{streak === 1 ? 'day' : 'days'} in a row</span>
+      <dl className="stats">
+        <div>
+          <dt>{streak === 1 ? 'day in a row' : 'days in a row'}</dt>
+          <dd>{streak}</dd>
         </div>
-        <div className="stat">
-          <span className="stat__value">{finished.length}</span>
-          <span className="muted">of {allLessons.length} lessons</span>
+        <div>
+          <dt>{results.length === 1 ? 'test taken' : 'tests taken'}</dt>
+          <dd>{results.length}</dd>
         </div>
-        <div className="stat">
-          <span className="stat__value">{words}</span>
-          <span className="muted">words and numbers practised</span>
+        <div>
+          <dt>words practised</dt>
+          <dd>{practised.size}</dd>
         </div>
-        <div className="stat">
-          <span className="stat__value">{average === null ? '–' : `${average}%`}</span>
-          <span className="muted">right first time</span>
+        <div>
+          <dt>average score</dt>
+          <dd>{average}</dd>
         </div>
-      </section>
+      </dl>
 
-      <section>
-        <h2 className="section-title">Units</h2>
-        <ul className="unitbars">
-          {units.map((u) => {
-            const n = u.lessons.filter((l) => isDone(l.id)).length;
-            return (
-              <li key={u.id} className="unitbar">
-                <span className="unitbar__name">{u.title}</span>
-                <span className="meter" aria-hidden="true">
-                  <span style={{ width: `${(n / u.lessons.length) * 100}%` }} />
-                </span>
-                <span className="muted unitbar__count">
-                  {n}/{u.lessons.length}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+      {results.length === 0 && (
+        <p>
+          Take a quiz or an exam in{' '}
+          <a className="link" href={assessmentHref}>
+            Assessment
+          </a>{' '}
+          and your result shows up here.
+        </p>
+      )}
+
+      <section aria-label="Results">
+        <Tabs
+          label="Results by"
+          value={view}
+          onChange={setView}
+          tabs={[
+            ['day', 'By day'],
+            ['topic', 'By topic'],
+          ]}
+        />
+        <table className="results">
+          <thead>
+            <tr>
+              <th scope="col">{view === 'day' ? 'Day' : 'Topic'}</th>
+              <th scope="col">Quiz</th>
+              <th scope="col">Exam</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((t) => (
+              <tr key={t.id}>
+                <th scope="row">{view === 'day' ? `Day ${t.unit.day}` : t.unit.title}</th>
+                {[done[t.id], done[examKey(t.id)]].map((r, i) => (
+                  <td key={i} className={r ? (r.score >= 0.8 ? 'is-good' : undefined) : 'is-none'}>
+                    {r ? percent(r) : 'Not yet'}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     </main>
   );

@@ -196,33 +196,154 @@ ol {
   text-decoration-color: currentColor;
 }
 
-/* ---------- Header, tab bar, footer ---------- */
+/* ---------- Side panel, tab bar, footer ---------- */
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+.app {
+  --side: 216px;
+  --side-gap: 24px;
 }
 
-.topbar__inner {
+.side {
+  position: fixed;
+  z-index: 10;
+  top: 20px;
+  left: var(--side-gap);
+  width: var(--side);
+}
+
+/* Finneas sits on the panel's top edge: his feet are at 105 of the drawing's 120. */
+.side__owl {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 74px;
+  margin-left: 14px;
+}
+
+.side__owl::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  bottom: 9px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #fbe3a0;
+}
+
+[data-theme='dark'] .side__owl::before {
+  background: #dfe3ee;
+}
+
+.side__owl svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+/* The panel floats over the page's edge, so it has the site's one shadow. */
+.side__panel {
+  position: relative;
+  max-height: calc(100vh - 20px - 74px - 20px);
+  max-height: calc(100dvh - 20px - 74px - 20px);
+  overflow-y: auto;
+  padding: 14px 12px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(26, 31, 75, 0.1);
+}
+
+.side__nav {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+}
+
+.side__nav a {
   display: flex;
   align-items: center;
-  gap: var(--s6);
-  height: 64px;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.side__nav a svg {
+  flex: none;
+  stroke-width: 1.8;
+}
+
+.side__nav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.side__nav a.is-active {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 650;
+}
+
+.side__nav a:focus-visible,
+.side__panel .brand:focus-visible {
+  outline-offset: -2px;
+}
+
+.side__theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 6px 8px 0 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.94rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-right: auto;
   font-family: var(--display);
   font-weight: 750;
   font-size: 1.4rem;
-  letter-spacing: 0;
   text-decoration: none;
+}
+
+.side .brand {
+  display: flex;
+  padding: 2px 12px;
+  border-radius: 8px;
+}
+
+/* The page sits beside the panel, never under it. */
+@media (min-width: 861px) {
+  .app {
+    padding-left: calc(var(--side) + var(--side-gap));
+  }
+
+  .side .brand__owl {
+    display: none;
+  }
+}
+
+/* Short windows: the links matter more than the owl. */
+@media (min-width: 861px) and (max-height: 540px) {
+  .side__owl {
+    display: none;
+  }
+
+  .side__panel {
+    max-height: calc(100vh - 40px);
+  }
+
+  .side .brand__owl {
+    display: grid;
+  }
 }
 
 /* Finneas in front of the sun, or the moon in dark mode. */
@@ -238,39 +359,6 @@ ol {
 
 [data-theme='dark'] .brand__owl {
   background: var(--art);
-}
-
-.topnav {
-  display: flex;
-  align-self: stretch;
-  gap: 28px;
-}
-
-.topnav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: var(--muted);
-  font-weight: 550;
-  font-size: 0.97rem;
-  text-decoration: none;
-}
-
-.topnav a:hover {
-  color: var(--text);
-}
-
-.topnav a.is-active {
-  color: var(--text);
-  font-weight: 650;
-}
-
-.topnav a.is-active::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 3px;
-  background: var(--gold);
 }
 
 .theme-toggle {
@@ -320,12 +408,40 @@ ol {
 }
 
 @media (max-width: 860px) {
-  .topbar__inner {
-    height: 58px;
+  /* The logo and the switch are one plain row that scrolls away with the page. */
+  .side {
+    position: static;
+    width: min(1080px, 100% - 2 * 20px);
+    margin-inline: auto;
   }
 
-  .topnav {
+  .side__owl,
+  .side__nav,
+  .side__theme > span {
     display: none;
+  }
+
+  .side__panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-height: none;
+    overflow: visible;
+    padding: 10px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .side .brand {
+    padding: 0;
+  }
+
+  .side__theme {
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .tabbar {
@@ -333,7 +449,8 @@ ol {
     inset: auto 0 0 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     height: calc(var(--tab) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--bg);

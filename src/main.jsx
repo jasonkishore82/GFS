@@ -10,6 +10,7 @@ import './styles/app.css';
 import './styles/learn.css';
 import './styles/lesson.css';
 import './styles/doodles.css';
+import './styles/progress.css';
 import './styles/welcome.css';
 import './styles/school.css';
 

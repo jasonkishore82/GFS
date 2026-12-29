@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
+import { LEARN } from './features.js';
 
 // Hash-based routes need no server configuration, so the site works on any static host.
 //   #/               Welcome: Finneas and two doors, GFS School and Learning Lab
 //   #/school         GFS School: the 12 grades (coming soon)
-//   #/learn          Learning Lab: the lesson path
-//   #/lesson/d3-2    a lesson
+//   #/learn          Learn: the lesson path (off, see features.js: opens Words)
+//   #/lesson/d3-2    a lesson on that path (off with it: opens Words)
 //   #/day/3          a day's full word list
-//   #/words          topics
+//   #/words          Learning Lab's first page: the topics. Unknown addresses open it too
 //   #/words/birds    one topic's word cards
 //   #/words/antonyms Antonyms: opposite pairs, a matching game and a quiz (also #/antonyms)
 //   #/body           Parts of the body (a topic under Words)
@@ -24,9 +25,9 @@ function parse(hash) {
   const path = hash.replace(/^#/, '') || '/';
   if (path === '/') return { name: 'welcome' };
   if (/^\/school\/?$/.test(path)) return { name: 'school' };
-  if (/^\/learn\/?$/.test(path)) return { name: 'learn' };
+  if (/^\/learn\/?$/.test(path)) return { name: LEARN ? 'learn' : 'words' };
   let m = path.match(/^\/lesson\/([a-z0-9-]+)\/?$/);
-  if (m) return { name: 'lesson', lesson: m[1] };
+  if (m) return LEARN ? { name: 'lesson', lesson: m[1] } : { name: 'words' };
   m = path.match(/^\/assessment\/(\d+)\/?$/);
   if (m) return { name: 'lesson', lesson: `a-${m[1]}` };
   m = path.match(/^\/assessment\/t\/([a-z-]+)\/?$/);
@@ -51,7 +52,7 @@ function parse(hash) {
   if (/^\/routine\/?$/.test(path)) return { name: 'routine' };
   if (/^\/progress\/?$/.test(path)) return { name: 'progress' };
   if (/^\/(?:assessment|play)\/?$/.test(path)) return { name: 'assessment' };
-  return { name: 'learn' };
+  return { name: LEARN ? 'learn' : 'words' };
 }
 
 export function useRoute() {
@@ -69,7 +70,8 @@ export function useRoute() {
 
 export const welcomeHref = '#/';
 export const schoolHref = '#/school';
-export const homeHref = '#/learn';
+// Where Learning Lab starts.
+export const homeHref = LEARN ? '#/learn' : '#/words';
 export const lessonHref = (id) => `#/lesson/${id}`;
 export const dayHref = (n) => `#/day/${n}`;
 export const wordsHref = '#/words';

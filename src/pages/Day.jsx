@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { days, getDay } from '../data/index.js';
-import { dayHref, homeHref, lessonHref, routineHref } from '../lib/router.js';
-import { units } from '../data/lessons.js';
+import { assessmentTestHref, dayHref, routineHref } from '../lib/router.js';
 import { WordEntry, NumberEntry } from '../components/Entry.jsx';
 import Tabs from '../components/Tabs.jsx';
 
@@ -18,7 +17,7 @@ export default function Day({ number }) {
     return (
       <main className="wrap page">
         <h1>There is no Day {number} yet.</h1>
-        <a className="link" href={homeHref}>
+        <a className="link" href={routineHref}>
           See all days
         </a>
       </main>
@@ -30,7 +29,6 @@ export default function Day({ number }) {
   const next = days[index + 1];
   const hasNumbers = Boolean(day.numbers?.length);
   const showNumbers = hasNumbers && tab === 'numbers';
-  const unit = units.find((u) => u.day === day.day);
 
   return (
     <main className="wrap page">
@@ -42,11 +40,9 @@ export default function Day({ number }) {
         <div>
           <h1>Day {day.day}</h1>
         </div>
-        {unit && (
-          <a className="btn btn--go" href={lessonHref(unit.lessons[0].id)}>
-            Practise this day
-          </a>
-        )}
+        <a className="btn" href={assessmentTestHref(day.day)}>
+          Quiz on Day {day.day}
+        </a>
       </header>
 
       <div className="toolbar">

@@ -88,7 +88,7 @@ export function Chat(props) {
     </Rounds>
   );
 }
-function ChatTurn({ round, rounds, at, index, result, answer, lang }) {
+function ChatTurn({ round, rounds, index, result, answer, lang }) {
   const [picked, setPicked] = useState(null);
   const text = round.says[lang];
   const bottom = useRef(null);
@@ -98,8 +98,8 @@ function ChatTurn({ round, rounds, at, index, result, answer, lang }) {
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: 'nearest' });
   }, [result]);
-  // What was said before in this chat; a turn that comes back at the end stands alone.
-  const before = at < rounds.length ? rounds.slice(0, index).filter((x) => x.scene === round.scene) : [];
+  // What was said before in this chat.
+  const before = rounds.slice(0, index).filter((x) => x.scene === round.scene);
   const reply = result && round.options.find((o) => (result.ok ? o.key === picked : o.key === round.answers[0]));
   return (
     <div className="g1-chat">
@@ -167,7 +167,7 @@ function OrderRound({ round, result, answer, lang, foot }) {
     const given = placed.map((t) => round.tiles[t]).join(' ');
     const ok = given === round.parts.join(' ');
     say(round.row[lang], lang);
-    answer(ok, ok ? 'In order' : round.row[lang], ok ? null : 'Listen to it now. It comes back at the end.');
+    answer(ok, ok ? 'In order' : round.row[lang], ok ? null : 'Listen to it now. Then try it once more later.');
   };
   return (
     <>
@@ -193,13 +193,15 @@ export function Paint(props) {
     </Rounds>
   );
 }
-function PaintRound({ round, rounds, index, seen, pending, result, answer, lang, slot }) {
+function PaintRound({ round, rounds, isGreen, result, answer, lang, slot }) {
   const text = show(round.word, lang);
   useEffect(() => {
     say(text, lang);
   }, [slot, text, lang]);
   const colours = {};
-  for (const i of seen) if (!pending.includes(i)) colours[rounds[i].item] = rounds[i].word.hex;
+  rounds.forEach((x, i) => {
+    if (isGreen(i)) colours[x.item] = x.word.hex;
+  });
   delete colours[round.item];
   const [wrongHex, setWrongHex] = useState(null);
   useEffect(() => setWrongHex(null), [slot]);
@@ -241,6 +243,10 @@ export function Memory({ unit, act, lang }) {
   const [run, setRun, clearRun] = useSaved(lang, key, () => ({ seed: newSeed(), found: [], turns: 0 }));
   const [open, setOpen] = useState([]);
   const [end, setEnd] = useState(null);
+  const again = () => {
+    setRun({ seed: newSeed(), found: [], turns: 0 });
+    setEnd(null);
+  };
   const cards = useMemo(() => {
     const rand = rng(run.seed);
     const six = shuffled(words.colours, rand).slice(0, 6);
@@ -249,7 +255,7 @@ export function Memory({ unit, act, lang }) {
   const timer = useRef(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  if (end) return <Finish unit={unit} act={act} lang={lang} right={6} total={null} line={`All six pairs in ${end} turns. Fewer than 12 is quick work.`} />;
+  if (end) return <Finish unit={unit} act={act} lang={lang} right={6} total={null} line={`All six pairs in ${end} turns. Fewer than 12 is quick work.`} onAgain={again} />;
 
   const all = run.found.length === 6;
   const flip = (c) => {
@@ -267,6 +273,7 @@ export function Memory({ unit, act, lang }) {
   return (
     <Shell
       back={grade1Href(unit.id)}
+      backTo={unit.title}
       title={act.title}
       lang={lang}
       note={`${run.turns} ${run.turns === 1 ? 'turn' : 'turns'}`}
@@ -538,14 +545,15 @@ export function Tree(props) {
     </Rounds>
   );
 }
-function TreeRound({ round, rounds, seen, pending, result, answer, lang, slot }) {
+function TreeRound({ round, rounds, isGreen, result, answer, lang, slot }) {
   const [picked, setPicked] = useState(null);
   const text = show(round.word, lang);
   useEffect(() => {
     setPicked(null);
     say(text, lang);
   }, [slot, text, lang]);
-  const named = new Set(seen.filter((i) => !pending.includes(i)).map((i) => rounds[i].en));
+  const named = new Set(rounds.filter((x, i) => isGreen(i)).map((x) => x.en));
+  if (!result) named.delete(round.en);
   if (result) named.add(round.en);
   return (
     <div className="g1-tree">
@@ -770,55 +778,35 @@ const PARTS = [
   ['legs', 'Legs', 6],
 ];
 const BARE = { colour: null, eyes: 0, ears: 0, noses: 0, mouths: 0, arms: 0, legs: 0 };
-export function MonsterGame({ unit, act, lang }) {
-  const key = actKey(unit, act);
-  const [run, setRun, clearRun] = useSaved(lang, key, () => ({ m: 0, body: BARE, right: 0, missed: [] }));
-  const [checked, setChecked] = useState(null);
-  const [end, setEnd] = useState(null);
-  const total = MONSTERS.length * 5;
-  if (end) return <Finish unit={unit} act={act} lang={lang} {...end} total={total} />;
-
-  const order = MONSTERS[run.m];
-  const body = run.body;
-  const set = (part, value) => !checked && setRun((r) => ({ ...r, body: { ...r.body, [part]: value } }));
+const monsterRounds = (lang) =>
+  MONSTERS.map((m) => ({ ...m, review: { text: [m.colour, ...m.lines.map((l) => l.row)].map((e) => show(e, lang)).join(', '), en: [m.colour, ...m.lines.map((l) => l.row)].map((e) => e.en).join(', ') } }));
+export function MonsterGame(props) {
+  const { lang } = props;
+  return (
+    <Rounds {...props} build={monsterRounds} names={(i) => `Monster ${i + 1}`}>
+      {(r) => <MonsterRound key={r.slot} {...r} lang={lang} />}
+    </Rounds>
+  );
+}
+function MonsterRound({ round: order, index, result, answer, draft, setDraft, lang, foot }) {
+  // The half-built monster is saved too.
+  const [body, setBody] = useState(() => (draft?.m === index ? draft.body : BARE));
+  const set = (part, value) => {
+    if (result) return;
+    const next = { ...body, [part]: value };
+    setBody(next);
+    setDraft({ m: index, body: next });
+  };
   const hex = words.colours.find((c) => c.key === body.colour)?.hex;
+  const marks = [body.colour === order.colour.key, ...order.lines.map((l) => body[l.part] === l.n)];
+  const good = marks.filter(Boolean).length;
+  const checked = result ? marks : null;
   const check = () => {
-    const marks = [body.colour === order.colour.key, ...order.lines.map((l) => body[l.part] === l.n)];
-    setChecked(marks);
+    answer(good === 5, good === 5 ? 'Exactly as ordered' : `${good} of 5 lines are right`, good === 5 ? null : 'The order now shows what each line means.');
     window.scrollTo({ top: 0 });
   };
-  const good = checked?.filter(Boolean).length;
-  const next = () => {
-    const entries = [order.colour, ...order.lines.map((l) => l.row)];
-    const missed = [...run.missed, ...entries.filter((_, i) => !checked[i]).map((e) => ({ text: show(e, lang), en: e.en }))];
-    const right = run.right + good;
-    setChecked(null);
-    if (run.m + 1 < MONSTERS.length) setRun({ m: run.m + 1, body: BARE, right, missed });
-    else {
-      saveDone(lang, key, right, total);
-      clearRun();
-      setEnd({ right, review: missed });
-    }
-  };
   return (
-    <Shell
-      back={grade1Href(unit.id)}
-      title={act.title}
-      lang={lang}
-      note={`${run.m + 1} of ${MONSTERS.length}`}
-      progress={(run.m + (checked ? 1 : 0)) / MONSTERS.length}
-      footer={
-        <Foot
-          result={checked && { ok: good === 5, title: good === 5 ? 'Exactly as ordered' : `${good} of 5 lines are right`, text: good === 5 ? null : 'The order now shows what each line meant.' }}
-          onNext={next}
-          nextLabel={run.m + 1 < MONSTERS.length ? 'Next monster' : 'Finish'}
-        >
-          <button type="button" className="btn g1-btn" onClick={check} disabled={!body.colour}>
-            {body.colour ? 'Check the order' : 'Pick a colour first'}
-          </button>
-        </Foot>
-      }
-    >
+    <>
       <div className="g1-monster">
         <div className="g1-monster__order">
           <h2>The order</h2>
@@ -867,7 +855,12 @@ export function MonsterGame({ unit, act, lang }) {
           </div>
         </div>
       </div>
-    </Shell>
+      {foot(
+        <button type="button" className="btn g1-btn" onClick={check} disabled={!body.colour}>
+          {body.colour ? 'Check the order' : 'Pick a colour first'}
+        </button>,
+      )}
+    </>
   );
 }
 
@@ -1023,105 +1016,91 @@ function GapRound({ round, result, answer, lang }) {
   );
 }
 
-export function Match({ unit, act, lang }) {
-  const key = actKey(unit, act);
-  const [run, setRun, clearRun] = useSaved(lang, key, () => ({ seed: newSeed(), board: 0, found: [], missed: [] }));
-  const boards = useMemo(() => matchBoards(lang, run.seed), [lang, run.seed]);
+// Each board is one step. A board with a wrong pair is red until it is matched again without one.
+const matchRounds = (lang, seed) => matchBoards(lang, seed).map((b) => ({ ...b, review: { text: b.left.map((x) => x.letters).join(', '), en: 'the sounds on this board' } }));
+export function Match(props) {
+  const { lang } = props;
+  return (
+    <Rounds {...props} build={matchRounds} names={(i) => `Board ${i + 1}`}>
+      {(r) => <Board key={r.slot} {...r} lang={lang} />}
+    </Rounds>
+  );
+}
+function Board({ round: board, index, result, answer, draft, setDraft, lang, foot }) {
+  const start = draft?.m === index ? draft : { found: [], missed: [] };
+  const [found, setFound] = useState(start.found);
+  const [missed, setMissed] = useState(start.missed);
   const [left, setLeft] = useState(null);
   const [right, setRight] = useState(null);
   const [wrong, setWrong] = useState(null);
-  const [end, setEnd] = useState(null);
-  const total = boards.reduce((n, b) => n + b.left.length, 0);
-  if (end) return <Finish unit={unit} act={act} lang={lang} {...end} total={total} />;
-  const board = boards[run.board];
-  const all = board.left.every((s) => run.found.includes(s.key));
-  const last = run.board === boards.length - 1;
-
+  const byKey = (k) => board.left.find((x) => x.key === k);
   const join = (l, r) => {
     if (!l || !r) return;
     setLeft(null);
     setRight(null);
     if (l === r) {
+      const now = [...found, l];
       setWrong(null);
-      setRun((x) => ({ ...x, found: [...x.found, l] }));
-    } else {
-      setWrong([l, r]);
-      setRun((x) => ({ ...x, missed: x.missed.includes(l) ? x.missed : [...x.missed, l] }));
-    }
-  };
-  const byKey = (k) => boards.flatMap((b) => b.left).find((s) => s.key === k);
-  const cls = (s, side, on) =>
-    `${run.found.includes(s.key) ? 'is-found' : ''}${on ? ' is-on' : ''}${wrong && wrong[side] === s.key ? ' is-wrong' : ''}`;
-  const next = () => {
-    if (!last) {
-      setRun((x) => ({ ...x, board: x.board + 1 }));
+      setFound(now);
+      setDraft({ m: index, found: now, missed });
+      if (now.length === board.left.length) {
+        answer(missed.length === 0, missed.length === 0 ? 'Every pair on the first try' : 'Board finished', missed.length === 0 ? null : `Look again at ${missed.map((k) => byKey(k).letters).join(', ')}.`);
+      }
       return;
     }
-    const score = total - run.missed.length;
-    saveDone(lang, key, score, total);
-    clearRun();
-    setEnd({ right: score, review: run.missed.map((k) => ({ text: byKey(k)[lang], en: `${byKey(k).letters}: ${byKey(k).like}` })) });
+    const now = missed.includes(l) ? missed : [...missed, l];
+    setWrong([l, r]);
+    setMissed(now);
+    setDraft({ m: index, found, missed: now });
   };
+  const cls = (x, side, on) => `${found.includes(x.key) ? 'is-found' : ''}${on ? ' is-on' : ''}${wrong && wrong[side] === x.key ? ' is-wrong' : ''}`;
   return (
-    <Shell
-      back={grade1Href(unit.id)}
-      title={act.title}
-      lang={lang}
-      note={`board ${run.board + 1} of ${boards.length}`}
-      progress={run.found.length / total}
-      footer={
-        <Foot>
-          <p className={`g1-foot__hint${wrong ? ' is-miss' : ''}`} aria-live="polite">
-            {all ? 'Board finished' : wrong ? `${byKey(wrong[0]).letters} doesn't sound like that. Tap it to hear ${byKey(wrong[0])[lang]}.` : 'Tap letters to hear them in a word'}
-          </p>
-          {all && (
-            <button type="button" className="btn g1-btn" onClick={next} autoFocus>
-              {last ? 'Finish' : 'Next board'}
-            </button>
-          )}
-        </Foot>
-      }
-    >
+    <>
       <h2 className="g1-ask">Match the letters to their sound</h2>
       <div className="g1-match">
         <div>
-          {board.left.map((s) => (
+          {board.left.map((x) => (
             <button
-              key={s.key}
+              key={x.key}
               type="button"
-              className={`g1-match__l ${cls(s, 0, left === s.key)}`}
-              disabled={run.found.includes(s.key)}
+              className={`g1-match__l ${cls(x, 0, left === x.key)}`}
+              disabled={found.includes(x.key)}
               onClick={() => {
-                say(s[lang], lang);
+                say(x[lang], lang);
                 setWrong(null);
-                setLeft(s.key);
-                join(s.key, right);
+                setLeft(x.key);
+                join(x.key, right);
               }}
             >
-              <b>{s.letters}</b>
-              <small lang={lang}>{s[lang]}</small>
+              <b>{x.letters}</b>
+              <small lang={lang}>{x[lang]}</small>
             </button>
           ))}
         </div>
         <div>
-          {board.right.map((s) => (
+          {board.right.map((x) => (
             <button
-              key={s.key}
+              key={x.key}
               type="button"
-              className={`g1-match__r ${cls(s, 1, right === s.key)}`}
-              disabled={run.found.includes(s.key)}
+              className={`g1-match__r ${cls(x, 1, right === x.key)}`}
+              disabled={found.includes(x.key)}
               onClick={() => {
                 setWrong(null);
-                setRight(s.key);
-                join(left, s.key);
+                setRight(x.key);
+                join(left, x.key);
               }}
             >
-              {s.like}
+              {x.like}
             </button>
           ))}
         </div>
       </div>
-    </Shell>
+      {foot(
+        <p className={`g1-foot__hint${wrong ? ' is-miss' : ''}`} aria-live="polite">
+          {wrong ? `${byKey(wrong[0]).letters} doesn't sound like that. Tap it to hear ${byKey(wrong[0])[lang]}.` : 'Tap letters to hear them in a word'}
+        </p>,
+      )}
+    </>
   );
 }
 

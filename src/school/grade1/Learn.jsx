@@ -1,59 +1,107 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
 import { actKey, learnItems, letterRounds, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
-import { Choice, Finish, Foot, Pic, Rounds, Say, Shell, BigSay } from './ui.jsx';
+import { BigSay, Choice, Finish, Foot, Pic, Rounds, Say, Shell, Steps } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
-import { say } from './voice.js';
+import { hush, say } from './voice.js';
+import { VERSION, groupsOf, markStep } from './steps.js';
 
 // Words come in small groups. After each group its pictures are laid out together and one word
-// after another is said aloud: tap what you hear.
-const groupsOf = (n) => {
-  const out = [];
-  for (let i = 0; i < n; ) {
-    const left = n - i;
-    const take = left <= 5 ? left : left === 6 ? 3 : 4;
-    out.push([i, i + take]);
-    i += take;
-  }
-  return out;
+// after another is said aloud: tap what you hear. Every word and every check is a numbered step
+// that can be opened at any time. A word turns green once it was opened; a wrong pick in the check
+// turns it red until it is picked right on a clean try.
+const learnSteps = (items) =>
+  groupsOf(items.length).flatMap(([a, b], g) => [
+    ...items.slice(a, b).map((word, i) => ({ word, n: a + i })),
+    { check: items.slice(a, b), from: a, to: b, g },
+  ]);
+const upgradeLearn = (run, steps) => {
+  if (run.v === VERSION) return run;
+  // Saved before the steps existed: everything up to the last place counts as seen.
+  const seen = {};
+  const checked = {};
+  steps.slice(0, run.at || 0).forEach((x) => (x.check ? (checked[x.g] = true) : (seen[x.n] = true)));
+  return { v: VERSION, seed: run.seed, at: run.at || 0, seen, checked, marks: {}, finished: false };
+};
+const stepState = (run, x) => {
+  if (x.word) return run.marks[x.n]?.now === 'wrong' ? 'wrong' : run.seen[x.n] ? 'right' : 'open';
+  if (x.check.some((_, i) => run.marks[x.from + i]?.now === 'wrong')) return 'wrong';
+  return run.checked[x.g] ? 'right' : 'open';
 };
 
 export default function Learn({ unit, act, lang }) {
   const key = actKey(unit, act);
   const items = learnItems(unit, act, lang);
-  const [run, setRun, clearRun] = useSaved(lang, key, () => ({ seed: newSeed(), at: 0 }));
-  const [end, setEnd] = useState(false);
-  // One step for each word, and one step for each group's check.
-  const steps = groupsOf(items.length).flatMap(([a, b]) => [
-    ...items.slice(a, b).map((word, i) => ({ word, n: a + i + 1 })),
-    { check: items.slice(a, b), id: a },
-  ]);
+  const steps = useMemo(() => learnSteps(items), [unit, act, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [saved, setRun] = useSaved(lang, key, () => ({ v: VERSION, seed: newSeed(), at: 0, seen: {}, checked: {}, marks: {}, finished: false }));
+  const run = upgradeLearn(saved, steps);
+  const change = (f) => setRun((r) => f(upgradeLearn(r, steps)));
+  const [showEnd, setShowEnd] = useState(() => run.finished);
+  const [turn, setTurn] = useState(0);
   const at = Math.min(run.at, steps.length - 1);
   const step = steps[at];
 
-  if (end) return <Finish unit={unit} act={act} lang={lang} right={items.length} total={items.length} />;
+  // Opening a word is what counts as having seen it.
+  const seenNow = showEnd || !step.word || run.seen[step.n];
+  useEffect(() => {
+    if (!seenNow) change((r) => ({ ...r, seen: { ...r.seen, [step.n]: true } }));
+  });
 
+  const go = (i) => {
+    hush();
+    setShowEnd(false);
+    setTurn((t) => t + 1);
+    change((r) => ({ ...r, at: i }));
+    window.scrollTo(0, 0);
+  };
   const next = () => {
     if (at + 1 < steps.length) {
-      setRun((r) => ({ ...r, at: at + 1 }));
+      go(at + 1);
       return;
     }
-    saveDone(lang, key, items.length, items.length);
-    clearRun();
-    setEnd(true);
+    const undone = steps.findIndex((x) => stepState(run, x) !== 'right');
+    if (undone >= 0) {
+      go(undone);
+      return;
+    }
+    if (!run.finished) saveDone(lang, key, items.length, items.length);
+    change((r) => ({ ...r, finished: true }));
+    setShowEnd(true);
   };
-  const common = { back: grade1Href(unit.id), title: act.title, lang, progress: at / steps.length };
+  const names = (x) => (x.word ? `${x.n + 1}, ${x.word.en ?? x.word.value}` : `Check of ${x.from + 1} to ${x.to}`);
+  const bar = (here) => (
+    <Steps
+      items={steps.map((x) => ({ label: x.word ? x.n + 1 : 'Check', wide: Boolean(x.check), name: names(x), state: stepState(run, x) }))}
+      at={here}
+      onGo={go}
+      label="Words and checks"
+    />
+  );
+  if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={items.length} total={items.length} steps={bar(-1)} />;
 
-  if (step.check) return <Check key={at} {...common} items={step.check} seed={run.seed + at} onDone={next} />;
+  const common = { back: grade1Href(unit.id), backTo: unit.title, title: act.title, lang, progress: at / steps.length, steps: bar(at) };
+  if (step.check) {
+    return (
+      <Check
+        key={`${at}-${turn}`}
+        {...common}
+        items={step.check}
+        seed={run.seed + at}
+        onMark={(i, ok) => change((r) => ({ ...r, marks: markStep(r.marks, step.from + i, ok) }))}
+        onAll={() => change((r) => ({ ...r, checked: { ...r.checked, [step.g]: true } }))}
+        onDone={next}
+      />
+    );
+  }
   return (
     <Shell
       {...common}
-      note={`${step.n} of ${items.length}`}
+      note={`${step.n + 1} of ${items.length}`}
       footer={
         <Foot>
           {at > 0 && (
-            <button type="button" className="btn btn--ghost g1-btn" onClick={() => setRun((r) => ({ ...r, at: at - 1 }))}>
-              Back
+            <button type="button" className="btn btn--ghost g1-btn" onClick={() => go(at - 1)}>
+              Previous
             </button>
           )}
           <button type="button" className="btn g1-btn" onClick={next}>
@@ -62,13 +110,39 @@ export default function Learn({ unit, act, lang }) {
         </Foot>
       }
     >
-      <Card key={at} word={step.word} unit={unit} lang={lang} />
+      <Card key={`${at}-${turn}`} word={step.word} unit={unit} lang={lang} />
     </Shell>
   );
 }
 
+// The picture takes the room that the numbers above, the words below and the bar at the bottom
+// leave free. The lesson itself is zoomed on big screens, so that is taken out again.
+function usePictureSize(card, words) {
+  const [size, setSize] = useState(170);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const zoom = card.current.currentCSSZoom || 1;
+      const top = card.current.getBoundingClientRect().top + window.scrollY;
+      const foot = document.querySelector('.g1-foot')?.offsetHeight || 80;
+      const w = window.innerWidth;
+      const beside = window.innerHeight < 520 && w >= 560;
+      const below = beside ? 0 : words.current.getBoundingClientRect().height + 16 * zoom;
+      const free = window.innerHeight - top - foot - below - 28 * zoom;
+      const fit = Math.min(free / 1.12, w * (beside ? 0.32 : 0.62)) / zoom;
+      setSize(Math.round(Math.max(120, Math.min(440, fit))));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [card, words]);
+  return size;
+}
+
 function Card({ word, unit, lang }) {
   const text = show(word, lang);
+  const card = useRef(null);
+  const words = useRef(null);
+  const size = usePictureSize(card, words);
   useEffect(() => {
     say(text, lang);
   }, [text, lang]);
@@ -76,60 +150,80 @@ function Card({ word, unit, lang }) {
   const sound = word.kind === 'sound';
   const gap = sound && soundGap(word, lang);
   return (
-    <div className="g1-card">
-      <div className="g1-card__plate plate-like" data-plate={unit.plate}>
-        <Pic word={word} size={sound ? 220 : 190} animate />
+    <div className="g1-card" ref={card}>
+      <div className="g1-card__plate" data-plate={unit.plate} style={{ height: size * 1.12 }}>
+        <Pic word={word} size={size} animate />
       </div>
-      <Say text={text} lang={lang} className="g1-word">
-        {sound ? (
-          <span lang={lang}>
-            {gap.before}
-            <mark>{gap.part}</mark>
-            {gap.after}
-          </span>
-        ) : (
-          <span lang={lang}>{text}</span>
+      <div className="g1-card__words" ref={words}>
+        <Say text={text} lang={lang} className="g1-word">
+          {sound ? (
+            <span lang={lang}>
+              {gap.before}
+              <mark>{gap.part}</mark>
+              {gap.after}
+            </span>
+          ) : (
+            <span lang={lang}>{text}</span>
+          )}
+        </Say>
+        <p className="g1-card__en">{word.en ?? word.value}</p>
+        {sound && (
+          <p className="g1-card__note">
+            <b>{word.letters}</b> sounds like {word.like}.
+          </p>
         )}
-      </Say>
-      <p className="g1-card__en">{word.en ?? word.value}</p>
-      {sound && (
-        <p className="g1-card__note">
-          <b>{word.letters}</b> sounds like {word.like}.
-        </p>
-      )}
-      {note && <p className="g1-card__note">{note}</p>}
+        {note && <p className="g1-card__note">{note}</p>}
+      </div>
     </div>
   );
 }
 
-function Check({ items, seed, lang, onDone, ...shell }) {
+function Check({ items, seed, lang, onMark, onAll, onDone, ...shell }) {
   const rand = rng(seed);
-  const [asked] = useState(() => shuffled(items, rand));
+  const [queue, setQueue] = useState(() => shuffled(items, rand));
   const [laid] = useState(() => shuffled(items, rand));
   const [i, setI] = useState(0);
   const [miss, setMiss] = useState(null);
+  const [dirty, setDirty] = useState(false);
+  const [hit, setHit] = useState(null);
   const [found, setFound] = useState([]);
-  const word = asked[i];
+  const word = queue[i];
   const done = !word;
   const sound = items[0].kind === 'sound';
+  const timer = useRef(null);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     if (word) say(show(word, lang), lang);
-  }, [word, lang]);
+    // Asked again also when the same word comes up twice in a row.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, lang]);
 
   const pick = (w) => {
-    if (done || found.includes(w.key)) return;
-    if (w.key === word.key || show(w, lang) === show(word, lang)) {
-      setMiss(null);
-      setFound([...found, w.key]);
-      // Two words can sound the same (French bonjour): the other one is asked next.
-      if (w.key !== word.key) asked.splice(asked.indexOf(w), 1, word);
-      window.setTimeout(() => setI((n) => n + 1), 550);
-    } else {
+    if (done || hit) return;
+    // Two words can read the same (French bonjour), so the text decides.
+    if (show(w, lang) !== show(word, lang)) {
       setMiss(w);
+      setDirty(true);
+      onMark(items.indexOf(word), false);
       say(show(word, lang), lang);
+      return;
     }
+    setMiss(null);
+    setHit(w.key);
+    if (dirty) setQueue([...queue, word]);
+    else {
+      onMark(items.indexOf(word), true);
+      setFound([...found, word.key]);
+      if (found.length + 1 === items.length) onAll();
+    }
+    timer.current = window.setTimeout(() => {
+      setHit(null);
+      setDirty(false);
+      setI((n) => n + 1);
+    }, 650);
   };
+  const left = items.length - found.length;
 
   return (
     <Shell
@@ -139,7 +233,13 @@ function Check({ items, seed, lang, onDone, ...shell }) {
       footer={
         <Foot>
           <p className={`g1-foot__hint${miss ? ' is-miss' : ''}`} aria-live="polite">
-            {done ? 'That group is done.' : miss ? `That one is ${show(miss, lang)}. Listen once more.` : `${items.length - found.length} to find`}
+            {done
+              ? 'All right. On to the next.'
+              : miss
+                ? `That one is ${show(miss, lang)}. Listen once more.`
+                : hit && dirty
+                  ? 'There it is. It comes up once more.'
+                  : `${left} to find`}
           </p>
           {done && (
             <button type="button" className="btn g1-btn" onClick={onDone} autoFocus>
@@ -156,11 +256,11 @@ function Check({ items, seed, lang, onDone, ...shell }) {
           <button
             key={w.key}
             type="button"
-            className={`g1-option${found.includes(w.key) ? ' is-right' : ''}${miss?.key === w.key ? ' is-wrong' : ''}`}
+            className={`g1-option${hit === w.key || done ? ' is-right' : ''}${miss?.key === w.key ? ' is-wrong' : ''}`}
             onClick={() => pick(w)}
             aria-label={w.kind === 'sound' ? w.letters : w.en ?? String(w.value)}
           >
-            <Pic word={w} size={w.kind === 'sound' ? 104 : 92} />
+            <Pic word={w} size={w.kind === 'sound' ? 104 : 100} />
           </button>
         ))}
       </div>
@@ -172,13 +272,24 @@ function Check({ items, seed, lang, onDone, ...shell }) {
 export function Letters({ unit, act, lang }) {
   const key = actKey(unit, act);
   const all = lettersOf(lang);
-  const [board, setBoard, clearBoard] = useSaved(lang, `${key}-board`, () => ({ heard: [], done: false }));
+  const [board, setBoard] = useSaved(lang, `${key}-board`, () => ({ heard: [], done: false }));
   const [on, setOn] = useState(null);
 
   if (board.done) {
     return (
-      <Rounds unit={unit} act={act} lang={lang} build={letterRounds} prompt="Tap the letter you hear">
-        {(r) => <LetterRound key={r.slot} {...r} lang={lang} onLeave={clearBoard} />}
+      <Rounds
+        unit={unit}
+        act={act}
+        lang={lang}
+        build={letterRounds}
+        prompt="Tap the letter you hear"
+        extra={
+          <button type="button" className="g1-quiet" onClick={() => setBoard((b) => ({ ...b, done: false }))}>
+            See the alphabet again
+          </button>
+        }
+      >
+        {(r) => <LetterRound key={r.slot} {...r} lang={lang} />}
       </Rounds>
     );
   }
@@ -190,6 +301,7 @@ export function Letters({ unit, act, lang }) {
   return (
     <Shell
       back={grade1Href(unit.id)}
+      backTo={unit.title}
       title={act.title}
       lang={lang}
       note={`${board.heard.length} of ${all.length} heard`}
@@ -224,6 +336,7 @@ export function Letters({ unit, act, lang }) {
             onClick={() => tap(l)}
           >
             {l.letter}
+            {board.heard.includes(l.letter) && <span className="sr-only">, heard</span>}
           </button>
         ))}
       </div>
@@ -231,15 +344,12 @@ export function Letters({ unit, act, lang }) {
   );
 }
 
-function LetterRound({ round, result, answer, rounds, at, lang, onLeave }) {
+function LetterRound({ round, result, answer, lang }) {
   const [picked, setPicked] = useState(null);
   const again = () => say(round.word[lang], lang);
   useEffect(() => {
     say(round.word[lang], lang);
   }, [round, lang]);
-  useEffect(() => {
-    if (result && at >= rounds.length - 1) onLeave();
-  }, [result, at, rounds.length, onLeave]);
   return (
     <>
       <h2 className="g1-ask">Which letter is this?</h2>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Footer, SidePanel } from '../../components/AppShell.jsx';
+import { Footer, SchoolBar, SidePanel } from '../../components/AppShell.jsx';
 import LanguagePill from '../../components/LanguagePill.jsx';
 import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
@@ -64,9 +64,10 @@ export default function Grade1({ unit: unitId, act: actId }) {
   }
   return (
     <div className="app app--school">
-      <SidePanel route={{ name: 'school' }} nav={false} />
+      <SidePanel school="grade1" />
       {unit ? <Unit unit={unit} lang={language} /> : <Home lang={language} />}
       <Footer />
+      <SchoolBar here="grade1" />
     </div>
   );
 }
@@ -115,24 +116,26 @@ function Home({ lang }) {
         </a>
       )}
 
-      <ul className="g1-units">
-        {units.map((u, i) => {
-          const n = doneIn(u, grade);
-          return (
-            <li key={u.id}>
-              <a href={grade1Href(u.id)} className="g1-unit" data-plate={u.plate}>
-                <span className="g1-unit__plate">
-                  <Cover unit={u} lang={lang} />
-                </span>
-                <strong>
-                  {i + 1}. {u.title}
-                </strong>
-                <span className="g1-unit__count">{n === 0 ? pickText(u.count, lang) : n === u.acts.length ? 'All done' : `${n} of ${u.acts.length} done`}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="g1-unitlist">
+        <ul className="g1-units">
+          {units.map((u, i) => {
+            const n = doneIn(u, grade);
+            return (
+              <li key={u.id}>
+                <a href={grade1Href(u.id)} className="g1-unit" data-plate={u.plate}>
+                  <span className="g1-unit__plate">
+                    <Cover unit={u} lang={lang} />
+                  </span>
+                  <strong>
+                    {i + 1}. {u.title}
+                  </strong>
+                  <span className="g1-unit__count">{n === 0 ? pickText(u.count, lang) : n === u.acts.length ? 'All done' : `${n} of ${u.acts.length} done`}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       <section className="g1-testrow" aria-labelledby="g1-test">
         <div>

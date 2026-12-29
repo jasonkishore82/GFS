@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Doodle from '../../components/Doodle.jsx';
 import Owl from '../../components/Owl.jsx';
-import { CheckIcon, CloseIcon, SpeakerIcon } from '../../components/Icons.jsx';
+import { CheckIcon, SpeakerIcon } from '../../components/Icons.jsx';
 import { TARGETS } from '../../lib/language.jsx';
 import { isPerson, BODY_MAN } from '../../ink/people.js';
 import InkPortrait, { FigurePaused } from '../../ink/InkPortrait.jsx';
 import { grade1Href } from '../../lib/router.js';
 import { HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
-import { say } from './voice.js';
+import { hush, say } from './voice.js';
 import { newSeed, readGrade, saveDone, useSaved } from './store.js';
+import { allAnswered, firstTries, markStep, newRun, nextStep, stateOf, upgrade } from './steps.js';
+import { SchoolLinks } from '../../components/AppShell.jsx';
 
 // ---------- Pictures ----------
 
@@ -237,7 +239,20 @@ export function Pad({ value, onChange, disabled = false }) {
 
 // ---------- The frame around every assignment ----------
 
-export function Shell({ back, title, progress, note, lang, children, footer }) {
+// The top line leads out of the room to every main place; the line under it back to the unit.
+export function Room({ className = '', children, footer }) {
+  return (
+    <div className={`g1-room ${className}`}>
+      <header className="g1-room__nav">
+        <SchoolLinks />
+      </header>
+      {children}
+      {footer}
+    </div>
+  );
+}
+
+export function Shell({ back, backTo, title, progress, note, lang, steps, children, footer }) {
   const target = TARGETS.find((t) => t.code === lang);
   const body = useRef(null);
   // The button that led here is gone, so keyboard and screen reader go on at the new question.
@@ -245,36 +260,87 @@ export function Shell({ back, title, progress, note, lang, children, footer }) {
     if (document.activeElement === document.body) body.current?.focus({ preventScroll: true });
   }, [note, progress]);
   return (
-    <main className="g1-room">
-      <header className="g1-room__head">
-        <a className="g1-room__close" href={back} aria-label="Leave. Your place is kept.">
-          <CloseIcon />
-        </a>
-        <div className="g1-room__title">
-          <h1>{title}</h1>
-          <span>{note ? `${target.english}, ${note}` : target.english}</span>
+    <Room footer={footer}>
+      <main className="g1-room__main">
+        <div className="g1-room__head">
+          <a className="back g1-room__back" href={back}>
+            Back to {backTo}
+          </a>
+          <div className="g1-room__title">
+            <h1>{title}</h1>
+            <span>{note ? `${target.english}, ${note}` : target.english}</span>
+          </div>
+          {steps || (
+            <div
+              className="g1-meter"
+              role="progressbar"
+              aria-label="Progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress * 100)}
+            >
+              <span style={{ width: `${progress * 100}%` }} />
+            </div>
+          )}
         </div>
-        <div
-          className="g1-meter"
-          role="progressbar"
-          aria-label="Progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress * 100)}
-        >
-          <span style={{ width: `${progress * 100}%` }} />
+        <div ref={body} className="g1-room__body" tabIndex={-1}>
+          {children}
         </div>
-      </header>
-      <div ref={body} className="g1-room__body" tabIndex={-1}>
-        {children}
-      </div>
-      {footer}
-    </main>
+      </main>
+    </Room>
+  );
+}
+
+// The numbered steps. items: { label, state, name }; state is open, right, wrong or, in the test,
+// answered. A tick or a cross goes with the colour. More than 20 steps fold away on a small screen.
+const SAYS = { open: 'not done yet', right: 'done', wrong: 'to put right', answered: 'answered' };
+export function Steps({ items, at, onGo, label = 'Steps' }) {
+  const many = items.length > 20;
+  const [unfolded, setUnfolded] = useState(false);
+  const count = items.filter((x) => x.state !== 'open').length;
+  const row = useRef(null);
+  // Where the numbers are one sliding row, the open one is kept in view.
+  useLayoutEffect(() => {
+    const ol = row.current;
+    const li = ol?.children[Math.max(at, 0)];
+    if (li && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = li.offsetLeft - ol.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2;
+  }, [at]);
+  return (
+    <nav className={`g1-steps${many ? ' g1-steps--many' : ''}${unfolded ? ' is-unfolded' : ''}`} aria-label={label}>
+      {many && (
+        <button type="button" className="g1-steps__fold" aria-expanded={unfolded} onClick={() => setUnfolded(!unfolded)}>
+          {unfolded ? 'Hide the questions' : `All questions, ${count} of ${items.length} answered`}
+        </button>
+      )}
+      <ol ref={row}>
+        {items.map((x, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              className={`g1-step is-${x.state}${i === at ? ' is-here' : ''}${x.wide ? ' g1-step--wide' : ''}`}
+              aria-current={i === at ? 'step' : undefined}
+              aria-label={`${x.name || x.label}, ${SAYS[x.state]}`}
+              onClick={() => {
+                setUnfolded(false);
+                onGo(i);
+              }}
+            >
+              {x.label}
+              {(x.state === 'right' || x.state === 'wrong') && (
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d={x.state === 'right' ? 'M2.5 6.5 5 9 9.5 3.5' : 'M3 3 9 9 M9 3 3 9'} />
+                </svg>
+              )}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
 // The bar at the bottom. result: { ok, title, text } once answered.
-export function Foot({ result, onNext, nextLabel = 'Continue', children }) {
+export function Foot({ result, onNext, nextLabel = 'Continue', extra, children }) {
   const next = useRef(null);
   useEffect(() => {
     if (result) next.current?.focus({ preventScroll: true });
@@ -291,9 +357,12 @@ export function Foot({ result, onNext, nextLabel = 'Continue', children }) {
           )}
         </div>
         {result ? (
-          <button ref={next} type="button" className="btn g1-btn" onClick={onNext}>
-            {nextLabel}
-          </button>
+          <>
+            {extra}
+            <button ref={next} type="button" className="btn g1-btn" onClick={onNext}>
+              {nextLabel}
+            </button>
+          </>
         ) : (
           children
         )}
@@ -307,53 +376,111 @@ const cap = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 export const means = (word, lang) => `${cap(show(word, lang)).replace(/[.!?\s]+$/, '')} means ${word.value !== undefined ? word.value : lower(word.en)}.`;
 const lower = (en) => (/^(I'm|I )/.test(en) ? en : en.charAt(0).toLowerCase() + en.slice(1)).replace(/[.!]$/, '');
 
-// An assignment made of rounds. A round answered wrongly comes back once at the end;
-// the mark counts first tries only. A reload goes on at the same round.
-export function Rounds({ unit, act, lang, build, children, prompt }) {
+// An assignment made of numbered rounds, to be answered in any order. Continue leads to the next
+// open one, then to the red ones. The mark counts first tries. Everything survives a reload, and a
+// finished assignment opens on its result, with every step still there to practise.
+export function Rounds({ unit, act, lang, build, children, prompt, names, extra }) {
   const key = actKey(unit, act);
-  const [run, setRun, clearRun] = useSaved(lang, key, () => ({ seed: newSeed(), at: 0, again: [] }));
-  const [rounds] = useState(() => build(lang, run.seed));
+  const [saved, setRun] = useSaved(lang, key, () => newRun(newSeed()));
+  const [spare] = useState(newSeed);
+  const run = upgrade(saved, spare);
+  const rounds = useMemo(() => build(lang, run.seed), [lang, run.seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [result, setResult] = useState(null);
-  const [end, setEnd] = useState(null);
+  const [turn, setTurn] = useState(0);
   const [slot, setSlot] = useState(null);
-  const queue = [...rounds.keys(), ...run.again];
-  const at = Math.min(run.at, queue.length - 1);
-  const index = queue[at];
-  const round = rounds[index];
+  const [showEnd, setShowEnd] = useState(() => run.finished);
+  const n = rounds.length;
+  const at = Math.min(run.at, n - 1);
+  const { marks } = run;
+  const round = rounds[at];
+  const label = names || ((i) => `Number ${i + 1}`);
+  const steps = (here) => <Steps items={rounds.map((_, i) => ({ label: i + 1, name: label(i), state: stateOf(marks, i) }))} at={here} onGo={go} />;
 
-  if (end) return <Finish unit={unit} act={act} lang={lang} {...end} />;
+  function go(i) {
+    hush();
+    setResult(null);
+    setShowEnd(false);
+    setTurn((t) => t + 1);
+    setRun((r) => ({ ...upgrade(r, spare), at: i }));
+    window.scrollTo(0, 0);
+  }
+  if (showEnd) {
+    return (
+      <Finish
+        unit={unit}
+        act={act}
+        lang={lang}
+        right={firstTries(marks, n)}
+        total={n}
+        steps={steps(-1)}
+        red={rounds.filter((_, i) => stateOf(marks, i) === 'wrong').length}
+        onRed={() => go(rounds.findIndex((_, i) => stateOf(marks, i) === 'wrong'))}
+        onAgain={() => {
+          setRun(newRun(newSeed()));
+          setShowEnd(false);
+          setTurn((t) => t + 1);
+        }}
+        review={rounds.filter((_, i) => marks[i] && (!marks[i].first || marks[i].now === 'wrong')).map((r) => r.review)}
+      />
+    );
+  }
 
   const answer = (ok, title, text) => {
     if (result) return;
     setResult({ ok, title, text });
-    if (!ok && at < rounds.length) setRun((r) => ({ ...r, again: r.again.includes(index) ? r.again : [...r.again, index] }));
+    setRun((r) => {
+      const old = upgrade(r, spare);
+      return { ...old, at, marks: markStep(old.marks, at, ok), draft: undefined };
+    });
   };
-  const next = () => {
+  const finish = () => {
     setResult(null);
-    if (at + 1 < queue.length) {
-      setRun((r) => ({ ...r, at: at + 1 }));
-      return;
-    }
-    const right = rounds.length - run.again.length;
-    saveDone(lang, key, right, rounds.length);
-    clearRun();
-    setEnd({ right, total: rounds.length, review: run.again.map((i) => rounds[i].review) });
+    if (!run.finished) saveDone(lang, key, firstTries(marks, n), n);
+    setRun((r) => ({ ...r, finished: true }));
+    setShowEnd(true);
   };
-  const repeat = at >= rounds.length;
+  const to = nextStep(marks, n, at);
+  const complete = allAnswered(marks, n);
   return (
     <Shell
       back={grade1Href(unit.id)}
+      backTo={unit.title}
       title={pickText(act.title, lang)}
       lang={lang}
-      note={repeat ? 'once more' : `${at + 1} of ${rounds.length}`}
-      progress={at / queue.length}
+      note={`${at + 1} of ${n}`}
+      progress={at / n}
+      steps={steps(at)}
       footer={
-        <Foot result={result} onNext={next}>
+        <Foot
+          result={result}
+          onNext={() => (to === null ? finish() : go(to))}
+          nextLabel={to === null ? 'Finish' : complete ? 'Try a red one' : 'Continue'}
+          extra={
+            complete &&
+            to !== null && (
+              <button type="button" className="btn btn--ghost g1-btn" onClick={finish}>
+                Finish
+              </button>
+            )
+          }
+        >
           {prompt ? <p className="g1-foot__hint">{prompt}</p> : <div ref={setSlot} className="g1-foot__slot" />}
         </Foot>
       }
     >
-      {children({ round, rounds, at, index, result, answer, seen: queue.slice(0, at), pending: queue.slice(at), slot: `${at}`, foot: (button) => slot && !result && createPortal(button, slot) })}
+      {children({
+        round,
+        rounds,
+        index: at,
+        result,
+        answer,
+        isGreen: (i) => stateOf(marks, i) === 'right',
+        slot: `${at}-${turn}`,
+        draft: run.draft,
+        setDraft: (draft) => setRun((r) => ({ ...upgrade(r, spare), draft })),
+        foot: (button) => slot && !result && createPortal(button, slot),
+      })}
+      {extra}
     </Shell>
   );
 }
@@ -379,7 +506,7 @@ export function Mark({ right, total, size = 148 }) {
   );
 }
 
-export function Finish({ unit, act, lang, right, total, review = [], line }) {
+export function Finish({ unit, act, lang, right, total, review = [], line, steps, red = 0, onRed, onAgain }) {
   const i = unit.acts.indexOf(act);
   const done = readGrade(lang).done;
   const next = unit.acts.slice(i + 1).find((a) => !done[actKey(unit, a)]) || unit.acts.find((a) => !done[actKey(unit, a)]);
@@ -391,8 +518,28 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
     heading.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <main className="g1-room g1-end">
-      <div className="g1-room__body">
+    <Room
+      className="g1-end"
+      footer={
+        <footer className="g1-foot">
+          <div className="g1-foot__in">
+            <a className="btn btn--ghost g1-btn" href={grade1Href(unit.id)}>
+              Back to {unit.title}
+            </a>
+            {next ? (
+              <a className="btn g1-btn" href={grade1Href(unit.id, next.id)}>
+                Next: {pickText(next.title, lang)}
+              </a>
+            ) : (
+              <a className="btn g1-btn" href={grade1Href()}>
+                Back to Grade 1
+              </a>
+            )}
+          </div>
+        </footer>
+      }
+    >
+      <main className="g1-room__body">
         <div className="g1-end__top">
           <Owl size={112} label="" />
           {!learn && total !== null && <Mark right={right} total={total} />}
@@ -405,9 +552,27 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
             (right >= 8 ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
           {line || (learn ? `You have been through all ${total}.` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
         </p>
+        {steps && (
+          <div className="g1-end__steps">
+            <p>{red > 0 ? `${red} ${red === 1 ? 'is' : 'are'} still red. Open any number to practise it again.` : 'Open any number to practise it again.'}</p>
+            {steps}
+          </div>
+        )}
+        <div className="g1-end__more">
+          {red > 0 && (
+            <button type="button" className="btn g1-btn" onClick={onRed}>
+              Put the red {red === 1 ? 'one' : 'ones'} right
+            </button>
+          )}
+          {onAgain && (
+            <button type="button" className="btn btn--ghost g1-btn" onClick={onAgain}>
+              Start again
+            </button>
+          )}
+        </div>
         {review.length > 0 && (
           <section className="g1-review" aria-labelledby="g1-review">
-            <h2 id="g1-review">Look at {review.length === 1 ? 'this one' : 'these'} again</h2>
+            <h2 id="g1-review">Not right on the first try</h2>
             <ul>
               {review.map((r) => (
                 <li key={r.text + r.en}>
@@ -420,24 +585,8 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
             </ul>
           </section>
         )}
-      </div>
-      <footer className="g1-foot">
-        <div className="g1-foot__in">
-          <a className="btn btn--ghost g1-btn" href={grade1Href(unit.id)}>
-            All of {unit.title}
-          </a>
-          {next ? (
-            <a className="btn g1-btn" href={grade1Href(unit.id, next.id)}>
-              Next: {pickText(next.title, lang)}
-            </a>
-          ) : (
-            <a className="btn g1-btn" href={grade1Href()}>
-              Back to Grade 1
-            </a>
-          )}
-        </div>
-      </footer>
-    </main>
+      </main>
+    </Room>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useRoute } from './lib/router.js';
 import { LanguageProvider } from './lib/language.jsx';
-import { Footer, SidePanel, TabBar } from './components/AppShell.jsx';
+import { Footer, SchoolBar, SidePanel, TabBar } from './components/AppShell.jsx';
 import Learn from './pages/Learn.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Exam from './pages/Exam.jsx';
@@ -65,11 +65,11 @@ export default function App() {
         <Exam key={route.test} id={route.test} />
       ) : (
         <div className={route.name === 'school' ? 'app app--school' : 'app'}>
-          {/* GFS School stands on its own: no Learning Lab menu in the side panel or tab bar. */}
-          <SidePanel route={route} nav={route.name !== 'school'} />
+          {/* GFS School has its own small menu in the side panel and tab bar. */}
+          <SidePanel route={route} school={route.name === 'school' ? 'school' : undefined} />
           <Page route={route} />
           <Footer />
-          {route.name !== 'school' && <TabBar route={route} />}
+          {route.name === 'school' ? <SchoolBar here="school" /> : <TabBar route={route} />}
         </div>
       )}
     </LanguageProvider>

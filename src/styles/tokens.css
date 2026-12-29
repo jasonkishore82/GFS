@@ -53,7 +53,7 @@
   --display: 'Besley Variable', 'Clarendon', Georgia, serif;
 
   /* A picture's plate. data-plate below picks another of the six. */
-  --plate: #d6e6f4;
+  --plate: #bfdaf0;
   --plate-deep: #1f5c99;
   --plate-on: #ffffff;
 
@@ -95,7 +95,7 @@
 /* Six flat tints for pictures. --plate is the tint, --plate-deep the solid, --plate-on the
    text on the solid. The drawings use dark navy, so the tints stay light in dark mode too. */
 [data-plate='sky'] {
-  --plate: #d6e6f4;
+  --plate: #bfdaf0;
   --plate-deep: #1f5c99;
   --plate-on: #ffffff;
 }

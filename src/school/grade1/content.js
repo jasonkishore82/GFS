@@ -1201,6 +1201,13 @@ const dotsOut = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Capitals, punctuation, ß for ss and ae for ä are all fine. In French and Spanish a missing
 // accent is let through with a note. In German the dots are letters, so they have to be there,
 // and so does ñ.
+const NAMES = /\b(Anna|Maya|Leo|Karl|Sara|Tom)\b/;
+const BY_EAR = { anna: /^ana$/, maya: /^(maia|maïa|maja|mayah)$/, leo: /^(léo|leó)$/, karl: /^carl$/, sara: /^sarah$/, tom: /^thom$/ };
+const sameButNames = (given, want) => {
+  const g = given.split(' ');
+  const w = want.split(' ');
+  return g.length === w.length && w.some((x) => BY_EAR[x]) && w.every((x, i) => x === g[i] || BY_EAR[x]?.test(g[i]));
+};
 export function judge(typed, answers, lang) {
   const given = bareText(typed);
   if (!given) return { ok: false };
@@ -1216,6 +1223,9 @@ export function judge(typed, answers, lang) {
     // "j ai" for "j'ai": the space stands where the apostrophe belongs.
     if (lang === 'fr' && /['’]/.test(a) && accentsOut(given.replace(ELIDED, '$1')) === accentsOut(want)) return { ok: true, note: `With an apostrophe: ${a}` };
   }
+  // A name can't be spelled by ear: Maia for Maya, Ana for Anna.
+  const named = answers.find((a) => sameButNames(given, bareText(a)));
+  if (named) return { ok: true, note: `The name here is written ${named.match(NAMES)[0]}.` };
   const near = answers.map(bareText).find((want) => dotsOut(given) === dotsOut(want));
   if (near) {
     const lost = [...near].filter((ch) => /[äöüñ]/.test(ch) && !given.includes(ch));

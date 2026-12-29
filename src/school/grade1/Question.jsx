@@ -135,7 +135,7 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
         if (e.key !== 'Enter' || !value.trim() || result) return;
         e.preventDefault();
         e.stopPropagation();
-        // In the test there is nothing to check yet: put the phone's keyboard away.
+        // On the last question of the test there is nothing to go on to: put the phone's keyboard away.
         if (onEnter) onEnter();
         else e.currentTarget.blur();
       }}

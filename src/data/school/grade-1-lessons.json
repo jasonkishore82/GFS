@@ -2153,7 +2153,7 @@
           "en": "light blue, dark blue"
         }
       ],
-      "ask": "das Haus: a white house",
+      "ask": "das Haus: a white house. Which one is right?",
       "options": [
         "ein weißer Haus",
         "ein weißes Haus",
@@ -2162,7 +2162,7 @@
       "answer": "ein weißes Haus",
       "why": "Das shows up again as es: weißes.",
       "again": {
-        "ask": "die Katze: a black cat",
+        "ask": "die Katze: a black cat. Which one is right?",
         "options": [
           "eine schwarze Katze",
           "eine schwarzes Katze",
@@ -2245,7 +2245,7 @@
           "en": "an orange flower"
         }
       ],
-      "ask": "la table, brown",
+      "ask": "la table, brown. Which sentence is right?",
       "options": [
         "La table est marronne.",
         "La table est marron.",
@@ -2254,7 +2254,7 @@
       "answer": "La table est marron.",
       "why": "Marron never changes.",
       "again": {
-        "ask": "la chaise, orange",
+        "ask": "la chaise, orange. Which sentence is right?",
         "options": [
           "La chaise est orange.",
           "La chaise est orangée.",
@@ -2377,7 +2377,7 @@
           "en": "two black cats"
         }
       ],
-      "ask": "las puertas, white",
+      "ask": "las puertas, white. Which sentence is right?",
       "options": [
         "Las puertas son blanca.",
         "Las puertas son blancos.",
@@ -2386,7 +2386,7 @@
       "answer": "Las puertas son blancas.",
       "why": "Puertas is feminine and plural, and blancas copies both.",
       "again": {
-        "ask": "los gatos, black",
+        "ask": "los gatos, black. Which sentence is right?",
         "options": [
           "Los gatos son negros.",
           "Los gatos son negro.",

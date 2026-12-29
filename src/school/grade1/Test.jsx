@@ -157,7 +157,7 @@ function Paper({ lang, run, setRun, onFinish }) {
         )
       }
     >
-      <Question key={at} q={q} value={value} put={put} lang={lang} />
+      <Question key={at} q={q} value={value} put={put} lang={lang} onEnter={lastOne ? undefined : () => isComplete(q, value) && go(at + 1)} />
     </Shell>
   );
 }

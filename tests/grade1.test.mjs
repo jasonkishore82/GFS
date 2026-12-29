@@ -473,3 +473,14 @@ test("the man's numbers read the same as the numbers of Grade 1", () => {
   for (const lang of LANGS) assert.deepEqual(his.map((r) => r[lang]), c.words.numbers.map((w) => c.show(w, lang)));
   for (const who of c.MEN) assert.ok(who !== 'girl' && who !== 'aunt');
 });
+
+test('a name spelled as it sounds is right, the rest of the line still counts', () => {
+  const line = { es: 'Mi madre se llama Maya.', fr: "Ma mère s'appelle Maya.", de: 'Meine Mutter heißt Maya.' };
+  for (const lang of LANGS) {
+    const r = c.judge(line[lang].replace('Maya', 'Maia'), [line[lang]], lang);
+    assert.ok(r.ok && /Maya/.test(r.note), lang);
+    assert.ok(!c.judge(line[lang].replace('Maya', 'Tom'), [line[lang]], lang).ok);
+  }
+  assert.ok(!c.judge('Mi madre es Maia', [line.es], 'es').ok);
+  assert.ok(!c.judge('Mi padre se llama Maia', [line.es], 'es').ok);
+});

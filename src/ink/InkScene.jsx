@@ -18,6 +18,10 @@ export default function InkScene({ id, label, size = 96, animate = false, plays 
     let raf = 0;
     let from = 0;
     let drawn = 0;
+    // While it moves, a picture is a layer of its own, so the page around it isn't painted again.
+    const layer = (on) => {
+      if (ref.current) ref.current.style.willChange = on ? 'transform' : '';
+    };
     const frame = (now) => {
       if (!from) from = now;
       const t = (now - from) / 1000 / loop;
@@ -26,12 +30,13 @@ export default function InkScene({ id, label, size = 96, animate = false, plays 
         played.current += 1;
         if (!wanted.current || played.current >= plays) {
           raf = 0;
+          layer(false);
           setU(still);
           return;
         }
       }
-      // Thirty drawings a second look as smooth as sixty, for half the work and battery.
-      if (now - drawn > 30) {
+      // Twenty-four drawings a second, like a film: smooth, and light work for a phone.
+      if (now - drawn > 38) {
         drawn = now;
         setU((still + t) % 1);
       }
@@ -41,11 +46,13 @@ export default function InkScene({ id, label, size = 96, animate = false, plays 
       played.current = 0;
       if (raf || !wanted.current) return;
       from = 0;
+      layer(true);
       raf = requestAnimationFrame(frame);
     };
     go.current();
     return () => {
       cancelAnimationFrame(raf);
+      layer(false);
       raf = 0;
     };
   }, [loop, still, plays]);

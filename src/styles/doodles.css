@@ -18,6 +18,7 @@
 /* Ink pictures are cut off at the edge of their card, like the portraits. */
 .doodle--ink {
   overflow: hidden;
+  border-radius: 8%; /* water, snow and sky reach the edge, so give them soft corners */
 }
 
 /* Only animated parts measure transforms from their own box; shapes placed

@@ -5,9 +5,10 @@ import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
 import { TARGETS, useLanguage } from '../../lib/language.jsx';
 import { grade1Href, schoolHref } from '../../lib/router.js';
-import { HEX, PASS, TEST_SIZE, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
+import { HEX, PARTS, PASS, TEST_SIZE, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
 import { NamedPic, Pic, Pot, Say } from './ui.jsx';
 import Learn, { Letters } from './Learn.jsx';
+import { Explain, Read, UnitCheck, Write } from './Study.jsx';
 import * as Games from './Games.jsx';
 import Test from './Test.jsx';
 import { hasRun, useGrade } from './store.js';
@@ -17,6 +18,11 @@ import './grade1.css';
 const TYPES = {
   learn: Learn,
   letters: Letters,
+  explain: Explain,
+  write: Write,
+  read: Read,
+  check: UnitCheck,
+  pack: Games.Pack,
   situations: Games.Situations,
   chat: Games.Chat,
   order: Games.Order,
@@ -37,7 +43,7 @@ const TYPES = {
   names: Games.Names,
 };
 
-//   #/school/1                Grade 1: its six units and the test
+//   #/school/1                Grade 1: its eight units and the test
 //   #/school/1/colours        one unit: its lessons, assignments and words
 //   #/school/1/colours/paint  one lesson or assignment
 //   #/school/1/test           the Grade 1 test
@@ -88,8 +94,8 @@ function Home({ lang }) {
         <div>
           <h1>Grade 1</h1>
           <p>
-            Your first words in {target.english}: six units, then a test.{' '}
-            {done > 0 && `${done} of ${all.length} lessons and assignments done.`}
+            Your first words in {target.english}: eight units, then a test.{' '}
+            {done > 0 && `${done} of ${all.length} parts done.`}
           </p>
         </div>
         <LanguagePill />
@@ -103,14 +109,14 @@ function Home({ lang }) {
           <span className="g1-next__text">
             <span>{next.unit.title}</span>
             <strong>{pickText(next.act.title, lang)}</strong>
-            <span>{next.act.about}</span>
+            <span>{pickText(next.act.about, lang)}</span>
           </span>
           <span className="btn g1-btn">{half ? 'Continue' : done ? 'Go on' : 'Start here'}</span>
         </a>
       )}
 
       <ul className="g1-units">
-        {units.map((u) => {
+        {units.map((u, i) => {
           const n = doneIn(u, grade);
           return (
             <li key={u.id}>
@@ -118,7 +124,9 @@ function Home({ lang }) {
                 <span className="g1-unit__plate">
                   <Cover unit={u} lang={lang} />
                 </span>
-                <strong>{u.title}</strong>
+                <strong>
+                  {i + 1}. {u.title}
+                </strong>
                 <span className="g1-unit__count">{n === 0 ? pickText(u.count, lang) : n === u.acts.length ? 'All done' : `${n} of ${u.acts.length} done`}</span>
               </a>
             </li>
@@ -132,7 +140,7 @@ function Home({ lang }) {
           <p>
             {test
               ? `${test.passedOn ? 'Passed' : 'Not passed yet'}. Best mark: ${test.best} of ${TEST_SIZE}.`
-              : `${TEST_SIZE} questions, four from each unit. ${PASS} right is a pass.${done < all.length ? ' Best taken after the six units, but the door is open.' : ''}`}
+              : `${TEST_SIZE} questions, four from each unit. ${PASS} right is a pass.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
           </p>
         </div>
         <a className={`btn g1-btn${done < all.length && !testHalf ? ' btn--ghost' : ''}`} href={grade1Href('test')}>
@@ -147,11 +155,26 @@ function Home({ lang }) {
 // Each unit has its own picture.
 function Cover({ unit, lang }) {
   switch (unit.id) {
+    case 'me':
+      return (
+        <span className="g1-cover g1-cover--people">
+          <InkPerson id="boy" size={104} />
+          <InkPerson id="girl" size={104} />
+        </span>
+      );
+    case 'class':
+      return (
+        <span className="g1-cover g1-cover--things">
+          {['book', 'pencil', 'school-bag'].map((id) => (
+            <Doodle key={id} id={id} size={66} />
+          ))}
+        </span>
+      );
     case 'greetings':
       return (
         <span className="g1-cover g1-cover--hello">
           <b lang={lang}>{show(wordOf('greetings', 'hello'), lang)}</b>
-          <InkPerson id="girl" size={112} />
+          <InkPerson id="grandmother" size={112} />
         </span>
       );
     case 'colours':
@@ -214,37 +237,43 @@ function Unit({ unit, lang }) {
         <LanguagePill />
       </header>
 
-      <ol className="g1-acts">
-        {unit.acts.map((a) => {
-          const key = actKey(unit, a);
-          const d = grade.done[key];
-          const half = hasRun(lang, key);
-          const plain = a.type === 'learn' || a.type === 'memory';
-          return (
-            <li key={a.id}>
-              <a href={grade1Href(unit.id, a.id)}>
-                <span className="g1-acts__pic">
-                  <NamedPic name={a.icon} lang={lang} size={58} />
-                </span>
-                <span className="g1-acts__text">
-                  <strong>{pickText(a.title, lang)}</strong>
-                  <span>{a.about}</span>
-                </span>
-                <span className={`g1-acts__state${d ? ' is-done' : ''}`}>{half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : a === first ? 'Start' : ''}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-
-      <section className="g1-tip" aria-labelledby="g1-tip">
-        <h2 id="g1-tip">Good to know</h2>
-        <p>{pickText(unit.tip, lang)}</p>
-      </section>
+      {PARTS.map(([part, title]) => (
+        <section key={part} aria-labelledby={`g1-${part}`}>
+          <h2 id={`g1-${part}`} className="g1-h2">
+            {title}
+          </h2>
+          <ol className="g1-acts">
+            {unit.acts
+              .filter((a) => a.part === part)
+              .map((a) => {
+                const key = actKey(unit, a);
+                const d = grade.done[key];
+                const half = hasRun(lang, key);
+                const plain = ['learn', 'memory', 'explain'].includes(a.type);
+                return (
+                  <li key={a.id}>
+                    <a href={grade1Href(unit.id, a.id)}>
+                      <span className="g1-acts__pic">
+                        <NamedPic name={a.icon} lang={lang} size={58} />
+                      </span>
+                      <span className="g1-acts__text">
+                        <strong>{pickText(a.title, lang)}</strong>
+                        <span>{pickText(a.about, lang)}</span>
+                      </span>
+                      <span className={`g1-acts__state${d ? ' is-done' : ''}`}>
+                        {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : a === first ? 'Start' : ''}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+          </ol>
+        </section>
+      ))}
 
       <section aria-labelledby="g1-words">
         <h2 id="g1-words" className="g1-h2">
-          {unit.id === 'sounds' ? 'The twelve sounds' : 'Every word in this unit'}
+          {unit.id === 'sounds' ? 'The twelve sounds' : unit.id === 'me' || unit.id === 'greetings' ? 'Every phrase in this unit' : 'Every word in this unit'}
         </h2>
         <ul className={`g1-words g1-words--${unit.id}`}>
           {list.map((w) => (

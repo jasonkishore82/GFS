@@ -4,7 +4,9 @@
 // recording script reads.
 import { days, sections } from '../../data/index.js';
 import own from '../../data/school/grade-1.json';
+import lessons from '../../data/school/grade-1-lessons.json';
 import { spokenForm } from '../../lib/speech.js';
+import { tidy } from '../../lib/answer.js';
 
 const bySource = new Map();
 for (const s of sections) for (const w of s.words) if (!bySource.has(w.en.toLowerCase())) bySource.set(w.en.toLowerCase(), w);
@@ -40,6 +42,8 @@ export const HEX = {
 const FACE = new Set(['head', 'hair', 'eye', 'ear', 'nose', 'mouth', 'neck', 'shoulder']);
 
 export const words = {
+  me: group('me').map((r) => ({ ...r, kind: 'phrase', key: `me:${r.id}` })),
+  class: lookUp(['book', 'notebook', 'pen', 'pencil', 'eraser', 'ruler', 'school bag', 'chair', 'table', 'window', 'door', 'blackboard'], 'thing'),
   greetings: lookUp(
     ['hello', 'good morning', 'my name is anna', 'how are you?', "i'm fine", 'thank you', 'please', 'yes', 'no', 'good night', 'see you later', 'goodbye'],
     'phrase',
@@ -87,126 +91,165 @@ export function splitArticle(word, lang) {
   return { article: m[0], noun: m[1] };
 }
 
-// ---------- The six units ----------
+// ---------- The eight units ----------
+// A unit runs like a week at school. Its parts, in order: lessons (new words, then how the
+// language works), classwork (writing, building sentences, reading), assignments (games) and a check.
 
 const T = (de, fr, es) => ({ de, fr, es });
+const how = (about) => ({ id: 'how', type: 'explain', part: 'learn', title: 'How it works', about, icon: 'to-think' });
+const write = (about) => ({ id: 'write', type: 'write', part: 'class', title: 'Write it', about, icon: 'pencil' });
+const order = (about) => ({ id: 'order', type: 'order', part: 'class', title: 'Put it in order', about, icon: 'to-write' });
+const read = (title, about, icon) => ({ id: 'read', type: 'read', part: 'class', title, about, icon });
+const check = { id: 'check', type: 'check', part: 'check', title: 'Unit check', about: 'Ten questions on everything in this unit. With 8 right you are ready for the next one', icon: 'test' };
+
+export const PARTS = [
+  ['learn', 'Lessons'],
+  ['class', 'Classwork'],
+  ['play', 'Assignments'],
+  ['check', 'Check'],
+];
 
 export const units = [
   {
     id: 'greetings',
     title: 'Greetings',
     plate: 'butter',
-    about: 'Say hello, thank someone, give your name and say goodbye.',
+    about: 'Greet people the right way, ask how they are and say goodbye.',
     count: '12 phrases',
     words: words.greetings,
-    tip: T(
-      'Wie geht\'s, Bis später and Mir geht\'s gut are friendly and fine with people your age. In a shop or office, say Guten Tag instead of Hallo.',
-      'Bonjour covers most of the day, and French people say it each time they walk into a shop. In the evening it becomes bonsoir.',
-      'Questions and exclamations open with an upside-down mark: ¿Cómo estás? ¡Hola! The h in hola is silent.',
-    ),
     acts: [
-      { id: 'learn', type: 'learn', title: 'Learn the phrases', about: 'Twelve phrases, with a quick check after every four', icon: 'hello' },
-      { id: 'situations', type: 'situations', title: 'What do you say?', about: 'Ten everyday moments, one right phrase for each', icon: 'classroom' },
-      { id: 'chat', type: 'chat', title: 'Finish the chat', about: 'Talk to Anna, then spend a day with Grandma', icon: 'girl' },
-      { id: 'order', type: 'order', title: 'Put it in order', about: 'Build six sentences from loose words', icon: 'to-write' },
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Twelve phrases', about: 'See and hear them, with a quick check after every four', icon: 'hello' },
+      how(T('du or Sie, greetings by the clock, ways to say goodbye', 'tu or vous, greetings by the clock, ways to say goodbye', 'tú or usted, greetings by the clock, ways to say goodbye')),
+      write('Eight phrases to complete, translate or take down by ear'),
+      order('Build six sentences from loose words'),
+      { id: 'situations', type: 'situations', part: 'play', title: 'What do you say?', about: 'Ten everyday moments, one right phrase for each', icon: 'classroom' },
+      { id: 'chat', type: 'chat', part: 'play', title: 'Finish the chat', about: 'Talk to Anna, then spend a day with Grandma', icon: 'girl', chats: ['anna', 'grandma'] },
+      check,
     ],
   },
   {
-    id: 'colours',
-    title: 'Colours',
-    plate: 'blush',
-    about: 'Name eleven colours, then paint, mix and match with them.',
-    count: '11 colours',
-    words: words.colours,
-    tip: T(
-      'After ist, a colour never changes: Das Auto ist rot. In front of a noun it takes an ending: ein rotes Auto.',
-      'Most colours change with the noun: un sac vert, une porte verte. Marron and orange never change.',
-      'Colours come after the noun and agree with it: el coche rojo, la casa roja. Azul, verde and gris stay the same for el and la.',
-    ),
+    id: 'sounds',
+    title: 'Letters and sounds',
+    plate: 'lilac',
+    about: 'Say the alphabet, spell a name and read new words aloud.',
+    count: T('30 letters, 12 sounds', '26 letters, 12 sounds', '27 letters, 12 sounds'),
+    words: [],
     acts: [
-      { id: 'learn', type: 'learn', title: 'Learn the colours', about: 'Eleven paint pots, with quick checks', icon: 'colour:red' },
-      { id: 'paint', type: 'paint', title: 'A silly painting', about: 'Finneas wants a blue cat. Or was it green?', icon: 'colour:blue' },
-      { id: 'memory', type: 'memory', title: 'Colour pairs', about: 'Turn the cards and match each pot to its name', icon: 'colour:pink' },
-      { id: 'mix', type: 'mix', title: 'Mix the paint', about: 'Two pots go in. Which colour comes out?', icon: 'colour:green' },
+      { id: 'letters', type: 'letters', part: 'learn', title: 'The alphabet', about: 'Tap every letter, then name eight of them', icon: 'letter:A' },
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Special sounds', about: 'Twelve spellings that sound different from English', icon: 'letter:special' },
+      how(T('Letters that fool you, vowel pairs, capital letters', 'Silent letters, accents, sounds through the nose', 'One letter, one sound, and which part is loud')),
+      write('Dictation: hear eight words and write them down'),
+      { id: 'gap', type: 'gap', part: 'play', title: 'The missing sound', about: 'Hear the word and fill the gap', icon: 'headphones' },
+      { id: 'match', type: 'match', part: 'play', title: 'Sound pairs', about: 'Match each spelling to what it sounds like', icon: 'speaker' },
+      { id: 'names', type: 'names', part: 'play', title: 'Write the name tag', about: 'Someone spells a name. Type what you hear', icon: 'my-name-is' },
+      check,
     ],
   },
   {
     id: 'numbers',
     title: 'Numbers 1 to 20',
     plate: 'sky',
-    about: 'Count, add up and run a lift with twenty floors.',
+    about: 'Count, add up, say how many and run a lift with twenty floors.',
     count: '20 numbers',
     words: words.numbers,
-    tip: T(
-      'From 13 to 19, say the small number and then zehn: drei, dreizehn. Two of them get shorter: sechzehn and siebzehn.',
-      'Up to 16 every number has its own word. Then French adds up: dix-sept is ten-seven, dix-huit ten-eight, dix-neuf ten-nine.',
-      'Up to 15 every number has its own word. From 16 they join up: diez y seis became dieciséis.',
-    ),
     acts: [
-      { id: 'learn-10', type: 'learn', title: '1 to 10', about: 'Hear and see the first ten', icon: 'number:3', from: 0, to: 10 },
-      { id: 'learn-20', type: 'learn', title: '11 to 20', about: 'The next ten', icon: 'number:12', from: 10, to: 20 },
-      { id: 'count', type: 'count', title: 'How many?', about: 'Count the pictures and pick the number', icon: 'apple' },
-      { id: 'lift', type: 'lift', title: 'Run the lift', about: 'Listen to each passenger and take them to their floor', icon: 'number:20' },
-      { id: 'sums', type: 'sums', title: 'Sums in words', about: 'Read the sum, type the answer', icon: 'calculator' },
+      { id: 'learn-10', type: 'learn', part: 'learn', title: '1 to 10', about: 'Hear and see the first ten', icon: 'number:3', from: 0, to: 10 },
+      { id: 'learn-20', type: 'learn', part: 'learn', title: '11 to 20', about: 'The next ten', icon: 'number:12', from: 10, to: 20 },
+      how(T('How the teens are built, ein or eine, more than one', 'Why 17 is ten-seven, un or une, more than one', 'Why 16 is ten and six, un or una, more than one')),
+      write('Eight figures to write out as words'),
+      { id: 'sums', type: 'sums', part: 'class', title: 'Sums in words', about: 'Read the sum, type the answer', icon: 'calculator' },
+      { id: 'count', type: 'count', part: 'play', title: 'How many?', about: 'Count the pictures and pick the number', icon: 'apple' },
+      { id: 'lift', type: 'lift', part: 'play', title: 'Run the lift', about: 'Listen to each passenger and take them to their floor', icon: 'number:20' },
+      check,
+    ],
+  },
+  {
+    id: 'me',
+    title: 'About me',
+    plate: 'sage',
+    about: 'Say who you are, how old you are, where you live and what you like.',
+    count: '10 sentences and words',
+    words: words.me,
+    acts: [
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Introduce yourself', about: 'Eight sentences and two words', icon: 'my-name-is' },
+      how(T('I am, I have, and the endings of verbs', 'I am, I have, and the endings of verbs', 'I am, I have, and the endings of verbs')),
+      write('Eight sentences about yourself and others'),
+      order('Questions and answers from loose words'),
+      read('A letter from Leo', 'Read it, then say what is true', 'message'),
+      { id: 'chat', type: 'chat', part: 'play', title: 'Video call with Leo', about: 'Leo has questions. Answer them', icon: 'boy', chats: ['leo'] },
+      check,
+    ],
+  },
+  {
+    id: 'class',
+    title: 'In class',
+    plate: 'sand',
+    about: 'Name what is on your desk, ask what something is and get help from the teacher.',
+    count: '12 things',
+    words: words.class,
+    acts: [
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Twelve things in the room', about: 'From the book to the blackboard', icon: 'book' },
+      how(T('This is a ..., this is not a ..., and what the teacher says', 'This is a ..., this is not a ..., and what the teacher says', 'This is a ..., this is not a ..., and what the teacher says')),
+      write('Eight sentences and words for the classroom'),
+      order('Six sentences you need in every lesson'),
+      read('Our classroom', 'Read the text and find what is where', 'classroom'),
+      { id: 'pack', type: 'pack', part: 'play', title: 'Pack the bag', about: 'Listen to the list and put the right things in', icon: 'school-bag' },
+      { id: 'chat', type: 'chat', part: 'play', title: 'First lesson', about: 'The teacher speaks. Pick a good answer', icon: 'teacher', chats: ['teacher'] },
+      check,
+    ],
+  },
+  {
+    id: 'colours',
+    title: 'Colours',
+    plate: 'blush',
+    about: 'Name eleven colours and say what colour things are.',
+    count: '11 colours',
+    words: words.colours,
+    acts: [
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Eleven colours', about: 'Eleven paint pots, with quick checks', icon: 'colour:red' },
+      how(T('The ball is red, asking about colours, a red ball', 'Colours that change, colours that don\'t, and where they stand', 'Colours that change, plurals, and where they stand')),
+      write('Say what colour the car, the cat and the house are'),
+      { id: 'paint', type: 'paint', part: 'play', title: 'A silly painting', about: 'Finneas wants a blue cat. Or was it green?', icon: 'colour:blue' },
+      { id: 'memory', type: 'memory', part: 'play', title: 'Colour pairs', about: 'Turn the cards and match each pot to its name', icon: 'colour:pink' },
+      { id: 'mix', type: 'mix', part: 'play', title: 'Mix the paint', about: 'Two pots go in. Which colour comes out?', icon: 'colour:green' },
+      check,
     ],
   },
   {
     id: 'family',
     title: 'Family',
-    plate: 'sage',
-    about: 'Name the people closest to you, and learn which article each word takes.',
+    plate: 'butter',
+    about: 'Introduce your family, say who you have and what they are called.',
     count: '14 words',
     words: words.family,
-    tip: T(
-      'Every noun has der, die or das, and starts with a capital letter. Learn the two together: die Mutter, der Vater, das Kind.',
-      'Le goes with masculine words and la with feminine ones. In front of a vowel both become l\': l\'oncle, l\'enfant.',
-      'El goes with masculine words and la with feminine ones. In a family the ending often tells you: el hermano, la hermana.',
-    ),
     acts: [
-      { id: 'learn', type: 'learn', title: 'Learn the family', about: 'Fourteen words, each with a portrait', icon: 'mother' },
-      { id: 'tree', type: 'tree', title: 'Label the family tree', about: 'Hang each name tag on the right person', icon: 'grandfather' },
-      { id: 'riddles', type: 'riddles', title: 'Who is it?', about: 'Nine small riddles about relatives', icon: 'uncle' },
-      { id: 'articles', type: 'articles', title: T('der, die or das?', "le, la or l'?", 'el or la?'), about: 'Give each person the right article', icon: 'baby' },
+      { id: 'learn', type: 'learn', part: 'learn', title: 'Fourteen relatives', about: 'Each with a portrait', icon: 'mother' },
+      how(T('Der, die, das, my mother and my father, I have two brothers', "Le, la and l', my mother and my father, I have two brothers", 'El and la, my mother and my father, I have two brothers')),
+      write('Introduce your sister, your parents and your uncle'),
+      order('Five sentences about brothers, sisters and a grandfather'),
+      read("Maya's family", 'Read about Maya, then say what is true', 'parents'),
+      { id: 'tree', type: 'tree', part: 'play', title: 'Label the family tree', about: 'Hang each name tag on the right person', icon: 'grandfather' },
+      { id: 'riddles', type: 'riddles', part: 'play', title: 'Who is it?', about: 'Nine small riddles about relatives', icon: 'uncle' },
+      { id: 'articles', type: 'articles', part: 'play', title: T('der, die or das?', "le, la or l'?", 'el or la?'), about: 'Give each person the right article', icon: 'baby' },
+      check,
     ],
   },
   {
     id: 'body',
     title: 'Body parts',
-    plate: 'sand',
-    about: 'Point to fifteen parts of the body, spell them and build monsters.',
+    plate: 'sky',
+    about: 'Name fifteen parts of the body, say what hurts and describe a face.',
     count: '15 words',
     words: words.body,
-    tip: T(
-      'More than one usually changes the ending: ein Auge, zwei Augen. Some gain dots as well: der Fuß, die Füße.',
-      'Most words just add a silent s: un bras, deux bras; une jambe, deux jambes. The eye is the odd one: un œil, deux yeux.',
-      'Add s after a vowel and es after a consonant: el ojo, los ojos. La mano is the odd one: it ends in o but takes la.',
-    ),
     acts: [
-      { id: 'learn-head', type: 'learn', title: 'Head and shoulders', about: 'Eight parts, from hair to shoulder', icon: 'body:ear', from: 0, to: 8 },
-      { id: 'learn-body', type: 'learn', title: 'Arms, legs and the rest', about: 'Seven more parts', icon: 'body:hand', from: 8, to: 15 },
-      { id: 'touch', type: 'touch', title: 'Finneas says', about: 'Touch the part he names, but never obey the fox', icon: 'animal-fox' },
-      { id: 'monster', type: 'monster', title: 'Build a monster', about: 'Three orders to follow, eye by eye', icon: 'monster' },
-      { id: 'spell', type: 'spell', title: 'Spell it', about: 'Put the letters of eight words in order', icon: 'pencil' },
-    ],
-  },
-  {
-    id: 'sounds',
-    title: 'Alphabet sounds',
-    plate: 'lilac',
-    about: 'Say the alphabet, read the letters that sound new and spell a name.',
-    count: T('30 letters, 12 sounds', '26 letters, 12 sounds', '27 letters, 12 sounds'),
-    words: [],
-    tip: T(
-      'German is read almost exactly as it is written, so these twelve sounds let you read nearly any word aloud.',
-      'The last consonant of a French word is usually silent: petit, trois, blanc. An accent changes the sound of its letter.',
-      'Spanish letters nearly always sound the same, wherever they stand. An accent shows which part of the word is loudest.',
-    ),
-    acts: [
-      { id: 'letters', type: 'letters', title: 'The alphabet', about: 'Tap every letter, then name eight of them', icon: 'letter:A' },
-      { id: 'learn', type: 'learn', title: 'Special sounds', about: 'Twelve sounds that differ from English', icon: 'letter:special' },
-      { id: 'gap', type: 'gap', title: 'The missing sound', about: 'Hear the word and fill the gap', icon: 'headphones' },
-      { id: 'match', type: 'match', title: 'Letters and sounds', about: 'Match each spelling to what it sounds like', icon: 'speaker' },
-      { id: 'names', type: 'names', title: 'Write the name tag', about: 'Someone spells a name. Type what you hear', icon: 'my-name-is' },
+      { id: 'learn-head', type: 'learn', part: 'learn', title: 'Head and shoulders', about: 'Eight parts, from hair to shoulder', icon: 'body:ear', from: 0, to: 8 },
+      { id: 'learn-body', type: 'learn', part: 'learn', title: 'Arms, legs and the rest', about: 'Seven more parts', icon: 'body:hand', from: 8, to: 15 },
+      how(T('One hand, two hands, what hurts, describing a face', 'One hand, two hands, what hurts, describing a face', 'One hand, two hands, what hurts, describing a face')),
+      write('Parts of the body, alone and in sentences'),
+      { id: 'touch', type: 'touch', part: 'play', title: 'Finneas says', about: 'Touch the part he names, but never obey the fox', icon: 'animal-fox' },
+      { id: 'monster', type: 'monster', part: 'play', title: 'Build a monster', about: 'Three orders to follow, eye by eye', icon: 'monster' },
+      { id: 'spell', type: 'spell', part: 'play', title: 'Spell it', about: 'Put the letters of eight words in order', icon: 'letter:B' },
+      check,
     ],
   },
 ];
@@ -327,6 +370,7 @@ const chat = lines('chat');
 const asOption = (row) => ({ key: `chat:${row.id}`, word: { ...row, key: `chat:${row.id}` } });
 const CHATS = [
   {
+    id: 'anna',
     who: 'girl',
     name: 'Anna',
     scene: 'Anna is new in your class.',
@@ -338,6 +382,7 @@ const CHATS = [
     ],
   },
   {
+    id: 'grandma',
     who: 'grandmother',
     name: 'Grandma',
     scene: 'You are staying with Grandma for the day.',
@@ -348,11 +393,37 @@ const CHATS = [
       { says: 'g-late', right: ['good night'], wrong: ['good morning', 'please'] },
     ],
   },
+  {
+    id: 'leo',
+    who: 'boy',
+    name: 'Leo',
+    scene: 'Leo calls from Rome. He wants to know who you are.',
+    turns: [
+      { says: 'l-from', right: ['me:from'], wrong: ['me:age', 'goodbye'] },
+      { says: 'l-old', right: ['me:age'], wrong: ['me:live', 'me:music'] },
+      { says: 'l-speak', right: ['me:speak'], wrong: ['me:dog', 'me:age'] },
+      { says: 'l-pet', right: ['me:dog'], wrong: ['me:from', 'me:speak'] },
+      { says: 'a-later', right: ['see you later'], wrong: ['good morning', 'me:name'] },
+    ],
+  },
+  {
+    id: 'teacher',
+    who: 'teacher',
+    name: 'The teacher',
+    scene: 'It is your first lesson.',
+    turns: [
+      { says: 't-name', right: ['me:name'], wrong: ['me:age', 'u-here'] },
+      { says: 't-understand', right: ['u-once'], wrong: ['see you later', 'me:dog'] },
+      { says: 't-pencil', right: ['u-here'], wrong: ['good night', 'me:speak'] },
+      { says: 't-bye', right: ['goodbye'], wrong: ['good morning', 'please'] },
+    ],
+  },
 ];
-export const chatRounds = (lang, seed) => {
+export const chatRounds = (ids) => (lang, seed) => {
   const rand = rng(seed);
-  const opt = (id) => (chat[id] ? asOption(chat[id]) : option(G(id)));
-  return CHATS.flatMap((c, scene) =>
+  const mine = (id) => words.me.find((w) => w.key === id);
+  const opt = (id) => (chat[id] ? asOption(chat[id]) : option(id.startsWith('me:') ? mine(id) : G(id)));
+  return CHATS.filter((c) => ids.includes(c.id)).flatMap((c, scene) =>
     c.turns.map((t, i) => {
       const right = t.right.map(opt);
       return {
@@ -368,9 +439,9 @@ export const chatRounds = (lang, seed) => {
   );
 };
 
-export const orderRounds = (lang, seed) => {
+export const orderRounds = (unitId) => (lang, seed) => {
   const rand = rng(seed);
-  return shuffled(group('order'), rand).map((row) => {
+  return shuffled(group(`order-${unitId}`), rand).map((row) => {
     // French puts a space before ? and !, which stays with the word in front of it.
     const parts = row[lang].replace(/ ([?!])/g, '\u00a0$1').split(' ');
     let tiles = shuffled(parts, rand);
@@ -523,14 +594,14 @@ export const touchRounds = (lang, seed) => {
 export const touchParts = (view) => TOUCH.map(B).filter((w) => w.view === view);
 
 const monster = lines('monster');
-const order = (id) => {
+const orderLine = (id) => {
   const [part, n] = id.split('-');
   return { part, n: Number(n), row: monster[id] };
 };
 export const MONSTERS = [
-  { colour: C('blue'), lines: ['eyes-3', 'ears-2', 'arms-4', 'legs-2'].map(order) },
-  { colour: C('green'), lines: ['eyes-1', 'mouths-2', 'ears-4', 'legs-6'].map(order) },
-  { colour: C('purple'), lines: ['eyes-5', 'noses-1', 'arms-3', 'ears-1'].map(order) },
+  { colour: C('blue'), lines: ['eyes-3', 'ears-2', 'arms-4', 'legs-2'].map(orderLine) },
+  { colour: C('green'), lines: ['eyes-1', 'mouths-2', 'ears-4', 'legs-6'].map(orderLine) },
+  { colour: C('purple'), lines: ['eyes-5', 'noses-1', 'arms-3', 'ears-1'].map(orderLine) },
 ];
 
 export const spellRounds = (lang, seed) => {
@@ -586,70 +657,290 @@ export const matchBoards = (lang, seed) => {
   return [all.slice(0, 6), all.slice(6, 12)].map((list) => ({ left: list, right: shuffled(list, rand) }));
 };
 
-// ---------- The Grade 1 test: 24 questions, four from each unit ----------
+// ---------- How it works ----------
 
-export const PASS = 17;
-export const TEST_SIZE = 24;
+export const lessonPages = (unitId, lang) => lessons.groups.filter((g) => g.unit === unitId && g.langs[0] === lang);
+export const pageRounds = (unitId) => (lang) => lessonPages(unitId, lang).map((page) => ({ page, review: { text: page.answer, en: page.ask } }));
 
-export function testQuestions(lang, seed) {
+// ---------- Reading ----------
+
+// Each statement names the line of the text that settles it.
+const STATEMENTS = {
+  me: [
+    ['Leo is eighteen years old.', false, 1],
+    ['Leo lives in Rome.', true, 2],
+    ['Leo speaks no English at all.', false, 3],
+    ['Mimi is a dog.', false, 4],
+    ['Leo likes music.', true, 5],
+    ['Leo is eight years old.', true, 1],
+  ],
+  class: [
+    ['There are more tables than chairs.', false, 1],
+    ['There are fifteen chairs.', true, 1],
+    ['The school bag is under the table.', false, 2],
+    ['There are two books in the bag.', true, 3],
+    ['There are three pens in the bag.', false, 3],
+    ['The ruler is on the table.', true, 5],
+  ],
+  family: [
+    ["The mother's name is Sara.", true, 1],
+    ['Maya has three brothers.', false, 2],
+    ['There are four children in the family.', true, 2],
+    ['The sister is fourteen years old.', false, 3],
+    ['The grandfather lives with them.', false, 4],
+    ['The cat is black.', true, 5],
+  ],
+};
+export const readText = (unitId) => group(`read-${unitId}`);
+export const readRounds = (unitId) => (lang, seed) =>
+  shuffled(STATEMENTS[unitId], rng(seed)).map(([text, truth, line]) => ({
+    text,
+    truth,
+    line,
+    review: { text: readText(unitId)[line][lang], en: readText(unitId)[line].en },
+  }));
+
+// ---------- Pack the bag ----------
+
+export const SHELF = ['book', 'notebook', 'pen', 'pencil', 'eraser', 'ruler'];
+export const packRounds = (lang, seed) => shuffled(group('pack'), rng(seed)).map((row) => ({ row, review: review(row, lang) }));
+
+// ---------- Typed answers ----------
+
+const bareText = (t) =>
+  tidy(t)
+    .replace(/œ/g, 'oe')
+    .replace(/ß/g, 'ss')
+    .replace(/'/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+const umlautsOut = (t) => t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+const accentsOut = (t) => t.normalize('NFD').replace(/[\u0300\u0301\u0302\u0308\u0327]/g, '').normalize('NFC');
+
+// Capitals, punctuation, ß for ss and ae for ä are all fine. In French and Spanish a missing
+// accent is let through with a note. In German the dots are letters, so they have to be there,
+// and so does ñ.
+export function judge(typed, answers, lang) {
+  const given = bareText(typed);
+  if (!given) return { ok: false };
+  for (const a of answers) {
+    const want = bareText(a);
+    if (given === want || (lang === 'de' && given === umlautsOut(want))) {
+      // German nouns: right without the capital, but worth a word.
+      const bare = a.replace(/[.!?]+$/, '');
+      const small = lang === 'de' && typed.toLocaleLowerCase().includes(bare.toLocaleLowerCase()) && !typed.includes(bare);
+      return { ok: true, note: small ? `Written with its capitals: ${a}` : null };
+    }
+    if (lang !== 'de' && accentsOut(given) === accentsOut(want)) return { ok: true, note: `Mind the accent: ${a}` };
+  }
+  return { ok: false };
+}
+
+// "Ich [heiße] Anna." for a gap: the words before and after it.
+export function gapOf(item, lang) {
+  const at = item[lang].indexOf(item.gap[lang]);
+  return { before: item[lang].slice(0, at), after: item[lang].slice(at + item.gap[lang].length) };
+}
+
+const PROMPT = { type: 'Write it in', gap: 'Fill the gap', hear: 'Write what you hear', figure: 'Write this number as a word' };
+const inLang = { de: 'German', fr: 'French', es: 'Spanish' };
+const typed = (unitId, item, lang) => {
+  const answer = item.mode === 'gap' ? item.gap[lang] : item[lang];
+  return {
+    unit: unitId,
+    kind: 'type',
+    mode: item.mode,
+    item,
+    prompt: item.mode === 'type' ? `${PROMPT.type} ${inLang[lang]}` : PROMPT[item.mode],
+    text: item.mode === 'hear' ? undefined : item.en,
+    say: item.mode === 'hear' ? item[lang] : undefined,
+    speak: item[lang],
+    answer,
+    answers: [answer, ...((item.mode !== 'gap' && item.alt?.[lang]) || [])],
+    right: { text: item[lang], en: item.en },
+  };
+};
+function writeItems(unitId, lang, rand) {
+  if (unitId === 'sounds') return shuffled(sounds(lang), rand).slice(0, 8).map((s) => ({ mode: 'hear', en: s.en, [lang]: s[lang] }));
+  if (unitId === 'numbers') {
+    const values = [...shuffled([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], rand).slice(0, 3), ...shuffled([11, 12, 13, 14, 15, 16, 17, 18, 19, 20], rand).slice(0, 5)];
+    return values.map((v) => ({ mode: 'figure', en: String(v), [lang]: show(number(v), lang) }));
+  }
+  return shuffled(group(`write-${unitId}`), rand);
+}
+const asRound = (q) => ({ q, review: q.right });
+export const writeRounds = (unitId) => (lang, seed) => writeItems(unitId, lang, rng(seed)).map((i) => asRound(typed(unitId, i, lang)));
+
+// Is this answer right? Used by the classwork, the unit checks and the test.
+export function answerText(q, value) {
+  if (value === undefined) return '';
+  if (q.kind === 'order') return value.map((t) => q.tiles[t]).join(' ');
+  if (q.kind === 'spell') return value.map((t) => q.tiles[t]).join('');
+  return value;
+}
+export function isRight(q, value, lang) {
+  if (value === undefined) return false;
+  return q.kind === 'type' ? judge(value, q.answers, lang).ok : answerText(q, value) === q.answer;
+}
+export function isComplete(q, value) {
+  if (value === undefined) return false;
+  if (q.kind === 'order' || q.kind === 'spell') return value.length === q.tiles.length;
+  return value.trim() !== '';
+}
+
+// ---------- Unit checks and the Grade 1 test ----------
+
+// Four mixed questions from one unit.
+function mixed(unitId, lang, seed) {
   const rand = rng(seed);
   const pick = (list, n) => shuffled(list, rand).slice(0, n);
-  const opts = (pool, w, n = 3) => shuffled([w, ...others(pool, w, lang, n, rand)], rand);
-  const q = (unit, kind, rest) => ({ unit, kind, ...rest });
-  const byText = (w, pool) => ({ options: opts(pool, w).map(option), answer: w.key, right: review(w, lang) });
-  const out = [];
+  const q = (kind, rest) => ({ unit: unitId, kind, ...rest });
+  const byText = (w, pool) => ({ options: shuffled([w, ...others(pool, w, lang, 3, rand)], rand).map(option), answer: w.key, right: review(w, lang) });
+  const orderQ = (o) => q('order', { prompt: 'Put the words in order', text: o.row.en, tiles: o.tiles, answer: o.parts.join(' '), right: o.review, speak: o.row[lang] });
+  const replyQ = (ids) => {
+    const [t] = pick(chatRounds(ids)(lang, seed + 1).filter((x) => x.answers.length === 1), 1);
+    return q('choice', { prompt: 'Which reply fits?', say: t.says[lang], show: t.says[lang], options: t.options, answer: t.answers[0], right: t.review });
+  };
+  switch (unitId) {
+    case 'greetings': {
+      const [s1, s2] = situationRounds(lang, seed + 1);
+      const [g] = pick(words.greetings.filter((w) => !['hello', 'good morning'].includes(w.en.toLowerCase())), 1);
+      const [o] = orderRounds('greetings')(lang, seed + 2);
+      return [
+        ...[s1, s2].map((s) => q('choice', { prompt: 'What do you say?', text: s.text, icon: s.icon, options: s.options, answer: s.answer, right: s.review })),
+        q('choice', { prompt: 'What does it mean?', say: show(g, lang), as: 'english', ...byText(g, words.greetings.filter((w) => w.en !== 'hello')) }),
+        orderQ(o),
+      ];
+    }
+    case 'sounds': {
+      const [l] = letterRounds(lang, seed + 10, 1);
+      const [n1, ...rest] = nameRounds(lang, seed + 11);
+      return [
+        ...gapRounds(lang, seed + 9)
+          .slice(0, 2)
+          .map((x) => q('gap', { prompt: 'Which letters are missing?', say: x.word[lang], sound: x.word, options: x.options, answer: x.answer, right: x.review })),
+        q('choice', { prompt: 'Which letter do you hear?', say: l.word[lang], options: l.options, answer: l.answer, right: l.review }),
+        q('choice', {
+          prompt: 'Which name is being spelled?',
+          sayAll: n1.spoken,
+          options: shuffled([n1, ...rest.slice(0, 3)], rand).map((x) => ({ key: x.name, text: x.name })),
+          answer: n1.name,
+          right: n1.review,
+        }),
+      ];
+    }
+    case 'numbers': {
+      const [n1, n2] = pick(words.numbers.slice(2), 2);
+      const [c] = countRounds(lang, seed + 4);
+      const [sum] = sumRounds(lang, seed + 5);
+      return [
+        q('choice', {
+          prompt: 'Which number do you hear?',
+          say: show(n1, lang),
+          as: 'picture',
+          options: shuffled([n1.value, ...near(n1.value, rand)].map((v) => option(number(v))), rand),
+          answer: n1.key,
+          right: review(n1, lang),
+        }),
+        q('pad', { prompt: 'Work out the sum', show: `${show(sum.a, lang)} ${sum.minus ? '−' : '+'} ${show(sum.b, lang)}`, answer: String(sum.word.value), right: sum.review }),
+        q('count', { prompt: `How many ${c.plural}?`, icon: c.icon, n: c.word.value, options: c.options, answer: c.answer, right: c.review }),
+        q('pad', { prompt: 'Write this number in figures', show: show(n2, lang), answer: String(n2.value), right: review(n2, lang) }),
+      ];
+    }
+    case 'me': {
+      const list = words.me.filter((w) => !['boy', 'girl'].includes(w.id));
+      const [a, b] = pick(list, 2);
+      const [o] = orderRounds('me')(lang, seed + 2);
+      return [
+        replyQ(['leo']),
+        orderQ(o),
+        q('choice', { prompt: 'What did you hear?', say: show(a, lang), as: 'english', ...byText(a, list) }),
+        q('choice', { prompt: 'How do you say it?', text: b.en, ...byText(b, list) }),
+      ];
+    }
+    case 'class': {
+      const [a, b] = pick(words.class, 2);
+      const [o] = orderRounds('class')(lang, seed + 2);
+      return [
+        q('choice', { prompt: 'What is this?', picture: a, ...byText(a, words.class) }),
+        orderQ(o),
+        replyQ(['teacher']),
+        q('choice', { prompt: 'Which thing do you hear?', say: show(b, lang), as: 'english', ...byText(b, words.class) }),
+      ];
+    }
+    case 'colours': {
+      const cs = pick(words.colours, 3);
+      const [m] = mixRounds(lang, seed + 3);
+      return [
+        q('choice', { prompt: 'Which colour do you hear?', say: show(cs[0], lang), as: 'picture', ...byText(cs[0], words.colours) }),
+        q('mix', { prompt: 'Which colour comes out?', a: m.a, b: m.b, options: m.options, answer: m.answer, right: m.review }),
+        q('choice', { prompt: 'What colour is this paint?', picture: cs[1], ...byText(cs[1], words.colours) }),
+        q('choice', { prompt: 'Find the right pot', show: show(cs[2], lang), as: 'picture', ...byText(cs[2], words.colours) }),
+      ];
+    }
+    case 'family': {
+      const people = words.family.filter((w) => !['family', 'child', 'son', 'daughter'].includes(w.en));
+      const [p1, p2] = pick(people, 2);
+      const [r] = riddleRounds(lang, seed + 6);
+      const [a] = articleRounds(lang, seed + 7);
+      return [
+        q('choice', { prompt: 'Who is it?', text: r.text, options: r.options, answer: r.answer, right: r.review }),
+        q('article', { prompt: 'Which article fits?', picture: a.word, show: a.noun, options: ARTICLES[lang].map((x) => ({ key: x, text: x })), answer: a.article, right: a.review }),
+        q('choice', { prompt: 'Who do you hear?', say: show(p2, lang), as: 'english', ...byText(p2, people) }),
+        q('choice', { prompt: 'Who is this?', picture: p1, caption: p1.en, ...byText(p1, people) }),
+      ];
+    }
+    default: {
+      const [b1, b2] = pick(words.body, 2);
+      const [sp] = spellRounds(lang, seed + 8).filter((x) => x.word !== b1 && x.word !== b2);
+      const lines4 = pick(group('monster'), 4).map((row) => ({ key: row.id, word: { ...row, key: row.id } }));
+      return [
+        q('choice', { prompt: 'Which part is marked?', picture: b1, ...byText(b1, words.body) }),
+        q('spell', { prompt: 'Spell the marked part', picture: sp.word, article: sp.article, tiles: sp.tiles, answer: sp.parts.join(''), right: sp.review }),
+        q('choice', {
+          prompt: 'What does the monster have?',
+          say: lines4[0].word[lang],
+          show: lines4[0].word[lang],
+          as: 'english',
+          options: shuffled(lines4, rand),
+          answer: lines4[0].key,
+          right: review(lines4[0].word, lang),
+        }),
+        q('choice', { prompt: 'Which part do you hear?', say: show(b2, lang), as: 'english', ...byText(b2, words.body) }),
+      ];
+    }
+  }
+}
 
-  // Greetings
-  const [s1, s2] = situationRounds(lang, seed + 1);
-  for (const s of [s1, s2]) out.push(q('greetings', 'choice', { prompt: 'What do you say?', text: s.text, icon: s.icon, options: s.options, answer: s.answer, right: s.review }));
-  const [g] = pick(words.greetings.filter((w) => !['hello', 'good morning'].includes(w.en.toLowerCase())), 1);
-  out.push(q('greetings', 'choice', { prompt: 'What does it mean?', say: show(g, lang), as: 'english', ...byText(g, words.greetings.filter((w) => w.en !== 'hello')) }));
-  const [o] = orderRounds(lang, seed + 2);
-  out.push(q('greetings', 'order', { prompt: 'Put the words in order.', text: o.row.en, tiles: o.tiles, answer: o.parts.join(' '), right: o.review }));
+// Questions about how the language works come from the lesson pages.
+const pageQuestions = (unitId, lang, rand) =>
+  shuffled(lessonPages(unitId, lang), rand).map((p) => ({
+    unit: unitId,
+    kind: 'choice',
+    prompt: p.ask,
+    options: p.options.map((t) => ({ key: t, text: t })),
+    answer: p.answer,
+    why: p.why,
+    long: true,
+    right: { text: p.answer, en: p.title },
+  }));
 
-  // Colours
-  const cs = pick(words.colours, 3);
-  out.push(q('colours', 'choice', { prompt: 'Which colour do you hear?', say: show(cs[0], lang), as: 'picture', ...byText(cs[0], words.colours) }));
-  out.push(q('colours', 'choice', { prompt: 'What colour is this paint?', picture: cs[1], ...byText(cs[1], words.colours) }));
-  out.push(q('colours', 'choice', { prompt: 'Find the right pot.', show: show(cs[2], lang), as: 'picture', ...byText(cs[2], words.colours) }));
-  const [m] = mixRounds(lang, seed + 3);
-  out.push(q('colours', 'mix', { prompt: 'Which colour comes out?', a: m.a, b: m.b, options: m.options, answer: m.answer, right: m.review }));
+export const checkRounds = (unitId) => (lang, seed) => {
+  const rand = rng(seed);
+  const written = writeItems(unitId, lang, rand).slice(0, 3).map((i) => typed(unitId, i, lang));
+  return shuffled([...mixed(unitId, lang, seed + 20), ...pageQuestions(unitId, lang, rand), ...written], rand).map(asRound);
+};
 
-  // Numbers
-  const ns = pick(words.numbers.slice(2), 3);
-  const numeric = (w) => ({ options: shuffled([w.value, ...near(w.value, rand)].map((v) => option(number(v))), rand), answer: w.key, right: review(w, lang) });
-  out.push(q('numbers', 'choice', { prompt: 'Which number do you hear?', say: show(ns[0], lang), as: 'picture', ...numeric(ns[0]) }));
-  out.push(q('numbers', 'pad', { prompt: 'Write this number in figures.', show: show(ns[1], lang), answer: String(ns[1].value), right: review(ns[1], lang) }));
-  const [c] = countRounds(lang, seed + 4);
-  out.push(q('numbers', 'count', { prompt: `How many ${c.plural}?`, icon: c.icon, n: c.word.value, options: c.options, answer: c.answer, right: c.review }));
-  const [sum] = sumRounds(lang, seed + 5);
-  out.push(q('numbers', 'pad', { prompt: 'Work out the sum.', show: `${show(sum.a, lang)} ${sum.minus ? '−' : '+'} ${show(sum.b, lang)}`, answer: String(sum.word.value), right: sum.review }));
+export const TEST_SIZE = units.length * 4;
+export const PASS = 23;
 
-  // Family
-  const people = words.family.filter((w) => !['family', 'child', 'son', 'daughter'].includes(w.en));
-  const fs = pick(people, 2);
-  out.push(q('family', 'choice', { prompt: 'Who is this?', picture: fs[0], caption: fs[0].en, ...byText(fs[0], people) }));
-  out.push(q('family', 'choice', { prompt: 'Who do you hear?', say: show(fs[1], lang), as: 'english', ...byText(fs[1], people) }));
-  const [r] = riddleRounds(lang, seed + 6);
-  out.push(q('family', 'choice', { prompt: 'Who is it?', text: r.text, options: r.options, answer: r.answer, right: r.review }));
-  const [a] = articleRounds(lang, seed + 7);
-  out.push(q('family', 'choice', { prompt: 'Which article fits?', picture: a.word, show: a.noun, options: ARTICLES[lang].map((x) => ({ key: x, text: x })), answer: a.article, right: a.review }));
-
-  // Body
-  const bs = pick(words.body, 2);
-  out.push(q('body', 'choice', { prompt: 'Which part is marked?', picture: bs[0], ...byText(bs[0], words.body) }));
-  out.push(q('body', 'choice', { prompt: 'Which part do you hear?', say: show(bs[1], lang), as: 'english', ...byText(bs[1], words.body) }));
-  const [sp] = spellRounds(lang, seed + 8).filter((x) => !bs.includes(x.word));
-  out.push(q('body', 'spell', { prompt: 'Spell the marked part.', picture: sp.word, article: sp.article, tiles: sp.tiles, answer: sp.parts.join(''), right: sp.review }));
-  const mline = pick(group('monster'), 4).map((row) => ({ key: row.id, word: { ...row, key: row.id } }));
-  out.push(q('body', 'choice', { prompt: 'What does the monster have?', say: mline[0].word[lang], show: mline[0].word[lang], as: 'english', options: shuffled(mline, rand), answer: mline[0].key, right: review(mline[0].word, lang) }));
-
-  // Sounds
-  for (const x of gapRounds(lang, seed + 9).slice(0, 2)) out.push(q('sounds', 'gap', { prompt: 'Which letters are missing?', say: x.word[lang], sound: x.word, options: x.options, answer: x.answer, right: x.review }));
-  const [l] = letterRounds(lang, seed + 10, 1);
-  out.push(q('sounds', 'choice', { prompt: 'Which letter do you hear?', say: l.word[lang], options: l.options, answer: l.answer, right: l.review }));
-  const [n1, ...rest] = nameRounds(lang, seed + 11);
-  out.push(q('sounds', 'choice', { prompt: 'Which name is being spelled?', sayAll: n1.spoken, options: shuffled([n1, ...rest.slice(0, 3)], rand).map((x) => ({ key: x.name, text: x.name })), answer: n1.name, right: n1.review }));
-
-  return out;
+// Four from each unit: two mixed, one on how the language works, one to write.
+export function testQuestions(lang, seed) {
+  const rand = rng(seed);
+  return units.flatMap((u, i) => [
+    ...shuffled(mixed(u.id, lang, seed + 30 + i), rand).slice(0, 2),
+    pageQuestions(u.id, lang, rand)[0],
+    typed(u.id, writeItems(u.id, lang, rand)[0], lang),
+  ]);
 }

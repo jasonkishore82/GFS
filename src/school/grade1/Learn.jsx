@@ -69,7 +69,9 @@ export default function Learn({ unit, act, lang }) {
 
 function Card({ word, unit, lang }) {
   const text = show(word, lang);
-  useEffect(() => say(text, lang), [text, lang]);
+  useEffect(() => {
+    say(text, lang);
+  }, [text, lang]);
   const note = noteFor(word, lang);
   const sound = word.kind === 'sound';
   const gap = sound && soundGap(word, lang);

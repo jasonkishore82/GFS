@@ -377,7 +377,10 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
   const done = readGrade(lang).done;
   const next = unit.acts.slice(i + 1).find((a) => !done[actKey(unit, a)]) || unit.acts.find((a) => !done[actKey(unit, a)]);
   const learn = act.type === 'learn';
-  useEffect(() => window.scrollTo(0, 0), []);
+  const isCheck = act.type === 'check';
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <main className="g1-room g1-end">
       <div className="g1-room__body">
@@ -387,6 +390,8 @@ export function Finish({ unit, act, lang, right, total, review = [], line }) {
         </div>
         <h1>{pickText(act.title, lang)}: finished</h1>
         <p className="g1-end__line">
+          {isCheck &&
+            (right >= 8 ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
           {line || (learn ? `You have been through all ${total}.` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
         </p>
         {review.length > 0 && (

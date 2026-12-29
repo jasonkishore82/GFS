@@ -22,7 +22,9 @@ import {
   mixRounds,
   nameRounds,
   number,
+  SHELF,
   orderRounds,
+  packRounds,
   paintRounds,
   riddleRounds,
   rng,
@@ -41,8 +43,6 @@ import { BigSay, BodyPic, Choice, Finish, Foot, Pad, Pic, Pot, Rounds, Say, Shel
 import { newSeed, saveDone, useSaved } from './store.js';
 import { say, sayAll } from './voice.js';
 import { Monster, Scene } from './art.jsx';
-
-const keysOf = (round) => round.answers || [round.answer];
 
 // ---------- Greetings ----------
 
@@ -83,7 +83,7 @@ function Situation({ round, result, answer, lang }) {
 export function Chat(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={chatRounds} prompt="Pick your reply">
+    <Rounds {...props} build={chatRounds(props.act.chats)} prompt="Pick your reply">
       {(r) => <ChatTurn key={r.slot} {...r} lang={lang} />}
     </Rounds>
   );
@@ -156,7 +156,7 @@ function Bubble({ row, lang, who, me = false, quiet = false }) {
 export function Order(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={orderRounds}>
+    <Rounds {...props} build={orderRounds(props.unit.id)}>
       {(r) => <OrderRound key={r.slot} {...r} lang={lang} />}
     </Rounds>
   );
@@ -910,6 +910,67 @@ function SpellRound({ round, result, answer, lang, foot }) {
         </button>,
       )}
     </>
+  );
+}
+
+// ---------- In class ----------
+
+// Hear a list, then put the right number of each thing in the bag.
+export function Pack(props) {
+  const { lang } = props;
+  return (
+    <Rounds {...props} build={packRounds}>
+      {(r) => <PackRound key={r.slot} {...r} lang={lang} />}
+    </Rounds>
+  );
+}
+function PackRound({ round, result, answer, lang, foot }) {
+  const [bag, setBag] = useState([]);
+  const [read, setRead] = useState(false);
+  const text = round.row[lang];
+  useEffect(() => {
+    say(text, lang);
+  }, [text, lang]);
+  const check = () => {
+    const off = SHELF.filter((k) => bag.filter((x) => x.k === k).length !== (round.row.items[k] || 0));
+    say(text, lang);
+    answer(off.length === 0, off.length === 0 ? 'Packed' : 'Not quite the list', `It was ${round.row.en}.`);
+  };
+  return (
+    <div className="g1-pack">
+      <h2 className="g1-ask">What goes in the bag?</h2>
+      <div className="g1-lift__say">
+        <Say text={text} lang={lang} className="g1-say g1-say--word">
+          <span lang={lang}>{read || result ? text : 'Listen'}</span>
+        </Say>
+        {!read && !result && (
+          <button type="button" className="g1-quiet" onClick={() => setRead(true)}>
+            Read it
+          </button>
+        )}
+      </div>
+      <div className="g1-bag" role="group" aria-label={`In the bag: ${bag.length} things`}>
+        {bag.length === 0 && <p>The bag is empty.</p>}
+        {bag.map((x) => (
+          <button key={x.id} type="button" disabled={Boolean(result)} aria-label={`Take out the ${x.k}`} onClick={() => setBag(bag.filter((y) => y !== x))}>
+            <Doodle id={x.k} size={46} />
+          </button>
+        ))}
+      </div>
+      <p className="g1-small">Tap to put something in. Tap it in the bag to take it out.</p>
+      <div className="g1-shelf" role="group" aria-label="Shelf">
+        {SHELF.map((k) => (
+          <button key={k} type="button" disabled={Boolean(result) || bag.length >= 10} aria-label={`Put in a ${k}`} onClick={() => setBag([...bag, { k, id: (bag.at(-1)?.id || 0) + 1 }])}>
+            <Doodle id={k} size={62} />
+          </button>
+        ))}
+      </div>
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={!bag.length} onClick={check}>
+          Check
+        </button>,
+      )}
+    </div>
   );
 }
 

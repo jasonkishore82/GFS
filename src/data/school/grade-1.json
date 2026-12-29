@@ -94,11 +94,81 @@
           "de": "Es ist spät. Schlaf gut!",
           "fr": "Il est tard. Dors bien !",
           "es": "Es tarde. ¡Que duermas bien!"
+        },
+        {
+          "id": "l-from",
+          "en": "Hello! Where do you come from?",
+          "de": "Hallo! Woher kommst du?",
+          "fr": "Salut ! Tu viens d'où ?",
+          "es": "¡Hola! ¿De dónde eres?"
+        },
+        {
+          "id": "l-old",
+          "en": "And how old are you?",
+          "de": "Und wie alt bist du?",
+          "fr": "Et tu as quel âge ?",
+          "es": "¿Y cuántos años tienes?"
+        },
+        {
+          "id": "l-speak",
+          "en": "Which languages do you speak?",
+          "de": "Welche Sprachen sprichst du?",
+          "fr": "Tu parles quelles langues ?",
+          "es": "¿Qué idiomas hablas?"
+        },
+        {
+          "id": "l-pet",
+          "en": "Do you have a pet?",
+          "de": "Hast du ein Haustier?",
+          "fr": "Tu as un animal ?",
+          "es": "¿Tienes mascota?"
+        },
+        {
+          "id": "t-name",
+          "en": "Good morning. What's your name?",
+          "de": "Guten Morgen. Wie heißt du?",
+          "fr": "Bonjour. Comment tu t'appelles ?",
+          "es": "Buenos días. ¿Cómo te llamas?"
+        },
+        {
+          "id": "t-understand",
+          "en": "Do you understand the question?",
+          "de": "Verstehst du die Frage?",
+          "fr": "Tu comprends la question ?",
+          "es": "¿Entiendes la pregunta?"
+        },
+        {
+          "id": "t-pencil",
+          "en": "Do you have a pencil?",
+          "de": "Hast du einen Bleistift?",
+          "fr": "Tu as un crayon ?",
+          "es": "¿Tienes un lápiz?"
+        },
+        {
+          "id": "t-bye",
+          "en": "That's all for today. Goodbye!",
+          "de": "Das ist alles für heute. Auf Wiedersehen!",
+          "fr": "C'est tout pour aujourd'hui. Au revoir !",
+          "es": "Eso es todo por hoy. ¡Adiós!"
+        },
+        {
+          "id": "u-once",
+          "en": "No. Once more, please.",
+          "de": "Nein. Noch einmal, bitte.",
+          "fr": "Non. Encore une fois, s'il vous plaît.",
+          "es": "No. Otra vez, por favor."
+        },
+        {
+          "id": "u-here",
+          "en": "Yes, here it is.",
+          "de": "Ja, hier ist er.",
+          "fr": "Oui, le voilà.",
+          "es": "Sí, aquí está."
         }
       ]
     },
     {
-      "id": "order",
+      "id": "order-greetings",
       "rows": [
         {
           "id": "name",
@@ -1188,6 +1258,991 @@
         },
         {
           "es": "Begoña"
+        }
+      ]
+    },
+    {
+      "id": "me",
+      "rows": [
+        {
+          "id": "name",
+          "en": "I'm called Anna.",
+          "de": "Ich heiße Anna.",
+          "fr": "Je m'appelle Anna.",
+          "es": "Me llamo Anna.",
+          "icon": "my-name-is"
+        },
+        {
+          "id": "from",
+          "en": "I come from India.",
+          "de": "Ich komme aus Indien.",
+          "fr": "Je viens d'Inde.",
+          "es": "Soy de India.",
+          "icon": "country-india"
+        },
+        {
+          "id": "live",
+          "en": "I live in Delhi.",
+          "de": "Ich wohne in Delhi.",
+          "fr": "J'habite à Delhi.",
+          "es": "Vivo en Delhi.",
+          "icon": "house"
+        },
+        {
+          "id": "age",
+          "en": "I am seven years old.",
+          "de": "Ich bin sieben Jahre alt.",
+          "fr": "J'ai sept ans.",
+          "es": "Tengo siete años.",
+          "icon": "happy-birthday"
+        },
+        {
+          "id": "speak",
+          "en": "I speak English.",
+          "de": "Ich spreche Englisch.",
+          "fr": "Je parle anglais.",
+          "es": "Hablo inglés.",
+          "icon": "lang-english"
+        },
+        {
+          "id": "dog",
+          "en": "I have a dog.",
+          "de": "Ich habe einen Hund.",
+          "fr": "J'ai un chien.",
+          "es": "Tengo un perro.",
+          "icon": "animal-dog"
+        },
+        {
+          "id": "music",
+          "en": "I like music.",
+          "de": "Ich mag Musik.",
+          "fr": "J'aime la musique.",
+          "es": "Me gusta la música.",
+          "icon": "music"
+        },
+        {
+          "id": "you",
+          "en": "And you?",
+          "de": "Und du?",
+          "fr": "Et toi ?",
+          "es": "¿Y tú?",
+          "icon": "to-ask"
+        },
+        {
+          "id": "boy",
+          "en": "the boy",
+          "de": "der Junge",
+          "fr": "le garçon",
+          "es": "el niño",
+          "icon": "boy"
+        },
+        {
+          "id": "girl",
+          "en": "the girl",
+          "de": "das Mädchen",
+          "fr": "la fille",
+          "es": "la niña",
+          "icon": "girl"
+        }
+      ]
+    },
+    {
+      "id": "write-greetings",
+      "rows": [
+        {
+          "mode": "type",
+          "en": "Good morning!",
+          "de": "Guten Morgen!",
+          "fr": "Bonjour !",
+          "es": "¡Buenos días!"
+        },
+        {
+          "mode": "type",
+          "en": "Thank you.",
+          "de": "Danke.",
+          "fr": "Merci.",
+          "es": "Gracias.",
+          "alt": {
+            "de": [
+              "Danke schön",
+              "Vielen Dank"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "My name is Anna.",
+          "de": "Ich heiße Anna.",
+          "fr": "Je m'appelle Anna.",
+          "es": "Me llamo Anna.",
+          "gap": {
+            "de": "heiße",
+            "fr": "appelle",
+            "es": "llamo"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "How are you? (to a friend)",
+          "de": "Wie geht's?",
+          "fr": "Comment ça va ?",
+          "es": "¿Cómo estás?",
+          "alt": {
+            "de": [
+              "Wie geht es dir?"
+            ],
+            "fr": [
+              "Ça va ?",
+              "Comment vas-tu ?"
+            ],
+            "es": [
+              "¿Qué tal?",
+              "¿Cómo estás tú?"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "I'm fine, thank you.",
+          "de": "Mir geht's gut, danke.",
+          "fr": "Je vais bien, merci.",
+          "es": "Estoy bien, gracias.",
+          "gap": {
+            "de": "geht's",
+            "fr": "vais",
+            "es": "Estoy"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "See you later!",
+          "de": "Bis später!",
+          "fr": "À plus tard !",
+          "es": "¡Hasta luego!",
+          "alt": {
+            "fr": [
+              "À plus"
+            ],
+            "de": [
+              "Bis nachher"
+            ]
+          }
+        },
+        {
+          "mode": "hear",
+          "en": "goodbye",
+          "de": "Auf Wiedersehen",
+          "fr": "Au revoir",
+          "es": "Adiós"
+        },
+        {
+          "mode": "gap",
+          "en": "What's your name? (to a friend)",
+          "de": "Wie heißt du?",
+          "fr": "Comment tu t'appelles ?",
+          "es": "¿Cómo te llamas?",
+          "gap": {
+            "de": "heißt",
+            "fr": "appelles",
+            "es": "llamas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-me",
+      "rows": [
+        {
+          "mode": "type",
+          "en": "I am Anna.",
+          "de": "Ich bin Anna.",
+          "fr": "Je suis Anna.",
+          "es": "Soy Anna.",
+          "alt": {
+            "es": [
+              "Yo soy Anna"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "I come from India.",
+          "de": "Ich komme aus Indien.",
+          "fr": "Je viens d'Inde.",
+          "es": "Soy de India.",
+          "gap": {
+            "de": "komme",
+            "fr": "viens",
+            "es": "Soy"
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "I live in Delhi.",
+          "de": "Ich wohne in Delhi.",
+          "fr": "J'habite à Delhi.",
+          "es": "Vivo en Delhi.",
+          "gap": {
+            "de": "wohne",
+            "fr": "habite",
+            "es": "Vivo"
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "I am seven years old.",
+          "de": "Ich bin sieben Jahre alt.",
+          "fr": "J'ai sept ans.",
+          "es": "Tengo siete años.",
+          "gap": {
+            "de": "bin",
+            "fr": "ai",
+            "es": "Tengo"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "I speak English.",
+          "de": "Ich spreche Englisch.",
+          "fr": "Je parle anglais.",
+          "es": "Hablo inglés.",
+          "alt": {
+            "es": [
+              "Yo hablo inglés"
+            ],
+            "fr": [
+              "Je parle l'anglais"
+            ]
+          }
+        },
+        {
+          "mode": "hear",
+          "en": "And you?",
+          "de": "Und du?",
+          "fr": "Et toi ?",
+          "es": "¿Y tú?"
+        },
+        {
+          "mode": "type",
+          "en": "I have a dog.",
+          "de": "Ich habe einen Hund.",
+          "fr": "J'ai un chien.",
+          "es": "Tengo un perro.",
+          "alt": {
+            "es": [
+              "Yo tengo un perro"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "You are Leo.",
+          "de": "Du bist Leo.",
+          "fr": "Tu es Leo.",
+          "es": "Tú eres Leo.",
+          "gap": {
+            "de": "bist",
+            "fr": "es",
+            "es": "eres"
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-class",
+      "rows": [
+        {
+          "mode": "type",
+          "en": "This is a book.",
+          "de": "Das ist ein Buch.",
+          "fr": "C'est un livre.",
+          "es": "Esto es un libro.",
+          "alt": {
+            "es": [
+              "Es un libro",
+              "Este es un libro"
+            ],
+            "de": [
+              "Dies ist ein Buch"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "This is a door.",
+          "de": "Das ist eine Tür.",
+          "fr": "C'est une porte.",
+          "es": "Esto es una puerta.",
+          "gap": {
+            "de": "eine",
+            "fr": "une",
+            "es": "una"
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "This is not a pencil.",
+          "de": "Das ist kein Bleistift.",
+          "fr": "Ce n'est pas un crayon.",
+          "es": "Esto no es un lápiz.",
+          "gap": {
+            "de": "kein",
+            "fr": "pas",
+            "es": "no"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "the window",
+          "de": "das Fenster",
+          "fr": "la fenêtre",
+          "es": "la ventana"
+        },
+        {
+          "mode": "type",
+          "en": "the notebook",
+          "de": "das Heft",
+          "fr": "le cahier",
+          "es": "el cuaderno"
+        },
+        {
+          "mode": "hear",
+          "en": "The book, please.",
+          "de": "Das Buch, bitte.",
+          "fr": "Le livre, s'il vous plaît.",
+          "es": "El libro, por favor."
+        },
+        {
+          "mode": "type",
+          "en": "I don't understand.",
+          "de": "Ich verstehe nicht.",
+          "fr": "Je ne comprends pas.",
+          "es": "No entiendo.",
+          "alt": {
+            "es": [
+              "No comprendo",
+              "Yo no entiendo"
+            ],
+            "de": [
+              "Ich verstehe das nicht"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "I have a pencil.",
+          "de": "Ich habe einen Bleistift.",
+          "fr": "J'ai un crayon.",
+          "es": "Tengo un lápiz.",
+          "gap": {
+            "de": "einen",
+            "fr": "J'ai",
+            "es": "Tengo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-colours",
+      "rows": [
+        {
+          "mode": "gap",
+          "en": "The car is red.",
+          "de": "Das Auto ist rot.",
+          "fr": "La voiture est rouge.",
+          "es": "El coche es rojo.",
+          "gap": {
+            "de": "rot",
+            "fr": "rouge",
+            "es": "rojo"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "blue",
+          "de": "blau",
+          "fr": "bleu",
+          "es": "azul"
+        },
+        {
+          "mode": "gap",
+          "en": "The house is white.",
+          "de": "Das Haus ist weiß.",
+          "fr": "La maison est blanche.",
+          "es": "La casa es blanca.",
+          "gap": {
+            "de": "weiß",
+            "fr": "blanche",
+            "es": "blanca"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "The cat is black.",
+          "de": "Die Katze ist schwarz.",
+          "fr": "Le chat est noir.",
+          "es": "El gato es negro.",
+          "alt": {
+            "fr": [
+              "La chatte est noire"
+            ],
+            "es": [
+              "La gata es negra",
+              "El gato está negro"
+            ]
+          }
+        },
+        {
+          "mode": "hear",
+          "en": "My favourite colour is green.",
+          "de": "Meine Lieblingsfarbe ist Grün.",
+          "fr": "Ma couleur préférée est le vert.",
+          "es": "Mi color favorito es el verde."
+        },
+        {
+          "mode": "gap",
+          "en": "The sun is yellow.",
+          "de": "Die Sonne ist gelb.",
+          "fr": "Le soleil est jaune.",
+          "es": "El sol es amarillo.",
+          "gap": {
+            "de": "gelb",
+            "fr": "jaune",
+            "es": "amarillo"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "grey",
+          "de": "grau",
+          "fr": "gris",
+          "es": "gris"
+        },
+        {
+          "mode": "hear",
+          "en": "The door is brown.",
+          "de": "Die Tür ist braun.",
+          "fr": "La porte est marron.",
+          "es": "La puerta es marrón."
+        }
+      ]
+    },
+    {
+      "id": "write-family",
+      "rows": [
+        {
+          "mode": "type",
+          "en": "This is my sister.",
+          "de": "Das ist meine Schwester.",
+          "fr": "C'est ma sœur.",
+          "es": "Esta es mi hermana.",
+          "alt": {
+            "es": [
+              "Es mi hermana",
+              "Ella es mi hermana"
+            ],
+            "fr": [
+              "Voici ma sœur"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "This is my father.",
+          "de": "Das ist mein Vater.",
+          "fr": "C'est mon père.",
+          "es": "Este es mi padre.",
+          "gap": {
+            "de": "mein",
+            "fr": "mon",
+            "es": "mi"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "I have two brothers.",
+          "de": "Ich habe zwei Brüder.",
+          "fr": "J'ai deux frères.",
+          "es": "Tengo dos hermanos.",
+          "alt": {
+            "es": [
+              "Yo tengo dos hermanos"
+            ]
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "This is my grandmother.",
+          "de": "Das ist meine Großmutter.",
+          "fr": "C'est ma grand-mère.",
+          "es": "Esta es mi abuela.",
+          "gap": {
+            "de": "meine",
+            "fr": "ma",
+            "es": "mi"
+          }
+        },
+        {
+          "mode": "gap",
+          "en": "These are my parents.",
+          "de": "Das sind meine Eltern.",
+          "fr": "Ce sont mes parents.",
+          "es": "Estos son mis padres.",
+          "gap": {
+            "de": "meine",
+            "fr": "mes",
+            "es": "mis"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "the uncle",
+          "de": "der Onkel",
+          "fr": "l'oncle",
+          "es": "el tío"
+        },
+        {
+          "mode": "hear",
+          "en": "My mother's name is Maya.",
+          "de": "Meine Mutter heißt Maya.",
+          "fr": "Ma mère s'appelle Maya.",
+          "es": "Mi madre se llama Maya."
+        },
+        {
+          "mode": "type",
+          "en": "I have a sister.",
+          "de": "Ich habe eine Schwester.",
+          "fr": "J'ai une sœur.",
+          "es": "Tengo una hermana.",
+          "alt": {
+            "es": [
+              "Yo tengo una hermana"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "write-body",
+      "rows": [
+        {
+          "mode": "type",
+          "en": "the hand",
+          "de": "die Hand",
+          "fr": "la main",
+          "es": "la mano"
+        },
+        {
+          "mode": "type",
+          "en": "two eyes",
+          "de": "zwei Augen",
+          "fr": "deux yeux",
+          "es": "dos ojos"
+        },
+        {
+          "mode": "gap",
+          "en": "My head hurts.",
+          "de": "Mein Kopf tut weh.",
+          "fr": "J'ai mal à la tête.",
+          "es": "Me duele la cabeza.",
+          "gap": {
+            "de": "Kopf",
+            "fr": "tête",
+            "es": "cabeza"
+          }
+        },
+        {
+          "mode": "type",
+          "en": "the foot",
+          "de": "der Fuß",
+          "fr": "le pied",
+          "es": "el pie"
+        },
+        {
+          "mode": "gap",
+          "en": "I have two hands.",
+          "de": "Ich habe zwei Hände.",
+          "fr": "J'ai deux mains.",
+          "es": "Tengo dos manos.",
+          "gap": {
+            "de": "Hände",
+            "fr": "mains",
+            "es": "manos"
+          }
+        },
+        {
+          "mode": "hear",
+          "en": "My leg hurts.",
+          "de": "Mein Bein tut weh.",
+          "fr": "J'ai mal à la jambe.",
+          "es": "Me duele la pierna."
+        },
+        {
+          "mode": "type",
+          "en": "the ears",
+          "de": "die Ohren",
+          "fr": "les oreilles",
+          "es": "las orejas",
+          "alt": {
+            "es": [
+              "los oídos"
+            ]
+          }
+        },
+        {
+          "mode": "type",
+          "en": "the mouth",
+          "de": "der Mund",
+          "fr": "la bouche",
+          "es": "la boca"
+        }
+      ]
+    },
+    {
+      "id": "order-me",
+      "rows": [
+        {
+          "id": "both",
+          "en": "I come from India and speak English.",
+          "de": "Ich komme aus Indien und spreche Englisch.",
+          "fr": "Je viens d'Inde et je parle anglais.",
+          "es": "Soy de India y hablo inglés."
+        },
+        {
+          "id": "where",
+          "en": "Where do you come from?",
+          "de": "Woher kommst du?",
+          "fr": "Tu viens d'où ?",
+          "es": "¿De dónde eres?"
+        },
+        {
+          "id": "old",
+          "en": "How old are you?",
+          "de": "Wie alt bist du?",
+          "fr": "Tu as quel âge ?",
+          "es": "¿Cuántos años tienes?"
+        },
+        {
+          "id": "pets",
+          "en": "I have a dog and a cat.",
+          "de": "Ich habe einen Hund und eine Katze.",
+          "fr": "J'ai un chien et un chat.",
+          "es": "Tengo un perro y un gato."
+        },
+        {
+          "id": "music",
+          "en": "I like music.",
+          "de": "Ich mag Musik.",
+          "fr": "J'aime la musique.",
+          "es": "Me gusta la música."
+        },
+        {
+          "id": "leo",
+          "en": "He lives in Rome.",
+          "de": "Er wohnt in Rom.",
+          "fr": "Il habite à Rome.",
+          "es": "Él vive en Roma."
+        }
+      ]
+    },
+    {
+      "id": "order-class",
+      "rows": [
+        {
+          "id": "what",
+          "en": "What is this?",
+          "de": "Was ist das?",
+          "fr": "Qu'est-ce que c'est ?",
+          "es": "¿Qué es esto?"
+        },
+        {
+          "id": "not",
+          "en": "This is not a pen.",
+          "de": "Das ist kein Kugelschreiber.",
+          "fr": "Ce n'est pas un stylo.",
+          "es": "Esto no es un bolígrafo."
+        },
+        {
+          "id": "where",
+          "en": "Where is the notebook?",
+          "de": "Wo ist das Heft?",
+          "fr": "Où est le cahier ?",
+          "es": "¿Dónde está el cuaderno?"
+        },
+        {
+          "id": "on",
+          "en": "The book is on the table.",
+          "de": "Das Buch ist auf dem Tisch.",
+          "fr": "Le livre est sur la table.",
+          "es": "El libro está en la mesa."
+        },
+        {
+          "id": "question",
+          "en": "I have a question.",
+          "de": "Ich habe eine Frage.",
+          "fr": "J'ai une question.",
+          "es": "Tengo una pregunta."
+        },
+        {
+          "id": "dont",
+          "en": "I don't speak Italian.",
+          "de": "Ich spreche kein Italienisch.",
+          "fr": "Je ne parle pas italien.",
+          "es": "Yo no hablo italiano."
+        }
+      ]
+    },
+    {
+      "id": "order-family",
+      "rows": [
+        {
+          "id": "little",
+          "en": "This is my little sister.",
+          "de": "Das ist meine kleine Schwester.",
+          "fr": "C'est ma petite sœur.",
+          "es": "Esta es mi hermana pequeña."
+        },
+        {
+          "id": "nine",
+          "en": "My brother is nine years old.",
+          "de": "Mein Bruder ist neun Jahre alt.",
+          "fr": "Mon frère a neuf ans.",
+          "es": "Mi hermano tiene nueve años."
+        },
+        {
+          "id": "both",
+          "en": "I have a brother and a sister.",
+          "de": "Ich habe einen Bruder und eine Schwester.",
+          "fr": "J'ai un frère et une sœur.",
+          "es": "Tengo un hermano y una hermana."
+        },
+        {
+          "id": "karl",
+          "en": "My grandfather's name is Karl.",
+          "de": "Mein Großvater heißt Karl.",
+          "fr": "Mon grand-père s'appelle Karl.",
+          "es": "Mi abuelo se llama Karl."
+        },
+        {
+          "id": "ask",
+          "en": "Do you have a sister?",
+          "de": "Hast du eine Schwester?",
+          "fr": "Tu as une sœur ?",
+          "es": "¿Tienes una hermana?"
+        }
+      ]
+    },
+    {
+      "id": "read-me",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello! My name is Leo.",
+          "de": "Hallo! Ich heiße Leo.",
+          "fr": "Bonjour ! Je m'appelle Leo.",
+          "es": "¡Hola! Me llamo Leo."
+        },
+        {
+          "id": "2",
+          "en": "I am eight years old.",
+          "de": "Ich bin acht Jahre alt.",
+          "fr": "J'ai huit ans.",
+          "es": "Tengo ocho años."
+        },
+        {
+          "id": "3",
+          "en": "I live in Rome.",
+          "de": "Ich wohne in Rom.",
+          "fr": "J'habite à Rome.",
+          "es": "Vivo en Roma."
+        },
+        {
+          "id": "4",
+          "en": "I speak Italian and a little English.",
+          "de": "Ich spreche Italienisch und ein bisschen Englisch.",
+          "fr": "Je parle italien et un peu anglais.",
+          "es": "Hablo italiano y un poco de inglés."
+        },
+        {
+          "id": "5",
+          "en": "I have a cat. Its name is Mimi.",
+          "de": "Ich habe eine Katze. Sie heißt Mimi.",
+          "fr": "J'ai un chat. Il s'appelle Mimi.",
+          "es": "Tengo un gato. Se llama Mimi."
+        },
+        {
+          "id": "6",
+          "en": "I like music and football.",
+          "de": "Ich mag Musik und Fußball.",
+          "fr": "J'aime la musique et le football.",
+          "es": "Me gustan la música y el fútbol."
+        }
+      ]
+    },
+    {
+      "id": "read-class",
+      "rows": [
+        {
+          "id": "1",
+          "en": "This is our classroom.",
+          "de": "Das ist unser Klassenzimmer.",
+          "fr": "Voici notre salle de classe.",
+          "es": "Esta es nuestra clase."
+        },
+        {
+          "id": "2",
+          "en": "There are five tables and fifteen chairs.",
+          "de": "Hier sind fünf Tische und fünfzehn Stühle.",
+          "fr": "Il y a cinq tables et quinze chaises.",
+          "es": "Hay cinco mesas y quince sillas."
+        },
+        {
+          "id": "3",
+          "en": "My school bag is under the chair.",
+          "de": "Mein Schulranzen ist unter dem Stuhl.",
+          "fr": "Mon cartable est sous la chaise.",
+          "es": "Mi mochila está debajo de la silla."
+        },
+        {
+          "id": "4",
+          "en": "In it there are two books, a notebook and three pencils.",
+          "de": "Darin sind zwei Bücher, ein Heft und drei Bleistifte.",
+          "fr": "Dedans, il y a deux livres, un cahier et trois crayons.",
+          "es": "Dentro hay dos libros, un cuaderno y tres lápices."
+        },
+        {
+          "id": "5",
+          "en": "The ruler is not in the school bag.",
+          "de": "Das Lineal ist nicht im Schulranzen.",
+          "fr": "La règle n'est pas dans le cartable.",
+          "es": "La regla no está en la mochila."
+        },
+        {
+          "id": "6",
+          "en": "It is on the table.",
+          "de": "Es ist auf dem Tisch.",
+          "fr": "Elle est sur la table.",
+          "es": "Está en la mesa."
+        }
+      ]
+    },
+    {
+      "id": "read-family",
+      "rows": [
+        {
+          "id": "1",
+          "en": "This is my family.",
+          "de": "Das ist meine Familie.",
+          "fr": "Voici ma famille.",
+          "es": "Esta es mi familia."
+        },
+        {
+          "id": "2",
+          "en": "My mother's name is Sara and my father's name is Tom.",
+          "de": "Meine Mutter heißt Sara und mein Vater heißt Tom.",
+          "fr": "Ma mère s'appelle Sara et mon père s'appelle Tom.",
+          "es": "Mi madre se llama Sara y mi padre se llama Tom."
+        },
+        {
+          "id": "3",
+          "en": "I have two brothers and a little sister.",
+          "de": "Ich habe zwei Brüder und eine kleine Schwester.",
+          "fr": "J'ai deux frères et une petite sœur.",
+          "es": "Tengo dos hermanos y una hermana pequeña."
+        },
+        {
+          "id": "4",
+          "en": "My sister is four years old.",
+          "de": "Meine Schwester ist vier Jahre alt.",
+          "fr": "Ma sœur a quatre ans.",
+          "es": "Mi hermana tiene cuatro años."
+        },
+        {
+          "id": "5",
+          "en": "My grandmother lives with us.",
+          "de": "Meine Großmutter wohnt bei uns.",
+          "fr": "Ma grand-mère habite avec nous.",
+          "es": "Mi abuela vive con nosotros."
+        },
+        {
+          "id": "6",
+          "en": "We have a black cat.",
+          "de": "Wir haben eine schwarze Katze.",
+          "fr": "Nous avons un chat noir.",
+          "es": "Tenemos un gato negro."
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "rows": [
+        {
+          "id": "1",
+          "en": "two books and a ruler",
+          "de": "zwei Bücher und ein Lineal",
+          "fr": "deux livres et une règle",
+          "es": "dos libros y una regla",
+          "items": {
+            "book": 2,
+            "ruler": 1
+          }
+        },
+        {
+          "id": "2",
+          "en": "three pencils and an eraser",
+          "de": "drei Bleistifte und ein Radiergummi",
+          "fr": "trois crayons et une gomme",
+          "es": "tres lápices y una goma",
+          "items": {
+            "pencil": 3,
+            "eraser": 1
+          }
+        },
+        {
+          "id": "3",
+          "en": "a notebook and four pens",
+          "de": "ein Heft und vier Kugelschreiber",
+          "fr": "un cahier et quatre stylos",
+          "es": "un cuaderno y cuatro bolígrafos",
+          "items": {
+            "notebook": 1,
+            "pen": 4
+          }
+        },
+        {
+          "id": "4",
+          "en": "five books and two notebooks",
+          "de": "fünf Bücher und zwei Hefte",
+          "fr": "cinq livres et deux cahiers",
+          "es": "cinco libros y dos cuadernos",
+          "items": {
+            "book": 5,
+            "notebook": 2
+          }
+        },
+        {
+          "id": "5",
+          "en": "two rulers, a book and a pencil",
+          "de": "zwei Lineale, ein Buch und ein Bleistift",
+          "fr": "deux règles, un livre et un crayon",
+          "es": "dos reglas, un libro y un lápiz",
+          "items": {
+            "ruler": 2,
+            "book": 1,
+            "pencil": 1
+          }
+        },
+        {
+          "id": "6",
+          "en": "a pen, two erasers and three notebooks",
+          "de": "ein Kugelschreiber, zwei Radiergummis und drei Hefte",
+          "fr": "un stylo, deux gommes et trois cahiers",
+          "es": "un bolígrafo, dos gomas y tres cuadernos",
+          "items": {
+            "pen": 1,
+            "eraser": 2,
+            "notebook": 3
+          }
         }
       ]
     }

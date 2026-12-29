@@ -1,29 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { grade1Href } from '../../lib/router.js';
 import { localDate } from '../../lib/progress.js';
 import { TARGETS } from '../../lib/language.jsx';
 import Owl from '../../components/Owl.jsx';
 import { formatDate } from '../../data/index.js';
-import { PASS, TEST_SIZE, testQuestions, units } from './content.js';
-import { BigSay, Choice, Foot, Mark, Pad, Pic, Say, Shell, Tiles } from './ui.jsx';
-import { CountPics, GapWord, MixPots } from './Games.jsx';
+import { PASS, TEST_SIZE, answerText, isComplete, isRight, testQuestions, units } from './content.js';
+import { Foot, Mark, Say, Shell } from './ui.jsx';
+import Question from './Question.jsx';
 import { newSeed, saveTest, useGrade, useSaved } from './store.js';
-import { hush, say, sayAll } from './voice.js';
+import { hush } from './voice.js';
 
 // The Grade 1 test. Nothing is marked until the end; answers can be changed on the way,
 // and an unfinished test goes on where it was left.
-const given = (q, value) => {
-  if (value === undefined) return '';
-  if (q.kind === 'order') return value.map((t) => q.tiles[t]).join(' ');
-  if (q.kind === 'spell') return value.map((t) => q.tiles[t]).join('');
-  return value;
-};
-const complete = (q, value) => {
-  if (value === undefined) return false;
-  if (q.kind === 'order' || q.kind === 'spell') return value.length === q.tiles.length;
-  return value !== '';
-};
-
 export default function Test({ lang }) {
   const grade = useGrade(lang);
   const [run, setRun, clearRun] = useSaved(lang, 'test', () => ({ seed: 0, at: 0, answers: {} }));
@@ -38,7 +26,7 @@ export default function Test({ lang }) {
           <Owl size={132} label="" />
           <h1>Grade 1 test</h1>
           <p className="g1-end__line">
-            {TEST_SIZE} questions in {target.english}, four from each unit. {PASS} right is a pass.
+            {TEST_SIZE} questions in {target.english}, four from each unit. Some you tap, some you write. {PASS} right is a pass.
           </p>
           <p className="g1-end__line">You see your marks at the end. Until then you can go back and change an answer.</p>
         </div>
@@ -64,7 +52,7 @@ export default function Test({ lang }) {
       onFinish={(answers) => {
         hush();
         const questions = testQuestions(lang, run.seed);
-        const score = questions.filter((q, i) => given(q, answers[i]) === q.answer).length;
+        const score = questions.filter((q, i) => isRight(q, answers[i], lang)).length;
         saveTest(lang, { seed: run.seed, answers, score, date: localDate() }, PASS);
         clearRun({ seed: 0, at: 0, answers: {} });
         window.scrollTo(0, 0);
@@ -84,13 +72,6 @@ function Paper({ lang, run, setRun, onFinish }) {
     setRun((r) => ({ ...r, at: n }));
     window.scrollTo(0, 0);
   };
-  const play = () => (q.sayAll ? sayAll(q.sayAll, lang, { gap: 420 }) : q.say && say(q.say, lang));
-  useEffect(() => {
-    hush();
-    play();
-    // Only when the question changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at]);
   const lastOne = at === questions.length - 1;
   return (
     <Shell
@@ -106,52 +87,18 @@ function Paper({ lang, run, setRun, onFinish }) {
               Back
             </button>
           )}
-          <button type="button" className="btn g1-btn" disabled={!complete(q, value)} onClick={() => (lastOne ? onFinish(run.answers) : go(at + 1))}>
+          <button type="button" className="btn g1-btn" disabled={!isComplete(q, value)} onClick={() => (lastOne ? onFinish(run.answers) : go(at + 1))}>
             {lastOne ? 'Hand in' : 'Next'}
           </button>
         </Foot>
       }
     >
-      <div className="g1-paper" key={at}>
-        <h2 className="g1-ask">{q.prompt}</h2>
-        {(q.say || q.sayAll) && <BigSay onClick={play} />}
-        {q.icon && q.kind === 'choice' && (
-          <div className="g1-paper__pic">
-            <Pic word={{ icon: q.icon }} size={96} />
-          </div>
-        )}
-        {q.text && <p className="g1-paper__text">{q.text}</p>}
-        {q.picture && (
-          <div className="g1-paper__pic">
-            <Pic word={q.picture} size={132} />
-            {q.caption && <span>{q.caption}</span>}
-          </div>
-        )}
-        {q.show && (
-          <p className="g1-paper__show" lang={lang}>
-            {q.unit === 'family' && <span className="g1-article__gap" />} {q.show}
-          </p>
-        )}
-        {q.kind === 'mix' && <MixPots a={q.a} b={q.b} lang={lang} />}
-        {q.kind === 'count' && <CountPics icon={q.icon} n={q.n} />}
-        {q.kind === 'gap' && <GapWord sound={q.sound} lang={lang} />}
-        {q.kind === 'spell' && (
-          <p className="g1-spell__article" lang={lang}>
-            {q.article}
-          </p>
-        )}
-        {q.options && <Choice options={q.options} lang={lang} as={q.as} picked={value} big={q.options.every((o) => o.text)} onPick={(o) => put(o.key)} />}
-        {(q.kind === 'order' || q.kind === 'spell') && <Tiles tiles={q.tiles} placed={value || []} letters={q.kind === 'spell'} lang={lang} onChange={put} />}
-        {q.kind === 'pad' && (
-          <>
-            <output className="g1-sum__out g1-sum__out--alone">{value || ' '}</output>
-            <Pad value={value || ''} onChange={put} />
-          </>
-        )}
-      </div>
+      <Question key={at} q={q} value={value} put={put} lang={lang} />
     </Shell>
   );
 }
+
+const sentence = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
 
 function readable(q, value, lang) {
   if (value === undefined) return 'nothing';
@@ -161,13 +108,13 @@ function readable(q, value, lang) {
     if (o.text) return o.text;
     return q.as === 'english' || q.as === 'picture' ? o.word.en ?? o.word.value : o.word[lang].replace(/\s*\([^)]*\)/g, '');
   }
-  return given(q, value);
+  return answerText(q, value);
 }
 
 function Result({ lang, target, grade, onAgain }) {
   const { last, passedOn, best } = grade.test;
   const questions = useMemo(() => testQuestions(lang, last.seed), [lang, last.seed]);
-  const marked = questions.map((q, i) => ({ q, ok: given(q, last.answers[i]) === q.answer, value: last.answers[i] }));
+  const marked = questions.map((q, i) => ({ q, ok: isRight(q, last.answers[i], lang), value: last.answers[i] }));
   const passed = last.score >= PASS;
   const wrong = marked.filter((m) => !m.ok);
   return (
@@ -181,7 +128,7 @@ function Result({ lang, target, grade, onAgain }) {
           <h1>{passed ? 'Grade 1 passed' : 'Not passed yet'}</h1>
           <p className="g1-end__line">
             {passed
-              ? `${target.english}, ${formatDate(last.date)}. You can greet people, name colours, family and body parts, and count to 20.`
+              ? `${target.english}, ${formatDate(last.date)}. You can introduce yourself, talk about your family, manage a first lesson and write short sentences.`
               : `${PASS} right is a pass, so ${PASS - last.score} more will do it. The list below shows where they are.`}
           </p>
           {passedOn && !passed && <p className="g1-end__line">Your earlier pass still counts. Best mark: {best} of {TEST_SIZE}.</p>}
@@ -215,7 +162,7 @@ function Result({ lang, target, grade, onAgain }) {
                     <span lang={lang}>{q.right.text}</span>
                   </Say>
                   <span>
-                    {q.right.en}. You answered {readable(q, value, lang)}.
+                    {sentence(q.right.en)} {sentence(`You answered ${readable(q, value, lang)}`)}
                   </span>
                 </li>
               ))}

@@ -1,0 +1,2467 @@
+{
+  "about": "Grade 1, \"How it works\": three short pages for each unit and language. Each page has an explanation, examples to hear (rows) and one question.",
+  "groups": [
+    {
+      "unit": "greetings",
+      "langs": [
+        "de"
+      ],
+      "title": "Two ways to say you",
+      "text": "German has a friendly you and a polite you. Say du to friends, family and children. Say Sie to adults you don't know, to teachers and in shops. Sie always has a capital S.",
+      "rows": [
+        {
+          "de": "Wie heißt du?",
+          "en": "What's your name? (to a child)"
+        },
+        {
+          "de": "Wie heißen Sie?",
+          "en": "What's your name? (to an adult)"
+        },
+        {
+          "de": "Wie geht es dir?",
+          "en": "How are you? (to a friend)"
+        },
+        {
+          "de": "Wie geht es Ihnen?",
+          "en": "How are you? (to an adult)"
+        }
+      ],
+      "ask": "You ask your friend's grandfather how he is. What do you say?",
+      "options": [
+        "Wie geht es dir?",
+        "Wie geht es Ihnen?"
+      ],
+      "answer": "Wie geht es Ihnen?",
+      "why": "He is an adult you don't know well, so it is Ihnen, the polite form."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "de"
+      ],
+      "title": "Greetings follow the clock",
+      "text": "Guten Morgen is for the morning, Guten Tag for the day and Guten Abend for the evening. Hallo works at any hour, but only where you would say du. Gute Nacht is not a greeting: it is the last thing you say before bed.",
+      "rows": [
+        {
+          "de": "Guten Morgen",
+          "en": "good morning"
+        },
+        {
+          "de": "Guten Tag",
+          "en": "good day"
+        },
+        {
+          "de": "Guten Abend",
+          "en": "good evening"
+        },
+        {
+          "de": "Gute Nacht",
+          "en": "good night"
+        }
+      ],
+      "ask": "It is seven in the evening. You meet a neighbour on the stairs.",
+      "options": [
+        "Gute Nacht",
+        "Guten Abend",
+        "Guten Morgen"
+      ],
+      "answer": "Guten Abend",
+      "why": "Guten Abend opens a conversation in the evening. Gute Nacht would end it."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "de"
+      ],
+      "title": "Saying goodbye",
+      "text": "Auf Wiedersehen is polite and a little formal. Among friends everyone says Tschüss. Bis means until, so you can add any time you like after it.",
+      "rows": [
+        {
+          "de": "Auf Wiedersehen",
+          "en": "goodbye"
+        },
+        {
+          "de": "Tschüss",
+          "en": "bye"
+        },
+        {
+          "de": "Bis später",
+          "en": "until later"
+        },
+        {
+          "de": "Bis morgen",
+          "en": "until tomorrow"
+        }
+      ],
+      "ask": "You will see your classmate again tomorrow. Which one fits best?",
+      "options": [
+        "Bis morgen",
+        "Guten Tag",
+        "Bis später"
+      ],
+      "answer": "Bis morgen",
+      "why": "Bis morgen is \"until tomorrow\". Bis später means later the same day."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "fr"
+      ],
+      "title": "Two ways to say you",
+      "text": "French has a friendly you and a polite you. Say tu to friends, family and children. Say vous to adults you don't know, to teachers and in shops. Vous is also the you for more than one person.",
+      "rows": [
+        {
+          "fr": "Comment tu t'appelles ?",
+          "en": "What's your name? (to a child)"
+        },
+        {
+          "fr": "Comment vous appelez-vous ?",
+          "en": "What's your name? (to an adult)"
+        },
+        {
+          "fr": "Comment vas-tu ?",
+          "en": "How are you? (to a friend)"
+        },
+        {
+          "fr": "Comment allez-vous ?",
+          "en": "How are you? (to an adult)"
+        }
+      ],
+      "ask": "You ask your friend's grandfather how he is. What do you say?",
+      "options": [
+        "Comment vas-tu ?",
+        "Comment allez-vous ?"
+      ],
+      "answer": "Comment allez-vous ?",
+      "why": "He is an adult you don't know well, so it is vous."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "fr"
+      ],
+      "title": "Bonjour, bonsoir, salut",
+      "text": "Bonjour lasts from morning until late afternoon. Then it becomes bonsoir. To be polite, add monsieur or madame. Salut is only for people you call tu, and it means both hi and bye.",
+      "rows": [
+        {
+          "fr": "Bonjour, madame.",
+          "en": "Good morning, madam."
+        },
+        {
+          "fr": "Bonsoir, monsieur.",
+          "en": "Good evening, sir."
+        },
+        {
+          "fr": "Salut !",
+          "en": "Hi! or Bye!"
+        },
+        {
+          "fr": "Bonne nuit",
+          "en": "good night"
+        }
+      ],
+      "ask": "It is eight in the evening. You walk into a restaurant.",
+      "options": [
+        "Bonne nuit",
+        "Bonsoir",
+        "Salut"
+      ],
+      "answer": "Bonsoir",
+      "why": "Bonsoir greets people in the evening. Bonne nuit is only for bedtime."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "fr"
+      ],
+      "title": "Saying goodbye",
+      "text": "Au revoir is always right. The little word à means until, so you can put a time after it. After a visit to a shop, people often add bonne journée, have a good day.",
+      "rows": [
+        {
+          "fr": "Au revoir",
+          "en": "goodbye"
+        },
+        {
+          "fr": "À plus tard",
+          "en": "until later"
+        },
+        {
+          "fr": "À demain",
+          "en": "until tomorrow"
+        },
+        {
+          "fr": "Bonne journée !",
+          "en": "Have a good day!"
+        }
+      ],
+      "ask": "You will see your classmate again tomorrow. Which one fits best?",
+      "options": [
+        "À demain",
+        "Bonsoir",
+        "À plus tard"
+      ],
+      "answer": "À demain",
+      "why": "À demain is \"until tomorrow\". À plus tard means later the same day."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "es"
+      ],
+      "title": "Two ways to say you",
+      "text": "Spanish has a friendly you and a polite you. Say tú to friends, family and children. Say usted to adults you don't know. The verb changes with it: estás for tú, está for usted.",
+      "rows": [
+        {
+          "es": "¿Cómo te llamas?",
+          "en": "What's your name? (to a child)"
+        },
+        {
+          "es": "¿Cómo se llama usted?",
+          "en": "What's your name? (to an adult)"
+        },
+        {
+          "es": "¿Cómo estás?",
+          "en": "How are you? (to a friend)"
+        },
+        {
+          "es": "¿Cómo está usted?",
+          "en": "How are you? (to an adult)"
+        }
+      ],
+      "ask": "You ask your friend's grandfather how he is. What do you say?",
+      "options": [
+        "¿Cómo estás?",
+        "¿Cómo está usted?"
+      ],
+      "answer": "¿Cómo está usted?",
+      "why": "He is an adult you don't know well, so it is usted, with está."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "es"
+      ],
+      "title": "Greetings follow the clock",
+      "text": "Buenos días lasts until lunch. Buenas tardes covers the afternoon and early evening. Buenas noches starts when it gets dark, and it works both as good evening and as good night.",
+      "rows": [
+        {
+          "es": "Buenos días",
+          "en": "good morning"
+        },
+        {
+          "es": "Buenas tardes",
+          "en": "good afternoon"
+        },
+        {
+          "es": "Buenas noches",
+          "en": "good evening, good night"
+        },
+        {
+          "es": "¡Hola, buenas!",
+          "en": "Hi there! (any time)"
+        }
+      ],
+      "ask": "It is four in the afternoon. You greet a neighbour.",
+      "options": [
+        "Buenas noches",
+        "Buenas tardes",
+        "Buenos días"
+      ],
+      "answer": "Buenas tardes",
+      "why": "Lunch is over and it is still light, so it is buenas tardes."
+    },
+    {
+      "unit": "greetings",
+      "langs": [
+        "es"
+      ],
+      "title": "Saying goodbye",
+      "text": "Adiós is a clear goodbye. Hasta means until, and Spanish speakers use it all day long: hasta luego, hasta mañana. Hasta luego is fine even with people you may not see again.",
+      "rows": [
+        {
+          "es": "Adiós",
+          "en": "goodbye"
+        },
+        {
+          "es": "Hasta luego",
+          "en": "see you later"
+        },
+        {
+          "es": "Hasta mañana",
+          "en": "until tomorrow"
+        },
+        {
+          "es": "Hasta pronto",
+          "en": "see you soon"
+        }
+      ],
+      "ask": "You will see your classmate again tomorrow. Which one fits best?",
+      "options": [
+        "Hasta mañana",
+        "Buenos días",
+        "Hasta luego"
+      ],
+      "answer": "Hasta mañana",
+      "why": "Mañana is tomorrow, so hasta mañana is \"until tomorrow\"."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "de"
+      ],
+      "title": "Four letters that fool you",
+      "text": "Most German letters sound the way you expect. Four don't. W sounds like an English v. V sounds like f. Z sounds like ts. J sounds like the y in yes.",
+      "rows": [
+        {
+          "de": "Wasser",
+          "en": "water"
+        },
+        {
+          "de": "Vater",
+          "en": "father"
+        },
+        {
+          "de": "Zug",
+          "en": "train"
+        },
+        {
+          "de": "ja",
+          "en": "yes"
+        }
+      ],
+      "ask": "How does Vater begin?",
+      "options": [
+        "like van",
+        "like father",
+        "like water"
+      ],
+      "answer": "like father",
+      "why": "V sounds like f, so Vater starts just like its English cousin father."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "de"
+      ],
+      "title": "Two vowels, one sound",
+      "text": "Ei and ie look alike and sound different. Here is a trick: say the English name of the second letter. Ei ends in i, so say \"eye\". Ie ends in e, so say \"ee\". Eu sounds like the oy in boy.",
+      "rows": [
+        {
+          "de": "drei",
+          "en": "three"
+        },
+        {
+          "de": "vier",
+          "en": "four"
+        },
+        {
+          "de": "mein",
+          "en": "my"
+        },
+        {
+          "de": "neun",
+          "en": "nine"
+        }
+      ],
+      "ask": "Which word rhymes with the English word \"mine\"?",
+      "options": [
+        "vier",
+        "mein",
+        "neun"
+      ],
+      "answer": "mein",
+      "why": "In mein the second letter is i, so it sounds like \"eye\"."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "de"
+      ],
+      "title": "Sp, st and the capital letters",
+      "text": "At the start of a word, sp sounds like \"shp\" and st like \"sht\". And one rule for writing: every noun has a capital letter, even in the middle of a sentence.",
+      "rows": [
+        {
+          "de": "spielen",
+          "en": "to play"
+        },
+        {
+          "de": "die Straße",
+          "en": "the street"
+        },
+        {
+          "de": "der Stuhl",
+          "en": "the chair"
+        },
+        {
+          "de": "Das ist mein Buch.",
+          "en": "This is my book."
+        }
+      ],
+      "ask": "Which sentence is written correctly?",
+      "options": [
+        "Das ist mein buch.",
+        "Das ist mein Buch.",
+        "das ist Mein Buch."
+      ],
+      "answer": "Das ist mein Buch.",
+      "why": "Buch is a noun, so it takes a capital. Mein is not."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "fr"
+      ],
+      "title": "Letters you don't say",
+      "text": "Most consonants at the end of a French word are silent. So is the e. You write petit and say \"puh-tee\". Four consonants are usually spoken at the end: c, r, f and l. They are the ones in the word careful.",
+      "rows": [
+        {
+          "fr": "petit",
+          "en": "small"
+        },
+        {
+          "fr": "trois",
+          "en": "three"
+        },
+        {
+          "fr": "blanc",
+          "en": "white"
+        },
+        {
+          "fr": "neuf",
+          "en": "nine"
+        }
+      ],
+      "ask": "In which word do you hear the last letter?",
+      "options": [
+        "trois",
+        "neuf",
+        "petit"
+      ],
+      "answer": "neuf",
+      "why": "F is one of the careful letters. The s in trois and the t in petit are silent."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "fr"
+      ],
+      "title": "Accents change the sound",
+      "text": "É sounds like \"ay\" and closes the mouth a little. È and ê sound like the e in bed. À sounds just like a: its accent only tells two words apart, a (has) and à (to). Ç keeps the c soft, like s.",
+      "rows": [
+        {
+          "fr": "le café",
+          "en": "the coffee"
+        },
+        {
+          "fr": "la mère",
+          "en": "the mother"
+        },
+        {
+          "fr": "la fête",
+          "en": "the party"
+        },
+        {
+          "fr": "le garçon",
+          "en": "the boy"
+        }
+      ],
+      "ask": "Which letter sounds like \"ay\"?",
+      "options": [
+        "è",
+        "é",
+        "ê"
+      ],
+      "answer": "é",
+      "why": "É, with the accent rising to the right, sounds like \"ay\"."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "fr"
+      ],
+      "title": "Through the nose",
+      "text": "When a vowel stands before n or m, French often sends it through the nose, and you don't say the n itself. Before another vowel the n is spoken again: compare un and une.",
+      "rows": [
+        {
+          "fr": "un",
+          "en": "one, a"
+        },
+        {
+          "fr": "une",
+          "en": "one, a (with la words)"
+        },
+        {
+          "fr": "bonjour",
+          "en": "hello"
+        },
+        {
+          "fr": "blanc",
+          "en": "white"
+        }
+      ],
+      "ask": "In which word do you clearly hear the n?",
+      "options": [
+        "un",
+        "une",
+        "bonjour"
+      ],
+      "answer": "une",
+      "why": "In une a vowel follows the n, so you say it."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "es"
+      ],
+      "title": "One letter, one sound",
+      "text": "Spanish spelling is honest: once you know the letters, you can read any word. The five vowels are short and never change: a, e, i, o, u as in \"ah, eh, ee, oh, oo\". H is always silent.",
+      "rows": [
+        {
+          "es": "la casa",
+          "en": "the house"
+        },
+        {
+          "es": "hola",
+          "en": "hello"
+        },
+        {
+          "es": "uno",
+          "en": "one"
+        },
+        {
+          "es": "el libro",
+          "en": "the book"
+        }
+      ],
+      "ask": "How many sounds do you hear in hola?",
+      "options": [
+        "three",
+        "four"
+      ],
+      "answer": "three",
+      "why": "The h is silent, so you hear only o, l and a."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "es"
+      ],
+      "title": "C and g have two sounds",
+      "text": "Before e and i, c sounds like the th in think (in Latin America like s), and g sounds like a rough h. Before a, o and u they are hard, as in cat and go. To keep a hard sound before e and i, Spanish writes qu and gu.",
+      "rows": [
+        {
+          "es": "la casa",
+          "en": "the house"
+        },
+        {
+          "es": "el cine",
+          "en": "the cinema"
+        },
+        {
+          "es": "el gato",
+          "en": "the cat"
+        },
+        {
+          "es": "la gente",
+          "en": "the people"
+        },
+        {
+          "es": "el queso",
+          "en": "the cheese"
+        }
+      ],
+      "ask": "In which word does c sound like k?",
+      "options": [
+        "cine",
+        "casa",
+        "once"
+      ],
+      "answer": "casa",
+      "why": "In casa the c stands before a, so it is hard."
+    },
+    {
+      "unit": "sounds",
+      "langs": [
+        "es"
+      ],
+      "title": "Which part is loud?",
+      "text": "If a word ends in a vowel, n or s, the second last part is the loud one: CA-sa. Otherwise it is the last part: ha-BLAR. When a word breaks this rule, an accent shows you the loud vowel.",
+      "rows": [
+        {
+          "es": "la casa",
+          "en": "the house"
+        },
+        {
+          "es": "el papel",
+          "en": "the paper"
+        },
+        {
+          "es": "el lápiz",
+          "en": "the pencil"
+        },
+        {
+          "es": "adiós",
+          "en": "goodbye"
+        }
+      ],
+      "ask": "Which part of lápiz is loud?",
+      "options": [
+        "lá",
+        "piz"
+      ],
+      "answer": "lá",
+      "why": "It ends in z, so you would expect the last part. The accent says no: LÁ-piz."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "de"
+      ],
+      "title": "How the teens are built",
+      "text": "Eins to zwölf are twelve separate words. From thirteen on, put the small number in front of zehn: drei plus zehn is dreizehn. Two numbers drop some letters: sechzehn, not sechszehn, and siebzehn, not siebenzehn.",
+      "rows": [
+        {
+          "de": "dreizehn",
+          "en": "thirteen"
+        },
+        {
+          "de": "sechzehn",
+          "en": "sixteen"
+        },
+        {
+          "de": "siebzehn",
+          "en": "seventeen"
+        },
+        {
+          "de": "neunzehn",
+          "en": "nineteen"
+        }
+      ],
+      "ask": "How do you write 17?",
+      "options": [
+        "siebenzehn",
+        "siebzehn",
+        "zehnsieben"
+      ],
+      "answer": "siebzehn",
+      "why": "Sieben loses its en: siebzehn."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "de"
+      ],
+      "title": "Eins or ein?",
+      "text": "Eins is only for counting. In front of a noun it becomes ein for der and das words, and eine for die words. That is also how you say a or an.",
+      "rows": [
+        {
+          "de": "eins, zwei, drei",
+          "en": "one, two, three"
+        },
+        {
+          "de": "ein Apfel",
+          "en": "one apple, an apple"
+        },
+        {
+          "de": "ein Buch",
+          "en": "one book, a book"
+        },
+        {
+          "de": "eine Katze",
+          "en": "one cat, a cat"
+        }
+      ],
+      "ask": "die Katze: how do you say \"one cat\"?",
+      "options": [
+        "eins Katze",
+        "ein Katze",
+        "eine Katze"
+      ],
+      "answer": "eine Katze",
+      "why": "Katze takes die, so it is eine Katze."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "de"
+      ],
+      "title": "More than one",
+      "text": "German plurals come in several forms, so learn each one with its noun. Common endings are e, er, en and s, and the vowel may gain dots. The article is easy: in the plural it is always die.",
+      "rows": [
+        {
+          "de": "ein Hund, zwei Hunde",
+          "en": "one dog, two dogs"
+        },
+        {
+          "de": "ein Buch, zwei Bücher",
+          "en": "one book, two books"
+        },
+        {
+          "de": "eine Katze, drei Katzen",
+          "en": "one cat, three cats"
+        },
+        {
+          "de": "ein Auto, vier Autos",
+          "en": "one car, four cars"
+        }
+      ],
+      "ask": "das Buch. What is \"the books\"?",
+      "options": [
+        "das Bücher",
+        "die Bücher",
+        "der Bücher"
+      ],
+      "answer": "die Bücher",
+      "why": "All plurals take die, whatever the noun had before."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "fr"
+      ],
+      "title": "Seventeen is ten-seven",
+      "text": "Un to seize are sixteen separate words. Then French simply adds: dix-sept is ten-seven, dix-huit ten-eight, dix-neuf ten-nine. Twenty is vingt, and you don't hear its g or its t.",
+      "rows": [
+        {
+          "fr": "seize",
+          "en": "sixteen"
+        },
+        {
+          "fr": "dix-sept",
+          "en": "seventeen"
+        },
+        {
+          "fr": "dix-neuf",
+          "en": "nineteen"
+        },
+        {
+          "fr": "vingt",
+          "en": "twenty"
+        }
+      ],
+      "ask": "Which number is dix-huit?",
+      "options": [
+        "8",
+        "16",
+        "18"
+      ],
+      "answer": "18",
+      "why": "Ten and eight make eighteen."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "fr"
+      ],
+      "title": "Un or une?",
+      "text": "In front of a noun, one is un for le words and une for la words. That is also how you say a or an.",
+      "rows": [
+        {
+          "fr": "un, deux, trois",
+          "en": "one, two, three"
+        },
+        {
+          "fr": "un livre",
+          "en": "one book, a book"
+        },
+        {
+          "fr": "un chat",
+          "en": "one cat, a cat"
+        },
+        {
+          "fr": "une pomme",
+          "en": "one apple, an apple"
+        }
+      ],
+      "ask": "la pomme: how do you say \"one apple\"?",
+      "options": [
+        "un pomme",
+        "une pomme"
+      ],
+      "answer": "une pomme",
+      "why": "Pomme takes la, so it is une pomme."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "fr"
+      ],
+      "title": "More than one",
+      "text": "For more than one, add an s to the noun. You write it but you don't say it. So listen to the word in front: le and la become les. Before a vowel, the silent ending of les, deux and trois wakes up as a z.",
+      "rows": [
+        {
+          "fr": "un livre, deux livres",
+          "en": "one book, two books"
+        },
+        {
+          "fr": "une pomme, trois pommes",
+          "en": "one apple, three apples"
+        },
+        {
+          "fr": "les chats",
+          "en": "the cats"
+        },
+        {
+          "fr": "les amis",
+          "en": "the friends"
+        }
+      ],
+      "ask": "You hear \"les chats\". How do you know there is more than one cat?",
+      "options": [
+        "from the s at the end of chats",
+        "from les"
+      ],
+      "answer": "from les",
+      "why": "The s of chats is silent. Les is what you hear."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "es"
+      ],
+      "title": "Sixteen is ten and six",
+      "text": "Uno to quince are fifteen separate words. After that Spanish joins three words into one: diez y seis became dieciséis. Diecisiete, dieciocho and diecinueve work the same way.",
+      "rows": [
+        {
+          "es": "quince",
+          "en": "fifteen"
+        },
+        {
+          "es": "dieciséis",
+          "en": "sixteen"
+        },
+        {
+          "es": "diecisiete",
+          "en": "seventeen"
+        },
+        {
+          "es": "diecinueve",
+          "en": "nineteen"
+        }
+      ],
+      "ask": "How do you write 18?",
+      "options": [
+        "diez y ocho",
+        "dieciocho",
+        "ochodiez"
+      ],
+      "answer": "dieciocho",
+      "why": "Today it is one word, with ci in the middle: dieciocho."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "es"
+      ],
+      "title": "Uno, un or una?",
+      "text": "Uno is only for counting. In front of a noun it becomes un for el words and una for la words. That is also how you say a or an.",
+      "rows": [
+        {
+          "es": "uno, dos, tres",
+          "en": "one, two, three"
+        },
+        {
+          "es": "un libro",
+          "en": "one book, a book"
+        },
+        {
+          "es": "un gato",
+          "en": "one cat, a cat"
+        },
+        {
+          "es": "una manzana",
+          "en": "one apple, an apple"
+        }
+      ],
+      "ask": "el libro: how do you say \"one book\"?",
+      "options": [
+        "uno libro",
+        "un libro",
+        "una libro"
+      ],
+      "answer": "un libro",
+      "why": "Libro takes el, so uno shortens to un."
+    },
+    {
+      "unit": "numbers",
+      "langs": [
+        "es"
+      ],
+      "title": "More than one",
+      "text": "Add s after a vowel and es after a consonant. The articles change too: el becomes los and la becomes las. A z at the end turns into c before es.",
+      "rows": [
+        {
+          "es": "un libro, dos libros",
+          "en": "one book, two books"
+        },
+        {
+          "es": "una casa, tres casas",
+          "en": "one house, three houses"
+        },
+        {
+          "es": "un papel, dos papeles",
+          "en": "one paper, two papers"
+        },
+        {
+          "es": "un lápiz, dos lápices",
+          "en": "one pencil, two pencils"
+        }
+      ],
+      "ask": "el gato. What is \"the cats\"?",
+      "options": [
+        "el gatos",
+        "las gatos",
+        "los gatos"
+      ],
+      "answer": "los gatos",
+      "why": "El becomes los, and gato ends in a vowel, so it takes s."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "de"
+      ],
+      "title": "I am, you are",
+      "text": "To be is sein. Every person has its own form, just as in English: I am, you are, she is. German also uses it for your age.",
+      "rows": [
+        {
+          "de": "ich bin",
+          "en": "I am"
+        },
+        {
+          "de": "du bist",
+          "en": "you are"
+        },
+        {
+          "de": "er ist, sie ist",
+          "en": "he is, she is"
+        },
+        {
+          "de": "Ich bin sieben Jahre alt.",
+          "en": "I am seven years old."
+        }
+      ],
+      "ask": "Du ... Leo. Which form is missing?",
+      "options": [
+        "bin",
+        "bist",
+        "ist"
+      ],
+      "answer": "bist",
+      "why": "Bist goes with du."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "de"
+      ],
+      "title": "I have, you have",
+      "text": "To have is haben. After ich habe, a der word changes its article: ein Hund, but ich habe einen Hund. Die and das words stay as they are.",
+      "rows": [
+        {
+          "de": "ich habe",
+          "en": "I have"
+        },
+        {
+          "de": "du hast",
+          "en": "you have"
+        },
+        {
+          "de": "er hat, sie hat",
+          "en": "he has, she has"
+        },
+        {
+          "de": "Ich habe einen Hund.",
+          "en": "I have a dog."
+        },
+        {
+          "de": "Ich habe eine Katze.",
+          "en": "I have a cat."
+        }
+      ],
+      "ask": "der Bruder: how do you say \"I have a brother\"?",
+      "options": [
+        "Ich habe ein Bruder.",
+        "Ich habe einen Bruder.",
+        "Ich habe eine Bruder."
+      ],
+      "answer": "Ich habe einen Bruder.",
+      "why": "Bruder takes der, and after habe, ein becomes einen."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "de"
+      ],
+      "title": "Endings on verbs",
+      "text": "Most verbs follow one pattern. Take the en off the end and add e for ich, st for du, t for er and sie. Learn it once and you can use hundreds of verbs.",
+      "rows": [
+        {
+          "de": "Ich wohne in Delhi.",
+          "en": "I live in Delhi."
+        },
+        {
+          "de": "Du wohnst in Berlin.",
+          "en": "You live in Berlin."
+        },
+        {
+          "de": "Sie wohnt in Rom.",
+          "en": "She lives in Rome."
+        },
+        {
+          "de": "Ich komme aus Indien.",
+          "en": "I come from India."
+        }
+      ],
+      "ask": "kommen: Woher ... du?",
+      "options": [
+        "komme",
+        "kommst",
+        "kommt"
+      ],
+      "answer": "kommst",
+      "why": "Du takes the ending st: kommst."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "fr"
+      ],
+      "title": "I am, you are",
+      "text": "To be is être. Every person has its own form, just as in English: I am, you are, she is.",
+      "rows": [
+        {
+          "fr": "je suis",
+          "en": "I am"
+        },
+        {
+          "fr": "tu es",
+          "en": "you are"
+        },
+        {
+          "fr": "il est, elle est",
+          "en": "he is, she is"
+        },
+        {
+          "fr": "Je suis Anna.",
+          "en": "I am Anna."
+        }
+      ],
+      "ask": "Tu ... Leo. Which form is missing?",
+      "options": [
+        "suis",
+        "es",
+        "est"
+      ],
+      "answer": "es",
+      "why": "Es goes with tu. Est sounds the same, but goes with il and elle."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "fr"
+      ],
+      "title": "I have, and my age",
+      "text": "To have is avoir. Before a vowel, je loses its e: j'ai. French uses this verb for your age too. You don't say \"I am seven\", you say \"I have seven years\".",
+      "rows": [
+        {
+          "fr": "j'ai",
+          "en": "I have"
+        },
+        {
+          "fr": "tu as",
+          "en": "you have"
+        },
+        {
+          "fr": "il a, elle a",
+          "en": "he has, she has"
+        },
+        {
+          "fr": "J'ai un chien.",
+          "en": "I have a dog."
+        },
+        {
+          "fr": "J'ai sept ans.",
+          "en": "I am seven years old."
+        }
+      ],
+      "ask": "How do you say \"I am eight years old\"?",
+      "options": [
+        "Je suis huit ans.",
+        "J'ai huit ans.",
+        "Je suis huit."
+      ],
+      "answer": "J'ai huit ans.",
+      "why": "Age goes with avoir, and you can't leave out ans."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "fr"
+      ],
+      "title": "Endings on verbs",
+      "text": "Most verbs end in er. Take it off and add e for je, es for tu, e for il and elle. You don't hear these endings, so parle and parles sound the same.",
+      "rows": [
+        {
+          "fr": "Je parle anglais.",
+          "en": "I speak English."
+        },
+        {
+          "fr": "Tu parles français.",
+          "en": "You speak French."
+        },
+        {
+          "fr": "Elle habite à Rome.",
+          "en": "She lives in Rome."
+        },
+        {
+          "fr": "J'habite à Delhi.",
+          "en": "I live in Delhi."
+        }
+      ],
+      "ask": "habiter: Tu ... à Paris.",
+      "options": [
+        "habite",
+        "habites",
+        "habiter"
+      ],
+      "answer": "habites",
+      "why": "Tu takes the ending es: habites."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "es"
+      ],
+      "title": "I am, you are",
+      "text": "One to be is ser, for who you are and where you come from. Spanish usually leaves out I and you, because the verb already shows who is speaking.",
+      "rows": [
+        {
+          "es": "soy",
+          "en": "I am"
+        },
+        {
+          "es": "eres",
+          "en": "you are"
+        },
+        {
+          "es": "es",
+          "en": "he is, she is"
+        },
+        {
+          "es": "Soy de India.",
+          "en": "I am from India."
+        }
+      ],
+      "ask": "Who is speaking about themselves?",
+      "options": [
+        "Eres Leo.",
+        "Soy Leo.",
+        "Es Leo."
+      ],
+      "answer": "Soy Leo.",
+      "why": "Soy means \"I am\". You don't need yo."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "es"
+      ],
+      "title": "I have, and my age",
+      "text": "To have is tener. Spanish uses it for your age too. You don't say \"I am seven\", you say \"I have seven years\".",
+      "rows": [
+        {
+          "es": "tengo",
+          "en": "I have"
+        },
+        {
+          "es": "tienes",
+          "en": "you have"
+        },
+        {
+          "es": "tiene",
+          "en": "he has, she has"
+        },
+        {
+          "es": "Tengo un perro.",
+          "en": "I have a dog."
+        },
+        {
+          "es": "Tengo siete años.",
+          "en": "I am seven years old."
+        }
+      ],
+      "ask": "How do you say \"I am eight years old\"?",
+      "options": [
+        "Soy ocho años.",
+        "Tengo ocho años.",
+        "Tengo ocho."
+      ],
+      "answer": "Tengo ocho años.",
+      "why": "Age goes with tener, and you add años."
+    },
+    {
+      "unit": "me",
+      "langs": [
+        "es"
+      ],
+      "title": "Endings on verbs",
+      "text": "Most verbs end in ar. Take it off and add o for I, as for you, a for he and she. The ending tells you who does it, so choose it with care.",
+      "rows": [
+        {
+          "es": "Hablo inglés.",
+          "en": "I speak English."
+        },
+        {
+          "es": "Hablas español.",
+          "en": "You speak Spanish."
+        },
+        {
+          "es": "Habla italiano.",
+          "en": "He speaks Italian. She speaks Italian."
+        },
+        {
+          "es": "Vivo en Delhi.",
+          "en": "I live in Delhi."
+        }
+      ],
+      "ask": "hablar: how do you ask a friend \"Do you speak English?\"",
+      "options": [
+        "¿Hablo inglés?",
+        "¿Hablas inglés?",
+        "¿Habla inglés?"
+      ],
+      "answer": "¿Hablas inglés?",
+      "why": "A friend is tú, and tú takes the ending as."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "de"
+      ],
+      "title": "What is this?",
+      "text": "To name something, say Das ist and then ein or eine. Ein goes with der and das words, eine with die words. Das ist never changes, whatever comes after it.",
+      "rows": [
+        {
+          "de": "Was ist das?",
+          "en": "What is this?"
+        },
+        {
+          "de": "Das ist ein Stuhl.",
+          "en": "This is a chair."
+        },
+        {
+          "de": "Das ist ein Buch.",
+          "en": "This is a book."
+        },
+        {
+          "de": "Das ist eine Tür.",
+          "en": "This is a door."
+        }
+      ],
+      "ask": "das Heft. How do you introduce it?",
+      "options": [
+        "Das ist eine Heft.",
+        "Das ist ein Heft.",
+        "Der ist ein Heft."
+      ],
+      "answer": "Das ist ein Heft.",
+      "why": "Heft is a das word, so it takes ein."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "de"
+      ],
+      "title": "No, it isn't",
+      "text": "To say \"not a\", put a k in front of ein: kein. It gets the same endings as ein. For everything else, use nicht.",
+      "rows": [
+        {
+          "de": "Das ist kein Stuhl.",
+          "en": "This is not a chair."
+        },
+        {
+          "de": "Das ist keine Tür.",
+          "en": "This is not a door."
+        },
+        {
+          "de": "Ich verstehe nicht.",
+          "en": "I don't understand."
+        },
+        {
+          "de": "Das ist nicht mein Heft.",
+          "en": "This is not my notebook."
+        }
+      ],
+      "ask": "die Tafel. \"This is not a blackboard.\"",
+      "options": [
+        "Das ist nicht Tafel.",
+        "Das ist kein Tafel.",
+        "Das ist keine Tafel."
+      ],
+      "answer": "Das ist keine Tafel.",
+      "why": "Tafel is a die word: eine Tafel, keine Tafel."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "de"
+      ],
+      "title": "What you hear in class",
+      "text": "These sentences come up in every lesson. When you don't follow, ask. It is the best use of your first words.",
+      "rows": [
+        {
+          "de": "Hört zu!",
+          "en": "Listen!"
+        },
+        {
+          "de": "Lest den Satz.",
+          "en": "Read the sentence."
+        },
+        {
+          "de": "Noch einmal, bitte.",
+          "en": "Once more, please."
+        },
+        {
+          "de": "Ich habe eine Frage.",
+          "en": "I have a question."
+        },
+        {
+          "de": "Wie sagt man das auf Deutsch?",
+          "en": "How do you say that in German?"
+        }
+      ],
+      "ask": "You didn't catch the word. What do you say?",
+      "options": [
+        "Hört zu!",
+        "Noch einmal, bitte.",
+        "Ich habe ein Heft."
+      ],
+      "answer": "Noch einmal, bitte.",
+      "why": "Noch einmal is \"once more\"."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "fr"
+      ],
+      "title": "What is this?",
+      "text": "To name something, say C'est and then un or une. Un goes with le words, une with la words. C'est never changes, whatever comes after it.",
+      "rows": [
+        {
+          "fr": "Qu'est-ce que c'est ?",
+          "en": "What is this?"
+        },
+        {
+          "fr": "C'est un livre.",
+          "en": "This is a book."
+        },
+        {
+          "fr": "C'est une chaise.",
+          "en": "This is a chair."
+        },
+        {
+          "fr": "C'est une porte.",
+          "en": "This is a door."
+        }
+      ],
+      "ask": "le cahier. How do you introduce it?",
+      "options": [
+        "C'est une cahier.",
+        "C'est un cahier.",
+        "C'est cahier."
+      ],
+      "answer": "C'est un cahier.",
+      "why": "Cahier is a le word, so it takes un."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "fr"
+      ],
+      "title": "No, it isn't",
+      "text": "A French no comes in two parts that wrap around the verb: ne in front, pas behind. Before a vowel, ne becomes n'. When speaking, people often drop the ne, but you write it.",
+      "rows": [
+        {
+          "fr": "Ce n'est pas un livre.",
+          "en": "This is not a book."
+        },
+        {
+          "fr": "Ce n'est pas une porte.",
+          "en": "This is not a door."
+        },
+        {
+          "fr": "Je ne comprends pas.",
+          "en": "I don't understand."
+        },
+        {
+          "fr": "Je ne parle pas italien.",
+          "en": "I don't speak Italian."
+        }
+      ],
+      "ask": "\"I don't speak English.\"",
+      "options": [
+        "Je parle ne pas anglais.",
+        "Je ne parle pas anglais.",
+        "Je ne pas parle anglais."
+      ],
+      "answer": "Je ne parle pas anglais.",
+      "why": "Ne and pas stand on either side of the verb parle."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "fr"
+      ],
+      "title": "What you hear in class",
+      "text": "These sentences come up in every lesson. When you don't follow, ask. It is the best use of your first words.",
+      "rows": [
+        {
+          "fr": "Écoutez !",
+          "en": "Listen!"
+        },
+        {
+          "fr": "Lisez la phrase.",
+          "en": "Read the sentence."
+        },
+        {
+          "fr": "Encore une fois, s'il vous plaît.",
+          "en": "Once more, please."
+        },
+        {
+          "fr": "J'ai une question.",
+          "en": "I have a question."
+        },
+        {
+          "fr": "Comment dit-on ça en français ?",
+          "en": "How do you say that in French?"
+        }
+      ],
+      "ask": "You didn't catch the word. What do you say?",
+      "options": [
+        "Écoutez !",
+        "Encore une fois, s'il vous plaît.",
+        "J'ai un cahier."
+      ],
+      "answer": "Encore une fois, s'il vous plaît.",
+      "why": "Encore une fois is \"once more\"."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "es"
+      ],
+      "title": "What is this?",
+      "text": "To name something, say Esto es and then un or una. Un goes with el words, una with la words. In an answer, es alone is enough.",
+      "rows": [
+        {
+          "es": "¿Qué es esto?",
+          "en": "What is this?"
+        },
+        {
+          "es": "Esto es un libro.",
+          "en": "This is a book."
+        },
+        {
+          "es": "Es una silla.",
+          "en": "It is a chair."
+        },
+        {
+          "es": "Es una puerta.",
+          "en": "It is a door."
+        }
+      ],
+      "ask": "el cuaderno. How do you introduce it?",
+      "options": [
+        "Esto es una cuaderno.",
+        "Esto es un cuaderno.",
+        "Esto es el un cuaderno."
+      ],
+      "answer": "Esto es un cuaderno.",
+      "why": "Cuaderno is an el word, so it takes un."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "es"
+      ],
+      "title": "No, it isn't",
+      "text": "The Spanish no is simple: put no in front of the verb. Nothing else changes. To answer a question with no, you say it twice: No, no es un libro.",
+      "rows": [
+        {
+          "es": "Esto no es un libro.",
+          "en": "This is not a book."
+        },
+        {
+          "es": "No es una puerta.",
+          "en": "It is not a door."
+        },
+        {
+          "es": "No entiendo.",
+          "en": "I don't understand."
+        },
+        {
+          "es": "No hablo italiano.",
+          "en": "I don't speak Italian."
+        }
+      ],
+      "ask": "\"I don't speak English.\"",
+      "options": [
+        "Hablo no inglés.",
+        "No hablo inglés.",
+        "Hablo inglés no."
+      ],
+      "answer": "No hablo inglés.",
+      "why": "No goes directly in front of the verb."
+    },
+    {
+      "unit": "class",
+      "langs": [
+        "es"
+      ],
+      "title": "What you hear in class",
+      "text": "These sentences come up in every lesson. When you don't follow, ask. It is the best use of your first words.",
+      "rows": [
+        {
+          "es": "¡Escuchad!",
+          "en": "Listen!"
+        },
+        {
+          "es": "Leed la frase.",
+          "en": "Read the sentence."
+        },
+        {
+          "es": "Otra vez, por favor.",
+          "en": "Once more, please."
+        },
+        {
+          "es": "Tengo una pregunta.",
+          "en": "I have a question."
+        },
+        {
+          "es": "¿Cómo se dice eso en español?",
+          "en": "How do you say that in Spanish?"
+        }
+      ],
+      "ask": "You didn't catch the word. What do you say?",
+      "options": [
+        "¡Escuchad!",
+        "Otra vez, por favor.",
+        "Tengo un cuaderno."
+      ],
+      "answer": "Otra vez, por favor.",
+      "why": "Otra vez is \"another time\", once more."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "de"
+      ],
+      "title": "Saying what colour something is",
+      "text": "Put ist between the thing and the colour. After ist, the colour never changes, whether the noun takes der, die or das.",
+      "rows": [
+        {
+          "de": "Der Ball ist rot.",
+          "en": "The ball is red."
+        },
+        {
+          "de": "Die Katze ist schwarz.",
+          "en": "The cat is black."
+        },
+        {
+          "de": "Das Auto ist blau.",
+          "en": "The car is blue."
+        },
+        {
+          "de": "Die Autos sind blau.",
+          "en": "The cars are blue."
+        }
+      ],
+      "ask": "die Tür, white. Which sentence is right?",
+      "options": [
+        "Die Tür ist weiße.",
+        "Die Tür ist weiß.",
+        "Die Tür weiß ist."
+      ],
+      "answer": "Die Tür ist weiß.",
+      "why": "After ist, the colour keeps its plain form."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "de"
+      ],
+      "title": "Asking about colours",
+      "text": "Welche Farbe means which colour. German asks which colour a thing has, not which colour it is. In the answer you can use er, sie or es for it, depending on der, die or das.",
+      "rows": [
+        {
+          "de": "Welche Farbe hat der Ball?",
+          "en": "What colour is the ball?"
+        },
+        {
+          "de": "Er ist grün.",
+          "en": "It is green."
+        },
+        {
+          "de": "Welche Farbe hat die Tür?",
+          "en": "What colour is the door?"
+        },
+        {
+          "de": "Sie ist braun.",
+          "en": "It is brown."
+        }
+      ],
+      "ask": "Welche Farbe hat das Auto? Which answer fits?",
+      "options": [
+        "Er ist grau.",
+        "Sie ist grau.",
+        "Es ist grau."
+      ],
+      "answer": "Es ist grau.",
+      "why": "Das Auto becomes es."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "de"
+      ],
+      "title": "A colour in front of a noun",
+      "text": "In front of a noun the colour gets an ending. With ein, the ending shows the hidden article: er for der, e for die, es for das. For now it is enough to recognise it.",
+      "rows": [
+        {
+          "de": "ein roter Ball",
+          "en": "a red ball"
+        },
+        {
+          "de": "eine schwarze Katze",
+          "en": "a black cat"
+        },
+        {
+          "de": "ein blaues Auto",
+          "en": "a blue car"
+        },
+        {
+          "de": "hellblau, dunkelblau",
+          "en": "light blue, dark blue"
+        }
+      ],
+      "ask": "das Haus: a white house",
+      "options": [
+        "ein weißer Haus",
+        "ein weißes Haus",
+        "ein weiß Haus"
+      ],
+      "answer": "ein weißes Haus",
+      "why": "Das shows up again as es: weißes."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "fr"
+      ],
+      "title": "Saying what colour something is",
+      "text": "Put est between the thing and the colour. The colour copies its noun: with la words it usually gets an e. If it already ends in e, nothing happens.",
+      "rows": [
+        {
+          "fr": "Le ballon est vert.",
+          "en": "The ball is green."
+        },
+        {
+          "fr": "La porte est verte.",
+          "en": "The door is green."
+        },
+        {
+          "fr": "Le sac est rouge.",
+          "en": "The bag is red."
+        },
+        {
+          "fr": "La voiture est rouge.",
+          "en": "The car is red."
+        }
+      ],
+      "ask": "la voiture, black. Which sentence is right?",
+      "options": [
+        "La voiture est noir.",
+        "La voiture est noire.",
+        "La voiture noire est."
+      ],
+      "answer": "La voiture est noire.",
+      "why": "Voiture is a la word, so noir becomes noire."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "fr"
+      ],
+      "title": "Four colours with a will of their own",
+      "text": "Blanc becomes blanche and violet becomes violette. Marron and orange never change, because they are really the names of a chestnut and a fruit.",
+      "rows": [
+        {
+          "fr": "une maison blanche",
+          "en": "a white house"
+        },
+        {
+          "fr": "une fleur violette",
+          "en": "a purple flower"
+        },
+        {
+          "fr": "une porte marron",
+          "en": "a brown door"
+        },
+        {
+          "fr": "une fleur orange",
+          "en": "an orange flower"
+        }
+      ],
+      "ask": "la table, brown",
+      "options": [
+        "La table est marronne.",
+        "La table est marron.",
+        "La table est marrone."
+      ],
+      "answer": "La table est marron.",
+      "why": "Marron never changes."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "fr"
+      ],
+      "title": "The colour comes second",
+      "text": "In French the thing comes first and its colour after it: a cat black, a flower red. To ask, say De quelle couleur est, of which colour is.",
+      "rows": [
+        {
+          "fr": "un chat noir",
+          "en": "a black cat"
+        },
+        {
+          "fr": "une fleur rouge",
+          "en": "a red flower"
+        },
+        {
+          "fr": "De quelle couleur est le chat ?",
+          "en": "What colour is the cat?"
+        },
+        {
+          "fr": "bleu clair, bleu foncé",
+          "en": "light blue, dark blue"
+        }
+      ],
+      "ask": "How do you say \"a yellow book\"?",
+      "options": [
+        "un jaune livre",
+        "un livre jaune",
+        "une livre jaune"
+      ],
+      "answer": "un livre jaune",
+      "why": "First the noun, then the colour. Livre is a le word: un."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "es"
+      ],
+      "title": "Saying what colour something is",
+      "text": "Put es between the thing and the colour. A colour that ends in o changes to a with la words. Other colours stay the same.",
+      "rows": [
+        {
+          "es": "El coche es rojo.",
+          "en": "The car is red."
+        },
+        {
+          "es": "La puerta es roja.",
+          "en": "The door is red."
+        },
+        {
+          "es": "El gato es gris.",
+          "en": "The cat is grey."
+        },
+        {
+          "es": "La casa es verde.",
+          "en": "The house is green."
+        }
+      ],
+      "ask": "la casa, white. Which sentence is right?",
+      "options": [
+        "La casa es blanco.",
+        "La casa es blanca.",
+        "La casa blanca es."
+      ],
+      "answer": "La casa es blanca.",
+      "why": "Casa is a la word, so blanco becomes blanca."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "es"
+      ],
+      "title": "More than one",
+      "text": "When there are several things, the colour goes plural too: s after a vowel, es after a consonant. Es becomes son.",
+      "rows": [
+        {
+          "es": "Los coches son rojos.",
+          "en": "The cars are red."
+        },
+        {
+          "es": "Las flores son amarillas.",
+          "en": "The flowers are yellow."
+        },
+        {
+          "es": "Los libros son azules.",
+          "en": "The books are blue."
+        },
+        {
+          "es": "dos gatos negros",
+          "en": "two black cats"
+        }
+      ],
+      "ask": "las puertas, white",
+      "options": [
+        "Las puertas son blanca.",
+        "Las puertas son blancos.",
+        "Las puertas son blancas."
+      ],
+      "answer": "Las puertas son blancas.",
+      "why": "Puertas is feminine and plural, and blancas copies both."
+    },
+    {
+      "unit": "colours",
+      "langs": [
+        "es"
+      ],
+      "title": "The colour comes second",
+      "text": "In Spanish the thing comes first and its colour after it: a cat black, a flower red. To ask, say ¿De qué color es?, of what colour is it?",
+      "rows": [
+        {
+          "es": "un gato negro",
+          "en": "a black cat"
+        },
+        {
+          "es": "una flor roja",
+          "en": "a red flower"
+        },
+        {
+          "es": "¿De qué color es el gato?",
+          "en": "What colour is the cat?"
+        },
+        {
+          "es": "azul claro, azul oscuro",
+          "en": "light blue, dark blue"
+        }
+      ],
+      "ask": "How do you say \"a yellow book\"?",
+      "options": [
+        "un amarillo libro",
+        "un libro amarillo",
+        "una libro amarilla"
+      ],
+      "answer": "un libro amarillo",
+      "why": "First the noun, then the colour. Libro is an el word: un, amarillo."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "de"
+      ],
+      "title": "Der, die, das",
+      "text": "Every German noun has a gender: der, die or das. With people it is mostly what you expect. A famous exception is das Mädchen, the girl, because every word that ends in chen takes das.",
+      "rows": [
+        {
+          "de": "der Vater",
+          "en": "the father"
+        },
+        {
+          "de": "die Mutter",
+          "en": "the mother"
+        },
+        {
+          "de": "das Kind",
+          "en": "the child"
+        },
+        {
+          "de": "das Mädchen",
+          "en": "the girl"
+        }
+      ],
+      "ask": "Which article does Mädchen take?",
+      "options": [
+        "die",
+        "das",
+        "der"
+      ],
+      "answer": "das",
+      "why": "Words that end in chen always take das."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "de"
+      ],
+      "title": "My mother, my father",
+      "text": "Mein is my. It works exactly like ein: mein with der and das words, meine with die words and in the plural. Dein, your, does the same.",
+      "rows": [
+        {
+          "de": "Das ist mein Bruder.",
+          "en": "This is my brother."
+        },
+        {
+          "de": "Das ist meine Schwester.",
+          "en": "This is my sister."
+        },
+        {
+          "de": "Das sind meine Eltern.",
+          "en": "These are my parents."
+        },
+        {
+          "de": "Ist das deine Mutter?",
+          "en": "Is that your mother?"
+        }
+      ],
+      "ask": "... Tante heißt Lena.",
+      "options": [
+        "Mein",
+        "Meine"
+      ],
+      "answer": "Meine",
+      "why": "Die Tante, so meine Tante."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "de"
+      ],
+      "title": "Who do you have?",
+      "text": "Say Ich habe and add the person. Remember the change with der words: einen Bruder. In the plural you need the plural form, and with family it often gains dots.",
+      "rows": [
+        {
+          "de": "Ich habe einen Bruder.",
+          "en": "I have a brother."
+        },
+        {
+          "de": "Ich habe eine Schwester.",
+          "en": "I have a sister."
+        },
+        {
+          "de": "Ich habe zwei Brüder.",
+          "en": "I have two brothers."
+        },
+        {
+          "de": "Ich habe keine Geschwister.",
+          "en": "I have no brothers or sisters."
+        }
+      ],
+      "ask": "\"I have two sisters.\"",
+      "options": [
+        "Ich habe zwei Schwester.",
+        "Ich habe zwei Schwestern.",
+        "Ich bin zwei Schwestern."
+      ],
+      "answer": "Ich habe zwei Schwestern.",
+      "why": "Eine Schwester, zwei Schwestern."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "fr"
+      ],
+      "title": "Le, la and l'",
+      "text": "Every French noun has a gender: le or la. With people it is what you expect. Before a vowel, and before most words with h, both shrink to l', so you can't see the gender. Then un or une gives it away.",
+      "rows": [
+        {
+          "fr": "le père",
+          "en": "the father"
+        },
+        {
+          "fr": "la mère",
+          "en": "the mother"
+        },
+        {
+          "fr": "l'oncle, un oncle",
+          "en": "the uncle, an uncle"
+        },
+        {
+          "fr": "l'école, une école",
+          "en": "the school, a school"
+        }
+      ],
+      "ask": "Which is right for \"the child\"?",
+      "options": [
+        "le enfant",
+        "l'enfant",
+        "la enfant"
+      ],
+      "answer": "l'enfant",
+      "why": "Enfant starts with a vowel, so the article becomes l'."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "fr"
+      ],
+      "title": "My mother, my father",
+      "text": "My has three forms: mon with le words, ma with la words, mes for more than one. It follows the person you talk about, not the person who speaks. Your works the same way: ton, ta, tes.",
+      "rows": [
+        {
+          "fr": "C'est mon frère.",
+          "en": "This is my brother."
+        },
+        {
+          "fr": "C'est ma sœur.",
+          "en": "This is my sister."
+        },
+        {
+          "fr": "Ce sont mes parents.",
+          "en": "These are my parents."
+        },
+        {
+          "fr": "C'est ta mère ?",
+          "en": "Is that your mother?"
+        }
+      ],
+      "ask": "... tante s'appelle Léa.",
+      "options": [
+        "Mon",
+        "Ma",
+        "Mes"
+      ],
+      "answer": "Ma",
+      "why": "La tante, so ma tante."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "fr"
+      ],
+      "title": "Who do you have?",
+      "text": "Say J'ai and add the person. In the plural, add a silent s. To say you have none, un, une and des turn into de: je n'ai pas de frère.",
+      "rows": [
+        {
+          "fr": "J'ai un frère.",
+          "en": "I have a brother."
+        },
+        {
+          "fr": "J'ai une sœur.",
+          "en": "I have a sister."
+        },
+        {
+          "fr": "J'ai deux frères.",
+          "en": "I have two brothers."
+        },
+        {
+          "fr": "Je n'ai pas de sœur.",
+          "en": "I don't have a sister."
+        }
+      ],
+      "ask": "\"I don't have a brother.\"",
+      "options": [
+        "Je n'ai pas un frère.",
+        "Je n'ai pas de frère.",
+        "J'ai pas frère."
+      ],
+      "answer": "Je n'ai pas de frère.",
+      "why": "After pas, un becomes de."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "es"
+      ],
+      "title": "El, la, los, las",
+      "text": "Every Spanish noun has a gender. With family it is easy to see: hermano is a brother, hermana a sister. In the plural the masculine form covers a mixed group, so los hermanos can be brothers and sisters.",
+      "rows": [
+        {
+          "es": "el hermano",
+          "en": "the brother"
+        },
+        {
+          "es": "la hermana",
+          "en": "the sister"
+        },
+        {
+          "es": "los hermanos",
+          "en": "the brothers, or brothers and sisters"
+        },
+        {
+          "es": "los abuelos",
+          "en": "the grandparents"
+        }
+      ],
+      "ask": "You have one brother and one sister. They are your...",
+      "options": [
+        "hermanas",
+        "hermanos"
+      ],
+      "answer": "hermanos",
+      "why": "One man in the group is enough for the masculine plural."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "es"
+      ],
+      "title": "My mother, my father",
+      "text": "Mi is my, for men and for women. For more than one it becomes mis. Tu and tus, your, work the same way. Tu without an accent is your, tú with one is you.",
+      "rows": [
+        {
+          "es": "Este es mi hermano.",
+          "en": "This is my brother."
+        },
+        {
+          "es": "Esta es mi hermana.",
+          "en": "This is my sister."
+        },
+        {
+          "es": "Estos son mis padres.",
+          "en": "These are my parents."
+        },
+        {
+          "es": "¿Es tu madre?",
+          "en": "Is that your mother?"
+        }
+      ],
+      "ask": "... abuelos viven en Sevilla.",
+      "options": [
+        "Mi",
+        "Mis"
+      ],
+      "answer": "Mis",
+      "why": "Abuelos is plural, so mis."
+    },
+    {
+      "unit": "family",
+      "langs": [
+        "es"
+      ],
+      "title": "Who do you have?",
+      "text": "Say Tengo and add the person. In the plural, add s. To say you have none, put no in front and leave out the article: no tengo hermanos.",
+      "rows": [
+        {
+          "es": "Tengo un hermano.",
+          "en": "I have a brother."
+        },
+        {
+          "es": "Tengo una hermana.",
+          "en": "I have a sister."
+        },
+        {
+          "es": "Tengo dos hermanos.",
+          "en": "I have two brothers."
+        },
+        {
+          "es": "No tengo hermanos.",
+          "en": "I have no brothers or sisters."
+        }
+      ],
+      "ask": "\"I have two sisters.\"",
+      "options": [
+        "Tengo dos hermana.",
+        "Tengo dos hermanas.",
+        "Soy dos hermanas."
+      ],
+      "answer": "Tengo dos hermanas.",
+      "why": "Una hermana, dos hermanas, and you have them with tengo."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "de"
+      ],
+      "title": "One hand, two hands",
+      "text": "You have most parts of the body more than once, so here are their plurals. Watch the dots: Hand, Hände. Some words don't change at all.",
+      "rows": [
+        {
+          "de": "die Hand, die Hände",
+          "en": "the hand, the hands"
+        },
+        {
+          "de": "der Fuß, die Füße",
+          "en": "the foot, the feet"
+        },
+        {
+          "de": "das Auge, die Augen",
+          "en": "the eye, the eyes"
+        },
+        {
+          "de": "der Finger, die Finger",
+          "en": "the finger, the fingers"
+        }
+      ],
+      "ask": "zwei ...",
+      "options": [
+        "Fuß",
+        "Füße",
+        "Fußen"
+      ],
+      "answer": "Füße",
+      "why": "Fuß gains dots and an e: Füße."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "de"
+      ],
+      "title": "Something hurts",
+      "text": "To say what hurts, use tut weh for one part and tun weh for more than one. The two words stay apart, with weh at the very end.",
+      "rows": [
+        {
+          "de": "Mein Kopf tut weh.",
+          "en": "My head hurts."
+        },
+        {
+          "de": "Mein Bein tut weh.",
+          "en": "My leg hurts."
+        },
+        {
+          "de": "Meine Füße tun weh.",
+          "en": "My feet hurt."
+        },
+        {
+          "de": "Was tut weh?",
+          "en": "What hurts?"
+        }
+      ],
+      "ask": "Meine Augen ... weh.",
+      "options": [
+        "tut",
+        "tun"
+      ],
+      "answer": "tun",
+      "why": "Augen are two, so tun."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "de"
+      ],
+      "title": "Big ears, small feet",
+      "text": "With what you know now, you can describe someone. Use sein with a colour or a size, and haben with a part of the body. After zwei or in a plain plural, the describing word ends in e.",
+      "rows": [
+        {
+          "de": "Meine Haare sind braun.",
+          "en": "My hair is brown."
+        },
+        {
+          "de": "Ich habe braune Haare.",
+          "en": "I have brown hair."
+        },
+        {
+          "de": "Er hat blaue Augen.",
+          "en": "He has blue eyes."
+        },
+        {
+          "de": "Der Elefant hat große Ohren.",
+          "en": "The elephant has big ears."
+        }
+      ],
+      "ask": "Which sentence means \"My hair is black\"?",
+      "options": [
+        "Mein Haare ist schwarz.",
+        "Meine Haare sind schwarz."
+      ],
+      "answer": "Meine Haare sind schwarz.",
+      "why": "Haare is plural in German: meine and sind."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "fr"
+      ],
+      "title": "One hand, two hands",
+      "text": "Add a silent s for most parts. Words that already end in s, x or z don't change: le bras, les bras. Two are special: l'œil becomes les yeux, and le genou becomes les genoux.",
+      "rows": [
+        {
+          "fr": "la main, les mains",
+          "en": "the hand, the hands"
+        },
+        {
+          "fr": "le bras, les bras",
+          "en": "the arm, the arms"
+        },
+        {
+          "fr": "l'œil, les yeux",
+          "en": "the eye, the eyes"
+        },
+        {
+          "fr": "le genou, les genoux",
+          "en": "the knee, the knees"
+        }
+      ],
+      "ask": "deux ...",
+      "options": [
+        "œils",
+        "yeux",
+        "œil"
+      ],
+      "answer": "yeux",
+      "why": "The plural of œil is a word of its own: yeux."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "fr"
+      ],
+      "title": "Something hurts",
+      "text": "French says \"I have pain at\": j'ai mal à. With la it stays à la. With le the two melt together into au, and with les into aux.",
+      "rows": [
+        {
+          "fr": "J'ai mal à la tête.",
+          "en": "My head hurts."
+        },
+        {
+          "fr": "J'ai mal au ventre.",
+          "en": "My stomach hurts."
+        },
+        {
+          "fr": "J'ai mal aux pieds.",
+          "en": "My feet hurt."
+        },
+        {
+          "fr": "Tu as mal où ?",
+          "en": "Where does it hurt?"
+        }
+      ],
+      "ask": "le genou: \"My knee hurts.\"",
+      "options": [
+        "J'ai mal à le genou.",
+        "J'ai mal au genou.",
+        "J'ai mal aux genou."
+      ],
+      "answer": "J'ai mal au genou.",
+      "why": "À and le always melt into au."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "fr"
+      ],
+      "title": "Describing a face",
+      "text": "With what you know now, you can describe someone. French uses the article: j'ai les yeux bleus, I have the eyes blue. The colour is plural too, except marron.",
+      "rows": [
+        {
+          "fr": "J'ai les cheveux noirs.",
+          "en": "I have black hair."
+        },
+        {
+          "fr": "Elle a les yeux bleus.",
+          "en": "She has blue eyes."
+        },
+        {
+          "fr": "Il a les yeux marron.",
+          "en": "He has brown eyes."
+        },
+        {
+          "fr": "L'éléphant a de grandes oreilles.",
+          "en": "The elephant has big ears."
+        }
+      ],
+      "ask": "\"I have green eyes.\"",
+      "options": [
+        "J'ai les verts yeux.",
+        "J'ai les yeux verts.",
+        "Je suis les yeux verts."
+      ],
+      "answer": "J'ai les yeux verts.",
+      "why": "The noun first, then the colour, with avoir."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "es"
+      ],
+      "title": "One hand, two hands",
+      "text": "Add s after a vowel and es after a consonant. Nariz ends in z, which becomes c: narices. And la mano keeps its la in the plural: las manos.",
+      "rows": [
+        {
+          "es": "la mano, las manos",
+          "en": "the hand, the hands"
+        },
+        {
+          "es": "el pie, los pies",
+          "en": "the foot, the feet"
+        },
+        {
+          "es": "el ojo, los ojos",
+          "en": "the eye, the eyes"
+        },
+        {
+          "es": "la nariz, las narices",
+          "en": "the nose, the noses"
+        }
+      ],
+      "ask": "\"the hands\"",
+      "options": [
+        "los manos",
+        "las manos"
+      ],
+      "answer": "las manos",
+      "why": "Mano looks masculine, but it takes la and las."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "es"
+      ],
+      "title": "Something hurts",
+      "text": "Me duele works like \"it hurts me\". Use duele for one part and duelen for more than one. Spanish says the head, not my head.",
+      "rows": [
+        {
+          "es": "Me duele la cabeza.",
+          "en": "My head hurts."
+        },
+        {
+          "es": "Me duele la pierna.",
+          "en": "My leg hurts."
+        },
+        {
+          "es": "Me duelen los pies.",
+          "en": "My feet hurt."
+        },
+        {
+          "es": "¿Qué te duele?",
+          "en": "What hurts?"
+        }
+      ],
+      "ask": "Me ... los ojos.",
+      "options": [
+        "duele",
+        "duelen"
+      ],
+      "answer": "duelen",
+      "why": "Ojos are two, so duelen."
+    },
+    {
+      "unit": "body",
+      "langs": [
+        "es"
+      ],
+      "title": "Describing a face",
+      "text": "With what you know now, you can describe someone. Say tengo or tiene, then the article, the part and its colour. The colour copies its noun.",
+      "rows": [
+        {
+          "es": "Tengo el pelo negro.",
+          "en": "I have black hair."
+        },
+        {
+          "es": "Ella tiene los ojos azules.",
+          "en": "She has blue eyes."
+        },
+        {
+          "es": "Él tiene los ojos marrones.",
+          "en": "He has brown eyes."
+        },
+        {
+          "es": "El elefante tiene las orejas grandes.",
+          "en": "The elephant has big ears."
+        }
+      ],
+      "ask": "\"I have green eyes.\"",
+      "options": [
+        "Tengo los verdes ojos.",
+        "Tengo los ojos verdes.",
+        "Soy los ojos verdes."
+      ],
+      "answer": "Tengo los ojos verdes.",
+      "why": "The noun first, then the colour, with tengo."
+    }
+  ]
+}

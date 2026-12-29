@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import assets from '../data/assets.json';
 import { getSection, sections } from '../data/index.js';
+import { plateOfTopic } from '../lib/plates.js';
 import { speak } from '../lib/speech.js';
 import { mark } from '../lib/answer.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
@@ -9,7 +10,7 @@ import InkPortrait from '../ink/InkPortrait.jsx';
 import Doodle from '../components/Doodle.jsx';
 import { ASSET_LOOKS, isPerson } from '../ink/people.js';
 
-// Game assets: charts drawn from "my" point of view (me, then arrows out to my family),
+// Game assets: charts drawn from "my" point of view (me, then lines out to my family),
 // covering every Family members word, where each person can be filled in in German, French
 // and Spanish and each chart prints on its own page, and below them a library
 // of every picture on the site, grouped by topic. Charts are in src/data/assets.json; the
@@ -85,31 +86,24 @@ function PersonNode({ word, fills, setFill, language, onPlay }) {
   );
 }
 
-function Connector({ from, to, dir, id }) {
+function Connector({ from, to }) {
   // One tier to the next: a fork when one node leads to several (or several to one), else a
-  // single arrow. Arrows point away from "me": up to ancestors, down to everyone else.
-  const headId = `${id}-head`;
+  // single line.
   const xs = (n) => Array.from({ length: n }, (_, i) => ((i + 0.5) / n) * 100);
   let paths;
   if (from === 1 && to > 1) paths = xs(to).map((x) => `M50 0 V14 H${x} V34`);
   else if (from > 1 && to === 1) paths = xs(from).map((x) => `M${x} 0 V14 H50 V34`);
   else paths = ['M50 0 V34'];
-  const up = dir === 'up';
   return (
-    <svg className={`dag__fork${up ? ' dag__fork--up' : ''}`} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <marker id={headId} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 Z" className="dag__head" />
-        </marker>
-      </defs>
+    <svg className="dag__fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
       {paths.map((d) => (
-        <path key={d} d={d} className="dag__link" {...(up ? { markerStart: `url(#${headId})` } : { markerEnd: `url(#${headId})` })} />
+        <path key={d} d={d} className="dag__link" />
       ))}
     </svg>
   );
 }
 
-function WordChart({ word, fills, setFill, language, onPlay, id }) {
+function WordChart({ word, fills, setFill, language, onPlay }) {
   return (
     <div className="dag__tiers">
       <div className="dag__tier dag__tier--1">
@@ -120,7 +114,7 @@ function WordChart({ word, fills, setFill, language, onPlay, id }) {
           <strong>{word.en}</strong>
         </div>
       </div>
-      <Connector from={1} to={TARGETS.length} dir="down" id={id} />
+      <Connector from={1} to={TARGETS.length} />
       <div className={`dag__tier dag__tier--${TARGETS.length}`}>
         {TARGETS.map((t) => {
           const value = fills[`${word.en}:${t.code}`] || '';
@@ -149,12 +143,12 @@ function Chart({ chart, family, name, setName, fills, setFill, language, onPlay 
     <section className="dag" aria-label={chart.title}>
       <h2 className="section-title">{chart.title}</h2>
       {chart.layout === 'word' ? (
-        <WordChart word={find(chart.tiers[0][0])} fills={fills} setFill={setFill} language={language} onPlay={onPlay} id={chart.id} />
+        <WordChart word={find(chart.tiers[0][0])} fills={fills} setFill={setFill} language={language} onPlay={onPlay} />
       ) : (
         <div className="dag__tiers">
           {chart.tiers.map((tier, i) => (
             <div key={i} className="dag__tierwrap">
-              {i > 0 && <Connector from={chart.tiers[i - 1].length} to={tier.length} dir={chart.dir} id={`${chart.id}-${i}`} />}
+              {i > 0 && <Connector from={chart.tiers[i - 1].length} to={tier.length} />}
               {chart.notes?.[String(i)] && <p className="dag__note muted">{chart.notes[String(i)]}</p>}
               <div className={`dag__tier dag__tier--${tier.length}`}>{tier.map(node)}</div>
             </div>
@@ -232,7 +226,7 @@ export default function Images() {
             <h3>
               {g.title} <span className="muted">{g.items.length}</span>
             </h3>
-            <ul className="library__grid">
+            <ul className="library__grid" data-plate={plateOfTopic(g.id)}>
               {g.items.map((w) => (
                 <li key={w.icon}>
                   <button type="button" className="library__item" onClick={() => play(w)} aria-label={`${w.en}, tap to hear it in ${target.english}`}>

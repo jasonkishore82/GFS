@@ -1,0 +1,685 @@
+/* Words: topics, word cards, Antonyms, Parts of the body, Family portrait. Pictures sit on
+   plates; a word is printed under its picture, with no box around the two. */
+
+.words {
+  gap: var(--s7);
+}
+
+/* ---------- Jump to a group ---------- */
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: var(--s2);
+}
+
+.jump button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.jump button:hover {
+  text-decoration-color: var(--gold);
+}
+
+.words .section-title {
+  scroll-margin-top: var(--s5);
+}
+
+.words .section-title:focus {
+  outline: none;
+}
+
+/* ---------- Rows: a picture, a name and a line about it ---------- */
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s7);
+  border-bottom: 1px solid var(--line);
+}
+
+.rows > li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  height: 100%;
+  padding-block: 14px;
+  text-decoration: none;
+}
+
+.row__art {
+  flex: none;
+  grid-auto-flow: column;
+  gap: 6px;
+  width: 112px;
+  height: 84px;
+  overflow: hidden;
+}
+
+.row__text {
+  display: grid;
+  gap: 3px;
+}
+
+.row__text strong,
+.topic strong {
+  font-family: var(--display);
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.22;
+}
+
+.row__text span {
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.row:hover strong,
+.topic:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1020px) {
+  .rows {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Topics ---------- */
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s5) var(--s4);
+}
+
+.topic {
+  display: grid;
+  gap: 1px;
+  text-decoration: none;
+}
+
+.topic__art {
+  height: 148px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.topic__art > * {
+  transition: transform 0.18s ease;
+}
+
+.topic:hover .topic__art > * {
+  transform: scale(1.05);
+}
+
+.topic__numeral {
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.topic strong {
+  font-size: 1.12rem;
+}
+
+.topic .muted {
+  font-size: 0.94rem;
+}
+
+@media (max-width: 560px) {
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) var(--s3);
+  }
+
+  .topic__art {
+    height: 124px;
+  }
+}
+
+/* ---------- Word cards ---------- */
+
+.cardgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: var(--s5) var(--s4);
+}
+
+.wordcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wordcard__art {
+  display: grid;
+  place-items: center;
+  height: 152px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  background: var(--plate);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+
+.wordcard:hover .wordcard__art {
+  box-shadow: inset 0 0 0 2px var(--plate-deep);
+}
+
+.wordcard.is-playing .wordcard__art,
+.pair__side.is-playing .pair__art {
+  box-shadow: inset 0 0 0 3px #1a1f4b;
+}
+
+.wordcard__numeral {
+  color: #1a1f4b;
+  font-family: var(--display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wordcard__word {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.22;
+  overflow-wrap: break-word;
+  animation: word-in 0.25s ease;
+}
+
+.wordcard__en {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.wordcard__play,
+.pair__play {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #3c426b;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 560px) {
+  .cardgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) var(--s3);
+  }
+
+  .wordcard__art {
+    height: 132px;
+  }
+
+  .wordcard__word {
+    font-size: 1.12rem;
+  }
+}
+
+/* ---------- Ten at a time ---------- */
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+}
+
+.more__count {
+  min-width: 64px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Antonyms: two halves of one plate ---------- */
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s6) var(--s5);
+}
+
+.pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pair__side {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pair__art {
+  display: grid;
+  place-items: center;
+  height: 144px;
+  margin-bottom: 10px;
+  background: var(--plate);
+}
+
+.pair__side:first-child .pair__art {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.pair__side:last-child .pair__art {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.pair__side:first-child .pair__play {
+  right: auto;
+  left: 10px;
+}
+
+.pair__word {
+  display: block;
+  padding-inline: 6px;
+  font-family: var(--display);
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+  animation: word-in 0.25s ease;
+}
+
+.pair__en {
+  display: block;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* On the seam between the halves: plays the two words, one after the other. */
+.pair__vs {
+  position: absolute;
+  z-index: 1;
+  top: 50px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #262b63;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.pair__vs:hover {
+  background: #1f5c99;
+}
+
+@media (max-width: 760px) {
+  .pairs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.match {
+  display: grid;
+  gap: var(--s4);
+  max-width: 640px;
+}
+
+.match__board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.match__col {
+  display: grid;
+  gap: 10px;
+}
+
+.mcell {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 14px 8px 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--bg);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.mcell:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.mcell__art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.mcell__word {
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.mcell.is-picked {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--surface-2);
+}
+
+.mcell.is-wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red-dark);
+  animation: mcell-shake 0.35s ease;
+}
+
+.mcell.is-done {
+  border-color: transparent;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  cursor: default;
+}
+
+@keyframes mcell-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 420px) {
+  .match__board {
+    gap: 10px;
+  }
+
+  .mcell {
+    gap: 10px;
+    padding: 6px 8px 6px 6px;
+  }
+
+  .mcell__art {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.oask {
+  display: grid;
+  justify-items: center;
+  gap: var(--s1);
+  text-align: center;
+}
+
+.oask__art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 176px;
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.oask__q {
+  color: var(--muted);
+}
+
+/* ---------- Parts of the body, Family portrait ---------- */
+
+/* The board stays light in dark mode, like every plate, so its marks are fixed navy. */
+.body {
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--plate);
+  overflow: hidden;
+}
+
+.body__stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.body__man {
+  position: absolute;
+  top: 0;
+}
+
+.body__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.body__leader {
+  fill: none;
+  stroke: #1a1f4b;
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+.body__dot {
+  fill: #c9473f;
+  transition: r 0.2s ease;
+}
+
+.body__mark.is-on .body__leader {
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.body__mark.is-on .body__dot {
+  fill: #262b63;
+}
+
+.body__label {
+  position: absolute;
+  transform: translateY(-50%);
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #1a1f4b;
+  font-size: clamp(0.7rem, 0.55rem + 0.6vw, 0.97rem);
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.body__label:hover {
+  box-shadow: 0 0 0 2px #1a1f4b;
+}
+
+.body__label.is-on {
+  background: #262b63;
+  color: #ffffff;
+}
+
+.body__word {
+  display: inline-block;
+  animation: word-in 0.25s ease;
+}
+
+@media (max-width: 560px) {
+  .body {
+    margin-inline: -12px;
+    padding: 10px 4px;
+  }
+}
+
+/* The same words as an index, large enough to press on a phone. */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: var(--s6);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: none;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--text);
+}
+
+.chip .muted {
+  font-size: 0.94rem;
+  font-weight: 450;
+}
+
+.chip.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.chip.is-on .muted {
+  color: inherit;
+}
+
+.chips .chip {
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.chips .chip:hover {
+  border-color: var(--text);
+}
+
+.chips .chip.is-on {
+  padding-inline: 10px;
+}
+
+.family__stage {
+  max-width: 820px;
+}
+
+.family__stage .family__frame {
+  z-index: 0;
+}
+
+.family__mat {
+  fill: #a0694f;
+}
+
+.family__backdrop {
+  fill: #fdf6ea;
+}
+
+.family__floor {
+  fill: #f1e3cc;
+}
+
+.family__stage .family__lines {
+  z-index: 3;
+}
+
+.family__label {
+  z-index: 4;
+  transform: translate(-50%, -50%);
+}
+
+.family__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.family__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.family__row .chip--strong {
+  min-width: 190px;
+  padding-inline: 2px;
+  border-color: transparent;
+  font-family: var(--display);
+  font-size: 1.12rem;
+}
+
+.family__row .chip--strong .muted {
+  font-family: var(--font);
+}
+
+.family__row .chip--strong.is-on {
+  padding-inline: 14px;
+}
+
+@media (max-width: 560px) {
+  .family__row .chip--strong {
+    width: 100%;
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { days, getDay } from '../data/index.js';
 import { assessmentTestHref, dayHref, routineHref } from '../lib/router.js';
+import { plateOfDay } from '../lib/plates.js';
 import { WordEntry, NumberEntry } from '../components/Entry.jsx';
 import Tabs from '../components/Tabs.jsx';
 
@@ -60,7 +61,7 @@ export default function Day({ number }) {
         <p className="muted">Tap a word to hear it.</p>
       </div>
 
-      <ol className="entries" aria-label={showNumbers ? 'Numbers' : 'Words'}>
+      <ol className="entries" data-plate={plateOfDay(day.day)} aria-label={showNumbers ? 'Numbers' : 'Words'}>
         {showNumbers
           ? day.numbers.map((n) => (
               <li key={n.value}>

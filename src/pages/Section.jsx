@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-
-// Topic pages show ten cards per page; Previous and Next swap the page in place.
-const PAGE = 10;
 import { getSection } from '../data/index.js';
 import { cardsHref, grammarTopicHref } from '../lib/router.js';
 import { getGrammarTopic } from '../data/index.js';
 import LanguagePill from '../components/LanguagePill.jsx';
 import WordCard from '../components/WordCard.jsx';
 import Antonyms from './Antonyms.jsx';
+import { plateOfTopic } from '../lib/plates.js';
+
+// Topic pages show ten cards per page; Previous and Next swap the page in place.
+const PAGE = 10;
 
 export default function Section({ id }) {
   const section = getSection(id);
@@ -61,7 +62,7 @@ export default function Section({ id }) {
           .
         </p>
       )}
-      <ul className="cardgrid">
+      <ul className="cardgrid" data-plate={plateOfTopic(section.id)}>
         {items.slice(start, end).map((word, i) => (
           <li key={`${word.en}-${start + i}`}>
             <WordCard word={word} index={start + i} />
@@ -80,7 +81,7 @@ export default function Section({ id }) {
             Previous
           </button>
           <span className="more__count" aria-live="polite">
-            {end}/{items.length}
+            {start + 1} to {end} of {items.length}
           </span>
           <button
             type="button"

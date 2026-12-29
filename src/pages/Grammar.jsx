@@ -31,16 +31,20 @@ export function Grammar() {
       <header className="page-head">
         <h1>Grammar</h1>
         <p className="muted">
-          {grammarTopics.length} interactive subsections. Each has a table to listen to, a way to test yourself and a quiz.
+          {grammarTopics.length} parts. Each has a table to listen to, a way to test yourself and a quiz.
         </p>
       </header>
-      <ul className="tiles">
+      <ul className="rows">
         {grammarTopics.map((t) => (
           <li key={t.id}>
-            <a className="tile" href={grammarTopicHref(t.id)}>
-              <Doodle id={t.cover} size={64} />
-              <strong>{t.title}</strong>
-              <span className="muted">Table and quiz</span>
+            <a className="row" href={grammarTopicHref(t.id)} data-plate="lilac">
+              <span className="plate row__art" aria-hidden="true">
+                <Doodle id={t.cover} size={64} />
+              </span>
+              <span className="row__text">
+                <strong>{t.title}</strong>
+                <span>{t.blurb}</span>
+              </span>
             </a>
           </li>
         ))}
@@ -82,7 +86,7 @@ function makeQuiz(words, lang) {
 
 function Table({ topic, lang, covered, revealed, onRow, playing }) {
   return (
-    <div className="gtable">
+    <div className="gtable" data-plate="lilac">
       {topic.groups.filter(shownIn(lang)).map((g) => (
         <section key={g.title} className="gtable__group">
           <h2 className="gtable__title">{g.title}</h2>
@@ -100,7 +104,7 @@ function Table({ topic, lang, covered, revealed, onRow, playing }) {
                   >
                     {w.icon && (
                       <span className="grow__art">
-                        <Doodle id={w.icon} index={i} size={62} />
+                        <Doodle id={w.icon} index={i} size={52} />
                       </span>
                     )}
                     <span className="grow__en">{w.en}</span>
@@ -178,7 +182,7 @@ function Quiz({ topic, lang, onDone }) {
     speak(q.item[lang], lang);
   };
   return (
-    <div className="gquiz">
+    <div className="gquiz" data-plate="lilac">
       <p className="muted gquiz__count">
         Question {index + 1} of {questions.length}
       </p>
@@ -200,7 +204,7 @@ function Quiz({ topic, lang, onDone }) {
           <button
             key={w.en}
             type="button"
-            className={`option${picked && picked.en === w.en ? ' is-picked' : ''}${picked && isRight(w) ? ' is-right' : ''}`}
+            className={`option${picked && isRight(w) ? ' is-right' : picked && picked.en === w.en ? ' is-miss' : ''}`}
             onClick={() => choose(w)}
             lang={lang}
           >

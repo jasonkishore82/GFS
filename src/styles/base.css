@@ -329,6 +329,17 @@ ol {
   .side .brand__owl {
     display: none;
   }
+
+  /* GFS School's own heading has Finneas in it. */
+  .app--school .side__owl {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .app {
+    padding-left: calc(var(--side) + var(--side-gap) + 20px);
+  }
 }
 
 /* Short windows: the links matter more than the owl. */

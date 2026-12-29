@@ -1,40 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { getIllustration } from '../illustrations/index.jsx';
 import InkPerson from '../ink/InkPerson.jsx';
+import InkScene from '../ink/InkScene.jsx';
 import { isPerson } from '../ink/people.js';
+import { isScene } from '../ink/scenes.jsx';
+import { useStage } from '../lib/stage.js';
 
-// Draws a word's picture: a flat 2D vector made of solid shapes, no outlines.
-// Its small animation only runs while the picture is on screen.
-// People words are drawn as ink portraits instead (see src/ink).
+// Draws a word's picture. Three kinds, picked by the picture's id:
+// - an action picture with ink people in it (src/ink/scenes.jsx),
+// - an ink portrait, for a word that names a person (src/ink/people.js),
+// - a flat 2D vector made of solid shapes, for everything else (src/illustrations).
+// Pictures take turns to move (src/lib/stage.js); `animate` is for a picture on its own.
 export default function Doodle({ id, label, index = 0, size = 96, className = '', animate = false }) {
+  if (isScene(id)) return <InkScene id={id} label={label} size={size} animate={animate} className={className} />;
   if (isPerson(id)) return <InkPerson id={id} size={size} animate={animate} />;
   return <FlatDoodle id={id} label={label} index={index} size={size} className={className} />;
 }
 
 function FlatDoodle({ id, label, index, size, className }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const live = useStage(ref);
   const drawing = getIllustration(id);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || !('IntersectionObserver' in window)) {
-      setVisible(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: '40px',
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   if (!drawing) return null;
 
   return (
     <svg
       ref={ref}
-      className={`doodle${visible ? ' is-live' : ''} ${className}`.trim()}
+      className={`doodle${live ? ' is-live' : ''} ${className}`.trim()}
       viewBox="0 0 96 96"
       width={size}
       height={size}

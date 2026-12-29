@@ -2,11 +2,12 @@ import Doodle from './Doodle.jsx';
 import TermList from './TermList.jsx';
 import { getIllustration } from '../illustrations/index.jsx';
 import { isPerson } from '../ink/people.js';
+import { isScene } from '../ink/scenes.jsx';
 
 // One word: its number, its doodle, and the word in six languages.
 export function WordEntry({ word, index }) {
   // People words (feel-angry, feel-tired...) are ink portraits with no flat drawing.
-  const hasDrawing = Boolean(getIllustration(word.icon)) || isPerson(word.icon);
+  const hasDrawing = Boolean(getIllustration(word.icon)) || isPerson(word.icon) || isScene(word.icon);
   return (
     <article className="entry">
       <div className="entry__art">

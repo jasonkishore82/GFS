@@ -123,10 +123,10 @@ export default function Assessment() {
                 test={t}
                 title={t.unit.title}
                 plate={plateOfTopic(t.unit.topic)}
-                badge={t.unit.cover ? <Doodle id={t.unit.cover} size={58} /> : t.unit.title[0]}
+                badge={t.unit.cover ? <Doodle id={t.unit.cover} size={58} /> : '123'}
                 subtitle={
                   t.items.length < t.total
-                    ? `${t.items.length} of ${t.total} words, a new mix each time`
+                    ? `${t.items.length} of ${t.total} ${t.unit.topic === 'numbers' ? 'numbers' : 'words'}, a new mix each time`
                     : `${t.items.length} questions`
                 }
                 reviewHref={sectionHref(t.unit.topic)}

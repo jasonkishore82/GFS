@@ -107,7 +107,7 @@
 
 .topics {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
   gap: var(--s5) var(--s4);
 }
 
@@ -560,6 +560,13 @@
   .body {
     margin-inline: -12px;
     padding: 10px 4px;
+  }
+
+  /* The names sit about 19px apart here. The list under the drawing has the same words, larger. */
+  .body__label {
+    padding: 1px 6px;
+    border-radius: 4px;
+    line-height: 1.3;
   }
 }
 

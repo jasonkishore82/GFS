@@ -100,28 +100,40 @@
           "en": "Hello! Where do you come from?",
           "de": "Hallo! Woher kommst du?",
           "fr": "Salut ! Tu viens d'où ?",
-          "es": "¡Hola! ¿De dónde eres?"
+          "es": "¡Hola! ¿De dónde eres?",
+          "voice": "man"
         },
         {
           "id": "l-old",
           "en": "And how old are you?",
           "de": "Und wie alt bist du?",
           "fr": "Et tu as quel âge ?",
-          "es": "¿Y cuántos años tienes?"
+          "es": "¿Y cuántos años tienes?",
+          "voice": "man"
         },
         {
           "id": "l-speak",
           "en": "Which languages do you speak?",
           "de": "Welche Sprachen sprichst du?",
           "fr": "Tu parles quelles langues ?",
-          "es": "¿Qué idiomas hablas?"
+          "es": "¿Qué idiomas hablas?",
+          "voice": "man"
         },
         {
           "id": "l-pet",
           "en": "Do you have a pet?",
           "de": "Hast du ein Haustier?",
           "fr": "Tu as un animal ?",
-          "es": "¿Tienes mascota?"
+          "es": "¿Tienes mascota?",
+          "voice": "man"
+        },
+        {
+          "id": "l-later",
+          "en": "See you later!",
+          "de": "Bis später!",
+          "fr": "À plus tard !",
+          "es": "¡Hasta luego!",
+          "voice": "man"
         },
         {
           "id": "t-name",
@@ -2414,42 +2426,48 @@
           "en": "Hello! My name is Leo.",
           "de": "Hallo! Ich heiße Leo.",
           "fr": "Bonjour ! Je m'appelle Leo.",
-          "es": "¡Hola! Me llamo Leo."
+          "es": "¡Hola! Me llamo Leo.",
+          "voice": "man"
         },
         {
           "id": "2",
           "en": "I am eight years old.",
           "de": "Ich bin acht Jahre alt.",
           "fr": "J'ai huit ans.",
-          "es": "Tengo ocho años."
+          "es": "Tengo ocho años.",
+          "voice": "man"
         },
         {
           "id": "3",
           "en": "I live in Rome.",
           "de": "Ich wohne in Rom.",
           "fr": "J'habite à Rome.",
-          "es": "Vivo en Roma."
+          "es": "Vivo en Roma.",
+          "voice": "man"
         },
         {
           "id": "4",
           "en": "I speak Italian and a little English.",
           "de": "Ich spreche Italienisch und ein bisschen Englisch.",
           "fr": "Je parle italien et un peu anglais.",
-          "es": "Hablo italiano y un poco de inglés."
+          "es": "Hablo italiano y un poco de inglés.",
+          "voice": "man"
         },
         {
           "id": "5",
           "en": "I have a cat. Its name is Mimi.",
           "de": "Ich habe eine Katze. Sie heißt Mimi.",
           "fr": "J'ai un chat. Il s'appelle Mimi.",
-          "es": "Tengo un gato. Se llama Mimi."
+          "es": "Tengo un gato. Se llama Mimi.",
+          "voice": "man"
         },
         {
           "id": "6",
           "en": "I like music and football.",
           "de": "Ich mag Musik und Fußball.",
           "fr": "J'aime la musique et le football.",
-          "es": "Me gustan la música y el fútbol."
+          "es": "Me gustan la música y el fútbol.",
+          "voice": "man"
         }
       ]
     },
@@ -2628,7 +2646,8 @@
           "en": "Good morning, Mrs Sala!",
           "de": "Guten Morgen, Frau Sala!",
           "fr": "Bonjour, madame Sala !",
-          "es": "¡Buenos días, señora Sala!"
+          "es": "¡Buenos días, señora Sala!",
+          "voice": "man"
         },
         {
           "id": "2",
@@ -2642,7 +2661,8 @@
           "en": "Fine, thank you. And you?",
           "de": "Gut, danke. Und Ihnen?",
           "fr": "Bien, merci. Et vous ?",
-          "es": "Bien, gracias. ¿Y usted?"
+          "es": "Bien, gracias. ¿Y usted?",
+          "voice": "man"
         },
         {
           "id": "4",
@@ -2656,7 +2676,8 @@
           "en": "Hello, Anna! See you later!",
           "de": "Hallo, Anna! Bis später!",
           "fr": "Bonjour, Anna ! À plus tard !",
-          "es": "¡Hola, Anna! ¡Hasta luego!"
+          "es": "¡Hola, Anna! ¡Hasta luego!",
+          "voice": "man"
         }
       ]
     },
@@ -2675,7 +2696,8 @@
           "en": "Can you spell that, please?",
           "de": "Kannst du das bitte buchstabieren?",
           "fr": "Tu peux épeler, s'il te plaît ?",
-          "es": "¿Puedes deletrearlo, por favor?"
+          "es": "¿Puedes deletrearlo, por favor?",
+          "voice": "man"
         },
         {
           "id": "3",
@@ -2689,7 +2711,8 @@
           "en": "Thank you. I am Paul: P, A, U, L.",
           "de": "Danke. Ich bin Paul: P, A, U, L.",
           "fr": "Merci. Je suis Paul : P, A, U, L.",
-          "es": "Gracias. Soy Paul: P, A, U, L."
+          "es": "Gracias. Soy Paul: P, A, U, L.",
+          "voice": "man"
         },
         {
           "id": "5",
@@ -2708,7 +2731,8 @@
           "en": "Hello, Mia! What is your phone number?",
           "de": "Hallo, Mia! Wie ist deine Telefonnummer?",
           "fr": "Salut, Mia ! Quel est ton numéro de téléphone ?",
-          "es": "¡Hola, Mia! ¿Cuál es tu número de teléfono?"
+          "es": "¡Hola, Mia! ¿Cuál es tu número de teléfono?",
+          "voice": "man"
         },
         {
           "id": "2",
@@ -2722,7 +2746,8 @@
           "en": "Thank you. And how old are you?",
           "de": "Danke. Und wie alt bist du?",
           "fr": "Merci. Et tu as quel âge ?",
-          "es": "Gracias. ¿Y cuántos años tienes?"
+          "es": "Gracias. ¿Y cuántos años tienes?",
+          "voice": "man"
         },
         {
           "id": "4",
@@ -2736,7 +2761,8 @@
           "en": "The party is at house number thirteen.",
           "de": "Die Party ist im Haus Nummer dreizehn.",
           "fr": "La fête est au numéro treize.",
-          "es": "La fiesta es en el número trece."
+          "es": "La fiesta es en el número trece.",
+          "voice": "man"
         }
       ]
     },
@@ -2795,7 +2821,8 @@
           "en": "Excuse me, I don't have a pencil.",
           "de": "Entschuldigung, ich habe keinen Bleistift.",
           "fr": "Excusez-moi, je n'ai pas de crayon.",
-          "es": "Perdón, no tengo lápiz."
+          "es": "Perdón, no tengo lápiz.",
+          "voice": "man"
         },
         {
           "id": "3",
@@ -2809,7 +2836,8 @@
           "en": "Thank you! And where is the ruler?",
           "de": "Danke! Und wo ist das Lineal?",
           "fr": "Merci ! Et où est la règle ?",
-          "es": "¡Gracias! ¿Y dónde está la regla?"
+          "es": "¡Gracias! ¿Y dónde está la regla?",
+          "voice": "man"
         },
         {
           "id": "5",
@@ -2828,7 +2856,8 @@
           "en": "Excuse me, I am looking for my bag.",
           "de": "Entschuldigung, ich suche meine Tasche.",
           "fr": "Excusez-moi, je cherche mon sac.",
-          "es": "Perdón, busco mi bolso."
+          "es": "Perdón, busco mi bolso.",
+          "voice": "man"
         },
         {
           "id": "2",
@@ -2842,7 +2871,8 @@
           "en": "It is blue and white.",
           "de": "Sie ist blau und weiß.",
           "fr": "Il est bleu et blanc.",
-          "es": "Es azul y blanco."
+          "es": "Es azul y blanco.",
+          "voice": "man"
         },
         {
           "id": "4",
@@ -2908,7 +2938,8 @@
           "en": "Good morning. My head hurts.",
           "de": "Guten Morgen. Mein Kopf tut weh.",
           "fr": "Bonjour. J'ai mal à la tête.",
-          "es": "Buenos días. Me duele la cabeza."
+          "es": "Buenos días. Me duele la cabeza.",
+          "voice": "man"
         },
         {
           "id": "2",
@@ -2922,7 +2953,8 @@
           "en": "No, but my knee hurts.",
           "de": "Nein, aber mein Knie tut weh.",
           "fr": "Non, mais j'ai mal au genou.",
-          "es": "No, pero me duele la rodilla."
+          "es": "No, pero me duele la rodilla.",
+          "voice": "man"
         },
         {
           "id": "4",
@@ -3167,6 +3199,171 @@
           "de": "null",
           "fr": "zéro",
           "es": "cero"
+        }
+      ]
+    },
+    {
+      "id": "man-numbers",
+      "rows": [
+        {
+          "id": 1,
+          "en": "one",
+          "de": "eins",
+          "fr": "un",
+          "es": "uno",
+          "voice": "man"
+        },
+        {
+          "id": 2,
+          "en": "two",
+          "de": "zwei",
+          "fr": "deux",
+          "es": "dos",
+          "voice": "man"
+        },
+        {
+          "id": 3,
+          "en": "three",
+          "de": "drei",
+          "fr": "trois",
+          "es": "tres",
+          "voice": "man"
+        },
+        {
+          "id": 4,
+          "en": "four",
+          "de": "vier",
+          "fr": "quatre",
+          "es": "cuatro",
+          "voice": "man"
+        },
+        {
+          "id": 5,
+          "en": "five",
+          "de": "fünf",
+          "fr": "cinq",
+          "es": "cinco",
+          "voice": "man"
+        },
+        {
+          "id": 6,
+          "en": "six",
+          "de": "sechs",
+          "fr": "six",
+          "es": "seis",
+          "voice": "man"
+        },
+        {
+          "id": 7,
+          "en": "seven",
+          "de": "sieben",
+          "fr": "sept",
+          "es": "siete",
+          "voice": "man"
+        },
+        {
+          "id": 8,
+          "en": "eight",
+          "de": "acht",
+          "fr": "huit",
+          "es": "ocho",
+          "voice": "man"
+        },
+        {
+          "id": 9,
+          "en": "nine",
+          "de": "neun",
+          "fr": "neuf",
+          "es": "nueve",
+          "voice": "man"
+        },
+        {
+          "id": 10,
+          "en": "ten",
+          "de": "zehn",
+          "fr": "dix",
+          "es": "diez",
+          "voice": "man"
+        },
+        {
+          "id": 11,
+          "en": "eleven",
+          "de": "elf",
+          "fr": "onze",
+          "es": "once",
+          "voice": "man"
+        },
+        {
+          "id": 12,
+          "en": "twelve",
+          "de": "zwölf",
+          "fr": "douze",
+          "es": "doce",
+          "voice": "man"
+        },
+        {
+          "id": 13,
+          "en": "thirteen",
+          "de": "dreizehn",
+          "fr": "treize",
+          "es": "trece",
+          "voice": "man"
+        },
+        {
+          "id": 14,
+          "en": "fourteen",
+          "de": "vierzehn",
+          "fr": "quatorze",
+          "es": "catorce",
+          "voice": "man"
+        },
+        {
+          "id": 15,
+          "en": "fifteen",
+          "de": "fünfzehn",
+          "fr": "quinze",
+          "es": "quince",
+          "voice": "man"
+        },
+        {
+          "id": 16,
+          "en": "sixteen",
+          "de": "sechzehn",
+          "fr": "seize",
+          "es": "dieciséis",
+          "voice": "man"
+        },
+        {
+          "id": 17,
+          "en": "seventeen",
+          "de": "siebzehn",
+          "fr": "dix-sept",
+          "es": "diecisiete",
+          "voice": "man"
+        },
+        {
+          "id": 18,
+          "en": "eighteen",
+          "de": "achtzehn",
+          "fr": "dix-huit",
+          "es": "dieciocho",
+          "voice": "man"
+        },
+        {
+          "id": 19,
+          "en": "nineteen",
+          "de": "neunzehn",
+          "fr": "dix-neuf",
+          "es": "diecinueve",
+          "voice": "man"
+        },
+        {
+          "id": 20,
+          "en": "twenty",
+          "de": "zwanzig",
+          "fr": "vingt",
+          "es": "veinte",
+          "voice": "man"
         }
       ]
     }

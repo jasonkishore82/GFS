@@ -65,6 +65,7 @@ guessed each word's language and often read short words in English. Notes in bra
 - Index: `src/data/audio-manifest.json`, mapping language and spoken text to its file.
 - Only text without a recording in the current voice is recorded, so running it again is cheap.
   Changing the voice in the script re-records everything.
+- School rows with `"voice": "man"` are read by a second, male voice (`de-man`, `fr-man`, `es-man` in the index).
 
 The Pages workflow runs this before every build and keeps the recordings between runs, so **adding a day needs
 no audio step**: the new words are recorded when the change reaches `deploy`. Both the files and the manifest

@@ -57,7 +57,13 @@ export function hush() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-// Says each text in turn. onStep(i) runs as text i starts, onStep(-1) at the end.
+// A line marked for the man's voice is recorded only in it; numbers are recorded in both.
+const fileFor = (text, lang, man) => {
+  const his = recordingFor(text, `${lang}-man`);
+  return man ? his || recordingFor(text, lang) : recordingFor(text, lang) || his;
+};
+
+// Says each text in turn. A text can also be { text, man: true }. onStep(i) runs as text i starts, onStep(-1) at the end.
 export function sayAll(texts, lang, { onStep, gap = 260, slow = slowly } = {}) {
   slowly = false;
   hush();
@@ -74,9 +80,10 @@ export function sayAll(texts, lang, { onStep, gap = 260, slow = slowly } = {}) {
     const next = () => {
       if (mine === turn) window.setTimeout(() => step(i + 1), i + 1 < texts.length ? gap : 0);
     };
-    const src = recordingFor(texts[i], lang);
-    if (src) play(src, next, () => mine === turn && speak(texts[i], lang, { onEnd: next, browser: true, slow }), slow);
-    else speak(texts[i], lang, { onEnd: next, slow });
+    const { text, man } = typeof texts[i] === 'string' ? { text: texts[i] } : texts[i];
+    const src = fileFor(text, lang, man);
+    if (src) play(src, next, () => mine === turn && speak(text, lang, { onEnd: next, browser: true, slow }), slow);
+    else speak(text, lang, { onEnd: next, slow });
   };
   step(0);
 }

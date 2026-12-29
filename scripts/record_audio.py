@@ -37,6 +37,9 @@ VOICES = {
     "de": "de-DE-KatjaNeural",
     "fr": "fr-FR-DeniseNeural",
     "es": "es-ES-ElviraNeural",
+    "de-man": "de-DE-ConradNeural",  # rows marked "voice": "man", such as Leo in Grade 1
+    "fr-man": "fr-FR-HenriNeural",
+    "es-man": "es-ES-AlvaroNeural",
     "hi": "hi-IN-SwaraNeural",
     "ko": "ko-KR-SunHiNeural",
 }
@@ -75,8 +78,10 @@ def collect() -> set[tuple[str, str]]:
         for entry in day.get("words", []) + day.get("numbers", []) + rows:
             for lang in VOICES:
                 value = entry.get(lang)
+                his = f"{lang}-man"
+                voice = his if entry.get("voice") == "man" and his in VOICES else lang
                 if isinstance(value, str) and spoken(value):
-                    items.add((lang, spoken(value)))
+                    items.add((voice, spoken(value)))
             # Game assets carry a mind map per language: its words and example sentences.
             for lang, branches in (entry.get("map") or {}).items():
                 if lang not in VOICES:

@@ -467,3 +467,9 @@ test('put it in order: one spare word that the sentence does not have', () => {
     }
   });
 });
+
+test("the man's numbers read the same as the numbers of Grade 1", () => {
+  const his = c.group('man-numbers');
+  for (const lang of LANGS) assert.deepEqual(his.map((r) => r[lang]), c.words.numbers.map((w) => c.show(w, lang)));
+  for (const who of c.MEN) assert.ok(who !== 'girl' && who !== 'aunt');
+});

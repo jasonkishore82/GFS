@@ -439,7 +439,7 @@ const CHATS = [
       { says: 'l-old', right: ['me:age'], wrong: ['me:live', 'me:music'] },
       { says: 'l-speak', right: ['me:speak'], wrong: ['me:dog', 'me:age'] },
       { says: 'l-pet', right: ['me:dog'], wrong: ['me:from', 'me:speak'] },
-      { says: 'a-later', right: ['see you later'], wrong: ['good morning', 'me:name'] },
+      { says: 'l-later', right: ['see you later'], wrong: ['good morning', 'me:name'] },
     ],
   },
   {
@@ -546,6 +546,8 @@ export const countRounds = (lang, seed) => {
   }));
 };
 
+// Passengers who ask in the man's voice.
+export const MEN = ['boy', 'cook', 'grandfather', 'doctor', 'farmer', 'pilot'];
 const PASSENGERS = ['aunt', 'teacher', 'boy', 'cook', 'grandfather', 'doctor', 'girl', 'farmer', 'artist', 'pilot'];
 export const liftRounds = (lang, seed) => {
   const rand = rng(seed);

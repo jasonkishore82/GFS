@@ -137,14 +137,14 @@ function MiniMonster({ size }) {
 
 // ---------- Small parts ----------
 
-export function Say({ text, lang, children, className = 'g1-say', label, autoFocus }) {
+export function Say({ text, man, lang, children, className = 'g1-say', label, autoFocus }) {
   const [on, setOn] = useState(false);
   const taps = useRef(0);
   return (
     <button
       type="button"
       className={`${className}${on ? ' is-playing' : ''}`}
-      onClick={() => say(text, lang, { slow: taps.current++ % 2 === 1, onStep: (i) => setOn(i === 0) })}
+      onClick={() => say(man ? { text, man } : text, lang, { slow: taps.current++ % 2 === 1, onStep: (i) => setOn(i === 0) })}
       aria-label={label}
       autoFocus={autoFocus}
     >

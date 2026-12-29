@@ -21,7 +21,7 @@ export function Listen(props) {
       finale={
         <section className="g1-heard" aria-label="The text">
           {text.map((l) => (
-            <Say key={l.id} text={l[lang]} lang={lang} className="g1-text__line">
+            <Say key={l.id} text={l[lang]} man={l.voice === 'man'} lang={lang} className="g1-text__line">
               <span>
                 <b lang={lang}>{l[lang]}</b>
                 <small>{l.en}</small>
@@ -38,7 +38,7 @@ export function Listen(props) {
 function Heard({ round, result, answer, text, lang, index }) {
   const [picked, setPicked] = useState(null);
   const [reading, setReading] = useState(false);
-  const play = () => sayAll(text.map((l) => l[lang]), lang, { gap: 550 });
+  const play = () => sayAll(text.map((l) => ({ text: l[lang], man: l.voice === 'man' })), lang, { gap: 550 });
   // The text starts by itself only with the first question.
   useEffect(() => {
     if (index === 0) play();

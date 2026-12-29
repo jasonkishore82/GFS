@@ -17,6 +17,7 @@ import {
   countRounds,
   gapRounds,
   letters as lettersOf,
+  MEN,
   liftRounds,
   matchBoards,
   mixRounds,
@@ -96,9 +97,10 @@ function ChatTurn({ round, rounds, index, result, answer, lang }) {
   const [english, setEnglish] = useState(false);
   const text = round.says[lang];
   const bottom = useRef(null);
+  const man = round.says.voice === 'man';
   useEffect(() => {
-    say(text, lang);
-  }, [text, lang]);
+    say(man ? { text, man } : text, lang);
+  }, [text, man, lang]);
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: 'nearest' });
   }, [result]);
@@ -153,7 +155,7 @@ function Bubble({ row, lang, who, me = false, quiet = false, struck = false, eng
           <InkPerson id={who} size={56} />
         </span>
       )}
-      <Say text={show(row, lang)} lang={lang} className="g1-bubble__text">
+      <Say text={show(row, lang)} man={row.voice === 'man'} lang={lang} className="g1-bubble__text">
         <span>
           <b lang={lang}>{struck ? <s>{show(row, lang)}</s> : show(row, lang)}</b>
           {english && <small>{row.en}</small>}
@@ -448,15 +450,16 @@ function LiftRound({ round, result, answer, lang, slot }) {
   const [floor, setFloor] = useState(1);
   const [read, setRead] = useState(false);
   const text = show(round.word, lang);
+  const man = MEN.includes(round.who);
   useEffect(() => {
     setRead(false);
-    say(text, lang);
-  }, [slot, text, lang]);
+    say({ text, man }, lang);
+  }, [slot, text, man, lang]);
   const go = (f) => {
     if (result) return;
     setFloor(f);
     const ok = f === round.word.value;
-    say(text, lang);
+    say({ text, man }, lang);
     answer(ok, ok ? `Floor ${f}` : `This is floor ${f}, ${show(number(f), lang)}`, ok ? means(round.word, lang) : `Your passenger asked for ${text}, floor ${round.word.value}.`);
   };
   return (
@@ -468,7 +471,7 @@ function LiftRound({ round, result, answer, lang, slot }) {
         <div>
           <h2 className="g1-ask">Which floor?</h2>
           <div className="g1-lift__say">
-            <Say text={text} lang={lang} className="g1-say g1-say--word">
+            <Say text={text} man={man} lang={lang} className="g1-say g1-say--word">
               <span lang={lang}>{read || result ? text : 'Listen'}</span>
             </Say>
             {!read && !result && (

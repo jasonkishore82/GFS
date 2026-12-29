@@ -14,7 +14,7 @@
   background: none;
   color: var(--muted);
   font-size: 1.06rem;
-  font-weight: 550;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -24,7 +24,7 @@
 
 .tabs__tab[aria-selected='true'] {
   color: var(--text);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .tabs__tab[aria-selected='true']::after {
@@ -87,7 +87,8 @@
 .next__numbers {
   font-family: var(--display);
   font-size: 1.7rem;
-  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-weight: 700;
   flex: 1;
 }
 
@@ -248,7 +249,8 @@
   color: #1a1f4b;
   font-family: var(--display);
   font-size: 1.9rem;
-  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-weight: 800;
 }
 
 .step__check {
@@ -279,7 +281,8 @@
 .step__text strong {
   font-family: var(--display);
   font-size: 1.16rem;
-  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 .step__text span {

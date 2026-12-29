@@ -49,8 +49,10 @@
   --s8: 72px;
   --tab: 64px;
 
-  --font: 'Libre Franklin Variable', 'Franklin Gothic Book', 'Helvetica Neue', Arial, sans-serif;
-  --display: 'Besley Variable', 'Clarendon', Georgia, serif;
+  /* The device's own interface font: San Francisco on Apple devices. Nothing is downloaded.
+     --display is the same family; headings and vocabulary stand out by weight and tight spacing. */
+  --font: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --display: var(--font);
 
   /* A picture's plate. data-plate below picks another of the six. */
   --plate: #bfdaf0;

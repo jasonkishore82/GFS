@@ -16,8 +16,8 @@ export const INK = '#2b1f24';
 const HIP = 296;
 const UPPER = 52;
 const FORE = 50;
-const THIGH = 52;
-const SHIN = 50;
+const THIGH = 49;
+const SHIN = 47.5;
 const D = Math.PI / 180;
 
 export const mix = (a, b, k) => a + (b - a) * k;
@@ -84,12 +84,14 @@ function Hand({ at, r, side, kind = 'rest', skin, line, k = 1.5 }) {
 const SHOE = 'M -13,-10 L 13,-10 C 16,0 16,9 14,15 L -30,15 C -36,4 -25,-3 -13,-10 Z';
 
 // look: the choices of InkPortrait. mood: a mood's name, or its numbers.
-// armL/armR (as you look at it): { to: [x, y], bend, hand, r, back, over }. legL/legR: { to, bend, r }.
+// armL/armR (as you look at it): { to: [x, y], bend, hand, r, back, len }. legL/legR: { to, bend, r }.
+// `len` makes an arm longer, for a hand that has to come up over the head.
 // turn: -1 to 1, how far it faces the side. lean: the body about the hips. drop: lowers the hips.
+// bare: the head alone, for someone under a blanket.
 // mid: things drawn over the body and under the front arms, in the scene's own units.
 export default function Fig({
   look, at = [48, 90], s = 0.215, bust = false, mood = 'idle', talk = 0, blink = 0, turn = 0, lean = 0, tilt = 0, nod = 0,
-  drop = 0, dx = 0, armL, armR, legL, legR, flip = false, head, mid, under, rotate = 0, line: wantLine, sway = 0, noLegs = false,
+  drop = 0, dx = 0, armL, armR, legL, legR, flip = false, head, mid, under, rotate = 0, line: wantLine, sway = 0, noLegs = false, bare = false,
 }) {
   const id = 'f' + useId().replace(/[^a-z0-9]/gi, '');
   const p = { hair: 'crop', top: 'plain', neck: 'crew', nose: 'hook', skinColor: '#f3cba6', hairColor: '#33211b', shineColor: '#7a5444', topColor: '#5d8fd6', patternColor: '#fff', innerColor: '#fff', bottoms: 'trousers', bottomColor: '#3a4a7a', shoeColor: '#f6f3ee', ...look };
@@ -115,7 +117,7 @@ export default function Fig({
     const sgn = left ? -1 : 1;
     const root = up([sgn * 47 * (1 - 0.62 * side) + turn * 2, 209]);
     const rest = up([sgn * mix(68, 34, side), 300]);
-    const [j, b] = limb(root, o.to || rest, UPPER, FORE, o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn));
+    const [j, b] = limb(root, o.to || rest, UPPER * (o.len || 1), FORE * (o.len || 1), o.bend ?? (side > 0.5 ? -Math.sign(turn) : sgn));
     return { key, left, o, root, j, b, back: o.back ?? (side > 0.4 && key !== near) };
   };
   const sleeve = p.sleeve === 'short' ? 0.98 : 1.74;
@@ -222,7 +224,7 @@ export default function Fig({
     <g transform={`translate(${f1(at[0])} ${f1(at[1])}) scale(${flip ? -k : k} ${k}) rotate(${f1(rotate)}) translate(0 ${-place})`}>
       <defs><clipPath id={id}><path d={cloth} /></clipPath></defs>
       {under && <g transform={unplace}>{under}</g>}
-      {arms.filter((a) => a.back).map(drawArm)}
+      {(bust ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && a.back).map(drawArm)}
       <g transform={body}>
         <g transform={headTurn}>
           {h.wisps && <path d={hang(h.wisps)} {...penH} strokeWidth={lnH * 0.75} />}
@@ -239,7 +241,7 @@ export default function Fig({
         </g>
       )}
       <g transform={body}>
-        <g transform={side ? `scale(${f1(wide)} 1)` : undefined}>
+        {!bare && <g transform={side ? `scale(${f1(wide)} 1)` : undefined}>
           <path d={scoop ? 'M -20,140 C -19,160 -19,172 -22,179 C -27,187 -35,189 -46,192 L -3,216 L 43,191 C 33,189 25,186 20,178 C 18,172 18,160 20,140 Z' : NECK_SKIN} fill={p.skinColor} {...ink} />
           {p.neck === 'cardigan' && <path d="M -23,190 C -14,212 12,212 21,190 L 18,309 L -18,309 Z" fill={p.innerColor} {...ink} />}
           <path d={cloth} fill={p.topColor} />
@@ -257,7 +259,7 @@ export default function Fig({
           {p.neck === 'collar' && <path d={COLLAR} fill={p.collarColor || p.topColor} {...ink} />}
           {p.baby && <path d={BIB} fill={p.innerColor} {...ink} />}
           {p.tie && <path d="M -6,203 H 6 L 4,212 L 9,258 L 0,270 L -9,258 L -4,212 Z" fill={p.tie} {...ink} strokeWidth={line * 0.8} />}
-        </g>
+        </g>}
         <g transform={headTurn}>
           {h.lock && (!h.lockOn || (bust && !armL && !armR)) && <path d={hang(h.lock)} fill={p.hairColor} {...inkH} />}
           <g transform={`translate(${f1(-yaw * 0.3)} ${f1(-pitch * 0.3)})`}>
@@ -302,7 +304,7 @@ export default function Fig({
         </g>
       </g>
       {mid && <g transform={unplace}>{mid}</g>}
-      {(bust ? arms.filter((a) => a.o.to) : arms).filter((a) => !a.back).map(drawArm)}
+      {(bust ? arms.filter((a) => a.o.to) : arms).filter((a) => !bare && !a.back).map(drawArm)}
     </g>
   );
 }

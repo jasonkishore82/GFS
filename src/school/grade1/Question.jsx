@@ -99,11 +99,12 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
       style={gap ? { width: `${Math.max(q.answer.length + 2, 5)}ch` } : undefined}
       onChange={(e) => put(e.target.value)}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && value.trim() && !result && onEnter) {
-          e.preventDefault();
-          e.stopPropagation();
-          onEnter();
-        }
+        if (e.key !== 'Enter' || !value.trim() || result) return;
+        e.preventDefault();
+        e.stopPropagation();
+        // In the test there is nothing to check yet: put the phone's keyboard away.
+        if (onEnter) onEnter();
+        else e.currentTarget.blur();
       }}
     />
   );

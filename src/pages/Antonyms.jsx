@@ -328,7 +328,7 @@ function Quiz({ section, lang, onDone }) {
       {picked && (
         <div className={`gquiz__verdict ${isRight(picked) ? 'is-correct' : 'is-wrong'}`}>
           <p>
-            {isRight(picked) ? 'Correct' : 'The opposite is'}{' '}
+            {isRight(picked) ? 'Correct:' : 'The opposite is'}{' '}
             <strong lang={lang}>{q.answer[lang]}</strong> ({q.answer.en})
           </p>
           <button

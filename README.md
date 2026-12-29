@@ -136,18 +136,20 @@ Available `icon` ids:
 A word without an `icon`, or with an id that is not in this list, shows a plain tile with its first letter, so a
 missing drawing never breaks the page.
 
-Drawings use a **flat 2D vector style**, the same as Finneas the owl: solid shapes only (circles, rounded
-rectangles, arcs and simple polygons) in the palette `K` from `src/illustrations/flat/kit.jsx`, on a 96 × 96 grid.
-There are **no outlines**, no sketchy or wobbly lines and no gradients. Shading is a hard-edged block of a darker
-colour or a see-through navy, and only a few small details (a whisker, a stitch) use a thin line. Every new drawing,
-including those for future words, keeps to this style. The drawings live in `src/illustrations/flat/`: `day1.jsx`
-to `day6.jsx` for the day words, `animals.jsx` for the Animals section, `antonyms.jsx` for words that came with
-Antonyms and `extra.jsx` for other section words. Each
-file exports an object of `id: <svg elements>`; `kit.jsx` has helpers (`C` circle, `R` rounded rectangle, `P` path,
-`E` ellipse, `Bust` for a person). Moving parts sit in a `<g>` with an `a-*` class (for example `a-wave`, `a-steam`,
-`a-tail`) defined in `src/styles/doodles.css`; animations run only while a drawing is on screen and are off for
-people who ask their device for reduced motion. To add a drawing, add it to one of those files (or a new one
-imported in `src/illustrations/index.jsx`) and its id to `src/illustrations/ids.json`.
+There are two kinds of picture, both on a 96 × 96 grid:
+
+- **Ink pictures**: people, actions, feelings, opposites and anything that is clearer when it moves. They have a dark
+  ink outline and flat colours, and live in `src/ink/scenes/`. **Every new word with a person in it, and every new
+  verb, gets one of these.** Put it in `src/ink/scenes/daily.jsx`. `INK-PORTRAITS.md` has the steps and the
+  checklist each picture has to pass.
+- **Flat drawings**: simple objects, animals, places and flags, in `src/illustrations/flat/`. Solid shapes only
+  (circles, rounded rectangles, arcs and simple polygons) in the palette `K` from `kit.jsx`, no outlines, no
+  gradients, and shading as a hard-edged block of a darker colour. A white or pale object needs a coloured part or
+  an ink outline, because the site also shows pictures on cream and white panels.
+
+An ink picture wins over a flat drawing with the same id. To add either kind, add the id to
+`src/illustrations/ids.json` too. A flat file exports an object of `id: <svg elements>`, and a new file is imported in
+`src/illustrations/index.jsx`.
 
 `npm run doodles` renders every drawing as a still PNG to `public/doodles/<id>.png` (240 px wide, transparent
 background) and lists the ids in `public/doodles/index.json`. The site then serves them at
@@ -223,7 +225,7 @@ This is what the daily antonyms routine does (usually five new pairs a day):
    with `en`, `de`, `fr`, `es`, `hi`, `ko` (nouns with their article, as in day files). Words it doesn't report are
    already on the site; leave them out of `words`.
 4. Pictures: give a new word an `icon` if a drawing with that id exists (see Drawings). For a new drawing, add it to
-   `src/illustrations/flat/antonyms.jsx`, add its id to the end of `src/illustrations/ids.json`, run
+   `src/ink/scenes/daily.jsx` (a person, an action or an opposite) or `src/illustrations/flat/antonyms.jsx` (a plain object), add its id to the end of `src/illustrations/ids.json`, run
    `npm run doodles` and commit the PNGs. A word without an `icon` shows a letter tile, so this can wait.
 5. Run `npm run validate` again until it passes, then commit on `development_jason`, and push the same commit to
    `development` and `deploy`. The Pages build records the new words and publishes the site.
@@ -242,8 +244,8 @@ writes `public/doodles/finneas.png` and the site icon, `public/favicon.svg`, fro
 ## People
 
 Words with people in them (family members, man, woman, teacher, doctor and so on) and the Parts of the
-body figure are drawn as ink portraits, copied from the Sketchlab repository. `INK-PORTRAITS.md` explains how
-they are built and how to add a person.
+body figure are drawn as ink portraits, copied from the Sketchlab repository. Verbs, feelings and other action words
+use the same people as full figures that move. `INK-PORTRAITS.md` explains how both are built and how to add one.
 
 ## Lessons
 

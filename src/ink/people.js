@@ -88,8 +88,8 @@ export const PEOPLE = {
   architect: { hair: 'swept', beard: 'moustache', glasses: true, top: 'plain', neck: 'ribbed', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#4a4955', badge: 'architect' },
   gardener: { hair: 'brushed', top: 'checks', neck: 'collar', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.light, topColor: '#3fa66a', patternColor: '#e3f5e9', badge: 'gardener' },
 
-  // Feelings and emotions: one look per word with its own mood. Happy and sad are day words
-  // with flat drawings, so they stay as they are.
+  // Feelings and emotions: one look per word with its own mood. The ones that need a
+  // pose, a prop or movement are scenes in src/ink/scenes/, which win over a look here.
   pharmacist: { hair: 'bun', glasses: true, top: 'plain', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.warm, topColor: '#f1eeec', badge: 'pharmacist' },
   plumber: { hair: 'crop', beard: 'stubble', top: 'plain', neck: 'crew', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.brown, topColor: '#2f78c4', badge: 'plumber' },
   electrician: { hair: 'brushed', top: 'checks', neck: 'collar', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.fair, topColor: '#f39a3c', patternColor: '#ffe0bd', badge: 'electrician' },

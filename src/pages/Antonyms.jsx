@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { cardsHref, topicExamHref, topicTestHref } from '../lib/router.js';
+import { topicExamHref, topicTestHref } from '../lib/router.js';
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
@@ -369,9 +369,6 @@ export default function Antonyms({ section }) {
 
   return (
     <main className="wrap page">
-      <a className="back" href={cardsHref}>
-        Back to Words
-      </a>
       <header className="page-head page-head--bar">
         <div>
           <h1>{section.title}</h1>

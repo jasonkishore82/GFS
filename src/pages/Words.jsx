@@ -5,7 +5,7 @@ import { TOPIC_GROUPS } from '../lib/plates.js';
 import Doodle from '../components/Doodle.jsx';
 
 // The topics, in groups that share a plate colour. Topics with their own activities come
-// first, as rows; a new topic that no group lists goes under "More topics".
+// first, as rows, with Antonyms on top as the user asked; a new topic that no group lists goes under "More topics".
 const ACTIVE = ['antonyms', 'body'];
 
 function groupTopics() {
@@ -35,7 +35,6 @@ export default function Words() {
   const body = getSection('body');
   const groups = groupTopics();
   const active = [
-    { href: grammarHref, art: ['pronoun-we'], plate: 'lilac', title: 'Grammar', text: `${grammarTopics.length} parts, each with a table and a quiz` },
     antonyms && {
       href: sectionHref(antonyms.id),
       art: ['big', 'small'],
@@ -43,6 +42,7 @@ export default function Words() {
       title: antonyms.title,
       text: `${antonyms.pairs.length} pairs of opposites, a matching game and a quiz`,
     },
+    { href: grammarHref, art: ['pronoun-we'], plate: 'lilac', title: 'Grammar', text: `${grammarTopics.length} parts, each with a table and a quiz` },
     body && { href: bodyHref, art: [body.cover || 'hand'], plate: 'sky', title: body.title, text: `${body.count} parts to find on a drawing` },
     { href: familyPortraitHref, art: ['family'], plate: 'blush', title: 'Family portrait', text: 'Who is who in a family photo' },
   ].filter(Boolean);

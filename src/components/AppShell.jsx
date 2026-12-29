@@ -1,20 +1,23 @@
 import Owl from './Owl.jsx';
-import { CalendarIcon, CardsIcon, ChartIcon, PathIcon, TestIcon } from './Icons.jsx';
+import { CalendarIcon, CardsIcon, ChartIcon, OppositesIcon, PathIcon, TestIcon } from './Icons.jsx';
 import { LEARN } from '../lib/features.js';
 import { ThemeToggle } from '../lib/theme.jsx';
-import { assessmentHref, homeHref, progressHref, routineHref, welcomeHref, wordsHref } from '../lib/router.js';
+import { assessmentHref, homeHref, progressHref, routineHref, sectionHref, welcomeHref, wordsHref } from '../lib/router.js';
 
 const NAV = [
   LEARN && { id: 'learn', label: 'Learn', href: homeHref, Icon: PathIcon, match: ['learn'] },
   { id: 'words', label: 'Words', href: wordsHref, Icon: CardsIcon, match: ['words', 'section', 'body', 'family', 'grammar', 'grammar-topic'] },
+  { id: 'antonyms', label: 'Antonyms', href: sectionHref('antonyms'), Icon: OppositesIcon, match: ['antonyms'] },
   { id: 'routine', label: 'Routine', href: routineHref, Icon: CalendarIcon, match: ['routine', 'day'] },
   { id: 'assessment', label: 'Assessment', href: assessmentHref, Icon: TestIcon, match: ['assessment'] },
   { id: 'progress', label: 'Progress', href: progressHref, Icon: ChartIcon, match: ['progress'] },
 ].filter(Boolean);
 
 function NavLinks({ route }) {
+  // Antonyms is a topic page with its own place in the menu.
+  const page = route.name === 'section' && route.section === 'antonyms' ? 'antonyms' : route.name;
   return NAV.map(({ id, label, href, Icon, match }) => {
-    const active = match.includes(route.name);
+    const active = match.includes(page);
     return (
       <a key={id} href={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
         <Icon />

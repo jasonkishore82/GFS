@@ -3,6 +3,7 @@ import { days, getDay } from '../data/index.js';
 import { dayHref, homeHref, lessonHref, routineHref } from '../lib/router.js';
 import { units } from '../data/lessons.js';
 import { WordEntry, NumberEntry } from '../components/Entry.jsx';
+import Tabs from '../components/Tabs.jsx';
 import { ArrowLeft, ArrowRight } from '../components/Icons.jsx';
 
 export default function Day({ number }) {
@@ -51,14 +52,15 @@ export default function Day({ number }) {
 
       <div className="toolbar">
         {hasNumbers && (
-          <div className="segmented" role="tablist" aria-label="Show">
-            <button type="button" role="tab" aria-selected={!showNumbers} onClick={() => setTab('words')}>
-              Words <span>{day.words.length}</span>
-            </button>
-            <button type="button" role="tab" aria-selected={showNumbers} onClick={() => setTab('numbers')}>
-              Numbers <span>{day.numbers.length}</span>
-            </button>
-          </div>
+          <Tabs
+            label="Show"
+            value={showNumbers ? 'numbers' : 'words'}
+            onChange={setTab}
+            tabs={[
+              ['words', 'Words', day.words.length],
+              ['numbers', 'Numbers', day.numbers.length],
+            ]}
+          />
         )}
         <p className="muted">Tap a word to hear it.</p>
       </div>

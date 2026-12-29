@@ -95,6 +95,22 @@ export function CheckIcon() {
   );
 }
 
+export function PlusIcon() {
+  return (
+    <svg {...base} width={22} height={22}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function MinusIcon() {
+  return (
+    <svg {...base} width={22} height={22}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
 export function StarIcon() {
   return (
     <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

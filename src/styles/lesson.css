@@ -1,0 +1,599 @@
+/* Lessons, quizzes and exams: one question fills the screen. */
+
+.lesson {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+}
+
+.lesson__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  width: min(760px, 100% - 2 * 20px);
+  margin-inline: auto;
+  padding-block: 14px;
+}
+
+.lesson__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -11px;
+  color: var(--muted);
+}
+
+.lesson__close:hover {
+  color: var(--text);
+}
+
+.lesson__lang {
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: 4px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+
+.lesson__body {
+  width: min(560px, 100% - 2 * 20px);
+  margin-inline: auto;
+  padding-block: var(--s4) var(--s6);
+  display: grid;
+  align-content: start;
+  gap: var(--s5);
+  animation: step-in 0.22s ease;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.lesson__prompt {
+  font-size: clamp(1.45rem, 1.25rem + 1vw, 1.9rem);
+}
+
+.lesson__prompt--quiet {
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 550;
+  text-align: center;
+}
+
+/* ---------- A new word: a page of the picture dictionary ---------- */
+
+.teach {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  text-align: center;
+}
+
+.teach__pic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(210px, 36vh, 320px);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.teach__word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 48px;
+  margin-top: var(--s3);
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+}
+
+.teach__word svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--blue);
+}
+
+.teach__en {
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.teach__others {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  margin-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.teach__others div {
+  display: grid;
+  gap: 1px;
+  padding: 14px 8px 0;
+}
+
+.teach__others div + div {
+  border-left: 1px solid var(--line);
+}
+
+.teach__others dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.teach__others dd {
+  font-weight: 600;
+}
+
+/* ---------- Questions ---------- */
+
+.ask {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 190px;
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.ask__en {
+  color: #3c426b;
+  font-weight: 600;
+}
+
+.ask__en--big {
+  color: #1a1f4b;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.pic-numeral {
+  color: #1a1f4b;
+  font-family: var(--display);
+  font-size: clamp(3rem, 14vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.option .pic-numeral {
+  font-size: 3rem;
+}
+
+.pic-word {
+  color: #1a1f4b;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.options--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--bg);
+  font-size: 1.12rem;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.option:hover {
+  border-color: var(--text);
+}
+
+/* The number keys pick an answer, so the numbers show only where there is a keyboard. */
+.option__key {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+@media (hover: none) {
+  .option__key {
+    display: none;
+  }
+}
+
+.option--pic {
+  justify-content: center;
+  aspect-ratio: 1.12;
+  padding: var(--s2);
+  border-color: transparent;
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+
+.option--pic .option__key {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  color: #3c426b;
+}
+
+.option--pic > .doodle {
+  width: 62%;
+  height: auto;
+}
+
+.option.is-picked {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--surface-2);
+}
+
+.option--pic.is-picked {
+  background: var(--plate);
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.option.is-right {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.option.is-miss {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1.5px var(--red);
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+
+.option--pic.is-right,
+.option--pic.is-miss {
+  background: var(--plate);
+}
+
+.option--pic.is-right {
+  box-shadow: 0 0 0 3px var(--green);
+}
+
+.option--pic.is-miss {
+  box-shadow: 0 0 0 3px var(--red);
+}
+
+.listen {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 112px;
+  height: 112px;
+  margin-block: var(--s3);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.listen svg {
+  width: 46px;
+  height: 46px;
+}
+
+.listen:active {
+  transform: scale(0.97);
+}
+
+/* On a light plate the button keeps its navy in dark mode too. */
+.ask .listen {
+  background: #262b63;
+  color: #ffffff;
+}
+
+/* ---------- The bar at the bottom ---------- */
+
+.lesson__foot {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.lesson__footin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: min(760px, 100% - 2 * 20px);
+  margin-inline: auto;
+  padding-block: 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.lesson__footin .btn {
+  min-width: 160px;
+}
+
+.lesson__footin .btn:last-child {
+  margin-left: auto;
+}
+
+.lesson__foot.is-correct {
+  background: var(--green-soft);
+  border-color: transparent;
+}
+
+.lesson__foot.is-wrong {
+  background: var(--red-soft);
+  border-color: transparent;
+}
+
+.lesson__foot.is-almost {
+  background: var(--gold-soft);
+  border-color: transparent;
+}
+
+.verdict {
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+
+.verdict strong {
+  font-family: var(--display);
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.is-correct .verdict {
+  color: var(--green-dark);
+  font-weight: 650;
+}
+
+.is-wrong .verdict {
+  color: var(--red-dark);
+}
+
+.verdict__say {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.verdict__say svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 560px) {
+  .lesson__footin .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lesson__footin .verdict {
+    width: 100%;
+  }
+}
+
+/* ---------- The end of a lesson ---------- */
+
+.lesson--end {
+  text-align: center;
+}
+
+.lesson__end {
+  grid-row: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s3);
+  padding: var(--s6) 20px;
+}
+
+/* Finneas on a short branch. */
+.end-owl {
+  position: relative;
+  display: block;
+  width: 170px;
+  height: 150px;
+  margin-bottom: var(--s5);
+}
+
+.end-owl::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #fbe3a0;
+  transform: translateX(-50%);
+}
+
+[data-theme='dark'] .end-owl::before {
+  background: #dfe3ee;
+}
+
+.end-owl::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: min(340px, 80vw);
+  height: 8px;
+  border-radius: 4px;
+  background: var(--brown);
+  transform: translateX(-50%);
+}
+
+.end-owl svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.end-stats {
+  display: flex;
+  margin-top: var(--s4);
+}
+
+.end-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 140px;
+  padding-inline: var(--s4);
+}
+
+.end-stats div + div {
+  border-left: 1px solid var(--line);
+}
+
+.end-stats dt {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.end-stats dd {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lesson--end .lesson__foot {
+  grid-row: 3;
+}
+
+/* ---------- Exam: typed answers ---------- */
+
+.exam {
+  display: grid;
+  gap: var(--s3);
+}
+
+.exam__input {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.exam__input::placeholder {
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 1.06rem;
+  font-weight: 450;
+}
+
+.exam__input:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.exam__input.is-correct {
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.exam__input.is-almost {
+  border-color: var(--gold);
+}
+
+.exam__input.is-wrong {
+  border-color: var(--red);
+  color: var(--red-dark);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.exam__letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam__letter {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 1.12rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exam__letter:hover {
+  border-color: var(--text);
+}
+
+.exam__letter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.exam__hint {
+  font-size: 0.94rem;
+}

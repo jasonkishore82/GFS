@@ -4,6 +4,7 @@ import { grammarHref, grammarTopicHref, sectionHref, wordsHref } from '../lib/ro
 import { speak, spokenForm } from '../lib/speech.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
+import Tabs from '../components/Tabs.jsx';
 import Doodle from '../components/Doodle.jsx';
 import { ArrowLeft, SpeakerIcon } from '../components/Icons.jsx';
 
@@ -287,14 +288,15 @@ export function GrammarTopic({ id }) {
         <LanguagePill />
       </header>
 
-      <div className="gtabs" role="tablist" aria-label={`${topic.title} activities`}>
-        <button type="button" role="tab" aria-selected={mode === 'table'} className={`gtab${mode === 'table' ? ' is-on' : ''}`} onClick={() => setMode('table')}>
-          Table
-        </button>
-        <button type="button" role="tab" aria-selected={mode === 'quiz'} className={`gtab${mode === 'quiz' ? ' is-on' : ''}`} onClick={() => setMode('quiz')}>
-          Quiz
-        </button>
-      </div>
+      <Tabs
+        label={`${topic.title} activities`}
+        value={mode}
+        onChange={setMode}
+        tabs={[
+          ['table', 'Table'],
+          ['quiz', 'Quiz'],
+        ]}
+      />
 
       {mode === 'table' ? (
         <>

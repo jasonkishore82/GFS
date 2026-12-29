@@ -7,6 +7,7 @@ import { saveLesson } from '../lib/progress.js';
 import { EXAM_HINT, mark, SPECIAL_LETTERS } from '../lib/answer.js';
 import Doodle from '../components/Doodle.jsx';
 import Owl from '../components/Owl.jsx';
+import { plateOfUnit } from '../lib/plates.js';
 import { CloseIcon, SpeakerIcon } from '../components/Icons.jsx';
 
 // The exam version of an assessment: each word is shown as a picture and its English, and
@@ -98,23 +99,25 @@ export default function Exam({ id }) {
     return (
       <main className="lesson lesson--end">
         <div className="lesson__end">
-          <Owl size={150} />
+          <span className="end-owl">
+            <Owl size={170} perch={false} />
+          </span>
           <h1>{lesson.unit.title} exam finished</h1>
           <p className="muted">
             {day ? `Day ${day} words` : lesson.unit.title}, typed in {target.english}
           </p>
-          <div className="end-stats">
-            <div className="end-stat end-stat--gold">
-              <span>Score</span>
-              <strong>
+          <dl className="end-stats">
+            <div>
+              <dt>Score</dt>
+              <dd>
                 {tally.right} / {items.length}
-              </strong>
+              </dd>
             </div>
-            <div className="end-stat end-stat--green">
-              <span>Almost right</span>
-              <strong>{tally.almost}</strong>
+            <div>
+              <dt>Almost right</dt>
+              <dd>{tally.almost}</dd>
             </div>
-          </div>
+          </dl>
         </div>
         <footer className="lesson__foot">
           <div className="lesson__footin">
@@ -132,7 +135,7 @@ export default function Exam({ id }) {
   const answer = spokenForm(item[language]);
 
   return (
-    <main className="lesson">
+    <main className="lesson" data-plate={plateOfUnit(lesson.unit)}>
       <header className="lesson__head">
         <a className="lesson__close" href={assessmentHref} aria-label="Leave the exam">
           <CloseIcon />

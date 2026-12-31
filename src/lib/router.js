@@ -11,7 +11,7 @@ import { TARGETS, lastSchoolLanguage } from './language.jsx';
 //   #/learn          Learn: the lesson path (off, see features.js: opens Words)
 //   #/lesson/d3-2    a lesson on that path (off with it: opens Words)
 //   #/day/3          a day's full word list
-//   #/newyear        sent on to /newyear/, the New Year page (public/newyear/index.html)
+//   #/newyear        sent on to /newyear/, the New Year page (newyear/index.html, src/newyear)
 //   #/words          Learning Lab's first page: the topics. Unknown addresses open it too
 //   #/words/birds    one topic's word cards
 //   #/words/antonyms Antonyms: opposite pairs, a matching game and a quiz (also #/antonyms)

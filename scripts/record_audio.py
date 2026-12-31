@@ -68,7 +68,7 @@ def collect() -> set[tuple[str, str]]:
         + sorted(SECTIONS_DIR.glob("*.json"))
         + sorted(GRAMMAR_DIR.glob("*.json"))
         + sorted(SCHOOL_DIR.glob("*.json"))
-        + [DAYS_DIR.parent / "assets.json"]
+        + [DAYS_DIR.parent / "assets.json", ROOT / "public" / "newyear" / "greetings.json"]
     )
     for path in paths:
         if not path.exists():

@@ -11,6 +11,7 @@ import { TARGETS, lastSchoolLanguage } from './language.jsx';
 //   #/learn          Learn: the lesson path (off, see features.js: opens Words)
 //   #/lesson/d3-2    a lesson on that path (off with it: opens Words)
 //   #/day/3          a day's full word list
+//   #/newyear        sent on to /newyear/, the New Year page (public/newyear/index.html)
 //   #/words          Learning Lab's first page: the topics. Unknown addresses open it too
 //   #/words/birds    one topic's word cards
 //   #/words/antonyms Antonyms: opposite pairs, a matching game and a quiz (also #/antonyms)
@@ -66,6 +67,10 @@ function parse(hash) {
 
 // Old School addresses had no language in them.
 function current() {
+  if (/^#\/newyear\/?$/i.test(window.location.hash)) {
+    window.location.replace('newyear/');
+    return { name: 'newyear' };
+  }
   const old = window.location.hash.match(/^#\/school\/1(\/.*)?$/);
   if (old) {
     const lang = lastSchoolLanguage();

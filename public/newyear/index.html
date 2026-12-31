@@ -57,11 +57,22 @@
       // The video: a tall cut for phones, a wide one for everything else.
       var film = document.getElementById('film');
       var again = document.getElementById('again');
-      var cut = matchMedia('(max-width: 40em)').matches ? 'tall' : 'wide';
+      var narrow = matchMedia('(max-width: 40em)');
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       film.muted = true;
-      film.poster = cut + (still ? '-end.jpg' : '-start.jpg');
-      film.src = cut + '.mp4';
+      function load() {
+        var cut = narrow.matches ? 'tall' : 'wide';
+        film.poster = cut + (still ? '-end.jpg' : '-start.jpg');
+        film.src = cut + '.mp4';
+      }
+      load();
+      // A phone turned on its side gets the other cut, from the same moment.
+      narrow.addEventListener('change', function () {
+        var at = film.currentTime, run = !film.paused || film.ended;
+        load();
+        film.currentTime = at;
+        if (run) play();
+      });
       function blocked() { again.textContent = 'Play video'; }
       function play() { var p = film.play(); if (p) p.catch(blocked); }
       film.addEventListener('playing', function () { again.textContent = 'Play again'; });

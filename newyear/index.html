@@ -16,15 +16,10 @@
       body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.4 -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
       main { width: min(1080px, 100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right)); margin: 0 auto; padding: 24px 0 calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 20px; }
       h1 { margin: 0; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
-      #cast { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      figure { margin: 0; min-width: 0; }
-      .plate { aspect-ratio: 1; border-radius: 6px; }
-      .plate--butter { background: #fbe7b4; }
-      .plate--blush { background: #f9d9d5; }
-      /* The characters fill their plates, whatever size they are drawn at. */
-      .plate > div { display: block !important; padding: 0 !important; }
-      .plate canvas, .plate svg { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; }
-      figcaption { margin-top: 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+      #cast { border-radius: 6px; background: #fbe7b4; }
+      /* Stick Agent fills his plate, whatever size he is drawn at. */
+      #cast > div { display: block !important; padding: 0 !important; }
+      #cast canvas { display: block; width: min(100%, 30rem) !important; height: auto !important; aspect-ratio: 1; margin: 0 auto; }
       ul { list-style: none; margin: 0; padding: 0; }
       li + li { border-top: 1px solid var(--line); }
       li button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -34,11 +29,8 @@
       .acts { display: flex; align-items: flex-start; }
       .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--on-ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
       :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-      @media (min-width: 40.0625em) {
-        #cast { gap: 24px; }
-      }
       @media (min-width: 60em) {
-        main { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 24px 56px; padding-top: 48px; }
+        main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 24px 56px; padding-top: 48px; }
         h1 { grid-column: 1 / 3; }
         #cast { grid-row: 2 / 4; }
       }

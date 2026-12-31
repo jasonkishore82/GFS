@@ -18,7 +18,7 @@
       h1 { margin: 0; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
       #cast { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       figure { margin: 0; min-width: 0; }
-      .plate { aspect-ratio: 1; padding: 4%; border-radius: 6px; }
+      .plate { aspect-ratio: 1; border-radius: 6px; }
       .plate--butter { background: #fbe7b4; }
       .plate--blush { background: #f9d9d5; }
       /* The characters fill their plates, whatever size they are drawn at. */
@@ -31,7 +31,7 @@
       li b { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: underline transparent 0.09em; text-underline-offset: 0.16em; transition: text-decoration-color 0.15s ease; }
       li button:hover b, li button.is-playing b { text-decoration-color: var(--gold); }
       li span { color: var(--muted); }
-      .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+      .acts { display: flex; align-items: flex-start; }
       .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--on-ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
       :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
       @media (min-width: 40.0625em) {

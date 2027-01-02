@@ -1,4 +1,4 @@
-import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
+import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave, Behind } from '../figure.jsx';
 import { CAST } from '../cast.js';
 import { blinkAt, part, running, span, spot, walking } from './moves.js';
 import { Book, Table } from './verbs1.jsx';
@@ -128,8 +128,8 @@ export default {
       const bx = mix(74, 60, k), by = mix(34, 57, k);
       return (
         <>
-          <Fig look={CAST.max} bust s={s} at={at} mood={{ smile: 6, w: 11, open: 4 * k, brow: 2, look: 1, blush: 0.9 }} tilt={-3 + 4 * k}
-            armL={{ to: [-26, 266], bend: -1, hand: 'fist' }} armR={{ to: [(bx + 6 - at[0]) / s, 250 + (by + 3 - at[1]) / s], bend: 1, hand: 'fist', r: 90 }} />
+          <Behind y={88}><Fig look={CAST.max} bust s={s} at={at} mood={{ smile: 6, w: 11, open: 4 * k, brow: 2, look: 1, blush: 0.9 }} tilt={-3 + 4 * k}
+            armL={{ to: [-26, 266], bend: -1, hand: 'fist' }} armR={{ to: [(bx + 6 - at[0]) / s, 250 + (by + 3 - at[1]) / s], bend: 1, hand: 'fist', r: 90 }} /></Behind>
           <Table y={86} legs={false} />
           <Ir x={48} y={75} w={12} h={11} r={1} f="#e8584d" /><Ir x={60} y={75} w={12} h={11} r={1} f="#ffd23f" /><Ir x={54} y={64} w={12} h={11} r={1} f="#4a90e2" />
           <I f="#3fa66a" d={`M ${bx},${by - 6} L ${bx + 8.500},${by + 7} H ${bx - 8.500} Z`} />

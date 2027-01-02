@@ -40,8 +40,7 @@ export function OwlArt({ id = 'finneas', perch = true }) {
           <path fill={OWL.wing} d="M41 60 C29 62 25 78 27 94 C28 101 34 104 41 104 Z" />
           <path fill={OWL.wing} d="M79 60 C91 62 95 78 93 94 C92 101 86 104 79 104 Z" />
           <path fill={OWL.belly} d="M46 72 C46 63 52 59 60 59 C68 59 74 63 74 72 V104 H46 Z" />
-          <path fill={OWL.shade} d="M46 90 H74 V104 H46 Z" />
-          <path fill={OWL.navy} opacity="0.1" d="M30 82 H90 V90 H30 Z" />
+          <path fill={OWL.shade} d="M46 100 C52 94 68 94 74 100 V104 H46 Z" />
         </g>
         <path
           stroke={OWL.belly}

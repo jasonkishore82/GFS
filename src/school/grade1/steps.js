@@ -3,20 +3,14 @@
 // `first` is the answer the mark counts; `now` is the latest one and gives the step its colour:
 // green when right, red when wrong, and red turns green once it is answered right.
 
+import { EDITION } from './content.js';
+
 export const VERSION = 2;
 
-export const newRun = (seed) => ({ v: VERSION, seed, at: 0, marks: {}, finished: false });
+export const newRun = (seed) => ({ v: VERSION, edition: EDITION, seed, at: 0, marks: {}, finished: false });
 
-// Runs saved before the steps existed held a queue: { at, again }. Their answers carry over.
-export function upgrade(run, seed) {
-  if (!run || !run.seed) return newRun(seed);
-  if (run.v === VERSION) return run;
-  if (run.marks) return { ...newRun(run.seed), ...run, v: VERSION };
-  const marks = {};
-  const again = run.again || [];
-  for (let i = 0; i < (run.at || 0); i += 1) marks[i] = { first: !again.includes(i), now: again.includes(i) ? 'wrong' : 'right' };
-  return { ...newRun(run.seed), at: run.at || 0, marks };
-}
+// Work saved under other questions can't be matched to these ones, so it starts afresh.
+export const upgrade = (run, seed) => (run?.seed && run.edition === EDITION && run.marks ? run : newRun(seed));
 
 export function markStep(marks, i, ok) {
   const before = marks[i];

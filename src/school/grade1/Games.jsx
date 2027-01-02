@@ -9,7 +9,7 @@ import { SpeakerIcon } from '../../components/Icons.jsx';
 import {
   ARTICLES,
   ARTICLE_TIPS,
-  MONSTERS,
+  monsterOrders,
   TREE,
   actKey,
   articleRounds,
@@ -17,6 +17,7 @@ import {
   countRounds,
   gapRounds,
   letters as lettersOf,
+  MEN,
   liftRounds,
   matchBoards,
   mixRounds,
@@ -38,8 +39,11 @@ import {
   touchRounds,
   treeRounds,
   words,
+  digitWord,
+  group,
+  phoneRounds,
 } from './content.js';
-import { BigSay, BodyPic, Choice, Finish, Foot, Pad, Pic, Pot, Rounds, Say, Shell, Tiles, means } from './ui.jsx';
+import { BigSay, BodyPic, Choice, Finish, Foot, InLanguage, Pad, Pic, Pot, Quiet, Rounds, Say, Shell, Tiles, means } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
 import { say, sayAll } from './voice.js';
 import { Monster, Scene } from './art.jsx';
@@ -90,11 +94,13 @@ export function Chat(props) {
 }
 function ChatTurn({ round, rounds, index, result, answer, lang }) {
   const [picked, setPicked] = useState(null);
+  const [english, setEnglish] = useState(false);
   const text = round.says[lang];
   const bottom = useRef(null);
+  const man = round.says.voice === 'man';
   useEffect(() => {
-    say(text, lang);
-  }, [text, lang]);
+    say(man ? { text, man } : text, lang);
+  }, [text, man, lang]);
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: 'nearest' });
   }, [result]);
@@ -103,17 +109,23 @@ function ChatTurn({ round, rounds, index, result, answer, lang }) {
   const reply = result && round.options.find((o) => (result.ok ? o.key === picked : o.key === round.answers[0]));
   return (
     <div className="g1-chat">
-      <p className="g1-chat__scene">{round.chat.scene}</p>
+      <div className="g1-chat__top">
+        <p className="g1-chat__scene">{round.chat.scene}</p>
+        <button type="button" className="g1-quiet" aria-pressed={english} onClick={() => setEnglish(!english)}>
+          {english ? 'Hide the English' : 'Show the English'}
+        </button>
+      </div>
       <ol className="g1-chat__log">
         {before.slice(-1).map((b) => (
           <li key={b.says.id} className="g1-chat__past">
-            <Bubble row={b.says} lang={lang} who={round.chat.who} quiet />
-            <Bubble row={b.options.find((o) => o.key === b.answers[0]).word} lang={lang} me quiet />
+            <Bubble row={b.says} lang={lang} who={round.chat.who} english={english} quiet />
+            <Bubble row={b.options.find((o) => o.key === b.answers[0]).word} lang={lang} me english={english} quiet />
           </li>
         ))}
         <li>
-          <Bubble row={round.says} lang={lang} who={round.chat.who} />
-          {reply && <Bubble row={reply.word} lang={lang} me />}
+          <Bubble row={round.says} lang={lang} who={round.chat.who} english={english || Boolean(result)} />
+          {result && !result.ok && picked && <Bubble row={round.options.find((o) => o.key === picked).word} lang={lang} me struck english />}
+          {reply && <Bubble row={reply.word} lang={lang} me english />}
         </li>
       </ol>
       <div ref={bottom}>
@@ -135,18 +147,18 @@ function ChatTurn({ round, rounds, index, result, answer, lang }) {
     </div>
   );
 }
-function Bubble({ row, lang, who, me = false, quiet = false }) {
+function Bubble({ row, lang, who, me = false, quiet = false, struck = false, english = false }) {
   return (
-    <div className={`g1-bubble${me ? ' g1-bubble--me' : ''}${quiet ? ' is-quiet' : ''}`}>
+    <div className={`g1-bubble${me ? ' g1-bubble--me' : ''}${quiet ? ' is-quiet' : ''}${struck ? ' is-struck' : ''}`}>
       {who && (
         <span className="g1-bubble__face">
           <InkPerson id={who} size={56} />
         </span>
       )}
-      <Say text={show(row, lang)} lang={lang} className="g1-bubble__text">
+      <Say text={show(row, lang)} man={row.voice === 'man'} lang={lang} className="g1-bubble__text">
         <span>
-          <b lang={lang}>{show(row, lang)}</b>
-          <small>{row.en}</small>
+          <b lang={lang}>{struck ? <s>{show(row, lang)}</s> : show(row, lang)}</b>
+          {english && <small>{row.en}</small>}
         </span>
       </Say>
     </div>
@@ -164,7 +176,7 @@ export function Order(props) {
 function OrderRound({ round, result, answer, lang, foot }) {
   const [placed, setPlaced] = useState([]);
   const check = () => {
-    const given = placed.map((t) => round.tiles[t]).join(' ');
+    const given = placed.map((t) => round.all[t]).join(' ');
     const ok = given === round.parts.join(' ');
     say(round.row[lang], lang);
     answer(ok, ok ? 'In order' : round.row[lang], ok ? null : 'Listen to it now. Then try it once more later.');
@@ -172,9 +184,10 @@ function OrderRound({ round, result, answer, lang, foot }) {
   return (
     <>
       <h2 className="g1-ask">{round.row.en}</h2>
-      <Tiles tiles={round.tiles} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
+      <p className="g1-small g1-spare">One word is left over.</p>
+      <Tiles tiles={round.all} placed={placed} onChange={setPlaced} lang={lang} disabled={Boolean(result)} state={result ? (result.ok ? 'is-right' : 'is-wrong') : ''} />
       {foot(
-        <button type="button" className="btn g1-btn" disabled={placed.length < round.tiles.length} onClick={check}>
+        <button type="button" className="btn g1-btn" disabled={placed.length < round.parts.length} onClick={check}>
           Check
         </button>,
       )}
@@ -437,15 +450,16 @@ function LiftRound({ round, result, answer, lang, slot }) {
   const [floor, setFloor] = useState(1);
   const [read, setRead] = useState(false);
   const text = show(round.word, lang);
+  const man = MEN.includes(round.who);
   useEffect(() => {
     setRead(false);
-    say(text, lang);
-  }, [slot, text, lang]);
+    say({ text, man }, lang);
+  }, [slot, text, man, lang]);
   const go = (f) => {
     if (result) return;
     setFloor(f);
     const ok = f === round.word.value;
-    say(text, lang);
+    say({ text, man }, lang);
     answer(ok, ok ? `Floor ${f}` : `This is floor ${f}, ${show(number(f), lang)}`, ok ? means(round.word, lang) : `Your passenger asked for ${text}, floor ${round.word.value}.`);
   };
   return (
@@ -457,7 +471,7 @@ function LiftRound({ round, result, answer, lang, slot }) {
         <div>
           <h2 className="g1-ask">Which floor?</h2>
           <div className="g1-lift__say">
-            <Say text={text} lang={lang} className="g1-say g1-say--word">
+            <Say text={text} man={man} lang={lang} className="g1-say g1-say--word">
               <span lang={lang}>{read || result ? text : 'Listen'}</span>
             </Say>
             {!read && !result && (
@@ -508,8 +522,11 @@ function SumRound({ round, result, answer, lang, foot }) {
   const { a, b, minus, word } = round;
   const check = () => {
     const ok = Number(value) === word.value;
-    say(show(word, lang), lang);
-    answer(ok, ok ? show(word, lang) : `${word.value}, ${show(word, lang)}`, `${a.value} ${minus ? 'minus' : 'plus'} ${b.value} is ${word.value}.`);
+    // The whole sum, aloud: drei plus vier ist sieben.
+    const [plus, less, is] = ['plus', 'minus', 'is'].map((k) => group('sum-words').find((x) => x.id === `sum-${k}`)[lang]);
+    const whole = [show(a, lang), minus ? less : plus, show(b, lang), is, show(word, lang)];
+    sayAll(whole, lang, { gap: 60 });
+    answer(ok, ok ? whole.join(' ') : `${word.value}, ${show(word, lang)}`, `${ok ? '' : `${whole.join(' ')}. `}${a.value} ${minus ? 'minus' : 'plus'} ${b.value} is ${word.value}.`);
   };
   return (
     <>
@@ -524,9 +541,54 @@ function SumRound({ round, result, answer, lang, foot }) {
         <b aria-label="equals">=</b>
         <output className={`g1-sum__out${result ? (result.ok ? ' is-right' : ' is-wrong') : ''}`}>{value || ' '}</output>
       </div>
-      <Pad value={value} onChange={setValue} disabled={Boolean(result)} />
+      <Pad value={value} onChange={setValue} onEnter={check} disabled={Boolean(result)} />
       {foot(
         <button type="button" className="btn g1-btn" disabled={!value} onClick={check}>
+          Check
+        </button>,
+      )}
+    </>
+  );
+}
+
+// A number is read out digit by digit, zero among them, and written down.
+export function Phone(props) {
+  const { lang } = props;
+  return (
+    <Rounds {...props} build={phoneRounds}>
+      {(r) => <PhoneRound key={r.slot} {...r} lang={lang} />}
+    </Rounds>
+  );
+}
+function PhoneRound({ round, result, answer, lang, foot }) {
+  const [value, setValue] = useState('');
+  const play = () => sayAll(round.spoken, lang, { gap: 380 });
+  useEffect(() => {
+    sayAll(round.spoken, lang, { gap: 380 });
+  }, [round, lang]);
+  const full = value.length === round.number.length;
+  const check = () => {
+    if (!full) return;
+    const ok = value === round.number;
+    answer(ok, ok ? 'Right number' : `It is ${[...round.number].join(' ')}`, ok ? null : `You heard: ${round.spoken.join(', ')}`);
+    if (!ok) play();
+  };
+  return (
+    <>
+      <h2 className="g1-ask">Write down the phone number</h2>
+      <p className="g1-small g1-phone__zero">
+        {round.number.length} digits. Zero is <Say text={digitWord(0, lang)} lang={lang} className="g1-tag"><span lang={lang}>{digitWord(0, lang)}</span></Say>
+      </p>
+      <div className="g1-hearrow">
+        <BigSay onClick={play} />
+        {!result && <Quiet>{round.spoken.join(', ')}</Quiet>}
+      </div>
+      <output className={`g1-sum__out g1-sum__out--alone g1-phone${result ? (result.ok ? ' is-right' : ' is-wrong') : ''}`} aria-label="The number so far">
+        {value || ' '}
+      </output>
+      <Pad value={value} onChange={setValue} onEnter={check} disabled={Boolean(result)} max={round.number.length} />
+      {foot(
+        <button type="button" className="btn g1-btn" disabled={!full} onClick={check}>
           Check
         </button>,
       )}
@@ -566,7 +628,7 @@ function TreeRound({ round, rounds, isGreen, result, answer, lang, slot }) {
       </h2>
       <div className="g1-tree__stage">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M28 15 H54 M41 15 V37 M14 48 V37 H50 V48 M50 48 H84 M67 48 V71 M26 82 V71 H82 V82 M54 71 V82" />
+          <path d="M28 15 H54 M41 15 V37 M12 48 V37 H62 V48 M36 37 V48 M62 48 H87 M75 48 V71 M26 82 V71 H82 V82 M54 71 V82" />
         </svg>
         {TREE.map((p) => {
           const w = words.family.find((x) => x.en === p.en);
@@ -622,7 +684,7 @@ function Riddle({ round, result, answer, lang }) {
     <>
       <div className="g1-riddle">
         <div className={`g1-riddle__frame${result ? ' is-open' : ''}`}>{result ? <Pic word={round.word} size={132} /> : <b aria-hidden="true">?</b>}</div>
-        <h2>{round.text}</h2>
+        <InLanguage said={round.said} en={round.text} lang={lang} open={Boolean(result)} />
       </div>
       <Choice
         options={round.options}
@@ -778,8 +840,8 @@ const PARTS = [
   ['legs', 'Legs', 6],
 ];
 const BARE = { colour: null, eyes: 0, ears: 0, noses: 0, mouths: 0, arms: 0, legs: 0 };
-const monsterRounds = (lang) =>
-  MONSTERS.map((m) => ({ ...m, review: { text: [m.colour, ...m.lines.map((l) => l.row)].map((e) => show(e, lang)).join(', '), en: [m.colour, ...m.lines.map((l) => l.row)].map((e) => e.en).join(', ') } }));
+const monsterRounds = (lang, seed) =>
+  monsterOrders(seed).map((m) => ({ ...m, review: { text: [m.colour, ...m.lines.map((l) => l.row)].map((e) => show(e, lang)).join(', '), en: [m.colour, ...m.lines.map((l) => l.row)].map((e) => e.en).join(', ') } }));
 export function MonsterGame(props) {
   const { lang } = props;
   return (
@@ -953,7 +1015,7 @@ function PackRound({ round, result, answer, lang, foot }) {
       <p className="g1-small">Tap to put something in. Tap it in the bag to take it out.</p>
       <div className="g1-shelf" role="group" aria-label="Shelf">
         {SHELF.map((k) => (
-          <button key={k} type="button" disabled={Boolean(result) || bag.length >= 10} aria-label={`Put in a ${k}`} onClick={() => setBag([...bag, { k, id: (bag.at(-1)?.id || 0) + 1 }])}>
+          <button key={k} type="button" disabled={Boolean(result) || bag.length >= 10} aria-label={`Put in ${/^[aeiou]/.test(k) ? 'an' : 'a'} ${k}`} onClick={() => setBag([...bag, { k, id: (bag.at(-1)?.id || 0) + 1 }])}>
             <Doodle id={k} size={62} />
           </button>
         ))}
@@ -972,7 +1034,7 @@ function PackRound({ round, result, answer, lang, foot }) {
 export function GapWord({ sound, lang, filled, state = '' }) {
   const g = soundGap(sound, lang);
   return (
-    <p className="g1-gap" lang={lang}>
+    <p className="g1-gap" lang={lang} role="group" aria-label={filled ? `${g.before}${g.part}${g.after}` : `A word with a gap: ${g.before} blank ${g.after}`}>
       {g.before}
       <span className={`g1-gap__hole ${state}`}>{filled ? g.part : ''}</span>
       {g.after}
@@ -1027,7 +1089,9 @@ export function Match(props) {
   );
 }
 function Board({ round: board, index, result, answer, draft, setDraft, lang, foot }) {
-  const start = draft?.m === index ? draft : { found: [], missed: [] };
+  // Sounds that are no longer on this board are passed over.
+  const known = (list) => list.filter((k) => board.left.some((x) => x.key === k));
+  const start = draft?.m === index ? { found: known(draft.found), missed: known(draft.missed) } : { found: [], missed: [] };
   const [found, setFound] = useState(start.found);
   const [missed, setMissed] = useState(start.missed);
   const [left, setLeft] = useState(null);
@@ -1104,10 +1168,31 @@ function Board({ round: board, index, result, answer, draft, setDraft, lang, foo
   );
 }
 
+// At the end the learner's own name, spelled aloud letter by letter.
+function OwnName({ lang }) {
+  const [name, setName] = useState('');
+  const known = [...name.toUpperCase()].map((ch) => lettersOf(lang).find((l) => l.letter === ch) || lettersOf(lang).find((l) => l.letter === ch.normalize('NFD')[0])).filter(Boolean);
+  return (
+    <section className="g1-heard" aria-label="Your own name">
+      <label className="g1-ownname">
+        <span>Now spell your own name</span>
+        <input type="text" value={name} maxLength={20} autoComplete="off" spellCheck={false} onChange={(e) => setName(e.target.value)} />
+      </label>
+      {known.length > 0 && (
+        <>
+          <BigSay onClick={() => sayAll(known.map((l) => l[lang]), lang, { gap: 420 })} label="Hear it spelled" />
+          <p lang={lang}>{known.map((l) => l.name).join(', ')}</p>
+        </>
+      )}
+      <p className="g1-small">Listen, then spell it aloud yourself.</p>
+    </section>
+  );
+}
+
 export function Names(props) {
   const { lang } = props;
   return (
-    <Rounds {...props} build={nameRounds}>
+    <Rounds {...props} build={nameRounds} finale={<OwnName lang={lang} />}>
       {(r) => <NameRound key={r.slot} {...r} lang={lang} />}
     </Rounds>
   );
@@ -1125,7 +1210,7 @@ function NameRound({ round, result, answer, lang, foot }) {
   useEffect(() => {
     if (result) return undefined;
     const onKey = (e) => {
-      const k = e.key.length === 1 ? e.key.toLocaleUpperCase() : e.key;
+      const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
       if (keys.includes(k)) setTyped((t) => (t.length < n ? [...t, k] : t));
       if (e.key === 'Backspace') setTyped((t) => t.slice(0, -1));
     };
@@ -1139,7 +1224,7 @@ function NameRound({ round, result, answer, lang, foot }) {
       say(round.name, lang);
       return;
     }
-    const called = (l) => lettersOf(lang).find((x) => x.letter === l).name;
+    const called = (l) => lettersOf(lang).find((x) => x.letter === l)?.name || l;
     answer(false, `The name is ${round.name}`, `Letter ${wrongAt + 1} was ${called(round.letters[wrongAt])}, which is ${round.letters[wrongAt]}. You typed ${typed[wrongAt]}, which is called ${called(typed[wrongAt])}.`);
     spell();
   };
@@ -1160,6 +1245,7 @@ function NameRound({ round, result, answer, lang, foot }) {
         <SpeakerIcon active />
         <span>Spell it again</span>
       </button>
+      {!result && <Quiet>{round.called}</Quiet>}
       <div className="g1-keys" role="group" aria-label="Letters">
         {keys.map((l) => (
           <button key={l} type="button" disabled={Boolean(result)} onClick={() => put(l)}>

@@ -100,28 +100,40 @@
           "en": "Hello! Where do you come from?",
           "de": "Hallo! Woher kommst du?",
           "fr": "Salut ! Tu viens d'où ?",
-          "es": "¡Hola! ¿De dónde eres?"
+          "es": "¡Hola! ¿De dónde eres?",
+          "voice": "man"
         },
         {
           "id": "l-old",
           "en": "And how old are you?",
           "de": "Und wie alt bist du?",
           "fr": "Et tu as quel âge ?",
-          "es": "¿Y cuántos años tienes?"
+          "es": "¿Y cuántos años tienes?",
+          "voice": "man"
         },
         {
           "id": "l-speak",
           "en": "Which languages do you speak?",
           "de": "Welche Sprachen sprichst du?",
           "fr": "Tu parles quelles langues ?",
-          "es": "¿Qué idiomas hablas?"
+          "es": "¿Qué idiomas hablas?",
+          "voice": "man"
         },
         {
           "id": "l-pet",
           "en": "Do you have a pet?",
           "de": "Hast du ein Haustier?",
           "fr": "Tu as un animal ?",
-          "es": "¿Tienes mascota?"
+          "es": "¿Tienes mascota?",
+          "voice": "man"
+        },
+        {
+          "id": "l-later",
+          "en": "See you later!",
+          "de": "Bis später!",
+          "fr": "À plus tard !",
+          "es": "¡Hasta luego!",
+          "voice": "man"
         },
         {
           "id": "t-name",
@@ -450,6 +462,78 @@
             "z"
           ],
           "icon": "yes"
+        },
+        {
+          "id": "more-1",
+          "letters": "s",
+          "like": "z in 'zoo'",
+          "de": "Sonne",
+          "en": "sun",
+          "options": [
+            "z",
+            "w"
+          ],
+          "icon": "sun"
+        },
+        {
+          "id": "more-2",
+          "letters": "st",
+          "like": "sht, as in 'washtub'",
+          "de": "Stuhl",
+          "en": "chair",
+          "options": [
+            "sch",
+            "sp"
+          ],
+          "icon": "chair"
+        },
+        {
+          "id": "more-3",
+          "letters": "sp",
+          "like": "shp, as in 'fishpond'",
+          "de": "spielen",
+          "en": "to play",
+          "options": [
+            "st",
+            "sch"
+          ],
+          "icon": "to-play"
+        },
+        {
+          "id": "more-4",
+          "letters": "au",
+          "like": "ow in 'cow'",
+          "de": "Haus",
+          "en": "house",
+          "options": [
+            "ei",
+            "eu"
+          ],
+          "icon": "house"
+        },
+        {
+          "id": "more-5",
+          "letters": "d",
+          "like": "a t, at the end of a word",
+          "de": "Hund",
+          "en": "dog",
+          "options": [
+            "g",
+            "b"
+          ],
+          "icon": "animal-dog"
+        },
+        {
+          "id": "more-6",
+          "letters": "cht",
+          "like": "a rough h from the throat, then t",
+          "de": "Nacht",
+          "en": "night",
+          "options": [
+            "st",
+            "sch"
+          ],
+          "icon": "night"
         }
       ]
     },
@@ -466,8 +550,8 @@
           "fr": "café",
           "en": "coffee",
           "options": [
-            "ou",
-            "oi"
+            "è",
+            "eu"
           ],
           "icon": "coffee"
         },
@@ -478,7 +562,7 @@
           "fr": "mère",
           "en": "mother",
           "options": [
-            "oi",
+            "é",
             "ou"
           ],
           "icon": "mother"
@@ -491,7 +575,7 @@
           "en": "boy",
           "options": [
             "ch",
-            "gn"
+            "j"
           ],
           "icon": "boy"
         },
@@ -502,8 +586,8 @@
           "fr": "rouge",
           "en": "red",
           "options": [
-            "on",
-            "oi"
+            "u",
+            "on"
           ],
           "icon": "red"
         },
@@ -525,8 +609,8 @@
           "fr": "lune",
           "en": "moon",
           "options": [
-            "oi",
-            "an"
+            "ou",
+            "eu"
           ],
           "icon": "moon"
         },
@@ -537,8 +621,8 @@
           "fr": "deux",
           "en": "two",
           "options": [
-            "oi",
-            "in"
+            "u",
+            "é"
           ]
         },
         {
@@ -548,8 +632,8 @@
           "fr": "maison",
           "en": "house",
           "options": [
-            "in",
-            "ou"
+            "an",
+            "in"
           ],
           "icon": "house"
         },
@@ -561,7 +645,7 @@
           "en": "white",
           "options": [
             "on",
-            "ou"
+            "in"
           ],
           "icon": "white"
         },
@@ -572,8 +656,8 @@
           "fr": "matin",
           "en": "morning",
           "options": [
-            "on",
-            "ou"
+            "an",
+            "on"
           ],
           "icon": "morning"
         },
@@ -584,8 +668,8 @@
           "fr": "chat",
           "en": "cat",
           "options": [
-            "ç",
-            "gn"
+            "j",
+            "ç"
           ],
           "icon": "animal-cat"
         },
@@ -597,9 +681,80 @@
           "en": "mountain",
           "options": [
             "ch",
-            "ç"
+            "ill"
           ],
           "icon": "mountain"
+        },
+        {
+          "id": "more-1",
+          "letters": "eau",
+          "like": "'oh' with round lips",
+          "fr": "bateau",
+          "en": "boat",
+          "options": [
+            "ou",
+            "eu"
+          ],
+          "icon": "boat"
+        },
+        {
+          "id": "more-2",
+          "letters": "ill",
+          "like": "'ee' that runs into a y",
+          "fr": "famille",
+          "en": "family",
+          "options": [
+            "gn",
+            "ch"
+          ],
+          "icon": "family"
+        },
+        {
+          "id": "more-3",
+          "letters": "r",
+          "like": "a soft gargle in the throat",
+          "fr": "rue",
+          "en": "street",
+          "options": [
+            "l",
+            "v"
+          ],
+          "icon": "street"
+        },
+        {
+          "id": "more-4",
+          "letters": "j",
+          "like": "s in 'pleasure'",
+          "fr": "jaune",
+          "en": "yellow",
+          "options": [
+            "ch",
+            "gn"
+          ],
+          "icon": "yellow"
+        },
+        {
+          "id": "more-5",
+          "letters": "h",
+          "like": "nothing at all: it is silent",
+          "fr": "homme",
+          "en": "man",
+          "options": [
+            "r",
+            "ch"
+          ],
+          "icon": "man"
+        },
+        {
+          "id": "more-6",
+          "letters": "qu",
+          "like": "k in 'kite'",
+          "fr": "quatre",
+          "en": "four",
+          "options": [
+            "ch",
+            "gn"
+          ]
         }
       ]
     },
@@ -730,25 +885,71 @@
           "icon": "tree"
         },
         {
-          "id": "u",
-          "letters": "u",
-          "like": "oo in 'food'",
-          "es": "uno",
-          "en": "one",
+          "id": "more-1",
+          "letters": "ci",
+          "like": "'thee' in Spain, 'see' in Latin America",
+          "es": "cine",
+          "en": "cinema",
           "options": [
-            "e",
-            "a"
+            "chi",
+            "ji"
+          ],
+          "icon": "cinema"
+        },
+        {
+          "id": "more-2",
+          "letters": "ge",
+          "like": "a rough h, then the e in 'bed'",
+          "es": "gente",
+          "en": "people",
+          "options": [
+            "gue",
+            "che"
           ]
         },
         {
-          "id": "i",
-          "letters": "i",
-          "like": "ee in 'see'",
-          "es": "cinco",
-          "en": "five",
+          "id": "more-3",
+          "letters": "gui",
+          "like": "'gee' with a hard g: the u is silent",
+          "es": "guitarra",
+          "en": "guitar",
           "options": [
-            "a",
-            "o"
+            "qui",
+            "chi"
+          ],
+          "icon": "guitar"
+        },
+        {
+          "id": "more-4",
+          "letters": "r",
+          "like": "one quick tap, like tt in 'butter'",
+          "es": "cara",
+          "en": "face",
+          "options": [
+            "rr",
+            "l"
+          ]
+        },
+        {
+          "id": "more-5",
+          "letters": "gü",
+          "like": "gw in 'Gwen'",
+          "es": "pingüino",
+          "en": "penguin",
+          "options": [
+            "qu",
+            "gu"
+          ]
+        },
+        {
+          "id": "more-6",
+          "letters": "d",
+          "like": "almost th in 'this', between vowels",
+          "es": "nada",
+          "en": "nothing",
+          "options": [
+            "t",
+            "b"
           ]
         }
       ]
@@ -1046,6 +1247,31 @@
           "letter": "Z",
           "name": "zède",
           "fr": "Z"
+        },
+        {
+          "letter": "É",
+          "name": "é accent aigu",
+          "fr": "E accent aigu"
+        },
+        {
+          "letter": "È",
+          "name": "è accent grave",
+          "fr": "E accent grave"
+        },
+        {
+          "letter": "Ê",
+          "name": "ê accent circonflexe",
+          "fr": "E accent circonflexe"
+        },
+        {
+          "letter": "Ë",
+          "name": "ë tréma",
+          "fr": "E tréma"
+        },
+        {
+          "letter": "Ç",
+          "name": "c cédille",
+          "fr": "C cédille"
         }
       ]
     },
@@ -1212,6 +1438,36 @@
         },
         {
           "de": "Jörg"
+        },
+        {
+          "de": "Anna"
+        },
+        {
+          "de": "Lena"
+        },
+        {
+          "de": "Finn"
+        },
+        {
+          "de": "Mia"
+        },
+        {
+          "de": "Jonas"
+        },
+        {
+          "de": "Clara"
+        },
+        {
+          "de": "Oskar"
+        },
+        {
+          "de": "Sofie"
+        },
+        {
+          "de": "Max"
+        },
+        {
+          "de": "Tim"
         }
       ]
     },
@@ -1235,6 +1491,36 @@
         },
         {
           "fr": "Yves"
+        },
+        {
+          "fr": "Zoé"
+        },
+        {
+          "fr": "Hélène"
+        },
+        {
+          "fr": "Léo"
+        },
+        {
+          "fr": "Chloé"
+        },
+        {
+          "fr": "Paul"
+        },
+        {
+          "fr": "Alice"
+        },
+        {
+          "fr": "Louis"
+        },
+        {
+          "fr": "Emma"
+        },
+        {
+          "fr": "Noé"
+        },
+        {
+          "fr": "Inès"
         }
       ]
     },
@@ -1258,6 +1544,36 @@
         },
         {
           "es": "Begoña"
+        },
+        {
+          "es": "Lola"
+        },
+        {
+          "es": "Diego"
+        },
+        {
+          "es": "Carmen"
+        },
+        {
+          "es": "Pedro"
+        },
+        {
+          "es": "Iker"
+        },
+        {
+          "es": "Nuria"
+        },
+        {
+          "es": "Mateo"
+        },
+        {
+          "es": "Sara"
+        },
+        {
+          "es": "Toño"
+        },
+        {
+          "es": "Raquel"
         }
       ]
     },
@@ -1270,7 +1586,7 @@
           "de": "Ich heiße Anna.",
           "fr": "Je m'appelle Anna.",
           "es": "Me llamo Anna.",
-          "icon": "woman"
+          "icon": "name-anna"
         },
         {
           "id": "from",
@@ -1365,7 +1681,17 @@
           "alt": {
             "de": [
               "Danke schön",
-              "Vielen Dank"
+              "Vielen Dank",
+              "Danke sehr",
+              "Dankeschön",
+              "Ich danke dir"
+            ],
+            "fr": [
+              "Merci beaucoup",
+              "Merci bien"
+            ],
+            "es": [
+              "Muchas gracias"
             ]
           }
         },
@@ -1389,15 +1715,22 @@
           "es": "¿Cómo estás?",
           "alt": {
             "de": [
-              "Wie geht es dir?"
+              "Wie geht es dir?",
+              "Wie geht's dir?",
+              "Wie geht es?"
             ],
             "fr": [
               "Ça va ?",
-              "Comment vas-tu ?"
+              "Comment vas-tu ?",
+              "Tu vas bien ?",
+              "Comment tu vas ?",
+              "Ça va bien ?"
             ],
             "es": [
               "¿Qué tal?",
-              "¿Cómo estás tú?"
+              "¿Cómo estás tú?",
+              "¿Qué tal estás?",
+              "¿Cómo te va?"
             ]
           }
         },
@@ -1411,6 +1744,11 @@
             "de": "geht's",
             "fr": "vais",
             "es": "Estoy"
+          },
+          "gapAlt": {
+            "de": [
+              "geht es"
+            ]
           }
         },
         {
@@ -1421,10 +1759,19 @@
           "es": "¡Hasta luego!",
           "alt": {
             "fr": [
-              "À plus"
+              "À plus",
+              "À tout à l'heure",
+              "À bientôt"
             ],
             "de": [
-              "Bis nachher"
+              "Bis nachher",
+              "Bis dann",
+              "Bis bald"
+            ],
+            "es": [
+              "Hasta después",
+              "Hasta más tarde",
+              "Nos vemos"
             ]
           }
         },
@@ -1474,6 +1821,12 @@
             "de": "komme",
             "fr": "viens",
             "es": "Soy"
+          },
+          "gapAlt": {
+            "es": [
+              "Vengo",
+              "Yo soy"
+            ]
           }
         },
         {
@@ -1486,6 +1839,11 @@
             "de": "wohne",
             "fr": "habite",
             "es": "Vivo"
+          },
+          "gapAlt": {
+            "de": [
+              "lebe"
+            ]
           }
         },
         {
@@ -1603,7 +1961,19 @@
           "en": "the notebook",
           "de": "das Heft",
           "fr": "le cahier",
-          "es": "el cuaderno"
+          "es": "el cuaderno",
+          "alt": {
+            "de": [
+              "das Notizbuch",
+              "das Schreibheft"
+            ],
+            "fr": [
+              "le carnet"
+            ],
+            "es": [
+              "la libreta"
+            ]
+          }
         },
         {
           "mode": "hear",
@@ -1687,8 +2057,15 @@
               "La chatte est noire"
             ],
             "es": [
-              "La gata es negra",
-              "El gato está negro"
+              "La gata es negra"
+            ]
+          },
+          "nope": {
+            "es": [
+              {
+                "text": "El gato está negro",
+                "why": "A thing's own colour takes es. Está would say it got that way, say with soot."
+              }
             ]
           }
         },
@@ -1743,6 +2120,9 @@
             ],
             "fr": [
               "Voici ma sœur"
+            ],
+            "de": [
+              "Dies ist meine Schwester"
             ]
           }
         },
@@ -1767,6 +2147,9 @@
           "alt": {
             "es": [
               "Yo tengo dos hermanos"
+            ],
+            "de": [
+              "Ich hab zwei Brüder"
             ]
           }
         },
@@ -1883,9 +2266,12 @@
           "de": "die Ohren",
           "fr": "les oreilles",
           "es": "las orejas",
-          "alt": {
+          "nope": {
             "es": [
-              "los oídos"
+              {
+                "text": "los oídos",
+                "why": "El oído is hearing, or the inner ear. The ears you see are las orejas."
+              }
             ]
           }
         },
@@ -2040,42 +2426,48 @@
           "en": "Hello! My name is Leo.",
           "de": "Hallo! Ich heiße Leo.",
           "fr": "Bonjour ! Je m'appelle Leo.",
-          "es": "¡Hola! Me llamo Leo."
+          "es": "¡Hola! Me llamo Leo.",
+          "voice": "man"
         },
         {
           "id": "2",
           "en": "I am eight years old.",
           "de": "Ich bin acht Jahre alt.",
           "fr": "J'ai huit ans.",
-          "es": "Tengo ocho años."
+          "es": "Tengo ocho años.",
+          "voice": "man"
         },
         {
           "id": "3",
           "en": "I live in Rome.",
           "de": "Ich wohne in Rom.",
           "fr": "J'habite à Rome.",
-          "es": "Vivo en Roma."
+          "es": "Vivo en Roma.",
+          "voice": "man"
         },
         {
           "id": "4",
           "en": "I speak Italian and a little English.",
           "de": "Ich spreche Italienisch und ein bisschen Englisch.",
           "fr": "Je parle italien et un peu anglais.",
-          "es": "Hablo italiano y un poco de inglés."
+          "es": "Hablo italiano y un poco de inglés.",
+          "voice": "man"
         },
         {
           "id": "5",
           "en": "I have a cat. Its name is Mimi.",
           "de": "Ich habe eine Katze. Sie heißt Mimi.",
           "fr": "J'ai un chat. Il s'appelle Mimi.",
-          "es": "Tengo un gato. Se llama Mimi."
+          "es": "Tengo un gato. Se llama Mimi.",
+          "voice": "man"
         },
         {
           "id": "6",
           "en": "I like music and football.",
           "de": "Ich mag Musik und Fußball.",
           "fr": "J'aime la musique et le football.",
-          "es": "Me gustan la música y el fútbol."
+          "es": "Me gustan la música y el fútbol.",
+          "voice": "man"
         }
       ]
     },
@@ -2243,6 +2635,735 @@
             "eraser": 2,
             "notebook": 3
           }
+        }
+      ]
+    },
+    {
+      "id": "listen-greetings",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning, Mrs Sala!",
+          "de": "Guten Morgen, Frau Sala!",
+          "fr": "Bonjour, madame Sala !",
+          "es": "¡Buenos días, señora Sala!",
+          "voice": "man"
+        },
+        {
+          "id": "2",
+          "en": "Good morning, Tom! How are you?",
+          "de": "Guten Morgen, Tom! Wie geht es dir?",
+          "fr": "Bonjour, Tom ! Comment vas-tu ?",
+          "es": "¡Buenos días, Tom! ¿Cómo estás?"
+        },
+        {
+          "id": "3",
+          "en": "Fine, thank you. And you?",
+          "de": "Gut, danke. Und Ihnen?",
+          "fr": "Bien, merci. Et vous ?",
+          "es": "Bien, gracias. ¿Y usted?",
+          "voice": "man"
+        },
+        {
+          "id": "4",
+          "en": "Very well, thank you. This is Anna. She is new here.",
+          "de": "Sehr gut, danke. Das ist Anna. Sie ist neu hier.",
+          "fr": "Très bien, merci. Voici Anna. Elle est nouvelle ici.",
+          "es": "Muy bien, gracias. Esta es Anna. Es nueva aquí."
+        },
+        {
+          "id": "5",
+          "en": "Hello, Anna! See you later!",
+          "de": "Hallo, Anna! Bis später!",
+          "fr": "Bonjour, Anna ! À plus tard !",
+          "es": "¡Hola, Anna! ¡Hasta luego!",
+          "voice": "man"
+        }
+      ]
+    },
+    {
+      "id": "listen-sounds",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello! My name is Nina.",
+          "de": "Hallo! Ich heiße Nina.",
+          "fr": "Bonjour ! Je m'appelle Nina.",
+          "es": "¡Hola! Me llamo Nina."
+        },
+        {
+          "id": "2",
+          "en": "Can you spell that, please?",
+          "de": "Kannst du das bitte buchstabieren?",
+          "fr": "Tu peux épeler, s'il te plaît ?",
+          "es": "¿Puedes deletrearlo, por favor?",
+          "voice": "man"
+        },
+        {
+          "id": "3",
+          "en": "N, I, N, A.",
+          "de": "N, I, N, A.",
+          "fr": "N, I, N, A.",
+          "es": "N, I, N, A."
+        },
+        {
+          "id": "4",
+          "en": "Thank you. I am Paul: P, A, U, L.",
+          "de": "Danke. Ich bin Paul: P, A, U, L.",
+          "fr": "Merci. Je suis Paul : P, A, U, L.",
+          "es": "Gracias. Soy Paul: P, A, U, L.",
+          "voice": "man"
+        },
+        {
+          "id": "5",
+          "en": "Nice to meet you!",
+          "de": "Freut mich!",
+          "fr": "Enchantée !",
+          "es": "¡Encantada!"
+        }
+      ]
+    },
+    {
+      "id": "listen-numbers",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello, Mia! What is your phone number?",
+          "de": "Hallo, Mia! Wie ist deine Telefonnummer?",
+          "fr": "Salut, Mia ! Quel est ton numéro de téléphone ?",
+          "es": "¡Hola, Mia! ¿Cuál es tu número de teléfono?",
+          "voice": "man"
+        },
+        {
+          "id": "2",
+          "en": "Seven, three, nine, two, eight.",
+          "de": "Sieben, drei, neun, zwei, acht.",
+          "fr": "Sept, trois, neuf, deux, huit.",
+          "es": "Siete, tres, nueve, dos, ocho."
+        },
+        {
+          "id": "3",
+          "en": "Thank you. And how old are you?",
+          "de": "Danke. Und wie alt bist du?",
+          "fr": "Merci. Et tu as quel âge ?",
+          "es": "Gracias. ¿Y cuántos años tienes?",
+          "voice": "man"
+        },
+        {
+          "id": "4",
+          "en": "I am twelve. My brother is sixteen.",
+          "de": "Ich bin zwölf. Mein Bruder ist sechzehn.",
+          "fr": "J'ai douze ans. Mon frère a seize ans.",
+          "es": "Tengo doce años. Mi hermano tiene dieciséis."
+        },
+        {
+          "id": "5",
+          "en": "The party is at house number thirteen.",
+          "de": "Die Party ist im Haus Nummer dreizehn.",
+          "fr": "La fête est au numéro treize.",
+          "es": "La fiesta es en el número trece.",
+          "voice": "man"
+        }
+      ]
+    },
+    {
+      "id": "listen-me",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Hello! I am Sofia and I come from Spain.",
+          "de": "Hallo! Ich bin Sofia und ich komme aus Spanien.",
+          "fr": "Bonjour ! Je suis Sofia et je viens d'Espagne.",
+          "es": "¡Hola! Soy Sofía y soy de España."
+        },
+        {
+          "id": "2",
+          "en": "I am nine years old.",
+          "de": "Ich bin neun Jahre alt.",
+          "fr": "J'ai neuf ans.",
+          "es": "Tengo nueve años."
+        },
+        {
+          "id": "3",
+          "en": "Now I live in Berlin.",
+          "de": "Jetzt wohne ich in Berlin.",
+          "fr": "Maintenant, j'habite à Berlin.",
+          "es": "Ahora vivo en Berlín."
+        },
+        {
+          "id": "4",
+          "en": "I speak Spanish and a little German.",
+          "de": "Ich spreche Spanisch und ein bisschen Deutsch.",
+          "fr": "Je parle espagnol et un peu allemand.",
+          "es": "Hablo español y un poco de alemán."
+        },
+        {
+          "id": "5",
+          "en": "I have two cats and I like football.",
+          "de": "Ich habe zwei Katzen und ich mag Fußball.",
+          "fr": "J'ai deux chats et j'aime le football.",
+          "es": "Tengo dos gatos y me gusta el fútbol."
+        }
+      ]
+    },
+    {
+      "id": "listen-class",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning, everyone! Open your books, please.",
+          "de": "Guten Morgen, alle zusammen! Öffnet bitte die Bücher.",
+          "fr": "Bonjour à tous ! Ouvrez vos livres, s'il vous plaît.",
+          "es": "¡Buenos días a todos! Abrid los libros, por favor."
+        },
+        {
+          "id": "2",
+          "en": "Excuse me, I don't have a pencil.",
+          "de": "Entschuldigung, ich habe keinen Bleistift.",
+          "fr": "Excusez-moi, je n'ai pas de crayon.",
+          "es": "Perdón, no tengo lápiz.",
+          "voice": "man"
+        },
+        {
+          "id": "3",
+          "en": "Here are two pencils. They are on the table.",
+          "de": "Hier sind zwei Bleistifte. Sie sind auf dem Tisch.",
+          "fr": "Voici deux crayons. Ils sont sur la table.",
+          "es": "Aquí hay dos lápices. Están en la mesa."
+        },
+        {
+          "id": "4",
+          "en": "Thank you! And where is the ruler?",
+          "de": "Danke! Und wo ist das Lineal?",
+          "fr": "Merci ! Et où est la règle ?",
+          "es": "¡Gracias! ¿Y dónde está la regla?",
+          "voice": "man"
+        },
+        {
+          "id": "5",
+          "en": "The ruler is under your chair.",
+          "de": "Das Lineal ist unter deinem Stuhl.",
+          "fr": "La règle est sous ta chaise.",
+          "es": "La regla está debajo de tu silla."
+        }
+      ]
+    },
+    {
+      "id": "listen-colours",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Excuse me, I am looking for my bag.",
+          "de": "Entschuldigung, ich suche meine Tasche.",
+          "fr": "Excusez-moi, je cherche mon sac.",
+          "es": "Perdón, busco mi bolso.",
+          "voice": "man"
+        },
+        {
+          "id": "2",
+          "en": "What colour is it?",
+          "de": "Welche Farbe hat sie?",
+          "fr": "De quelle couleur est-il ?",
+          "es": "¿De qué color es?"
+        },
+        {
+          "id": "3",
+          "en": "It is blue and white.",
+          "de": "Sie ist blau und weiß.",
+          "fr": "Il est bleu et blanc.",
+          "es": "Es azul y blanco.",
+          "voice": "man"
+        },
+        {
+          "id": "4",
+          "en": "There is a red bag here, and a green one.",
+          "de": "Hier ist eine rote Tasche und eine grüne.",
+          "fr": "Il y a un sac rouge ici, et un sac vert.",
+          "es": "Aquí hay un bolso rojo y uno verde."
+        },
+        {
+          "id": "5",
+          "en": "Look, the blue bag is behind the black door!",
+          "de": "Schau, die blaue Tasche ist hinter der schwarzen Tür!",
+          "fr": "Regardez, le sac bleu est derrière la porte noire !",
+          "es": "¡Mira, el bolso azul está detrás de la puerta negra!"
+        }
+      ]
+    },
+    {
+      "id": "listen-family",
+      "rows": [
+        {
+          "id": "1",
+          "en": "This is a photo of my family.",
+          "de": "Das ist ein Foto von meiner Familie.",
+          "fr": "Voici une photo de ma famille.",
+          "es": "Esta es una foto de mi familia."
+        },
+        {
+          "id": "2",
+          "en": "My grandfather's name is Otto. He is very funny.",
+          "de": "Mein Großvater heißt Otto. Er ist sehr lustig.",
+          "fr": "Mon grand-père s'appelle Otto. Il est très drôle.",
+          "es": "Mi abuelo se llama Otto. Es muy divertido."
+        },
+        {
+          "id": "3",
+          "en": "My aunt has three children.",
+          "de": "Meine Tante hat drei Kinder.",
+          "fr": "Ma tante a trois enfants.",
+          "es": "Mi tía tiene tres hijos."
+        },
+        {
+          "id": "4",
+          "en": "This is my sister with the baby.",
+          "de": "Das ist meine Schwester mit dem Baby.",
+          "fr": "C'est ma sœur avec le bébé.",
+          "es": "Esta es mi hermana con el bebé."
+        },
+        {
+          "id": "5",
+          "en": "And I am next to my father.",
+          "de": "Und ich bin neben meinem Vater.",
+          "fr": "Et moi, je suis à côté de mon père.",
+          "es": "Y yo estoy al lado de mi padre."
+        }
+      ]
+    },
+    {
+      "id": "listen-body",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Good morning. My head hurts.",
+          "de": "Guten Morgen. Mein Kopf tut weh.",
+          "fr": "Bonjour. J'ai mal à la tête.",
+          "es": "Buenos días. Me duele la cabeza.",
+          "voice": "man"
+        },
+        {
+          "id": "2",
+          "en": "Does your neck hurt too?",
+          "de": "Tut der Hals auch weh?",
+          "fr": "Tu as aussi mal au cou ?",
+          "es": "¿Te duele también el cuello?"
+        },
+        {
+          "id": "3",
+          "en": "No, but my knee hurts.",
+          "de": "Nein, aber mein Knie tut weh.",
+          "fr": "Non, mais j'ai mal au genou.",
+          "es": "No, pero me duele la rodilla.",
+          "voice": "man"
+        },
+        {
+          "id": "4",
+          "en": "Open your mouth, please. Good!",
+          "de": "Mach bitte den Mund auf. Gut!",
+          "fr": "Ouvre la bouche, s'il te plaît. Bien !",
+          "es": "Abre la boca, por favor. ¡Bien!"
+        },
+        {
+          "id": "5",
+          "en": "Now close your eyes and sleep well.",
+          "de": "Jetzt mach die Augen zu und schlaf gut.",
+          "fr": "Maintenant, ferme les yeux et dors bien.",
+          "es": "Ahora cierra los ojos y duerme bien."
+        }
+      ]
+    },
+    {
+      "id": "greetings-more",
+      "rows": [
+        {
+          "id": "good afternoon",
+          "en": "good afternoon",
+          "de": "Guten Tag",
+          "fr": "Bonjour",
+          "es": "Buenas tardes",
+          "icon": "afternoon"
+        },
+        {
+          "id": "good evening",
+          "en": "good evening",
+          "de": "Guten Abend",
+          "fr": "Bonsoir",
+          "es": "Buenas noches",
+          "icon": "evening"
+        },
+        {
+          "id": "bye",
+          "en": "bye (to a friend)",
+          "de": "Tschüss",
+          "fr": "Salut",
+          "es": "Chao",
+          "icon": "goodbye"
+        }
+      ]
+    },
+    {
+      "id": "sum-words",
+      "rows": [
+        {
+          "id": "sum-plus",
+          "en": "plus",
+          "de": "plus",
+          "fr": "plus",
+          "es": "más"
+        },
+        {
+          "id": "sum-minus",
+          "en": "minus",
+          "de": "minus",
+          "fr": "moins",
+          "es": "menos"
+        },
+        {
+          "id": "sum-is",
+          "en": "is",
+          "de": "ist",
+          "fr": "égale",
+          "es": "es igual a"
+        }
+      ]
+    },
+    {
+      "id": "ask-riddles",
+      "rows": [
+        {
+          "id": "1",
+          "en": "Your mother's mother",
+          "de": "Die Mutter deiner Mutter",
+          "fr": "La mère de ta mère",
+          "es": "La madre de tu madre"
+        },
+        {
+          "id": "2",
+          "en": "Your father's father",
+          "de": "Der Vater deines Vaters",
+          "fr": "Le père de ton père",
+          "es": "El padre de tu padre"
+        },
+        {
+          "id": "3",
+          "en": "Your mother's brother",
+          "de": "Der Bruder deiner Mutter",
+          "fr": "Le frère de ta mère",
+          "es": "El hermano de tu madre"
+        },
+        {
+          "id": "4",
+          "en": "Your father's sister",
+          "de": "Die Schwester deines Vaters",
+          "fr": "La sœur de ton père",
+          "es": "La hermana de tu padre"
+        },
+        {
+          "id": "5",
+          "en": "Your mother and father together",
+          "de": "Deine Mutter und dein Vater",
+          "fr": "Ta mère et ton père",
+          "es": "Tu madre y tu padre"
+        },
+        {
+          "id": "6",
+          "en": "A boy with the same parents as you",
+          "de": "Ein Junge mit denselben Eltern wie du",
+          "fr": "Un garçon qui a les mêmes parents que toi",
+          "es": "Un chico con los mismos padres que tú"
+        },
+        {
+          "id": "7",
+          "en": "A girl with the same parents as you",
+          "de": "Ein Mädchen mit denselben Eltern wie du",
+          "fr": "Une fille qui a les mêmes parents que toi",
+          "es": "Una chica con los mismos padres que tú"
+        },
+        {
+          "id": "8",
+          "en": "Your uncle's boy is his...",
+          "de": "Der Junge deines Onkels ist sein...",
+          "fr": "Le garçon de ton oncle, c'est son...",
+          "es": "El niño de tu tío es su..."
+        },
+        {
+          "id": "9",
+          "en": "Your aunt's girl is her...",
+          "de": "Das Mädchen deiner Tante ist ihre...",
+          "fr": "Ta tante a une enfant. C'est sa...",
+          "es": "La niña de tu tía es su..."
+        }
+      ]
+    },
+    {
+      "id": "ask-read-class",
+      "rows": [
+        {
+          "id": "1",
+          "en": "There are more tables than chairs.",
+          "de": "Es gibt mehr Tische als Stühle.",
+          "fr": "Il y a plus de tables que de chaises.",
+          "es": "Hay más mesas que sillas."
+        },
+        {
+          "id": "2",
+          "en": "There are fifteen chairs.",
+          "de": "Es gibt fünfzehn Stühle.",
+          "fr": "Il y a quinze chaises.",
+          "es": "Hay quince sillas."
+        },
+        {
+          "id": "3",
+          "en": "The school bag is under the table.",
+          "de": "Der Schulranzen ist unter dem Tisch.",
+          "fr": "Le cartable est sous la table.",
+          "es": "La mochila está debajo de la mesa."
+        },
+        {
+          "id": "4",
+          "en": "There are two books in the bag.",
+          "de": "Im Schulranzen sind zwei Bücher.",
+          "fr": "Il y a deux livres dans le cartable.",
+          "es": "Hay dos libros en la mochila."
+        },
+        {
+          "id": "5",
+          "en": "There are three pens in the bag.",
+          "de": "Im Schulranzen sind drei Kugelschreiber.",
+          "fr": "Il y a trois stylos dans le cartable.",
+          "es": "Hay tres bolígrafos en la mochila."
+        },
+        {
+          "id": "6",
+          "en": "The ruler is on the table.",
+          "de": "Das Lineal ist auf dem Tisch.",
+          "fr": "La règle est sur la table.",
+          "es": "La regla está en la mesa."
+        }
+      ]
+    },
+    {
+      "id": "ask-read-family",
+      "rows": [
+        {
+          "id": "1",
+          "en": "The mother's name is Sara.",
+          "de": "Die Mutter heißt Sara.",
+          "fr": "La mère s'appelle Sara.",
+          "es": "La madre se llama Sara."
+        },
+        {
+          "id": "2",
+          "en": "Maya has three brothers.",
+          "de": "Maya hat drei Brüder.",
+          "fr": "Maya a trois frères.",
+          "es": "Maya tiene cinco hermanos.",
+          "en-es": "Maya has five brothers and sisters."
+        },
+        {
+          "id": "3",
+          "en": "There are four children in the family.",
+          "de": "Die Familie hat vier Kinder.",
+          "fr": "Il y a quatre enfants dans la famille.",
+          "es": "Hay cuatro niños en la familia."
+        },
+        {
+          "id": "4",
+          "en": "The sister is fourteen years old.",
+          "de": "Die Schwester ist vierzehn Jahre alt.",
+          "fr": "La sœur a quatorze ans.",
+          "es": "La hermana tiene catorce años."
+        },
+        {
+          "id": "5",
+          "en": "The grandmother lives in another city.",
+          "de": "Die Großmutter wohnt in einer anderen Stadt.",
+          "fr": "La grand-mère habite dans une autre ville.",
+          "es": "La abuela vive en otra ciudad."
+        },
+        {
+          "id": "6",
+          "en": "The cat is black.",
+          "de": "Die Katze ist schwarz.",
+          "fr": "Le chat est noir.",
+          "es": "El gato es negro."
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "rows": [
+        {
+          "id": "1",
+          "en": "zero",
+          "de": "null",
+          "fr": "zéro",
+          "es": "cero"
+        }
+      ]
+    },
+    {
+      "id": "man-numbers",
+      "rows": [
+        {
+          "id": 1,
+          "en": "one",
+          "de": "eins",
+          "fr": "un",
+          "es": "uno",
+          "voice": "man"
+        },
+        {
+          "id": 2,
+          "en": "two",
+          "de": "zwei",
+          "fr": "deux",
+          "es": "dos",
+          "voice": "man"
+        },
+        {
+          "id": 3,
+          "en": "three",
+          "de": "drei",
+          "fr": "trois",
+          "es": "tres",
+          "voice": "man"
+        },
+        {
+          "id": 4,
+          "en": "four",
+          "de": "vier",
+          "fr": "quatre",
+          "es": "cuatro",
+          "voice": "man"
+        },
+        {
+          "id": 5,
+          "en": "five",
+          "de": "fünf",
+          "fr": "cinq",
+          "es": "cinco",
+          "voice": "man"
+        },
+        {
+          "id": 6,
+          "en": "six",
+          "de": "sechs",
+          "fr": "six",
+          "es": "seis",
+          "voice": "man"
+        },
+        {
+          "id": 7,
+          "en": "seven",
+          "de": "sieben",
+          "fr": "sept",
+          "es": "siete",
+          "voice": "man"
+        },
+        {
+          "id": 8,
+          "en": "eight",
+          "de": "acht",
+          "fr": "huit",
+          "es": "ocho",
+          "voice": "man"
+        },
+        {
+          "id": 9,
+          "en": "nine",
+          "de": "neun",
+          "fr": "neuf",
+          "es": "nueve",
+          "voice": "man"
+        },
+        {
+          "id": 10,
+          "en": "ten",
+          "de": "zehn",
+          "fr": "dix",
+          "es": "diez",
+          "voice": "man"
+        },
+        {
+          "id": 11,
+          "en": "eleven",
+          "de": "elf",
+          "fr": "onze",
+          "es": "once",
+          "voice": "man"
+        },
+        {
+          "id": 12,
+          "en": "twelve",
+          "de": "zwölf",
+          "fr": "douze",
+          "es": "doce",
+          "voice": "man"
+        },
+        {
+          "id": 13,
+          "en": "thirteen",
+          "de": "dreizehn",
+          "fr": "treize",
+          "es": "trece",
+          "voice": "man"
+        },
+        {
+          "id": 14,
+          "en": "fourteen",
+          "de": "vierzehn",
+          "fr": "quatorze",
+          "es": "catorce",
+          "voice": "man"
+        },
+        {
+          "id": 15,
+          "en": "fifteen",
+          "de": "fünfzehn",
+          "fr": "quinze",
+          "es": "quince",
+          "voice": "man"
+        },
+        {
+          "id": 16,
+          "en": "sixteen",
+          "de": "sechzehn",
+          "fr": "seize",
+          "es": "dieciséis",
+          "voice": "man"
+        },
+        {
+          "id": 17,
+          "en": "seventeen",
+          "de": "siebzehn",
+          "fr": "dix-sept",
+          "es": "diecisiete",
+          "voice": "man"
+        },
+        {
+          "id": 18,
+          "en": "eighteen",
+          "de": "achtzehn",
+          "fr": "dix-huit",
+          "es": "dieciocho",
+          "voice": "man"
+        },
+        {
+          "id": 19,
+          "en": "nineteen",
+          "de": "neunzehn",
+          "fr": "dix-neuf",
+          "es": "diecinueve",
+          "voice": "man"
+        },
+        {
+          "id": 20,
+          "en": "twenty",
+          "de": "zwanzig",
+          "fr": "vingt",
+          "es": "veinte",
+          "voice": "man"
         }
       ]
     }

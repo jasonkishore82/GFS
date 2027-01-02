@@ -4,31 +4,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import ids from '../src/illustrations/ids.json';
 import { getIllustration } from '../src/illustrations/index.jsx';
-import badges from '../src/illustrations/flat/badges.jsx';
-import Fig from '../src/ink/figure.jsx';
 import { PEOPLE, isPerson } from '../src/ink/people.js';
+import { portrait } from '../src/ink/portraits.jsx';
 import { SCENES, SceneArt, isScene } from '../src/ink/scenes.jsx';
 import { OwlArt } from '../src/components/Owl.jsx';
 
-// An ink portrait, as InkPerson draws it: one to three people, and a job's badge.
+// An ink portrait, as InkPerson draws it; a group is fitted into the square.
 function PersonArt({ id }) {
-  const look = PEOPLE[id];
-  const list = Array.isArray(look) ? look : [look];
-  const s = [0.375, 0.285, 0.23][list.length - 1];
-  const xs = [[48], [26, 70], [17, 48, 79]][list.length - 1];
-  const badge = !Array.isArray(look) && look.badge ? badges[look.badge] : null;
-  return (
-    <>
-      {list.map((l, i) => <Fig key={i} look={l} bust s={s * (l.young ? 0.94 : l.baby ? 0.86 / 0.62 : 1)} at={[xs[i], 96]} mood={l.mood || 'idle'} />)}
-      {badge && (
-        <g transform="translate(54 53) scale(0.44)">
-          <circle cx="48" cy="48" r="46" fill="#ffffff" />
-          <circle cx="48" cy="48" r="46" fill="none" stroke="rgba(38,43,99,0.14)" strokeWidth="3" />
-          <g transform="translate(9.6 9.6) scale(0.8)">{badge}</g>
-        </g>
-      )}
-    </>
-  );
+  const { w, still, art } = portrait(id);
+  return <svg width="96" height="96" viewBox={`0 0 ${w} 96`} preserveAspectRatio="xMidYMax meet">{art(still)}</svg>;
 }
 
 const artOf = (id) => (isScene(id) ? <SceneArt id={id} /> : isPerson(id) ? <PersonArt id={id} /> : getIllustration(id).art);

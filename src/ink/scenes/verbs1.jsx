@@ -1,4 +1,4 @@
-import Fig, { Bubble, Bulb, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Note, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
+import Fig, { Bubble, Bulb, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Note, Speed, Star, clamp, ease, keys, mix, swell, wave, Behind } from '../figure.jsx';
 import { CAST } from '../cast.js';
 import { blinkAt, part, running, span, spot, walking } from './moves.js';
 
@@ -27,9 +27,9 @@ export default {
       const q = spot(at, s, true)(hx, hy);
       return (
         <>
-          <Fig look={CAST.max} bust s={s} at={at} mood={{ smile: 5, w: 12, open: up > 0.5 && u < 0.5 ? 15 * up : chew, brow: 2, blush: 0.9 }} blink={blinkAt(u, 0.8)}
-            armL={{ to: [-66, 266], hand: 'fist' }}
-            armR={{ to: [hx, hy], bend: 1, hand: 'fist', r: mix(150, 118, up), held: <Go x={q[0]} y={q[1]} r={mix(-34, -72, up)}><I d="M 0,6 V -8" w={3} /><I d="M 0,6 V -8" w={1.2} c="#d5d9e4" /><Ie x={0} y={-11} rx={3.2} ry={4.4} f="#d5d9e4" />{(u < 0.46) && <Ic x={0} y={-12} r={2.6} f="#f39a3c" />}</Go> }} />
+          <Behind y={84}><Fig look={CAST.max} bust s={s} at={at} mood={{ smile: 5, w: 12, open: up > 0.5 && u < 0.5 ? 15 * up : chew, brow: 2, blush: 0.9 }} blink={blinkAt(u, 0.8)}
+            armL={{ to: [-84, 292], raw: true, hand: 'fist' }}
+            armR={{ to: [hx, hy], bend: 1, hand: 'fist', r: mix(150, 118, up), held: <Go x={q[0]} y={q[1]} r={mix(-34, -72, up)}><I d="M 0,6 V -8" w={3} /><I d="M 0,6 V -8" w={1.2} c="#d5d9e4" /><Ie x={0} y={-11} rx={3.2} ry={4.4} f="#d5d9e4" />{(u < 0.46) && <Ic x={0} y={-12} r={2.6} f="#f39a3c" />}</Go> }} /></Behind>
           <Table y={82} legs={false} />
           <I f="#fff" d="M 26,72 H 64 C 63,79 57,82.500 45,82.500 C 33,82.500 27,79 26,72 Z" />
           <I f="#f39a3c" d="M 27,72 Q 32,66 37,69 Q 42,64 47,68 Q 53,64 57,69 Q 61,67 63,72 Z" />
@@ -147,7 +147,7 @@ export default {
       return (
         <>
           <Fig look={CAST.sam} bust s={0.3} at={[36, 97]} turn={mix(0.3, 0.75, x)} mood={{ smile: 4, w: 10, brow: 4, look: 1.6, blush: 0.6 }} tilt={-3} blink={blinkAt(u, 0.62)}
-            armR={{ to: [66, 84], len: 1.3, bend: 1, hand: 'flat', r: 80, back: false }} />
+            armR={{ to: [82, 66], raw: true, len: 1.5, bend: 1, hand: 'flat', r: 80, back: false }} />
           {[-1, 0, 1].map((i) => <path key={i} d={`M ${60},${66 + i * 1.5} L ${72},${60 + i * 7}`} opacity={0} />)}
           <Star x={82} y={24} r={8.5 + swell(u * 2) * 1.2} />
           <path d="M 61,60 L 74,34" fill="none" stroke="#6d7fae" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="0.1 5" strokeDashoffset={-u * 30} />

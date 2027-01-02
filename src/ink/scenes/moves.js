@@ -1,9 +1,9 @@
-import { GROUND, clamp, ease, mix } from '../figure.jsx';
+import { GROUND, clamp, ease, inScene, mix } from '../figure.jsx';
 
 // Shared movement for the action pictures.
 
 // where a point of a figure's own grid lands in the 96 x 96 scene
-export const spot = (at, s, bust) => (x, y) => [at[0] + x * s, at[1] + (y - (bust ? 250 : GROUND)) * s];
+export const spot = (at, s, bust) => (x, y) => (bust ? inScene(at, s, [x, y]) : [at[0] + x * s, at[1] + (y - GROUND) * s]);
 export const blinkAt = (u, ...times) => (times.some((t) => Math.abs(u - t) < 0.022) ? 1 : 0);
 // one figure's part of the loop: 0 before a, 1 after b, eased
 export const part = (u, a, b) => ease((u - a) / (b - a));

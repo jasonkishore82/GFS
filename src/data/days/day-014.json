@@ -1,0 +1,38 @@
+{
+  "day": 14,
+  "date": "2027-01-02",
+  "words": [
+    { "en": "letter", "de": "der Brief", "fr": "la lettre", "es": "la carta", "hi": "चिट्ठी", "ko": "편지", "icon": "letter" },
+    { "en": "to climb", "de": "klettern", "fr": "grimper", "es": "escalar", "hi": "चढ़ना", "ko": "오르다", "icon": "to-climb" },
+    { "en": "honest", "de": "ehrlich", "fr": "honnête", "es": "honesto", "hi": "ईमानदार", "ko": "정직하다", "icon": "honest" },
+    { "en": "onion", "de": "die Zwiebel", "fr": "l'oignon (m)", "es": "la cebolla", "hi": "प्याज़", "ko": "양파", "icon": "onion" },
+    { "en": "knee", "de": "das Knie", "fr": "le genou", "es": "la rodilla", "hi": "घुटना", "ko": "무릎", "icon": "knee" },
+    { "en": "husband", "de": "der Ehemann", "fr": "le mari", "es": "el marido", "hi": "पति", "ko": "남편", "icon": "husband" },
+    { "en": "to wake up", "de": "aufwachen", "fr": "se réveiller", "es": "despertarse", "hi": "जागना", "ko": "잠에서 깨다", "icon": "to-wake-up" },
+    { "en": "sick", "de": "krank", "fr": "malade", "es": "enfermo", "hi": "बीमार", "ko": "아프다", "icon": "feel-sick" },
+    { "en": "lemon", "de": "die Zitrone", "fr": "le citron", "es": "el limón", "hi": "नींबू", "ko": "레몬", "icon": "lemon" },
+    { "en": "finger", "de": "der Finger", "fr": "le doigt", "es": "el dedo", "hi": "उँगली", "ko": "손가락", "icon": "finger" },
+    { "en": "wife", "de": "die Ehefrau", "fr": "l'épouse (f)", "es": "la esposa", "hi": "पत्नी", "ko": "아내", "icon": "wife" },
+    { "en": "to jump", "de": "springen", "fr": "sauter", "es": "saltar", "hi": "कूदना", "ko": "뛰어오르다", "icon": "to-jump" },
+    { "en": "brave", "de": "mutig", "fr": "courageux", "es": "valiente", "hi": "बहादुर", "ko": "용감하다", "icon": "brave" },
+    { "en": "garlic", "de": "der Knoblauch", "fr": "l'ail (m)", "es": "el ajo", "hi": "लहसुन", "ko": "마늘", "icon": "garlic" },
+    { "en": "elbow", "de": "der Ellbogen", "fr": "le coude", "es": "el codo", "hi": "कोहनी", "ko": "팔꿈치", "icon": "elbow" },
+    { "en": "son", "de": "der Sohn", "fr": "le fils", "es": "el hijo", "hi": "बेटा", "ko": "아들", "icon": "son" },
+    { "en": "daughter", "de": "die Tochter", "fr": "la fille", "es": "la hija", "hi": "बेटी", "ko": "딸", "icon": "daughter" },
+    { "en": "to feel", "de": "fühlen", "fr": "sentir", "es": "sentir", "hi": "महसूस करना", "ko": "느끼다", "icon": "to-feel" },
+    { "en": "tomato", "de": "die Tomate", "fr": "la tomate", "es": "el tomate", "hi": "टमाटर", "ko": "토마토", "icon": "tomato" },
+    { "en": "dangerous", "de": "gefährlich", "fr": "dangereux", "es": "peligroso", "hi": "ख़तरनाक", "ko": "위험하다", "icon": "dangerous" }
+  ],
+  "numbers": [
+    { "value": 131, "roman": "CXXXI", "en": "one hundred thirty-one", "de": "hunderteinunddreißig", "fr": "cent trente et un", "es": "ciento treinta y uno", "hi": "एक सौ इकतीस", "ko": "백삼십일" },
+    { "value": 132, "roman": "CXXXII", "en": "one hundred thirty-two", "de": "hundertzweiunddreißig", "fr": "cent trente-deux", "es": "ciento treinta y dos", "hi": "एक सौ बत्तीस", "ko": "백삼십이" },
+    { "value": 133, "roman": "CXXXIII", "en": "one hundred thirty-three", "de": "hundertdreiunddreißig", "fr": "cent trente-trois", "es": "ciento treinta y tres", "hi": "एक सौ तैंतीस", "ko": "백삼십삼" },
+    { "value": 134, "roman": "CXXXIV", "en": "one hundred thirty-four", "de": "hundertvierunddreißig", "fr": "cent trente-quatre", "es": "ciento treinta y cuatro", "hi": "एक सौ चौंतीस", "ko": "백삼십사" },
+    { "value": 135, "roman": "CXXXV", "en": "one hundred thirty-five", "de": "hundertfünfunddreißig", "fr": "cent trente-cinq", "es": "ciento treinta y cinco", "hi": "एक सौ पैंतीस", "ko": "백삼십오" },
+    { "value": 136, "roman": "CXXXVI", "en": "one hundred thirty-six", "de": "hundertsechsunddreißig", "fr": "cent trente-six", "es": "ciento treinta y seis", "hi": "एक सौ छत्तीस", "ko": "백삼십육" },
+    { "value": 137, "roman": "CXXXVII", "en": "one hundred thirty-seven", "de": "hundertsiebenunddreißig", "fr": "cent trente-sept", "es": "ciento treinta y siete", "hi": "एक सौ सैंतीस", "ko": "백삼십칠" },
+    { "value": 138, "roman": "CXXXVIII", "en": "one hundred thirty-eight", "de": "hundertachtunddreißig", "fr": "cent trente-huit", "es": "ciento treinta y ocho", "hi": "एक सौ अड़तीस", "ko": "백삼십팔" },
+    { "value": 139, "roman": "CXXXIX", "en": "one hundred thirty-nine", "de": "hundertneununddreißig", "fr": "cent trente-neuf", "es": "ciento treinta y nueve", "hi": "एक सौ उनतालीस", "ko": "백삼십구" },
+    { "value": 140, "roman": "CXL", "en": "one hundred forty", "de": "hundertvierzig", "fr": "cent quarante", "es": "ciento cuarenta", "hi": "एक सौ चालीस", "ko": "백사십" }
+  ]
+}

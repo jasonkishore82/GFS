@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { answerText, checkRounds, isComplete, isRight, judge, pageRounds, readRounds, readText, writeRounds } from './content.js';
-import { Choice, Rounds, Say } from './ui.jsx';
+import { answerText, checkRounds, isComplete, isRight, judge, pageRounds, readRounds, readText, whyWrong, writeRounds } from './content.js';
+import { Choice, Rounds, Say, InLanguage } from './ui.jsx';
 import Question from './Question.jsx';
 import { say } from './voice.js';
 
@@ -36,7 +36,7 @@ function Page({ round, result, answer, lang }) {
       <section className="g1-lesson__try">
         <h3>{page.ask}</h3>
         <Choice
-          options={page.options.map((t) => ({ key: t, text: t }))}
+          options={round.options.map((t) => ({ key: t, text: t }))}
           lang={lang}
           picked={picked}
           answers={result ? [page.answer] : undefined}
@@ -73,9 +73,12 @@ const sentence = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
 const said = (q, value, lang) => {
   const o = q.options?.find((x) => x.key === value);
   if (!o) return answerText(q, value);
-  return o.text || `${o.word[lang] || ''}`.replace(/\s*\([^)]*\)/g, '') || o.word.en;
+  if (o.text) return o.text;
+  const word = `${o.word[lang] || ''}`.replace(/\s*\([^)]*\)/g, '');
+  // Name what stood on the button first.
+  return q.as === 'english' && word ? `${o.word.en ?? o.word.value}, ${word}` : word || o.word.en;
 };
-function Asked({ round, result, answer, lang, foot }) {
+export function Asked({ round, result, answer, lang, foot }) {
   const { q } = round;
   const [value, setValue] = useState(undefined);
   const check = () => {
@@ -84,8 +87,9 @@ function Asked({ round, result, answer, lang, foot }) {
     const heard = q.speak || (!q.long && !q.sayAll && q.right.text);
     if (heard) say(heard, lang);
     if (q.kind === 'type') {
-      const note = judge(value, q.answers, lang).note;
-      answer(ok, ok ? 'Right' : `It is ${q.answer}`, ok ? note || (q.mode === 'type' ? null : `${q.right.text} ${q.right.en}`) : `${sentence(`You wrote ${value.trim()}`)}${q.mode === 'gap' ? ` ${q.right.text}` : ''}`);
+      const { note, hint } = judge(value, q.answers, lang);
+      const why = hint || q.nope?.find((x) => judge(value, [x.text], lang).ok)?.why || whyWrong(value, q.answers, lang);
+      answer(ok, ok ? 'Right' : `It is ${q.answer}`, ok ? note || (q.mode === 'type' ? null : `${q.right.text} ${q.right.en}`) : `${sentence(`You wrote ${value.trim()}`)}${why ? ` ${why}` : ''}${q.mode === 'gap' ? ` ${q.right.text}` : q.mode === 'hear' ? ` It means: ${q.right.en}` : ''}`);
       return;
     }
     answer(ok, ok ? 'Right' : `It is ${q.right.text}`, q.why || (ok ? null : sentence(`You answered ${said(q, value, lang)}`)));
@@ -130,7 +134,7 @@ function Statement({ round, result, answer, unit, lang, english, setEnglish }) {
           {english ? 'Hide the English' : 'Show the English'}
         </button>
       </div>
-      <h2 className="g1-ask">{round.text}</h2>
+      <InLanguage said={round.said} en={round.text} lang={lang} open={english || Boolean(result)} />
       <Choice
         big
         options={[

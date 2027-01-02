@@ -75,6 +75,7 @@ function useFocusOnPage(route) {
 export default function App() {
   const route = useRoute();
   useFocusOnPage(route);
+  if (route.name === 'newyear') return null; // the browser is on its way to /newyear/
   const school = ['school', 'schools'].includes(route.name) ? route.name : undefined;
   return (
     <LanguageProvider>

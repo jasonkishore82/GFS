@@ -68,7 +68,7 @@ function speakWithBrowser(text, langCode, mine) {
   utterance.lang = speechTag[langCode] || langCode;
   const voice = pickVoice(utterance.lang);
   if (voice) utterance.voice = voice;
-  utterance.rate = 0.85; // a little slower than normal, for beginners
+  utterance.rate = mine.slow ? 0.55 : 0.85; // a little slower than normal, for beginners
   utterance.onstart = () => current === mine && mine.onStart?.();
   utterance.onend = () => finish(mine);
   utterance.onerror = () => finish(mine);
@@ -76,13 +76,14 @@ function speakWithBrowser(text, langCode, mine) {
 }
 
 // Says one word. onStart runs as it is heard; onEnd(stopped) once it is over, with stopped true
-// when another word or another page cut it short.
-export function speak(text, langCode, { onStart, onEnd } = {}) {
+// when another word or another page cut it short. browser skips the recording, slow is for the
+// browser's own voice.
+export function speak(text, langCode, { onStart, onEnd, browser, slow } = {}) {
   stopSpeech();
-  const mine = { onStart, onEnd };
+  const mine = { onStart, onEnd, slow };
   current = mine;
 
-  const src = recordingFor(text, langCode);
+  const src = browser ? null : recordingFor(text, langCode);
   if (!src) {
     speakWithBrowser(text, langCode, mine);
     return;

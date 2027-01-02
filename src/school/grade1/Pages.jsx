@@ -1,17 +1,18 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Footer, SchoolBar, SidePanel } from '../../components/AppShell.jsx';
 import InkPerson from '../../ink/InkPerson.jsx';
 import Doodle from '../../components/Doodle.jsx';
 import { TARGETS, saveSchoolLanguage } from '../../lib/language.jsx';
 import { grade1Href, gradesHref } from '../../lib/router.js';
-import { HEX, PARTS, PASS, TEST_SIZE, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
+import { HEX, PARTS, PASS, TEST_SIZE, WRITTEN, WRITTEN_PASS, actKey, getUnit, pickText, show, unitWords, units, wordOf } from './content.js';
 import { NamedPic, Pic, Pot, Say } from './ui.jsx';
 import Learn, { Letters } from './Learn.jsx';
 import { Explain, Read, UnitCheck, Write } from './Study.jsx';
 import * as Games from './Games.jsx';
+import { Letter, Listen, Mine, Review, Speak, begunUnits, reviewedToday } from './Practice.jsx';
 import Test from './Test.jsx';
 import { standing } from './standing.js';
-import { hasRun, useGrade } from './store.js';
+import { copyProgress, hasRun, isDone, restoreProgress, useGrade } from './store.js';
 import { hush } from './voice.js';
 import './grade1.css';
 
@@ -22,6 +23,10 @@ const TYPES = {
   write: Write,
   read: Read,
   check: UnitCheck,
+  listen: Listen,
+  speak: Speak,
+  mine: Mine,
+  letter: Letter,
   pack: Games.Pack,
   situations: Games.Situations,
   chat: Games.Chat,
@@ -41,6 +46,7 @@ const TYPES = {
   gap: Games.Gap,
   match: Games.Match,
   names: Games.Names,
+  phone: Games.Phone,
 };
 
 //   #/school/de/1                Grade 1: its eight units and the test
@@ -51,14 +57,15 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
   const { english } = TARGETS.find((t) => t.code === language);
   const unit = getUnit(unitId);
   const act = unit?.acts.find((a) => a.id === actId);
-  const page = unitId === 'test' ? 'Grade 1 test' : act ? pickText(act.title, language) : unit ? unit.title : 'Grade 1';
+  const page = unitId === 'test' ? 'Grade 1 test' : unitId === 'review' ? 'Daily review' : act ? pickText(act.title, language) : unit ? unit.title : 'Grade 1';
   useEffect(() => {
     document.title = `${page} · ${english} · GFS School`;
     saveSchoolLanguage(language);
     return hush;
-  }, [page, english, language]);
+  }, [page, english, language, unit, act]);
 
   if (unitId === 'test') return <Test key={language} lang={language} />;
+  if (unitId === 'review') return <Review key={language} lang={language} />;
   if (act) {
     const Act = TYPES[act.type];
     return <Act key={`${language}-${unit.id}-${act.id}`} unit={unit} act={act} lang={language} />;
@@ -75,12 +82,18 @@ export default function Grade1({ lang: language, unit: unitId, act: actId }) {
 
 // ---------- Grade 1 ----------
 
-const doneIn = (unit, grade) => unit.acts.filter((a) => grade.done[actKey(unit, a)]).length;
+const doneIn = (unit, grade) => unit.acts.filter((a) => isDone(grade, actKey(unit, a))).length;
 
 function Home({ lang }) {
   const grade = useGrade(lang);
   const target = TARGETS.find((t) => t.code === lang);
   const { all, done, next, half } = standing(lang, grade);
+  const failed = (u) => {
+    const k = `${u.id}/check`;
+    return Boolean(grade.done[k]) && !isDone(grade, k);
+  };
+  const begun = begunUnits(lang);
+  const fresh = !reviewedToday(lang);
   const testHalf = hasRun(lang, 'test');
   const test = grade.test;
   return (
@@ -112,6 +125,18 @@ function Home({ lang }) {
         </a>
       )}
 
+      {begun.length > 0 && (
+        <section className="g1-testrow g1-daily" aria-labelledby="g1-daily">
+          <div>
+            <h2 id="g1-daily">Daily review</h2>
+            <p>{fresh ? 'Ten questions from the units you have begun, with the words that went wrong first.' : 'Done for today. Ten new questions come tomorrow.'}</p>
+          </div>
+          <a className="btn btn--ghost g1-btn" href={grade1Href(lang, 'review')}>
+            {fresh ? 'Start the review' : 'See it again'}
+          </a>
+        </section>
+      )}
+
       <div className="g1-unitlist">
         <ul className="g1-units">
           {units.map((u, i) => {
@@ -124,8 +149,14 @@ function Home({ lang }) {
                   </span>
                   <strong>
                     {i + 1}. {u.title}
+                    {n === u.acts.length && <Tick />}
                   </strong>
-                  <span className="g1-unit__count">{n === 0 ? pickText(u.count, lang) : n === u.acts.length ? 'All done' : `${n} of ${u.acts.length} done`}</span>
+                  <span className="g1-unit__bar" aria-hidden="true">
+                    <i style={{ width: `${(n / u.acts.length) * 100}%` }} />
+                  </span>
+                  <span className={`g1-unit__count${n === u.acts.length ? ' is-done' : failed(u) ? ' is-red' : ''}`}>
+                    {n === u.acts.length ? 'All done' : failed(u) ? 'Try the check again' : n === 0 ? pickText(u.count, lang) : `${n} of ${u.acts.length} done`}
+                  </span>
                 </a>
               </li>
             );
@@ -139,17 +170,63 @@ function Home({ lang }) {
           <p>
             {test
               ? `${test.passedOn ? 'Passed' : 'Not passed yet'}. Best mark: ${test.best} of ${TEST_SIZE}.`
-              : `${TEST_SIZE} questions, four from each unit. ${PASS} right is a pass.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
+              : `${TEST_SIZE} questions, four from each unit. To pass: ${PASS} right, and at least ${WRITTEN_PASS} of the ${WRITTEN} written answers.${done < all.length ? ' Best taken after the eight units, but the door is open.' : ''}`}
           </p>
         </div>
         <a className={`btn g1-btn${done < all.length && !testHalf ? ' btn--ghost' : ''}`} href={grade1Href(lang, 'test')}>
           {testHalf ? 'Continue the test' : test ? 'See the result' : 'Take the test'}
         </a>
       </section>
-      <p className="g1-small">Progress in {target.english} is kept on this device.</p>
+      {lang === 'es' && <p className="g1-small">This is the Spanish of Spain. In Latin America some words and sounds differ, such as carro for coche, and it is understood everywhere.</p>}
+      <Keep english={target.english} />
     </main>
   );
 }
+
+// Progress stays in this browser. A copy can be saved as a file and loaded on another device.
+function Keep({ english }) {
+  const [says, setSays] = useState('');
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([copyProgress()], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'gfs-school-progress.json';
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSays('Saved as gfs-school-progress.json.');
+  };
+  const open = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!window.confirm('Load this copy? It replaces the marks of the same parts on this device.')) return;
+    if (restoreProgress(await file.text())) window.location.reload();
+    else setSays('That file is not a copy of your progress. Nothing was changed.');
+  };
+  return (
+    <div className="g1-keep">
+      <p className="g1-small">Progress in {english} is kept in this browser only. Save a copy to use it on another device.</p>
+      <div>
+        <button type="button" className="g1-quiet" onClick={save}>
+          Save a copy
+        </button>
+        <label className="g1-quiet">
+          Load a copy
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={open} />
+        </label>
+      </div>
+      <p className="g1-small" role="status">
+        {says}
+      </p>
+    </div>
+  );
+}
+
+const Tick = () => (
+  <svg className="g1-unit__tick" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2.5 6.5 5 9 9.5 3.5" />
+  </svg>
+);
 
 // Each unit has its own picture.
 function Cover({ unit, lang }) {
@@ -222,7 +299,7 @@ function Cover({ unit, lang }) {
 function Unit({ unit, lang }) {
   const grade = useGrade(lang);
   const list = unitWords(unit, lang);
-  const first = unit.acts.find((a) => !grade.done[actKey(unit, a)]);
+  const first = unit.acts.find((a) => !isDone(grade, actKey(unit, a)));
   return (
     <main className="wrap page g1 g1-unitpage" data-plate={unit.plate}>
       <a className="back g1-back" href={grade1Href(lang)}>
@@ -258,8 +335,8 @@ function Unit({ unit, lang }) {
                         <strong>{pickText(a.title, lang)}</strong>
                         <span>{pickText(a.about, lang)}</span>
                       </span>
-                      <span className={`g1-acts__state${d ? ' is-done' : ''}`}>
-                        {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}`) : a === first ? 'Start' : ''}
+                      <span className={`g1-acts__state${isDone(grade, key) ? ' is-done' : d ? ' is-red' : ''}`}>
+                        {half ? 'Continue' : d ? (plain ? 'Done' : `${d.right} of ${d.total}${isDone(grade, key) ? '' : ', try again'}`) : a === first ? 'Start' : ''}
                       </span>
                     </a>
                   </li>
@@ -271,7 +348,7 @@ function Unit({ unit, lang }) {
 
       <section aria-labelledby="g1-words">
         <h2 id="g1-words" className="g1-h2">
-          {unit.id === 'sounds' ? 'The twelve sounds' : unit.id === 'me' || unit.id === 'greetings' ? 'Every phrase in this unit' : 'Every word in this unit'}
+          {unit.id === 'sounds' ? 'The special sounds' : unit.id === 'me' || unit.id === 'greetings' ? 'Every phrase in this unit' : 'Every word in this unit'}
         </h2>
         <ul className={`g1-words g1-words--${unit.id}`}>
           {list.map((w) => (

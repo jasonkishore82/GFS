@@ -7,9 +7,9 @@ import { TARGETS } from '../../lib/language.jsx';
 import { isPerson, BODY_MAN } from '../../ink/people.js';
 import InkPortrait, { FigurePaused } from '../../ink/InkPortrait.jsx';
 import { grade1Href } from '../../lib/router.js';
-import { HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
-import { hush, say } from './voice.js';
-import { newSeed, readGrade, saveDone, useSaved } from './store.js';
+import { CHECK_PASS, HEX, actKey, pickText, show, sounds, wordOf } from './content.js';
+import { hush, say, slowNext } from './voice.js';
+import { isDone, newSeed, noteAnswer, readGrade, saveDone, useSaved } from './store.js';
 import { allAnswered, firstTries, markStep, newRun, nextStep, stateOf, upgrade } from './steps.js';
 import { SchoolLinks } from '../../components/AppShell.jsx';
 
@@ -74,6 +74,20 @@ export function BodyPic({ word, size = 120 }) {
   );
 }
 
+// A moving person rests after nine seconds.
+function useRest(animate) {
+  const [on, setOn] = useState(animate);
+  useEffect(() => {
+    if (!animate) return undefined;
+    const id = window.setTimeout(() => setOn(false), 9000);
+    return () => window.clearTimeout(id);
+  }, [animate]);
+  return on;
+}
+function Moving({ id, size, animate }) {
+  return <Doodle id={id} size={size} animate={useRest(animate)} plays={3} />;
+}
+
 export function Pic({ word, size = 120, animate = false }) {
   if (word.hex) return <Pot hex={word.hex} size={size} />;
   if (word.value !== undefined) return <span className="g1-numeral" style={{ fontSize: size * 0.62 }}>{word.value}</span>;
@@ -84,7 +98,7 @@ export function Pic({ word, size = 120, animate = false }) {
     const group = isPerson(word.icon) && ['family', 'parents'].includes(word.icon);
     return (
       <span className={`g1-doodle${group ? ' g1-doodle--group' : ''}`}>
-        <Doodle id={word.icon} size={size} animate={animate} />
+        <Moving key={word.icon} id={word.icon} size={size} animate={animate} />
       </span>
     );
   }
@@ -123,13 +137,14 @@ function MiniMonster({ size }) {
 
 // ---------- Small parts ----------
 
-export function Say({ text, lang, children, className = 'g1-say', label, autoFocus }) {
+export function Say({ text, man, lang, children, className = 'g1-say', label, autoFocus }) {
   const [on, setOn] = useState(false);
+  const taps = useRef(0);
   return (
     <button
       type="button"
       className={`${className}${on ? ' is-playing' : ''}`}
-      onClick={() => say(text, lang, { onStep: (i) => setOn(i === 0) })}
+      onClick={() => say(man ? { text, man } : text, lang, { slow: taps.current++ % 2 === 1, onStep: (i) => setOn(i === 0) })}
       aria-label={label}
       autoFocus={autoFocus}
     >
@@ -139,25 +154,52 @@ export function Say({ text, lang, children, className = 'g1-say', label, autoFoc
   );
 }
 
+// The second tap in a row says it slowly, the next at full speed again.
 export function BigSay({ onClick, label = 'Hear it again' }) {
+  const [taps, setTaps] = useState(0);
+  const slow = taps % 2 === 1;
   return (
-    <button type="button" className="g1-bigsay" onClick={onClick}>
+    <button
+      type="button"
+      className="g1-bigsay"
+      onClick={() => {
+        if (slow) slowNext();
+        setTaps(taps + 1);
+        onClick();
+      }}
+    >
       <SpeakerIcon active />
-      <span>{label}</span>
+      <span>{slow ? 'Hear it slowly' : label}</span>
     </button>
   );
 }
 
 // Answers to tap. Each option holds a word or a plain text; `as` says how words are shown.
+// Among options every phrase starts with a capital, however its word card writes it.
+const asOption = (word, lang) => {
+  const t = show(word, lang);
+  return word.kind === 'phrase' ? t.replace(/^([¿¡"]*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase()) : t;
+};
 export function Choice({ options, lang, as = 'word', picked, answers, onPick, big = false }) {
   const done = answers !== undefined;
   const pictures = as === 'picture';
+  // The keys 1 to 4 pick an answer too.
+  const pick = useRef(null);
+  pick.current = done ? null : (n) => options[n] && onPick(options[n]);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+      if (/^[1-9]$/.test(e.key)) pick.current?.(Number(e.key) - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   return (
     <div className={`g1-options${pictures ? ' g1-options--pics' : ''}${big ? ' g1-options--big' : ''}`} data-count={options.length}>
       {options.map((o) => {
         const right = done && answers.includes(o.key);
         const wrong = done && picked === o.key && !right;
-        const text = o.text ?? (as === 'english' ? o.word.en ?? String(o.word.value) : o.word && show(o.word, lang));
+        const text = o.text ?? (as === 'english' ? o.word.en ?? String(o.word.value) : o.word && asOption(o.word, lang));
         return (
           <button
             key={o.key}
@@ -209,17 +251,54 @@ export function Tiles({ tiles, placed, onChange, lang, letters = false, disabled
   );
 }
 
-export function Pad({ value, onChange, disabled = false }) {
-  const put = (d) => value.length < 2 && onChange(value + d);
+// A question in the language itself, with its English on tap. Without one it is asked in English.
+export function InLanguage({ said, en, lang, open = false }) {
+  const [shown, setShown] = useState(false);
+  if (!said) return <h2 className="g1-ask">{en}</h2>;
+  return (
+    <div className="g1-inlang">
+      <h2 className="g1-ask" lang={lang}>
+        {said}
+      </h2>
+      {shown || open ? (
+        <p>{en}</p>
+      ) : (
+        <button type="button" className="g1-quiet" onClick={() => setShown(true)}>
+          In English
+        </button>
+      )}
+    </div>
+  );
+}
+
+// For anyone who can't hear or has the sound off: the same question to read.
+export function Quiet({ children }) {
+  const [open, setOpen] = useState(false);
+  return open ? (
+    <p className="g1-quietly">{children}</p>
+  ) : (
+    <button type="button" className="g1-quiet" onClick={() => setOpen(true)}>
+      I can't listen now
+    </button>
+  );
+}
+
+export function Pad({ value, onChange, onEnter, disabled = false, max = 2 }) {
+  const put = (d) => value.length < max && onChange(value + d);
   useEffect(() => {
     if (disabled) return undefined;
     const onKey = (e) => {
-      if (/^\d$/.test(e.key) && value.length < 2) onChange(value + e.key);
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Enter' && value && onEnter && document.activeElement?.tagName !== 'A') {
+        e.preventDefault();
+        onEnter();
+      }
+      if (/^\d$/.test(e.key) && value.length < max) onChange(value + e.key);
       if (e.key === 'Backspace') onChange(value.slice(0, -1));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [value, onChange, disabled]);
+  }, [value, onChange, onEnter, disabled, max]);
   return (
     <div className="g1-pad" role="group" aria-label="Number pad">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
@@ -252,16 +331,45 @@ export function Room({ lang, className = '', children, footer }) {
   );
 }
 
+// Lessons are enlarged on tablets and desktops (see "Any screen" in grade1.css). Where an activity
+// would then run under the bar at the bottom, it is made smaller again, down to its plain size.
+function useFit(main, step) {
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = main.current;
+      if (!el) return;
+      el.style.zoom = '';
+      if (window.innerWidth < 700 || window.innerHeight < 560) return;
+      const foot = document.querySelector('.g1-foot');
+      const body = el.querySelector('.g1-room__body');
+      const last = body?.lastElementChild;
+      if (!foot || !last) return;
+      const full = parseFloat(getComputedStyle(el).zoom) || 1;
+      const least = Math.min(full, (0.9 * full) / (el.currentCSSZoom || full));
+      const over = () => last.getBoundingClientRect().bottom + window.scrollY - foot.getBoundingClientRect().top > -4;
+      for (let z = full; over() && z > least; ) {
+        z = Math.max(least, z - 0.05);
+        el.style.zoom = z;
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [main, step]);
+}
+
 export function Shell({ back, backTo, title, progress, note, lang, steps, children, footer }) {
   const target = TARGETS.find((t) => t.code === lang);
   const body = useRef(null);
+  const main = useRef(null);
+  useFit(main, `${title}/${note}`);
   // The button that led here is gone, so keyboard and screen reader go on at the new question.
   useEffect(() => {
     if (document.activeElement === document.body) body.current?.focus({ preventScroll: true });
   }, [note, progress]);
   return (
     <Room lang={lang} footer={footer}>
-      <main className="g1-room__main">
+      <main ref={main} className="g1-room__main">
         <div className="g1-room__head">
           <a className="back g1-room__back" href={back}>
             Back to {backTo}
@@ -292,10 +400,11 @@ export function Shell({ back, backTo, title, progress, note, lang, steps, childr
 }
 
 // The numbered steps. items: { label, state, name }; state is open, right, wrong or, in the test,
-// answered. A tick or a cross goes with the colour. More than 20 steps fold away on a small screen.
-const SAYS = { open: 'not done yet', right: 'done', wrong: 'to put right', answered: 'answered' };
+// answered. A tick or a cross goes with the colour. Only the long Grade 1 test folds away on a small screen:
+// the numbers of a lesson always show.
+const SAYS = { open: 'not done yet', right: 'done', seen: 'seen, not checked yet', wrong: 'to put right', answered: 'answered' };
 export function Steps({ items, at, onGo, label = 'Steps' }) {
-  const many = items.length > 20;
+  const many = items.length > 26;
   const [unfolded, setUnfolded] = useState(false);
   const count = items.filter((x) => x.state !== 'open').length;
   const row = useRef(null);
@@ -371,7 +480,7 @@ export function Foot({ result, onNext, nextLabel = 'Continue', extra, children }
   );
 }
 
-const cap = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // "Rot means red."
 export const means = (word, lang) => `${cap(show(word, lang)).replace(/[.!?\s]+$/, '')} means ${word.value !== undefined ? word.value : lower(word.en)}.`;
 const lower = (en) => (/^(I'm|I )/.test(en) ? en : en.charAt(0).toLowerCase() + en.slice(1)).replace(/[.!]$/, '');
@@ -379,7 +488,7 @@ const lower = (en) => (/^(I'm|I )/.test(en) ? en : en.charAt(0).toLowerCase() + 
 // An assignment made of numbered rounds, to be answered in any order. Continue leads to the next
 // open one, then to the red ones. The mark counts first tries. Everything survives a reload, and a
 // finished assignment opens on its result, with every step still there to practise.
-export function Rounds({ unit, act, lang, build, children, prompt, names, extra }) {
+export function Rounds({ unit, act, lang, build, children, prompt, names, extra, finale }) {
   const key = actKey(unit, act);
   const [saved, setRun] = useSaved(lang, key, () => newRun(newSeed()));
   const [spare] = useState(newSeed);
@@ -414,6 +523,7 @@ export function Rounds({ unit, act, lang, build, children, prompt, names, extra 
         total={n}
         steps={steps(-1)}
         red={rounds.filter((_, i) => stateOf(marks, i) === 'wrong').length}
+        finale={finale}
         onRed={() => go(rounds.findIndex((_, i) => stateOf(marks, i) === 'wrong'))}
         onAgain={() => {
           setRun(newRun(newSeed()));
@@ -428,6 +538,7 @@ export function Rounds({ unit, act, lang, build, children, prompt, names, extra 
   const answer = (ok, title, text) => {
     if (result) return;
     setResult({ ok, title, text });
+    noteAnswer(lang, round.review?.asked ? null : round.review?.text, ok);
     setRun((r) => {
       const old = upgrade(r, spare);
       return { ...old, at, marks: markStep(old.marks, at, ok), draft: undefined };
@@ -506,10 +617,11 @@ export function Mark({ right, total, size = 148 }) {
   );
 }
 
-export function Finish({ unit, act, lang, right, total, review = [], line, steps, red = 0, onRed, onAgain }) {
+export function Finish({ unit, act, lang, right, total, review = [], line, finale, steps, red = 0, onRed, onAgain }) {
   const i = unit.acts.indexOf(act);
   const done = readGrade(lang).done;
-  const next = unit.acts.slice(i + 1).find((a) => !done[actKey(unit, a)]) || unit.acts.find((a) => !done[actKey(unit, a)]);
+  const open = (a) => a !== act && !isDone({ done }, actKey(unit, a));
+  const next = unit.acts.slice(i + 1).find(open) || unit.acts.find(open);
   const learn = act.type === 'learn';
   const isCheck = act.type === 'check';
   const heading = useRef(null);
@@ -550,8 +662,8 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
         </h1>
         <p className="g1-end__line">
           {isCheck &&
-            (right >= 8 ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
-          {line || (learn ? `You have been through all ${total}.` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
+            (right >= CHECK_PASS ? 'You are ready for the next unit. ' : 'With 8 you are ready to move on. Go over the words below, then try the check again. ')}
+          {line || (learn ? `You have been through all ${total}.${right < total ? ` In the quick checks, ${right} were right on the first try.` : ''}` : right === total ? 'Every one right on the first try.' : `${right} of ${total} right on the first try.`)}
         </p>
         {steps && (
           <div className="g1-end__steps">
@@ -559,6 +671,7 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
             {steps}
           </div>
         )}
+        {finale}
         <div className="g1-end__more">
           {red > 0 && (
             <button type="button" className="btn g1-btn" onClick={onRed}>
@@ -575,12 +688,13 @@ export function Finish({ unit, act, lang, right, total, review = [], line, steps
           <section className="g1-review" aria-labelledby="g1-review">
             <h2 id="g1-review">Not right on the first try</h2>
             <ul>
-              {review.map((r) => (
-                <li key={r.text + r.en}>
+              {review.map((r, k) => (
+                <li key={k}>
+                  {r.asked && <span className="g1-review__ask">{r.en}</span>}
                   <Say text={r.text} lang={lang} className="g1-say g1-say--row">
                     <span lang={lang}>{r.text}</span>
                   </Say>
-                  <span>{r.en}</span>
+                  {!r.asked && <span>{r.en}</span>}
                 </li>
               ))}
             </ul>

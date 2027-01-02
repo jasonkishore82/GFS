@@ -1,18 +1,19 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { grade1Href } from '../../lib/router.js';
-import { actKey, learnItems, letterRounds, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
-import { BigSay, Choice, Finish, Foot, Pic, Rounds, Say, Shell, Steps } from './ui.jsx';
+import { actKey, learnItems, letterRounds, letterWord, letters as lettersOf, noteFor, rng, show, shuffled, soundGap } from './content.js';
+import { BigSay, Choice, Finish, Foot, Pic, Quiet, Rounds, Say, Shell, Steps } from './ui.jsx';
 import { newSeed, saveDone, useSaved } from './store.js';
 import { hush, say } from './voice.js';
 import { VERSION, groupsOf, markStep } from './steps.js';
 
 // Words come in small groups. After each group its pictures are laid out together and one word
 // after another is said aloud: tap what you hear. Every word and every check is a numbered step
-// that can be opened at any time. A word turns green once it was opened; a wrong pick in the check
+// that can be opened at any time. A word turns pale green once it was opened and full green with
+// its group's check; a wrong pick in the check
 // turns it red until it is picked right on a clean try.
 const learnSteps = (items) =>
   groupsOf(items.length).flatMap(([a, b], g) => [
-    ...items.slice(a, b).map((word, i) => ({ word, n: a + i })),
+    ...items.slice(a, b).map((word, i) => ({ word, n: a + i, g })),
     { check: items.slice(a, b), from: a, to: b, g },
   ]);
 const upgradeLearn = (run, steps) => {
@@ -24,7 +25,7 @@ const upgradeLearn = (run, steps) => {
   return { v: VERSION, seed: run.seed, at: run.at || 0, seen, checked, marks: {}, finished: false };
 };
 const stepState = (run, x) => {
-  if (x.word) return run.marks[x.n]?.now === 'wrong' ? 'wrong' : run.seen[x.n] ? 'right' : 'open';
+  if (x.word) return run.marks[x.n]?.now === 'wrong' ? 'wrong' : run.checked[x.g] ? 'right' : run.seen[x.n] ? 'seen' : 'open';
   if (x.check.some((_, i) => run.marks[x.from + i]?.now === 'wrong')) return 'wrong';
   return run.checked[x.g] ? 'right' : 'open';
 };
@@ -47,6 +48,8 @@ export default function Learn({ unit, act, lang }) {
     if (!seenNow) change((r) => ({ ...r, seen: { ...r.seen, [step.n]: true } }));
   });
 
+  // Right on the first try in the quick checks.
+  const clean = items.filter((_, i) => run.marks[i]?.first !== false).length;
   const go = (i) => {
     hush();
     setShowEnd(false);
@@ -59,12 +62,12 @@ export default function Learn({ unit, act, lang }) {
       go(at + 1);
       return;
     }
-    const undone = steps.findIndex((x) => stepState(run, x) !== 'right');
+    const undone = steps.findIndex((x) => !['right', 'seen'].includes(stepState(run, x)));
     if (undone >= 0) {
       go(undone);
       return;
     }
-    if (!run.finished) saveDone(lang, key, items.length, items.length);
+    if (!run.finished) saveDone(lang, key, clean, items.length);
     change((r) => ({ ...r, finished: true }));
     setShowEnd(true);
   };
@@ -77,7 +80,7 @@ export default function Learn({ unit, act, lang }) {
       label="Words and checks"
     />
   );
-  if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={items.length} total={items.length} steps={bar(-1)} />;
+  if (showEnd) return <Finish unit={unit} act={act} lang={lang} right={clean} total={items.length} steps={bar(-1)} />;
 
   const common = { back: grade1Href(lang, unit.id), backTo: unit.title, title: act.title, lang, progress: at / steps.length, steps: bar(at) };
   if (step.check) {
@@ -250,7 +253,10 @@ function Check({ items, seed, lang, onMark, onAll, onDone, ...shell }) {
       }
     >
       <h2 className="g1-ask">{sound ? 'Which letters are in the word you hear?' : 'Tap what you hear'}</h2>
-      <BigSay onClick={() => word && say(show(word, lang), lang)} />
+      <div className="g1-hearrow">
+        <BigSay onClick={() => word && say(show(word, lang), lang)} />
+        {word && <Quiet key={i}>{show(word, lang)}</Quiet>}
+      </div>
       <div className="g1-options g1-options--pics" data-count={items.length}>
         {laid.map((w) => (
           <button
@@ -261,6 +267,8 @@ function Check({ items, seed, lang, onMark, onAll, onDone, ...shell }) {
             aria-label={w.kind === 'sound' ? w.letters : w.en ?? String(w.value)}
           >
             <Pic word={w} size={w.kind === 'sound' ? 104 : 100} />
+            {/* Two people talking look much alike, so a phrase says what it means as well. */}
+            {w.kind === 'phrase' && <small>{w.en}</small>}
           </button>
         ))}
       </div>
@@ -322,6 +330,12 @@ export function Letters({ unit, act, lang }) {
             <span>
               is called <i lang={lang}>{on.name}</i>
             </span>
+            {letterWord(on.letter, lang) && (
+              <span className="g1-abc__word">
+                <Pic word={letterWord(on.letter, lang)} size={64} />
+                <small lang={lang}>{show(letterWord(on.letter, lang), lang)}</small>
+              </span>
+            )}
           </>
         ) : (
           <span>Tap a letter to hear its name.</span>
@@ -353,7 +367,10 @@ function LetterRound({ round, result, answer, lang }) {
   return (
     <>
       <h2 className="g1-ask">Which letter is this?</h2>
-      <BigSay onClick={again} />
+      <div className="g1-hearrow">
+        <BigSay onClick={again} />
+        {!result && <Quiet>This letter is called {round.word.name}.</Quiet>}
+      </div>
       <Choice
         big
         options={round.options}

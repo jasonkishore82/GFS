@@ -528,11 +528,7 @@
   border-color: var(--g-ink);
 }
 
-.g1-step.is-right,
-.g1-step.is-wrong {
-  padding-right: 18px;
-}
-
+/* The tick sits in the corner and takes no room, so a button never changes size. */
 .g1-step.is-right {
   border-color: var(--green);
   background: var(--green);
@@ -2663,7 +2659,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
 /* ---------- Any screen ---------- */
 
 /* On bigger screens a lesson grows as a whole, so it fills a tablet or a desktop. */
-@media (min-width: 700px) and (min-height: 760px) {
+@media (min-width: 700px) and (min-height: 880px) {
   .g1-room__main,
   .g1-end .g1-room__body {
     zoom: 1.2;
@@ -2701,7 +2697,7 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   }
 }
 
-@media (max-width: 720px), (max-height: 620px) {
+@media (max-width: 900px), (max-height: 900px) {
   .g1-steps__fold {
     display: block;
     width: 100%;
@@ -2868,4 +2864,690 @@ button.g1-frame:hover:not(:disabled) .g1-frame__pic {
   .g1-panel {
     gap: 5px;
   }
+}
+
+/* ---------- Wide and low: a laptop, a tablet on its side ---------- */
+
+/* The way back, the title and the numbers share one line, and the picture stands beside the
+   answers, so that a whole question is on the screen. */
+@media (min-width: 900px) and (max-height: 879px) {
+  .g1-room__head,
+  .g1-foot__in {
+    width: min(1040px, 100% - 2 * 24px);
+  }
+
+  .g1-room__head {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px var(--s4);
+    padding-block: 6px 0;
+  }
+
+  .g1-room__title {
+    gap: 0 var(--s3);
+  }
+
+  .g1-steps {
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .g1-steps:not(.g1-steps--many) ol {
+    justify-content: flex-end;
+  }
+
+  .g1-steps li {
+    flex: none;
+  }
+
+  .g1-steps--many.is-unfolded {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .g1-meter {
+    grid-column: 1 / -1;
+  }
+
+  .g1-room__body {
+    width: min(1000px, 100% - 2 * 24px);
+    padding-block: var(--s3) var(--s4);
+  }
+
+  .g1-end .g1-room__body {
+    width: min(680px, 100% - 2 * 24px);
+  }
+
+  .g1-foot__in {
+    min-height: 68px;
+    padding-block: var(--s2);
+  }
+
+  .g1-room__body > .g1-ask,
+  .g1-room__body > .g1-spare,
+  .g1-room__body > .g1-options,
+  .g1-room__body > .g1-match,
+  .g1-room__body > .g1-tiles,
+  .g1-room__body > .g1-write {
+    width: min(720px, 100%);
+    margin-inline: auto;
+  }
+
+  .g1-paint {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-paint .g1-scene {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    max-height: calc(100vh - 230px);
+  }
+
+  .g1-paint .g1-ask,
+  .g1-paint .g1-pots {
+    grid-column: 2;
+  }
+
+  .g1-paint .g1-ask {
+    align-self: end;
+  }
+
+  .g1-paint .g1-pots {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .g1-lesson {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s3) var(--s6);
+    align-items: start;
+  }
+
+  .g1-lesson > * {
+    grid-column: 1;
+  }
+
+  .g1-lesson > .g1-lesson__try {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    margin-top: 0;
+  }
+
+  .g1-paper {
+    width: min(640px, 100%);
+    margin-inline: auto;
+    gap: var(--s3);
+  }
+
+  .g1-paper:has(> .g1-paper__pic, > .g1-count, > .g1-mix, > .g1-bigsay):has(> .g1-options) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--s3) var(--s5);
+    width: min(860px, 100%);
+    align-items: center;
+  }
+
+  .g1-paper > .g1-ask {
+    grid-column: 1 / -1;
+  }
+
+  .g1-paper:has(> .g1-paper__pic, > .g1-count, > .g1-mix, > .g1-bigsay) > .g1-options {
+    grid-column: 2;
+    grid-row: 2 / 6;
+  }
+
+  .g1-memory {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .g1-lift__house {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .g1-panel {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .g1-monster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .g1-monster__tools {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .g1-pack {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-pack > .g1-ask,
+  .g1-pack > .g1-lift__say {
+    grid-column: 1 / -1;
+  }
+
+  .g1-pack > .g1-small {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .g1-pack > .g1-shelf {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .g1-tree__stage {
+    height: min(420px, calc(100vh - 290px));
+    min-height: 330px;
+  }
+}
+
+/* ---------- The result, the chat, the keys ---------- */
+
+.g1-review__ask {
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.g1-review__ask b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.g1-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s1) var(--s5);
+}
+
+.g1-chat__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s4);
+}
+
+.g1-bubble.is-struck {
+  opacity: 0.7;
+}
+
+/* ---------- Listening, speaking, own writing, the review ---------- */
+
+.g1-heard {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  width: 100%;
+  padding: var(--s4);
+  border-radius: 8px;
+  background: var(--surface-2);
+  text-align: left;
+}
+
+.g1-heard .g1-bigsay {
+  margin-bottom: var(--s2);
+}
+
+.g1-heard h2 {
+  margin: var(--s4) 0 0;
+  font-size: 1.1rem;
+}
+
+.g1-aloud {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  text-align: center;
+}
+
+.g1-aloud__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.g1-aloud__row .g1-say {
+  min-height: 52px;
+  padding-inline: 18px;
+  font-weight: 650;
+}
+
+.g1-aloud__rec i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.g1-aloud__rec.is-on {
+  border-color: var(--red);
+}
+
+.g1-aloud__rec.is-on i {
+  border-radius: 3px;
+}
+
+.g1-aloud audio {
+  width: min(320px, 100%);
+}
+
+.g1-aloud__say {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+}
+
+.g1-foot__slot .g1-aloud__say .btn {
+  width: auto;
+  flex: 1 1 0;
+  max-width: 220px;
+}
+
+.g1-form {
+  width: min(720px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--s4);
+}
+
+.g1-form label,
+.g1-form fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 600;
+}
+
+.g1-form legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.g1-form input,
+.g1-form select,
+.g1-letter {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.g1-form input:focus,
+.g1-form select:focus,
+.g1-letter:focus {
+  border-color: var(--g-ink);
+  outline: 2px solid var(--g-ink);
+}
+
+.g1-form fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.g1-form fieldset button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.g1-form fieldset button[aria-pressed='true'] {
+  border-color: var(--g-ink);
+  background: var(--g-ink);
+  color: var(--g-on-ink);
+}
+
+.g1-letter {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.g1-letter__list {
+  display: grid;
+  gap: 8px;
+}
+
+.g1-letter__list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.g1-letter__list svg {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+
+.g1-letter__list .is-done svg {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.g1-letter__mine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.g1-daily {
+  border-block: 0;
+  padding: var(--s4) var(--s5);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.g1-unit__bar {
+  display: block;
+  height: 5px;
+  margin-block: 4px 2px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.g1-unit__bar i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.g1-unit__tick {
+  width: 1em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.g1-unit__count.is-done {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.g1-unit__count.is-red,
+.g1-acts__state.is-red {
+  color: var(--red);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .g1-unit__bar i {
+  background: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__tick {
+  stroke: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__count.is-done {
+  color: #6cc48a;
+}
+
+[data-theme='dark'] .g1-unit__count.is-red,
+[data-theme='dark'] .g1-acts__state.is-red {
+  color: #f0908a;
+}
+
+.g1-text__line > svg {
+  display: block;
+  flex: none;
+  margin-top: 4px;
+}
+
+.g1-text__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Pictures in a lesson play a few times, then rest. */
+.g1-room .doodle.is-live * {
+  animation-iteration-count: 3 !important;
+}
+
+.g1-keep {
+  display: grid;
+  gap: 6px;
+}
+
+.g1-keep > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+.g1-keep label.g1-quiet {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.g1-keep label:focus-within {
+  outline: 2px solid var(--g-ink);
+  outline-offset: 2px;
+}
+
+.g1-step.is-seen {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 14%, var(--surface));
+}
+
+[data-theme='dark'] .g1-step.is-seen {
+  border-color: #6cc48a;
+}
+
+.g1-hearrow {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.g1-end__steps .g1-steps {
+  justify-self: center;
+}
+
+.g1-end__steps .g1-steps ol {
+  justify-content: center;
+}
+
+/* The painting on any wide window: the pots stand beside the picture. */
+@media (min-width: 900px) and (min-height: 880px) and (min-aspect-ratio: 3 / 2) {
+  .g1-paint {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s3) var(--s5);
+  }
+
+  .g1-paint .g1-scene {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .g1-paint .g1-ask,
+  .g1-paint .g1-pots {
+    grid-column: 2;
+  }
+
+  .g1-paint .g1-ask {
+    align-self: end;
+  }
+
+  .g1-paint .g1-pots {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.g1-quietly {
+  max-width: 36em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.g1-inlang {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.g1-riddle .g1-inlang {
+  justify-items: center;
+  text-align: center;
+}
+
+.g1-inlang p {
+  color: var(--muted);
+}
+
+.g1-phone {
+  min-width: 7.5em;
+  letter-spacing: 0.12em;
+}
+
+.g1-options--pics .g1-option:has(small) {
+  flex-direction: column;
+  height: auto;
+  min-height: 132px;
+  gap: 2px;
+}
+
+.g1-options--pics .g1-option small {
+  color: #262b63;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.g1-diploma {
+  display: grid;
+  gap: var(--s4);
+  width: 100%;
+}
+
+.g1-diploma__sheet {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 36px 20px;
+  border: 3px double #262b63;
+  border-radius: 4px;
+  background: #fffaf0;
+  color: #262b63;
+  text-align: center;
+}
+
+.g1-diploma__sheet h2 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+}
+
+.g1-diploma__sheet strong {
+  max-width: 100%;
+  padding: 0 24px 4px;
+  border-bottom: 2px solid #262b63;
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+.g1-diploma__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s3);
+}
+
+.g1-diploma__tools label {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 6px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.g1-diploma__tools input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+@media print {
+  .g1-result > :not(.g1-room__body),
+  .g1-result .g1-room__body > :not(.g1-diploma),
+  .g1-diploma > :not(.g1-diploma__sheet) {
+    display: none !important;
+  }
+
+  .g1-diploma__sheet {
+    padding: 90px 40px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.g1-phone__zero {
+  width: min(720px, 100%);
+  margin-inline: auto;
+}
+
+.g1-abc__word {
+  display: grid;
+  justify-items: center;
+}
+
+.g1-abc__word small {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.g1-ownname {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  font-weight: 650;
+}
+
+.g1-ownname input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
 }

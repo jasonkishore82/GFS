@@ -109,6 +109,8 @@ test('unit checks: ten good questions', () => {
       const rounds = c.checkRounds(u.id)(lang, seed);
       assert.equal(rounds.length, 10, `${lang} ${u.id}`);
       rounds.forEach((r) => goodQuestion(r.q, lang));
+      const answers = rounds.map((r) => r.q.right.text.toLowerCase());
+      assert.equal(new Set(answers).size, 10, `${lang} ${u.id} ${seed} repeats an answer: ${answers}`);
     }
   });
 });
@@ -213,11 +215,9 @@ test('steps: words are split into groups that cover them all', () => {
   }
 });
 
-test('steps: work saved before the numbered buttons carries over', () => {
-  const run = steps.upgrade({ seed: 9, at: 3, again: [1] }, 1);
-  assert.equal(run.seed, 9);
-  assert.equal(run.at, 3);
-  assert.deepEqual([0, 1, 2, 3].map((i) => steps.stateOf(run.marks, i)), ['right', 'wrong', 'right', 'open']);
+test('steps: half-done work goes on only with the same questions', () => {
+  const run = steps.markStep && { ...steps.newRun(9), at: 3, marks: steps.markStep({}, 1, false) };
+  assert.deepEqual(steps.upgrade({ ...run, edition: 'older' }, 4), steps.newRun(4), 'other questions: afresh');
   assert.equal(steps.upgrade(null, 5).seed, 5);
   assert.equal(steps.upgrade(run, 5), run);
 });
@@ -234,13 +234,13 @@ test('progress: the best mark stays, languages are apart, damaged storage is sur
 });
 
 test('progress: a pass stays a pass after a worse test', () => {
-  saved.saveTest('fr', { score: c.PASS, date: '2026-12-29' }, c.PASS);
-  saved.saveTest('fr', { score: 3, date: '2026-12-30' }, c.PASS);
+  saved.saveTest('fr', { score: c.PASS, passed: true, date: '2026-12-29' });
+  saved.saveTest('fr', { score: 3, passed: false, date: '2026-12-30' });
   const t = saved.readGrade('fr').test;
   assert.equal(t.best, c.PASS);
   assert.equal(t.passedOn, '2026-12-29');
   assert.equal(t.last.score, 3);
-  saved.saveTest('es', { score: c.PASS - 1, date: '2026-12-29' }, c.PASS);
+  saved.saveTest('es', { score: c.PASS + 2, passed: false, date: '2026-12-29' });
   assert.equal(saved.readGrade('es').test.passedOn, null);
 });
 
@@ -268,4 +268,224 @@ test('every picture named in Grade 1 has a drawing', async () => {
     for (const lang of LANGS) for (const w of c.unitWords(u, lang)) if (w.icon) assert.ok(drawn(w.icon), `${w.key}: ${w.icon}`);
     for (const a of u.acts) if (!a.icon.includes(':') && a.icon !== 'monster') assert.ok(drawn(a.icon), `${u.id}/${a.id}: ${a.icon}`);
   }
+});
+
+// ---------- From the review ----------
+
+test('typed answers: other right ones count, and near misses are explained', () => {
+  const item = (unit, lang, en) => SEEDS.flatMap((s) => c.writeRounds(unit)(lang, s)).find((r) => r.q.right.en === en).q;
+  const ok = (unit, lang, en, text) => c.isRight(item(unit, lang, en), text, lang);
+  assert.ok(ok('me', 'de', 'I live in Delhi.', 'lebe'));
+  assert.ok(ok('greetings', 'fr', 'Thank you.', 'Merci beaucoup'));
+  assert.ok(ok('greetings', 'es', 'Thank you.', 'muchas gracias'));
+  assert.ok(ok('me', 'es', 'I come from India.', 'Vengo'));
+  assert.ok(!ok('colours', 'es', 'The cat is black.', 'El gato está negro'));
+  assert.ok(!ok('body', 'es', 'the ears', 'los oídos'));
+  assert.ok(c.judge('j ai un chien', ["J'ai un chien."], 'fr').ok);
+  assert.ok(c.judge('l oncle', ["l'oncle"], 'fr').ok);
+  assert.match(c.judge('funf', ['fünf'], 'de').hint, /ü needs its dots/);
+  assert.match(c.judge('nino', ['niño'], 'es').hint, /ñ/);
+  assert.equal(c.judge('acht', ['fünf'], 'de').hint, undefined);
+});
+
+test('how it works: the right option moves about', () => {
+  for (const lang of LANGS) {
+    const at = SEEDS.flatMap((s) => c.units.flatMap((u) => c.pageRounds(u.id)(lang, s).filter((r) => r.options.length === 3).map((r) => r.options.indexOf(r.page.answer))));
+    for (const i of [0, 1, 2]) assert.ok(at.filter((x) => x === i).length / at.length > 0.25, `${lang} place ${i}`);
+  }
+});
+
+test('a saved answer of the wrong kind counts as empty', () => {
+  const qs = c.testQuestions('de', 7);
+  const order = SEEDS.flatMap((s) => c.testQuestions('de', s)).find((q) => q.kind === 'order');
+  assert.equal(c.isRight(order, 'abc', 'de'), false);
+  assert.equal(c.isComplete(order, 'abc'), false);
+  const type = qs.find((q) => q.kind === 'type');
+  assert.equal(c.isRight(type, [0, 1], 'de'), false);
+  assert.equal(c.isComplete(type, [0, 1]), false);
+});
+
+test('a unit check is done from eight right', () => {
+  saved.saveDone('de', 'family/check', 6, 10);
+  assert.equal(saved.isDone(saved.readGrade('de'), 'family/check'), false);
+  saved.saveDone('de', 'family/check', 8, 10);
+  assert.equal(saved.isDone(saved.readGrade('de'), 'family/check'), true);
+});
+
+test('monsters: new orders, four different parts each', () => {
+  const all = SEEDS.map((s) => JSON.stringify(c.monsterOrders(s)));
+  assert.ok(new Set(all).size > 40);
+  for (const s of SEEDS) for (const m of c.monsterOrders(s)) assert.equal(new Set(m.lines.map((l) => l.part)).size, 4);
+});
+
+test('listening: every text is there, and each question has one right answer', () => {
+  each((lang, seed) => {
+    for (const u of c.units) {
+      const text = c.heardText(u.id);
+      assert.ok(text.length >= 5 && text.every((l) => l[lang] && l.en), `${u.id} ${lang}`);
+      const rounds = c.listenRounds(u.id)(lang, seed);
+      assert.equal(rounds.length, 4);
+      for (const r of rounds) {
+        assert.equal(r.options.filter((o) => o === r.answer).length, 1);
+        assert.equal(new Set(r.options).size, 3);
+        assert.ok(text[r.line]);
+      }
+      assert.equal(c.speakRounds(u.id)(lang, seed).length, 6, `${u.id} speaking`);
+    }
+    assert.equal(c.testQuestions(lang, seed).filter((q) => q.sayAll && q.long).length, 4);
+    assert.ok(c.testQuestions(lang, seed).filter((q) => c.skillOf(q) === 'listening').length >= 4);
+  });
+});
+
+test('own introduction: every country and language works, digits are fine', () => {
+  for (const lang of LANGS) {
+    for (const country of c.COUNTRIES) {
+      for (const t of c.TONGUES) {
+        const form = { name: 'Ravi', age: '34', city: 'Pune', country: country.en, tongues: [...new Set(['English', t.en])] };
+        assert.ok(c.goodForm(form));
+        for (const { q } of c.mineRounds(form)(lang)) {
+          assert.ok(!/undefined/.test(q.answers.join()), q.answers.join());
+          q.answers.forEach((a) => assert.ok(c.isRight(q, a, lang), a));
+        }
+      }
+    }
+  }
+  const es = c.mineRounds({ name: 'Ana', age: '12', city: 'Lima', country: 'India', tongues: ['Spanish', 'English'] })('es');
+  assert.equal(es[4].q.answer, 'Hablo español e inglés.');
+  assert.ok(c.isRight(es[1].q, 'tengo 12 años', 'es') && c.isRight(es[1].q, 'Tengo doce años', 'es'));
+  assert.ok(!c.goodForm({ name: 'A', age: '2', city: 'B', country: 'India', tongues: ['English'] }));
+});
+
+test('the message to Leo: its own example has all four parts, an empty one has none', () => {
+  for (const lang of LANGS) {
+    const { parts } = c.LETTER[lang];
+    const whole = parts.map((p) => p[2]).join(' ');
+    parts.forEach(([label, find]) => {
+      assert.ok(find.test(whole), `${lang} ${label}`);
+      assert.ok(!find.test(''), label);
+    });
+  }
+});
+
+test('daily review: ten different questions, weak words first', () => {
+  each((lang, seed) => {
+    const ids = ['greetings', 'colours', 'family'];
+    const some = c.checkRounds('family')(lang, seed + 977).map((r) => r.q).filter((q) => !q.long)[0].right.text;
+    const rounds = c.reviewRounds(ids, [some])(lang, seed);
+    assert.equal(rounds.length, 10);
+    assert.ok(rounds.some((r) => r.q.right.text === some), `${lang} ${some}`);
+    assert.equal(new Set(rounds.map((r) => r.q.right.text)).size, 10);
+    rounds.forEach((r) => goodQuestion(r.q, lang));
+    assert.equal(c.reviewRounds(['greetings'], [])(lang, seed).length, 10);
+  });
+});
+
+test('no question offers two words that are written the same', () => {
+  const flat = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  for (const lang of LANGS) {
+    for (let seed = 1; seed <= 400; seed += 1) {
+      for (const { q } of c.checkRounds('greetings')(lang, seed)) {
+        const texts = (q.options || []).filter((o) => o.word).map((o) => flat(c.show(o.word, lang)));
+        assert.equal(new Set(texts).size, texts.length, `${lang} ${seed} ${texts}`);
+      }
+    }
+  }
+});
+
+test('ages in words, as they stand before the word for years', () => {
+  const right = {
+    de: { 21: 'einundzwanzig', 34: 'vierunddreißig', 40: 'vierzig', 76: 'sechsundsiebzig', 100: 'hundert', 101: 'hunderteins', 110: 'hundertzehn' },
+    fr: { 21: 'vingt et un', 22: 'vingt-deux', 70: 'soixante-dix', 71: 'soixante et onze', 77: 'soixante-dix-sept', 80: 'quatre-vingts', 81: 'quatre-vingt-un', 91: 'quatre-vingt-onze', 99: 'quatre-vingt-dix-neuf', 100: 'cent', 104: 'cent quatre' },
+    es: { 21: 'veintiún', 22: 'veintidós', 24: 'veinticuatro', 26: 'veintiséis', 31: 'treinta y un', 45: 'cuarenta y cinco', 100: 'cien', 103: 'ciento tres' },
+  };
+  for (const [lang, list] of Object.entries(right)) for (const [n, w] of Object.entries(list)) assert.equal(c.ageInWords(Number(n), lang), w);
+  for (const lang of LANGS) for (let n = 3; n <= 110; n += 1) assert.ok(!/undefined/.test(c.ageInWords(n, lang)), `${lang} ${n}`);
+});
+
+test('own introduction: a country off the list, accents in names, articles in Spanish', () => {
+  const base = { name: 'José', age: '34', city: 'São Paulo', country: 'India', tongues: ['Hindi'] };
+  const ok = (form, lang, i, typed) => c.isRight(c.mineRounds(form)(lang)[i].q, typed, lang);
+  assert.ok(ok(base, 'de', 0, 'Ich heiße Jose') && ok(base, 'es', 3, 'Vivo en Sao Paulo'));
+  assert.ok(ok(base, 'de', 1, 'Ich bin vierunddreißig Jahre alt') && ok(base, 'fr', 1, "J'ai trente-quatre ans"));
+  assert.ok(ok(base, 'es', 2, 'Soy de la India') && ok(base, 'es', 2, 'Soy de India'));
+  assert.ok(!ok(base, 'de', 0, 'Ich heiße Anna'));
+  const other = { ...base, country: c.OTHER, countryOwn: 'aus Georgien', tongues: [c.OTHER], tongueOwn: 'Georgisch' };
+  assert.ok(c.goodForm(other) && !c.goodForm({ ...other, countryOwn: ' ' }) && !c.goodForm({ ...other, tongueOwn: '' }));
+  assert.ok(ok(other, 'de', 2, 'Ich komme aus Georgien') && ok(other, 'de', 4, 'Ich spreche Georgisch'));
+});
+
+test('the message to Leo: everyday words and plain spellings count', () => {
+  const has = (lang, i, t) => c.LETTER[lang].parts[i][1].test(t);
+  assert.ok(has('es', 1, 'Hola Leo. Mi mamá se llama Rita.') && has('es', 1, 'Tengo dos primos') && has('es', 2, 'Tiene cinco anos') && has('es', 3, 'Chau') && has('es', 3, 'Hasta la vista'));
+  assert.ok(has('de', 1, 'Meine Mama heisst Rita') && has('de', 1, 'Ich habe zwei Brueder') && has('de', 3, 'Tschuess') && has('de', 3, 'Ciao Leo') && has('de', 3, 'Viele Gruesse'));
+  assert.ok(has('fr', 1, "J’ai une sœur") && has('fr', 1, 'Ma maman est Rita') && has('fr', 1, 'Mon papa est gentil') && has('fr', 3, 'Bises'));
+  assert.ok(!has('de', 1, 'Ich habe ein Buch') && !has('es', 1, 'Tengo un libro') && !has('fr', 3, 'Salut Leo ! Ça va ?'));
+});
+
+test('rules are asked anew in the checks, with one right answer', () => {
+  for (const lang of LANGS) {
+    for (const u of c.units) {
+      for (const p of c.lessonPages(u.id, lang)) {
+        assert.notEqual(p.again.ask, p.ask);
+        assert.ok(p.again.options.length === 3 && new Set(p.again.options).size === 3 && p.again.options.includes(p.again.answer) && p.again.why, `${lang} ${p.title}`);
+        assert.ok(p.options.includes(p.answer) && new Set(p.options).size === p.options.length, `${lang} ${p.title}`);
+      }
+    }
+  }
+});
+
+test('phone numbers, riddles and statements in every language', () => {
+  each((lang, seed) => {
+    for (const r of c.phoneRounds(lang, seed)) {
+      assert.match(r.number, /^[1-9]\d{4,5}$/);
+      assert.ok(r.number.includes('0') && r.spoken.length === r.number.length && r.spoken.every(Boolean));
+    }
+    for (const r of c.riddleRounds(lang, seed)) assert.ok(r.said);
+    for (const u of ['class', 'family']) for (const r of c.readRounds(u)(lang, seed)) assert.ok(r.said && r.text);
+    for (const q of c.testQuestions(lang, seed)) if (q.say || q.sayAll) assert.ok(c.quietText(q, lang), q.prompt);
+  });
+});
+
+test('reasons for a wrong line', () => {
+  const w = c.whyWrong;
+  assert.match(w('Ich Anna bin', ['Ich bin Anna.'], 'de'), /order/);
+  assert.match(w('Ich Anna', ['Ich bin Anna.'], 'de'), /missing: bin/);
+  assert.match(w('das Schwester', ['die Schwester'], 'de'), /die, not das/);
+  assert.match(w('Ich kommst aus Indien', ['Ich komme aus Indien.'], 'de'), /ending.*komme/);
+  assert.match(w('Ich habe Anna', ['Ich bin Anna.'], 'de'), /one word: bin/);
+  assert.match(w('Je suis le Anna', ['Je suis Anna.'], 'fr'), /too many: le/);
+  assert.equal(w('xyz', ['Soy Anna.'], 'es'), null);
+});
+
+test('put it in order: one spare word that the sentence does not have', () => {
+  each((lang, seed) => {
+    for (const u of c.units) {
+      for (const r of c.orderRounds(u.id)(lang, seed)) {
+        assert.ok(r.extra && r.all.length === r.parts.length + 1, `${lang} ${r.parts}`);
+        assert.ok(!r.parts.some((p) => p.toLowerCase().replace(/[^\p{L}]/gu, '') === r.extra), `${lang} ${r.parts} ${r.extra}`);
+      }
+    }
+  });
+});
+
+test("the man's numbers read the same as the numbers of Grade 1", () => {
+  const his = c.group('man-numbers');
+  for (const lang of LANGS) assert.deepEqual(his.map((r) => r[lang]), c.words.numbers.map((w) => c.show(w, lang)));
+  for (const who of c.MEN) assert.ok(who !== 'girl' && who !== 'aunt');
+});
+
+test('a name spelled as it sounds is right, the rest of the line still counts', () => {
+  const line = { es: 'Mi madre se llama Maya.', fr: "Ma mère s'appelle Maya.", de: 'Meine Mutter heißt Maya.' };
+  for (const lang of LANGS) {
+    const r = c.judge(line[lang].replace('Maya', 'Maia'), [line[lang]], lang);
+    assert.ok(r.ok && /Maya/.test(r.note), lang);
+    assert.ok(!c.judge(line[lang].replace('Maya', 'Tom'), [line[lang]], lang).ok);
+  }
+  // Together with a small slip that is forgiven on its own.
+  for (const typed of ["Ma mere s'appelle Maia", 'Ma mere s appelle Maïa', 'ma mère s appelle maia.']) assert.ok(c.judge(typed, [line.fr], 'fr').ok, typed);
+  assert.match(c.judge("Ma mere s'appelle Maia", [line.fr], 'fr').note, /accent.*Maya/);
+  assert.equal(c.judge('meine Mutter heisst Maia', [line.de], 'de').ok, c.judge('meine Mutter heisst Maya', [line.de], 'de').ok);
+  assert.ok(!c.judge("Ma mere s'appelle Tom", [line.fr], 'fr').ok);
+  assert.ok(!c.judge('Mi madre es Maia', [line.es], 'es').ok);
+  assert.ok(!c.judge('Mi padre se llama Maia', [line.es], 'es').ok);
 });

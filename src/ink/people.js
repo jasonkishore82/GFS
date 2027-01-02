@@ -100,7 +100,7 @@ export const PEOPLE = {
   shopkeeper: { hair: 'afro', top: 'stripes', neck: 'collar', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.deep, topColor: '#3fa66a', patternColor: '#ffffff', badge: 'shopkeeper' },
   customer: { hair: 'bob', top: 'plain', neck: 'scoop', earrings: true, hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.warm, topColor: '#f8c249', badge: 'customer' },
   boy: { young: true, hair: 'crop', top: 'stripes', neck: 'crew', hairColor: '#2a1a1c', shineColor: '#7a4c4c', skinColor: SKIN.brown, topColor: '#2f78c4', patternColor: '#ffffff' },
-  girl: { young: true, hair: 'bun', top: 'dots', neck: 'crew', hairColor: '#6b3f26', shineColor: '#a9663f', skinColor: SKIN.light, topColor: '#f2736d', patternColor: '#ffffff' },
+  girl: { young: true, hair: 'pigtails', top: 'dots', neck: 'crew', nose: 'small', freckles: true, hairColor: '#6b3f26', shineColor: '#ffd23f', skinColor: SKIN.light, topColor: '#f2736d', patternColor: '#ffffff' },
   kid: { young: true, hair: 'curls', top: 'plain', neck: 'crew', freckles: true, hairColor: '#e0a13a', shineColor: '#ffd98a', skinColor: SKIN.fair, topColor: '#3fa66a', mood: 'happy' },
   teenager: { young: true, hair: 'sideswept', top: 'plain', neck: 'crew', hairColor: '#1f2230', shineColor: '#5f6780', skinColor: SKIN.tan, topColor: '#262b63' },
   toddler: { baby: true, hair: 'curls', top: 'stripes', neck: 'crew', nose: 'small', hairColor: '#33211b', shineColor: '#7a5444', skinColor: SKIN.warm, topColor: '#f8c249', patternColor: '#ffffff' },

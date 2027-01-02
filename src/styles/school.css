@@ -285,3 +285,9 @@
     transition: none;
   }
 }
+
+.grade__later {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}

@@ -1,0 +1,38 @@
+{
+  "day": 10,
+  "date": "2026-12-29",
+  "words": [
+    { "en": "pen", "de": "der Stift", "fr": "le stylo", "es": "el bolígrafo", "hi": "कलम", "ko": "펜", "icon": "pen" },
+    { "en": "to work", "de": "arbeiten", "fr": "travailler", "es": "trabajar", "hi": "काम करना", "ko": "일하다", "icon": "to-work" },
+    { "en": "quiet", "de": "ruhig", "fr": "calme", "es": "tranquilo", "hi": "शांत", "ko": "조용하다", "icon": "quiet" },
+    { "en": "bank", "de": "die Bank", "fr": "la banque", "es": "el banco", "hi": "बैंक", "ko": "은행", "icon": "bank" },
+    { "en": "winter", "de": "der Winter", "fr": "l'hiver (m)", "es": "el invierno", "hi": "सर्दी", "ko": "겨울", "icon": "winter" },
+    { "en": "summer", "de": "der Sommer", "fr": "l'été (m)", "es": "el verano", "hi": "गर्मी", "ko": "여름", "icon": "summer" },
+    { "en": "autumn", "de": "der Herbst", "fr": "l'automne (m)", "es": "el otoño", "hi": "पतझड़", "ko": "가을", "icon": "autumn" },
+    { "en": "to call", "de": "anrufen", "fr": "appeler", "es": "llamar", "hi": "फ़ोन करना", "ko": "전화하다", "icon": "to-call" },
+    { "en": "young", "de": "jung", "fr": "jeune", "es": "joven", "hi": "जवान", "ko": "젊다", "icon": "young" },
+    { "en": "office", "de": "das Büro", "fr": "le bureau", "es": "la oficina", "hi": "दफ़्तर", "ko": "사무실", "icon": "office" },
+    { "en": "spring", "de": "der Frühling", "fr": "le printemps", "es": "la primavera", "hi": "वसंत", "ko": "봄", "icon": "spring" },
+    { "en": "to begin", "de": "beginnen", "fr": "commencer", "es": "empezar", "hi": "शुरू करना", "ko": "시작하다", "icon": "to-begin" },
+    { "en": "heavy", "de": "schwer", "fr": "lourd", "es": "pesado", "hi": "भारी", "ko": "무겁다", "icon": "heavy" },
+    { "en": "tooth", "de": "der Zahn", "fr": "la dent", "es": "el diente", "hi": "दाँत", "ko": "이 (치아)", "icon": "tooth" },
+    { "en": "to forget", "de": "vergessen", "fr": "oublier", "es": "olvidar", "hi": "भूलना", "ko": "잊다", "icon": "to-forget" },
+    { "en": "computer", "de": "der Computer", "fr": "l'ordinateur (m)", "es": "el ordenador", "hi": "कंप्यूटर", "ko": "컴퓨터", "icon": "computer" },
+    { "en": "to change", "de": "ändern", "fr": "changer", "es": "cambiar", "hi": "बदलना", "ko": "바꾸다", "icon": "to-change" },
+    { "en": "soft", "de": "weich", "fr": "doux", "es": "suave", "hi": "मुलायम", "ko": "부드럽다", "icon": "soft" },
+    { "en": "neck", "de": "der Hals", "fr": "le cou", "es": "el cuello", "hi": "गर्दन", "ko": "목", "icon": "neck" },
+    { "en": "to carry", "de": "tragen", "fr": "porter", "es": "llevar", "hi": "ले जाना", "ko": "나르다", "icon": "to-carry" }
+  ],
+  "numbers": [
+    { "value": 91, "roman": "XCI", "en": "ninety-one", "de": "einundneunzig", "fr": "quatre-vingt-onze", "es": "noventa y uno", "hi": "इक्यानवे", "ko": "구십일" },
+    { "value": 92, "roman": "XCII", "en": "ninety-two", "de": "zweiundneunzig", "fr": "quatre-vingt-douze", "es": "noventa y dos", "hi": "बानवे", "ko": "구십이" },
+    { "value": 93, "roman": "XCIII", "en": "ninety-three", "de": "dreiundneunzig", "fr": "quatre-vingt-treize", "es": "noventa y tres", "hi": "तिरानवे", "ko": "구십삼" },
+    { "value": 94, "roman": "XCIV", "en": "ninety-four", "de": "vierundneunzig", "fr": "quatre-vingt-quatorze", "es": "noventa y cuatro", "hi": "चौरानवे", "ko": "구십사" },
+    { "value": 95, "roman": "XCV", "en": "ninety-five", "de": "fünfundneunzig", "fr": "quatre-vingt-quinze", "es": "noventa y cinco", "hi": "पचानवे", "ko": "구십오" },
+    { "value": 96, "roman": "XCVI", "en": "ninety-six", "de": "sechsundneunzig", "fr": "quatre-vingt-seize", "es": "noventa y seis", "hi": "छियानवे", "ko": "구십육" },
+    { "value": 97, "roman": "XCVII", "en": "ninety-seven", "de": "siebenundneunzig", "fr": "quatre-vingt-dix-sept", "es": "noventa y siete", "hi": "सत्तानवे", "ko": "구십칠" },
+    { "value": 98, "roman": "XCVIII", "en": "ninety-eight", "de": "achtundneunzig", "fr": "quatre-vingt-dix-huit", "es": "noventa y ocho", "hi": "अट्ठानवे", "ko": "구십팔" },
+    { "value": 99, "roman": "XCIX", "en": "ninety-nine", "de": "neunundneunzig", "fr": "quatre-vingt-dix-neuf", "es": "noventa y nueve", "hi": "निन्यानवे", "ko": "구십구" },
+    { "value": 100, "roman": "C", "en": "one hundred", "de": "hundert", "fr": "cent", "es": "cien", "hi": "सौ", "ko": "백" }
+  ]
+}

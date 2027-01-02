@@ -65,6 +65,7 @@ guessed each word's language and often read short words in English. Notes in bra
 - Index: `src/data/audio-manifest.json`, mapping language and spoken text to its file.
 - Only text without a recording in the current voice is recorded, so running it again is cheap.
   Changing the voice in the script re-records everything.
+- School rows with `"voice": "man"` are read by a second, male voice (`de-man`, `fr-man`, `es-man` in the index).
 
 The Pages workflow runs this before every build and keeps the recordings between runs, so **adding a day needs
 no audio step**: the new words are recorded when the change reaches `deploy`. Both the files and the manifest
@@ -343,7 +344,7 @@ Game assets (`#/images`, also `/images/`, which forwards there; `src/pages/Image
 
 ## GFS School, Grade 1
 
-`#/school` asks for a language; each language is a school of its own at `#/school/de`, `#/school/fr` and `#/school/es` (old addresses without a language are sent on). Grade 1 is at `#/school/de/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test.
+`#/school` asks for a language; each language is a school of its own at `#/school/de`, `#/school/fr` and `#/school/es` (old addresses without a language are sent on). Grade 1 is at `#/school/de/1`. Eight units, each with lessons, classwork, assignments and a check, then a 32-question test. Every unit has a listening text and speaking practice; About me has a form and the learner's own introduction, Family a message to write, and the Grade 1 page a daily review.
 
 - `src/school/grade1/content.js`: the units, every question generator and how typed answers are judged.
 - `src/data/school/grade-1.json`: sentences, dialogues, letters and writing tasks that only Grade 1 uses.

@@ -9,24 +9,8 @@
   justify-content: center;
 }
 
-.ink-person > .ink-person__badge {
-  position: absolute;
-  right: 0;
-  bottom: 2%;
-  filter: drop-shadow(0 1px 1px rgba(38, 43, 99, 0.18));
-}
-
-.ink-person > div {
+.ink-person > svg {
   flex: none;
-}
-
-.ink-person--2 > div + div,
-.ink-person--3 > div + div {
-  margin-left: -12px;
-}
-
-.ink-person svg {
-  cursor: default !important;
 }
 
 /* ---------- Game assets ---------- */

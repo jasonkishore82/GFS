@@ -1,4 +1,4 @@
-import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave } from '../figure.jsx';
+import Fig, { Bubble, Cloud, Go, Ground, Heart, I, INK, Ic, Ie, Ir, Mark, Speed, Star, clamp, ease, keys, mix, swell, wave, OnFace } from '../figure.jsx';
 import { CAST } from '../cast.js';
 import { blinkAt, part, running, span, spot, walking } from './moves.js';
 import { Book, Mug, Table } from './verbs1.jsx';
@@ -243,8 +243,8 @@ export default {
     art: (u) => (
       <>
         <Fig look={{ ...CAST.max, topColor: '#62a5ee' }} bust s={0.35} at={[48, 97]} mood={{ smile: -7, w: 13, open: 9 + 2 * wave(u, 2), lidL: 0, lidR: 0, brow: 3, worry: 7, pitch: 3, blush: 1.4 }} tilt={3 * wave(u, 2)} />
-        {[-1, 1].map((k) => <g key={k}><path d={`M ${49 + k * 7.500},${50} C ${49 + k * 11},56 ${49 + k * 12},63 ${49 + k * 12},69`} fill="none" stroke="#62bdf7" strokeWidth="3.600" strokeLinecap="round" />
-          {[0, 0.5].map((d) => { const v = (u * 2 + d) % 1; return <I key={d} f="#7dc4f5" w={0.9} o={1 - v * v} d={`M ${49 + k * (12 + 12 * v)},${66 - 8 * Math.sin(v * 3) + 26 * v * v} q 3.400,4.600 0,6.600 q -3.400,-2 0,-6.600 Z`} />; })}</g>)}
+        <OnFace s={0.35} at={[48, 97]}>{[-1, 1].map((k) => <g key={k}><path d={`M ${49 + k * 7.500},${50} C ${49 + k * 11},56 ${49 + k * 12},63 ${49 + k * 12},69`} fill="none" stroke="#62bdf7" strokeWidth="3.600" strokeLinecap="round" />
+          {[0, 0.5].map((d) => { const v = (u * 2 + d) % 1; return <I key={d} f="#7dc4f5" w={0.9} o={1 - v * v} d={`M ${49 + k * (12 + 12 * v)},${66 - 8 * Math.sin(v * 3) + 26 * v * v} q 3.400,4.600 0,6.600 q -3.400,-2 0,-6.600 Z`} />; })}</g>)}</OnFace>
       </>
     ),
   },

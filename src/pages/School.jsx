@@ -60,6 +60,7 @@ export default function School({ lang }) {
                 </h3>
                 <div className="grade__what">
                   <p>{sentence(g.topics)}.</p>
+                  {!g.open && <small className="grade__later">Coming later</small>}
                   {g.open && (
                     <a className="btn" href={gradeHref(lang, g.n)}>
                       Open Grade {g.n}

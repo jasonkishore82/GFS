@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SPECIAL_LETTERS } from '../../lib/answer.js';
-import { gapOf } from './content.js';
-import { BigSay, Choice, Pad, Pic, Tiles } from './ui.jsx';
+import { gapOf, quietText } from './content.js';
+import { BigSay, Choice, Pad, Pic, Quiet, Tiles } from './ui.jsx';
 import { CountPics, GapWord, MixPots } from './Games.jsx';
 import { hush, say, sayAll } from './voice.js';
 
@@ -15,11 +15,29 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
     // Only when the question appears.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Enter checks a picked answer, so a question can be done from the keyboard alone.
+  const enter = useRef(null);
+  enter.current = q.options && value !== undefined && !result ? onEnter : null;
+  useEffect(() => {
+    const onKey = (e) => {
+      const on = document.activeElement;
+      if (e.key !== 'Enter' || !enter.current || /^(A|INPUT|TEXTAREA)$/.test(on?.tagName) || (on?.tagName === 'BUTTON' && !on.closest('.g1-options'))) return;
+      e.preventDefault();
+      enter.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const state = result ? (result.ok ? 'is-right' : 'is-wrong') : '';
   return (
     <div className="g1-paper">
       <h2 className={`g1-ask${q.long ? ' g1-ask--long' : ''}`}>{q.prompt}</h2>
-      {(q.say || q.sayAll) && <BigSay onClick={play} />}
+      {(q.say || q.sayAll) && (
+        <div className="g1-hearrow">
+          <BigSay onClick={play} />
+          {!q.show && !result && <Quiet>{quietText(q, lang)}</Quiet>}
+        </div>
+      )}
       {q.icon && q.kind === 'choice' && (
         <div className="g1-paper__pic">
           <Pic word={{ icon: q.icon }} size={96} />
@@ -63,9 +81,31 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
       {q.kind === 'pad' && (
         <>
           <output className={`g1-sum__out g1-sum__out--alone ${state}`}>{value || ' '}</output>
-          <Pad value={value || ''} onChange={put} disabled={Boolean(result)} />
+          <Pad value={value || ''} onChange={put} onEnter={onEnter} disabled={Boolean(result)} />
         </>
       )}
+    </div>
+  );
+}
+
+// The letters an English keyboard lacks, put in where the cursor is.
+export function LetterKeys({ field, value, put, lang, disabled = false }) {
+  const add = (letter) => {
+    const el = field.current;
+    const at = el.selectionStart ?? value.length;
+    put(value.slice(0, at) + letter + value.slice(el.selectionEnd ?? at));
+    el.focus();
+    window.requestAnimationFrame(() => el.setSelectionRange(at + letter.length, at + letter.length));
+  };
+  return (
+    <div className="g1-write__letters" role="group" aria-label="Special letters">
+      {SPECIAL_LETTERS[lang]
+        .filter((l) => l === l.toLowerCase())
+        .map((l) => (
+          <button key={l} type="button" disabled={disabled} onMouseDown={(e) => e.preventDefault()} onClick={() => add(l)}>
+            {l}
+          </button>
+        ))}
     </div>
   );
 }
@@ -74,13 +114,6 @@ export default function Question({ q, value, put, lang, result, onEnter }) {
 function Write({ q, value, put, lang, result, state, onEnter }) {
   const field = useRef(null);
   const gap = q.mode === 'gap' && gapOf(q.item, lang);
-  const add = (letter) => {
-    const el = field.current;
-    const at = el.selectionStart ?? value.length;
-    put(value.slice(0, at) + letter + value.slice(el.selectionEnd ?? at));
-    el.focus();
-    window.requestAnimationFrame(() => el.setSelectionRange(at + letter.length, at + letter.length));
-  };
   const input = (
     <input
       ref={field}
@@ -102,7 +135,7 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
         if (e.key !== 'Enter' || !value.trim() || result) return;
         e.preventDefault();
         e.stopPropagation();
-        // In the test there is nothing to check yet: put the phone's keyboard away.
+        // On the last question of the test there is nothing to go on to: put the phone's keyboard away.
         if (onEnter) onEnter();
         else e.currentTarget.blur();
       }}
@@ -119,15 +152,7 @@ function Write({ q, value, put, lang, result, state, onEnter }) {
       ) : (
         input
       )}
-      <div className="g1-write__letters" role="group" aria-label="Special letters">
-        {SPECIAL_LETTERS[lang]
-          .filter((l) => l === l.toLocaleLowerCase())
-          .map((l) => (
-            <button key={l} type="button" disabled={Boolean(result)} onMouseDown={(e) => e.preventDefault()} onClick={() => add(l)}>
-              {l}
-            </button>
-          ))}
-      </div>
+      <LetterKeys field={field} value={value} put={put} lang={lang} disabled={Boolean(result)} />
     </div>
   );
 }

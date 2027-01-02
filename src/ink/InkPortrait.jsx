@@ -456,12 +456,16 @@ function Portrait({ mood, onClick, ...o }) {
       raf = requestAnimationFrame(tick)
       // in a grid the tiles take turns, so twelve cost about as much as a few
       if (live.current.turn !== undefined && frame++ % (live.current.body === 'full' ? 3 : 2)) return
+      // twenty-four drawings a second, like a film: smooth, and light work for a phone
+      if (now - last < 38) return
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000))
       last = now
       draw(dt, false)
     }
     const sync = () => {
       cancelAnimationFrame(raf)
+      // while it moves it is a layer of its own, so the page around it isn't painted again
+      root.current.style.willChange = paused || quiet.matches || !seen ? '' : 'transform'
       if (paused || quiet.matches) draw(0, true)
       else if (seen) {
         last = performance.now()

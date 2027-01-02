@@ -6,7 +6,7 @@ import { speak } from '../lib/speech.js';
 import { mark } from '../lib/answer.js';
 import { TARGETS, useLanguage } from '../lib/language.jsx';
 import LanguagePill from '../components/LanguagePill.jsx';
-import InkPortrait from '../ink/InkPortrait.jsx';
+import InkPerson from '../ink/InkPerson.jsx';
 import Doodle from '../components/Doodle.jsx';
 import { ASSET_LOOKS, isPerson } from '../ink/people.js';
 
@@ -41,7 +41,7 @@ function MeNode({ name, setName, language }) {
   return (
     <div className="dag__node dag__node--me">
       <div className="dag__pic">
-        <InkPortrait body="bust" mood="happy" label={false} size={88} {...ASSET_LOOKS.me} />
+        <InkPerson look={ASSET_LOOKS.me} mood="happy" size={88} />
       </div>
       <strong>{me?.en || 'me'}</strong>
       <input

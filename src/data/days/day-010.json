@@ -11,7 +11,17 @@
     { "en": "autumn", "de": "der Herbst", "fr": "l'automne (m)", "es": "el otoño", "hi": "पतझड़", "ko": "가을", "icon": "autumn" },
     { "en": "to call", "de": "anrufen", "fr": "appeler", "es": "llamar", "hi": "फ़ोन करना", "ko": "전화하다", "icon": "to-call" },
     { "en": "young", "de": "jung", "fr": "jeune", "es": "joven", "hi": "जवान", "ko": "젊다", "icon": "young" },
-    { "en": "office", "de": "das Büro", "fr": "le bureau", "es": "la oficina", "hi": "दफ़्तर", "ko": "사무실", "icon": "office" }
+    { "en": "office", "de": "das Büro", "fr": "le bureau", "es": "la oficina", "hi": "दफ़्तर", "ko": "사무실", "icon": "office" },
+    { "en": "spring", "de": "der Frühling", "fr": "le printemps", "es": "la primavera", "hi": "वसंत", "ko": "봄", "icon": "spring" },
+    { "en": "to begin", "de": "beginnen", "fr": "commencer", "es": "empezar", "hi": "शुरू करना", "ko": "시작하다", "icon": "to-begin" },
+    { "en": "heavy", "de": "schwer", "fr": "lourd", "es": "pesado", "hi": "भारी", "ko": "무겁다", "icon": "heavy" },
+    { "en": "tooth", "de": "der Zahn", "fr": "la dent", "es": "el diente", "hi": "दाँत", "ko": "이 (치아)" },
+    { "en": "to forget", "de": "vergessen", "fr": "oublier", "es": "olvidar", "hi": "भूलना", "ko": "잊다" },
+    { "en": "computer", "de": "der Computer", "fr": "l'ordinateur (m)", "es": "el ordenador", "hi": "कंप्यूटर", "ko": "컴퓨터", "icon": "computer" },
+    { "en": "to change", "de": "ändern", "fr": "changer", "es": "cambiar", "hi": "बदलना", "ko": "바꾸다" },
+    { "en": "soft", "de": "weich", "fr": "doux", "es": "suave", "hi": "मुलायम", "ko": "부드럽다", "icon": "soft" },
+    { "en": "neck", "de": "der Hals", "fr": "le cou", "es": "el cuello", "hi": "गर्दन", "ko": "목" },
+    { "en": "to carry", "de": "tragen", "fr": "porter", "es": "llevar", "hi": "ले जाना", "ko": "나르다" }
   ],
   "numbers": [
     { "value": 91, "roman": "XCI", "en": "ninety-one", "de": "einundneunzig", "fr": "quatre-vingt-onze", "es": "noventa y uno", "hi": "इक्यानवे", "ko": "구십일" },

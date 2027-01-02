@@ -1,0 +1,38 @@
+{
+  "day": 11,
+  "date": "2026-12-30",
+  "words": [
+    { "en": "to sit", "de": "sitzen", "fr": "s'asseoir", "es": "sentarse", "hi": "बैठना", "ko": "앉다", "icon": "to-sit" },
+    { "en": "hair", "de": "das Haar", "fr": "les cheveux", "es": "el pelo", "hi": "बाल", "ko": "머리카락" },
+    { "en": "to stand", "de": "stehen", "fr": "être debout", "es": "estar de pie", "hi": "खड़ा होना", "ko": "서다", "icon": "to-stand" },
+    { "en": "salt", "de": "das Salz", "fr": "le sel", "es": "la sal", "hi": "नमक", "ko": "소금", "icon": "salt" },
+    { "en": "sugar", "de": "der Zucker", "fr": "le sucre", "es": "el azúcar", "hi": "चीनी", "ko": "설탕", "icon": "sugar" },
+    { "en": "knife", "de": "das Messer", "fr": "le couteau", "es": "el cuchillo", "hi": "चाकू", "ko": "칼", "icon": "knife" },
+    { "en": "to wash", "de": "waschen", "fr": "laver", "es": "lavar", "hi": "धोना", "ko": "씻다" },
+    { "en": "long", "de": "lang", "fr": "long", "es": "largo", "hi": "लंबा", "ko": "길다", "icon": "long" },
+    { "en": "spoon", "de": "der Löffel", "fr": "la cuillère", "es": "la cuchara", "hi": "चम्मच", "ko": "숟가락", "icon": "spoon" },
+    { "en": "to cry", "de": "weinen", "fr": "pleurer", "es": "llorar", "hi": "रोना", "ko": "울다", "icon": "to-cry" },
+    { "en": "cup", "de": "die Tasse", "fr": "la tasse", "es": "la taza", "hi": "कप", "ko": "컵", "icon": "cup" },
+    { "en": "plate", "de": "der Teller", "fr": "l'assiette (f)", "es": "el plato", "hi": "थाली", "ko": "접시", "icon": "plate" },
+    { "en": "to push", "de": "drücken", "fr": "pousser", "es": "empujar", "hi": "धकेलना", "ko": "밀다", "icon": "to-push" },
+    { "en": "to pull", "de": "ziehen", "fr": "tirer", "es": "tirar", "hi": "खींचना", "ko": "당기다", "icon": "to-pull" },
+    { "en": "short", "de": "kurz", "fr": "court", "es": "corto", "hi": "छोटा", "ko": "짧다", "icon": "short" },
+    { "en": "fork", "de": "die Gabel", "fr": "la fourchette", "es": "el tenedor", "hi": "काँटा", "ko": "포크", "icon": "fork" },
+    { "en": "towel", "de": "das Handtuch", "fr": "la serviette", "es": "la toalla", "hi": "तौलिया", "ko": "수건", "icon": "towel" },
+    { "en": "to smile", "de": "lächeln", "fr": "sourire", "es": "sonreír", "hi": "मुस्कुराना", "ko": "미소 짓다" },
+    { "en": "light", "de": "leicht", "fr": "léger", "es": "ligero", "hi": "हल्का", "ko": "가볍다", "icon": "light" },
+    { "en": "soap", "de": "die Seife", "fr": "le savon", "es": "el jabón", "hi": "साबुन", "ko": "비누" }
+  ],
+  "numbers": [
+    { "value": 101, "roman": "CI", "en": "one hundred one", "de": "hunderteins", "fr": "cent un", "es": "ciento uno", "hi": "एक सौ एक", "ko": "백일" },
+    { "value": 102, "roman": "CII", "en": "one hundred two", "de": "hundertzwei", "fr": "cent deux", "es": "ciento dos", "hi": "एक सौ दो", "ko": "백이" },
+    { "value": 103, "roman": "CIII", "en": "one hundred three", "de": "hundertdrei", "fr": "cent trois", "es": "ciento tres", "hi": "एक सौ तीन", "ko": "백삼" },
+    { "value": 104, "roman": "CIV", "en": "one hundred four", "de": "hundertvier", "fr": "cent quatre", "es": "ciento cuatro", "hi": "एक सौ चार", "ko": "백사" },
+    { "value": 105, "roman": "CV", "en": "one hundred five", "de": "hundertfünf", "fr": "cent cinq", "es": "ciento cinco", "hi": "एक सौ पाँच", "ko": "백오" },
+    { "value": 106, "roman": "CVI", "en": "one hundred six", "de": "hundertsechs", "fr": "cent six", "es": "ciento seis", "hi": "एक सौ छह", "ko": "백육" },
+    { "value": 107, "roman": "CVII", "en": "one hundred seven", "de": "hundertsieben", "fr": "cent sept", "es": "ciento siete", "hi": "एक सौ सात", "ko": "백칠" },
+    { "value": 108, "roman": "CVIII", "en": "one hundred eight", "de": "hundertacht", "fr": "cent huit", "es": "ciento ocho", "hi": "एक सौ आठ", "ko": "백팔" },
+    { "value": 109, "roman": "CIX", "en": "one hundred nine", "de": "hundertneun", "fr": "cent neuf", "es": "ciento nueve", "hi": "एक सौ नौ", "ko": "백구" },
+    { "value": 110, "roman": "CX", "en": "one hundred ten", "de": "hundertzehn", "fr": "cent dix", "es": "ciento diez", "hi": "एक सौ दस", "ko": "백십" }
+  ]
+}

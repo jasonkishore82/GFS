@@ -1,0 +1,38 @@
+{
+  "day": 13,
+  "date": "2027-01-01",
+  "words": [
+    { "en": "neighbor", "de": "der Nachbar", "fr": "le voisin", "es": "el vecino", "hi": "पड़ोसी", "ko": "이웃" },
+    { "en": "potato", "de": "die Kartoffel", "fr": "la pomme de terre", "es": "la patata", "hi": "आलू", "ko": "감자", "icon": "potato" },
+    { "en": "to pay", "de": "bezahlen", "fr": "payer", "es": "pagar", "hi": "भुगतान करना", "ko": "지불하다", "icon": "to-pay" },
+    { "en": "rich", "de": "reich", "fr": "riche", "es": "rico", "hi": "अमीर", "ko": "부유하다", "icon": "rich" },
+    { "en": "poor", "de": "arm", "fr": "pauvre", "es": "pobre", "hi": "ग़रीब", "ko": "가난하다", "icon": "poor" },
+    { "en": "meat", "de": "das Fleisch", "fr": "la viande", "es": "la carne", "hi": "मांस", "ko": "고기", "icon": "meat" },
+    { "en": "to live", "de": "leben", "fr": "vivre", "es": "vivir", "hi": "रहना", "ko": "살다", "icon": "to-live" },
+    { "en": "soup", "de": "die Suppe", "fr": "la soupe", "es": "la sopa", "hi": "सूप", "ko": "수프", "icon": "soup" },
+    { "en": "weak", "de": "schwach", "fr": "faible", "es": "débil", "hi": "कमज़ोर", "ko": "약하다", "icon": "weak" },
+    { "en": "village", "de": "das Dorf", "fr": "le village", "es": "el pueblo", "hi": "गाँव", "ko": "마을" },
+    { "en": "fruit", "de": "das Obst", "fr": "le fruit", "es": "la fruta", "hi": "फल", "ko": "과일" },
+    { "en": "chicken", "de": "das Huhn", "fr": "le poulet", "es": "el pollo", "hi": "मुर्गी", "ko": "닭", "icon": "bird-chicken" },
+    { "en": "to teach", "de": "unterrichten", "fr": "enseigner", "es": "enseñar", "hi": "सिखाना", "ko": "가르치다" },
+    { "en": "busy", "de": "beschäftigt", "fr": "occupé", "es": "ocupado", "hi": "व्यस्त", "ko": "바쁘다" },
+    { "en": "to choose", "de": "wählen", "fr": "choisir", "es": "elegir", "hi": "चुनना", "ko": "고르다" },
+    { "en": "butter", "de": "die Butter", "fr": "le beurre", "es": "la mantequilla", "hi": "मक्खन", "ko": "버터", "icon": "butter" },
+    { "en": "shoulder", "de": "die Schulter", "fr": "l'épaule (f)", "es": "el hombro", "hi": "कंधा", "ko": "어깨" },
+    { "en": "to rest", "de": "sich ausruhen", "fr": "se reposer", "es": "descansar", "hi": "आराम करना", "ko": "쉬다" },
+    { "en": "hat", "de": "der Hut", "fr": "le chapeau", "es": "el sombrero", "hi": "टोपी", "ko": "모자", "icon": "hat" },
+    { "en": "sweet", "de": "süß", "fr": "sucré", "es": "dulce", "hi": "मीठा", "ko": "달다", "icon": "sweet" }
+  ],
+  "numbers": [
+    { "value": 121, "roman": "CXXI", "en": "one hundred twenty-one", "de": "hunderteinundzwanzig", "fr": "cent vingt et un", "es": "ciento veintiuno", "hi": "एक सौ इक्कीस", "ko": "백이십일" },
+    { "value": 122, "roman": "CXXII", "en": "one hundred twenty-two", "de": "hundertzweiundzwanzig", "fr": "cent vingt-deux", "es": "ciento veintidós", "hi": "एक सौ बाईस", "ko": "백이십이" },
+    { "value": 123, "roman": "CXXIII", "en": "one hundred twenty-three", "de": "hundertdreiundzwanzig", "fr": "cent vingt-trois", "es": "ciento veintitrés", "hi": "एक सौ तेईस", "ko": "백이십삼" },
+    { "value": 124, "roman": "CXXIV", "en": "one hundred twenty-four", "de": "hundertvierundzwanzig", "fr": "cent vingt-quatre", "es": "ciento veinticuatro", "hi": "एक सौ चौबीस", "ko": "백이십사" },
+    { "value": 125, "roman": "CXXV", "en": "one hundred twenty-five", "de": "hundertfünfundzwanzig", "fr": "cent vingt-cinq", "es": "ciento veinticinco", "hi": "एक सौ पच्चीस", "ko": "백이십오" },
+    { "value": 126, "roman": "CXXVI", "en": "one hundred twenty-six", "de": "hundertsechsundzwanzig", "fr": "cent vingt-six", "es": "ciento veintiséis", "hi": "एक सौ छब्बीस", "ko": "백이십육" },
+    { "value": 127, "roman": "CXXVII", "en": "one hundred twenty-seven", "de": "hundertsiebenundzwanzig", "fr": "cent vingt-sept", "es": "ciento veintisiete", "hi": "एक सौ सत्ताईस", "ko": "백이십칠" },
+    { "value": 128, "roman": "CXXVIII", "en": "one hundred twenty-eight", "de": "hundertachtundzwanzig", "fr": "cent vingt-huit", "es": "ciento veintiocho", "hi": "एक सौ अट्ठाईस", "ko": "백이십팔" },
+    { "value": 129, "roman": "CXXIX", "en": "one hundred twenty-nine", "de": "hundertneunundzwanzig", "fr": "cent vingt-neuf", "es": "ciento veintinueve", "hi": "एक सौ उनतीस", "ko": "백이십구" },
+    { "value": 130, "roman": "CXXX", "en": "one hundred thirty", "de": "hundertdreißig", "fr": "cent trente", "es": "ciento treinta", "hi": "एक सौ तीस", "ko": "백삼십" }
+  ]
+}

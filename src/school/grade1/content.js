@@ -13,6 +13,8 @@ for (const s of sections) for (const w of s.words) if (!bySource.has(w.en.toLowe
 for (const d of days) for (const w of d.words) bySource.set(w.en.toLowerCase(), w);
 const numberByValue = new Map(days.flatMap((d) => d.numbers || []).map((n) => [n.value, n]));
 const bodySection = sections.find((s) => s.id === 'body');
+// Parts of the body keep the section's form: German hair is plural there (die Haare), as in the lessons.
+const bodyWord = new Map((bodySection?.words || []).map((w) => [w.en.toLowerCase(), w]));
 
 export const group = (id) => own.groups.find((g) => g.id === id)?.rows || [];
 const lines = (id) => Object.fromEntries(group(id).map((r) => [r.id, r]));
@@ -71,7 +73,7 @@ export const words = {
     (en) => {
       const [x, y] = bodySection?.points?.[en] || [];
       const face = FACE.has(en);
-      return { point: FACE_POINTS[en] || (x && [x, y]), view: face ? 'face' : 'body' };
+      return { ...bodyWord.get(en), point: FACE_POINTS[en] || (x && [x, y]), view: face ? 'face' : 'body' };
     },
   ),
 };

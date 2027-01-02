@@ -1,0 +1,38 @@
+{
+  "day": 12,
+  "date": "2026-12-31",
+  "words": [
+    { "en": "to travel", "de": "reisen", "fr": "voyager", "es": "viajar", "hi": "यात्रा करना", "ko": "여행하다" },
+    { "en": "blanket", "de": "die Decke", "fr": "la couverture", "es": "la manta", "hi": "कंबल", "ko": "담요" },
+    { "en": "wall", "de": "die Wand", "fr": "le mur", "es": "la pared", "hi": "दीवार", "ko": "벽" },
+    { "en": "to send", "de": "schicken", "fr": "envoyer", "es": "enviar", "hi": "भेजना", "ko": "보내다" },
+    { "en": "empty", "de": "leer", "fr": "vide", "es": "vacío", "hi": "खाली", "ko": "비어 있다", "icon": "empty" },
+    { "en": "full", "de": "voll", "fr": "plein", "es": "lleno", "hi": "भरा हुआ", "ko": "가득하다", "icon": "full" },
+    { "en": "pillow", "de": "das Kissen", "fr": "l'oreiller (m)", "es": "la almohada", "hi": "तकिया", "ko": "베개", "icon": "pillow" },
+    { "en": "floor", "de": "der Boden", "fr": "le sol", "es": "el suelo", "hi": "फ़र्श", "ko": "바닥" },
+    { "en": "to receive", "de": "bekommen", "fr": "recevoir", "es": "recibir", "hi": "प्राप्त करना", "ko": "받다" },
+    { "en": "roof", "de": "das Dach", "fr": "le toit", "es": "el techo", "hi": "छत", "ko": "지붕", "icon": "roof" },
+    { "en": "mirror", "de": "der Spiegel", "fr": "le miroir", "es": "el espejo", "hi": "आईना", "ko": "거울", "icon": "mirror" },
+    { "en": "to break", "de": "brechen", "fr": "casser", "es": "romper", "hi": "तोड़ना", "ko": "깨다" },
+    { "en": "dark", "de": "dunkel", "fr": "sombre", "es": "oscuro", "hi": "अँधेरा", "ko": "어둡다", "icon": "dark" },
+    { "en": "stairs", "de": "die Treppe", "fr": "l'escalier (m)", "es": "la escalera", "hi": "सीढ़ी", "ko": "계단" },
+    { "en": "to remember", "de": "sich erinnern", "fr": "se souvenir", "es": "recordar", "hi": "याद करना", "ko": "기억하다" },
+    { "en": "clock", "de": "die Uhr", "fr": "l'horloge (f)", "es": "el reloj", "hi": "घड़ी", "ko": "시계", "icon": "clock" },
+    { "en": "to cut", "de": "schneiden", "fr": "couper", "es": "cortar", "hi": "काटना", "ko": "자르다" },
+    { "en": "wet", "de": "nass", "fr": "mouillé", "es": "mojado", "hi": "गीला", "ko": "젖다", "icon": "wet" },
+    { "en": "glass", "de": "das Glas", "fr": "le verre", "es": "el vaso", "hi": "गिलास", "ko": "유리잔", "icon": "glass" },
+    { "en": "to fly", "de": "fliegen", "fr": "voler", "es": "volar", "hi": "उड़ना", "ko": "날다" }
+  ],
+  "numbers": [
+    { "value": 111, "roman": "CXI", "en": "one hundred eleven", "de": "hundertelf", "fr": "cent onze", "es": "ciento once", "hi": "एक सौ ग्यारह", "ko": "백십일" },
+    { "value": 112, "roman": "CXII", "en": "one hundred twelve", "de": "hundertzwölf", "fr": "cent douze", "es": "ciento doce", "hi": "एक सौ बारह", "ko": "백십이" },
+    { "value": 113, "roman": "CXIII", "en": "one hundred thirteen", "de": "hundertdreizehn", "fr": "cent treize", "es": "ciento trece", "hi": "एक सौ तेरह", "ko": "백십삼" },
+    { "value": 114, "roman": "CXIV", "en": "one hundred fourteen", "de": "hundertvierzehn", "fr": "cent quatorze", "es": "ciento catorce", "hi": "एक सौ चौदह", "ko": "백십사" },
+    { "value": 115, "roman": "CXV", "en": "one hundred fifteen", "de": "hundertfünfzehn", "fr": "cent quinze", "es": "ciento quince", "hi": "एक सौ पंद्रह", "ko": "백십오" },
+    { "value": 116, "roman": "CXVI", "en": "one hundred sixteen", "de": "hundertsechzehn", "fr": "cent seize", "es": "ciento dieciséis", "hi": "एक सौ सोलह", "ko": "백십육" },
+    { "value": 117, "roman": "CXVII", "en": "one hundred seventeen", "de": "hundertsiebzehn", "fr": "cent dix-sept", "es": "ciento diecisiete", "hi": "एक सौ सत्रह", "ko": "백십칠" },
+    { "value": 118, "roman": "CXVIII", "en": "one hundred eighteen", "de": "hundertachtzehn", "fr": "cent dix-huit", "es": "ciento dieciocho", "hi": "एक सौ अठारह", "ko": "백십팔" },
+    { "value": 119, "roman": "CXIX", "en": "one hundred nineteen", "de": "hundertneunzehn", "fr": "cent dix-neuf", "es": "ciento diecinueve", "hi": "एक सौ उन्नीस", "ko": "백십구" },
+    { "value": 120, "roman": "CXX", "en": "one hundred twenty", "de": "hundertzwanzig", "fr": "cent vingt", "es": "ciento veinte", "hi": "एक सौ बीस", "ko": "백이십" }
+  ]
+}
